@@ -1,0 +1,37 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+mathlib 274ed6d67d9b226c557813b9ce437574cccdce11
+Checking PlusGermSign
+Checking PlusGermPairs
+Checking PlusGermSystem
+Checking PlusGermActions
+Checking PlusGermData
+Checking PlusGermIndices
+Checking PlusGermBlend
+Checking PlusGermCut
+Checking PlusGermGL
+Checking PlusGermMotion
+Checking PlusGermSquare
+Checking PlusGermTravel
+Checking PlusGermPath
+Checking PlusGermContinuity
+Checking PlusGermRetraction
+Checking PlusGerm
+Checking PlusGermClosed
+Checking PlusGermImage
+Checking PlusGermTrack
+Checking PlusGermFinal
+Starting a fresh kernel replay for PlusGermFinal
+replaying PlusGermFinal with --fresh
+Fresh replay passed
+Target and definitions PlusGermFinal
+HaefligerThurston.Geometric.Plus.groupHomeo uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.arrow_clopen uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.square uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.closed_embedding uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.retract_forget uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.retract_point uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.deformation uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.equivalence uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.answer uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Plus.extend uses Classical.choice, Quot.sound, propext
+PASS (20 modules, 10 queried theorems, 10 distinct names)

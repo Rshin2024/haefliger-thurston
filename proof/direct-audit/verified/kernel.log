@@ -1,0 +1,55 @@
+Lean 4.34.0-rc1, 8235 modules; kernel trust 0
+Negative control rejected: sorryAx
+Negative control rejected: Lean.trustCompiler
+Negative control rejected: Lean.ofReduceBool
+Negative control rejected: Lean.ofReduceNat
+Negative control rejected: lcProof
+imported: type matches EndpointTypes.connectivityTarget
+imported: wrong type rejected: EndpointTypes.connectivityPositiveRank
+imported: wrong type rejected: EndpointTypes.connectivityPositiveDegree
+imported: wrong type rejected: EndpointTypes.connectivityOpenEndpoint
+imported: wrong type rejected: EndpointTypes.connectivityUnframed
+imported: wrong type rejected: EndpointTypes.connectivityConstantNormal
+imported: extra premise rejected: PlainHaefliger.solution
+imported: checked proof and statement of PlainHaefliger.solution
+imported: type matches EndpointTypes.extensionTarget
+imported: wrong type rejected: EndpointTypes.extensionAllRanks
+imported: wrong type rejected: EndpointTypes.extensionPositiveDegree
+imported: wrong type rejected: EndpointTypes.extensionOpenEndpoint
+imported: wrong type rejected: EndpointTypes.extensionWrongDimension
+imported: wrong type rejected: EndpointTypes.extensionIgnoreBoundary
+imported: wrong type rejected: EndpointTypes.extensionUnframed
+imported: extra premise rejected: DirectQuestion.extend
+imported: checked proof and statement of DirectQuestion.extend
+Checked reference axiom propext (Init.Core): forall {a : Prop} {b : Prop}, (Iff a b) -> (Eq.{1} Prop a b)
+Checked reference axiom Quot.sound (Init.Core): forall {α : Sort.{u}} {r : α -> α -> Prop} {a : α} {b : α}, (r a b) -> (Eq.{u} (Quot.{u} α r) (Quot.mk.{u} α r a) (Quot.mk.{u} α r b))
+Checked reference axiom Classical.choice (Init.Prelude): forall {α : Sort.{u}}, (Nonempty.{u} α) -> α
+Visited 25000 kernel declarations, discovered 28656
+Visited 50000 kernel declarations, discovered 52518
+Visited 75000 kernel declarations, discovered 78281
+Visited 100000 kernel declarations, discovered 101067
+Walked 107009 declarations
+Shared records, replayed twice: 106841.
+Separate branches: 146 only for connectivity, 22 only for extension.
+Starting independent fresh replay 0 with 106987 records.
+replayed-0: type matches EndpointTypes.connectivityTarget
+replayed-0: wrong type rejected: EndpointTypes.connectivityPositiveRank
+replayed-0: wrong type rejected: EndpointTypes.connectivityPositiveDegree
+replayed-0: wrong type rejected: EndpointTypes.connectivityOpenEndpoint
+replayed-0: wrong type rejected: EndpointTypes.connectivityUnframed
+replayed-0: wrong type rejected: EndpointTypes.connectivityConstantNormal
+replayed-0: extra premise rejected: PlainHaefliger.solution
+replayed-0: checked proof and statement of PlainHaefliger.solution
+Fresh replay 0: 106987 records checked.
+Starting independent fresh replay 1 with 106863 records.
+replayed-1: type matches EndpointTypes.extensionTarget
+replayed-1: wrong type rejected: EndpointTypes.extensionAllRanks
+replayed-1: wrong type rejected: EndpointTypes.extensionPositiveDegree
+replayed-1: wrong type rejected: EndpointTypes.extensionOpenEndpoint
+replayed-1: wrong type rejected: EndpointTypes.extensionWrongDimension
+replayed-1: wrong type rejected: EndpointTypes.extensionIgnoreBoundary
+replayed-1: wrong type rejected: EndpointTypes.extensionUnframed
+replayed-1: extra premise rejected: DirectQuestion.extend
+replayed-1: checked proof and statement of DirectQuestion.extend
+Fresh replay 1: 106863 records checked.
+Replayed all 107009 selected records. The two endpoint proofs were checked separately.

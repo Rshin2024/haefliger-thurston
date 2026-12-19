@@ -1,0 +1,12 @@
+.DS_Store
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.c.o
+*.ndjson
+__pycache__/
+*.pyc
+proof/build/
+proof/local-audit/
+proof/independent-run/

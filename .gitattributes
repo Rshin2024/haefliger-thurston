@@ -1,0 +1,8 @@
+# Preserve the byte-for-byte source and audit manifests on all platforms.
+/proof/** -text
+*.pdf binary
+*.gz binary
+*.lean linguist-language=Lean
+/proof/Proof-guide.html linguist-generated=true
+/proof/direct-audit/verified/** linguist-generated=true
+/proof/independent/verified/** linguist-generated=true

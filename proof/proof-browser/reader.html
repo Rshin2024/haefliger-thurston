@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;form-action 'none';base-uri 'none'">
+<title>Smooth Haefliger–Thurston · Proof guide</title>
+<style>/*__style__*/</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#d=PlainHaefliger.Question" title="Open the mathlib-only question">
+<svg width="45" height="44" aria-hidden="true" viewBox="0 0 52 48" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M3 37 19 27 49 29 32 39Z M3 29 19 19 49 21 32 31Z M3 21 19 11 49 13 32 23Z" />
+<path d="M21 40 32 6M14 36l4-12m18-1 4-13" stroke-dasharray="3 2"/>
+<circle cx="27.4" cy="20.5" r="2.2" fill="currentColor"/></svg>
+<div><b>Haefliger–Thurston</b><small>Smooth case <span aria-hidden="true">·</span> <strong>Unreviewed</strong></small></div>
+</a>
+<div class="search">
+<label for="find" class="sr">Search module names, declarations and Lean source</label>
+<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="find" placeholder="Search files and declarations" autocomplete="off" spellcheck="false">
+<kbd id="shortcut">/</kbd>
+</div>
+<button id="about" type="button">Scope and checks</button>
+</header>
+<div id="preview" hidden>Preview · Kernel replay pending</div>
+<div class="layout">
+<aside class="outline"><nav aria-label="Reading order">
+<div class="outline-head"><div class="kicker">Reading order</div><button id="open-index" type="button">All files</button></div>
+<div id="outline"></div>
+</nav><div id="guide-info"></div></aside>
+<main>
+<div id="search-view" hidden><div class="search-summary"><h1>Matches</h1><button id="close-search" type="button">Back to proof</button></div>
+<p id="query-status" role="status"></p>
+<div id="letters" role="group" aria-label="File initials" hidden></div><div id="results"></div></div>
+<article id="source-view">
+<div id="headgroup"><div class="stagebar"><div class="kicker" id="stage"></div><nav id="steps" aria-label="Neighboring sections"></nav></div><h1 id="name"></h1>
+<p id="intro"></p>
+<nav id="shortcuts" aria-label="Related declarations"></nav></div>
+<div class="toolbar">
+<div class="titlebox"><span class="dot"></span><span id="filename"></span></div>
+<button id="to-trace" type="button">Proof data</button>
+<button id="copy" type="button">Copy source</button>
+<button id="save" type="button">Save .lean</button></div>
+<div id="code" aria-label="Lean source" role="region" tabindex="0"></div>
+<div class="hashline"><span>SHA-256</span> <code id="hash"></code></div>
+</article>
+</main>
+<aside id="trace" aria-label="Proof data" tabindex="-1">
+<div class="trace-top"><div class="kicker">Proof data</div><button id="to-source" type="button">Back to source</button></div>
+<div id="info"></div>
+</aside>
+</div>
+<div id="feedback" role="status" aria-live="polite"></div>
+<dialog id="details" aria-labelledby="scope-title">
+<div class="modal-top"><div class="kicker">About this proof guide</div><button type="button" id="dismiss">Close</button></div>
+<h2 id="scope-title">Scope and checks</h2>
+<p><strong>Unreviewed.</strong> This offline guide indexes a proposed Lean proof of the smooth Haefliger–Thurston conjecture. Its mathematical interpretation has yet to be independently reviewed. The Lean source and the declared types are authoritative.</p>
+<h3>Two results</h3>
+<p><a href="#d=PlainHaefliger.solution">PlainHaefliger.solution</a> proves the <a href="#d=PlainHaefliger.Question">single-file question</a>, whose only imports are from mathlib. The derivative sends smooth germs of local diffeomorphisms to linear isomorphisms. On the face-only realizations, its homotopy fiber is 2n-connected for every n ≥ 0. Degree zero concerns path components.</p>
+<p><a href="#d=DirectQuestion.extend">DirectQuestion.extend</a> proves the <a href="#d=DirectQuestion.Extension">round sphere extension statement</a> in the internal fiber model. For n &gt; 0 and 0 ≤ i ≤ 2n the extension agrees exactly with the given map on the i-sphere. A <a href="#d=PlainHaefliger.fiberHomeo">homeomorphism</a> relates the two fiber models. Neither endpoint takes a geometric comparison theorem as a premise.</p>
+<h3>One audit graph</h3>
+<div id="auditdata"></div>
+<h3>How to follow the proof</h3>
+<p>The reading order groups related arguments. Select a declaration or an underlined line number for its proof data. A path follows references from one named result. Each edge can come from a type, a body, or the structure of an inductive declaration. A body path uses body references throughout. Each path gives one route through the graph.</p>
+<p>The guide shows project references and counts direct library references. The audit files contain the full graph. File imports appear separately. The label <strong>Source only</strong> identifies a declaration with a compiler location outside the two root closures. Generated declarations can share a position or lack one entirely.</p>
+<p>All project sources are embedded. Open <strong>All files</strong> for an alphabetical index. Use <kbd>/</kbd> to search names and source text, <kbd>Esc</kbd> to leave search, and browser history to retrace your route. Copy and save use the entire current file.</p>
+</dialog>
+<script id="record-data" type="application/json">@@RECORDS@@</script>
+<script>/*__code__*/</script>
+</body>
+</html>

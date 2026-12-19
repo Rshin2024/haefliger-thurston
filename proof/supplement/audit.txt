@@ -1,0 +1,420 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+mathlib 274ed6d67d9b226c557813b9ce437574cccdce11
+Checking CellsBasic
+Checking AboveChecks
+Checking CellsOrbit
+Checking CellsContinuity
+Checking CellsBlock
+Checking CellsBoundary
+Checking CellsChoose
+Checking CellsPrism
+Checking CellsLift
+Checking CellsRotationMatrix
+Checking CellsSumBlocks
+Checking DerivativeQuestion
+Checking CellsSum
+Checking DirectRange
+Checking CellsCorner
+Checking GermDisk
+Checking CellsAttachment
+Checking CellsRound
+Checking GermStringsRealization
+Checking GermStringsLaws
+Checking CellsHomotopy
+Checking CellsRotationDisk
+Checking HTPairs
+Checking CellsRotation
+Checking DerivativeTails
+Checking CellsSO
+Checking DerivativeSlide
+Checking CellsFive
+Checking DerivativeCell
+Checking CellsConclusion
+Checking GermStrings
+Checking DerivativeMoving
+Checking LiftFrameJoint
+Checking LiftFrameChecks
+Checking OrthoBarForm
+Checking OrthoBarJoin
+Checking OrthoBarStep
+Checking OrthoBarNormalize
+Checking OrthoBarMetric
+Checking OrthoBarTurn
+Checking OrthoBarBase
+Checking DerivativePair
+Checking OrthoBarFiber
+Checking DerivativeAnswer
+Checking DerivativeCube
+Checking OrthoBarLeft
+Checking OrthoBarMatrix
+Checking OrthoBarReverse
+Checking OrthoBarRight
+Checking PlainCompareChecks
+Checking RankOneChecks
+Checking OrthoBarEquiv
+Checking ReadCutGermIff
+Checking OrthoBar
+Checking ReadCutChecks
+Checking DerivativeOnto
+Checking OrthoBarLiteral
+Checking DerivativeInjective
+Checking OrthoBarAll
+Checking DerivativeGroups
+Checking OrthoBarAnswer
+Checking OrthoBarChecks
+Checking StripChecks
+Checking TransportQuestion
+Checking TransportTestModel
+Checking TransportAnswer
+Checking TransportTestPulse
+Checking ClassPrism
+Checking HTApplications
+Checking HTSupplement
+Checking HTAll
+Starting a fresh kernel replay for HTAll
+replaying HTAll with --fresh
+Fresh replay passed
+Target and definitions HTAll
+PlainHaefliger.Zero.contract :
+  (ContinuousMap.id (PlainHaefliger.Framed 0)).HomotopyRel
+    (ContinuousMap.const (PlainHaefliger.Framed 0) (PlainHaefliger.basepoint 0)) {PlainHaefliger.basepoint 0}
+PlainHaefliger.Zero.all_points (x : PlainHaefliger.Framed 0) (i : ℕ) :
+  Subsingleton (HomotopyGroup.Pi i (PlainHaefliger.Framed 0) x)
+PlainHaefliger.all_round (n j : ℕ) (hj : j ≤ 2 * n)
+  (f : C(HaefligerThurston.Extension.Sphere j, PlainHaefliger.Framed n)) :
+  ∃ g, ∀ (z : ↑(Metric.sphere 0 1)), g ((HaefligerThurston.Geometric.sphereInclusion j) z) = f z
+PlainHaefliger.pair_extension {X : Type} [TopologicalSpace X] [T2Space X] {A : Set X} [Topology.RelCWComplex Set.univ A]
+  (n : ℕ) (h : HaefligerThurston.Cells.Bound Set.univ (2 * n + 1)) (f : C(↑A, PlainHaefliger.Framed n)) :
+  ∃ g, ∀ (x : ↑A), g ↑x = f x
+PlainHaefliger.pair_uniqueness {X : Type} [TopologicalSpace X] [T2Space X] {A : Set X}
+  [Topology.RelCWComplex Set.univ A] (n : ℕ) (h : HaefligerThurston.Cells.Bound Set.univ (2 * n))
+  (f g : C(X, PlainHaefliger.Framed n)) (e : Set.EqOn (⇑f) (⇑g) A) : f.HomotopicRel g A
+PlainHaefliger.derivative_lift : PlainHaefliger.DerivativeQuestion
+PlainHaefliger.classify (n : ℕ) {X : Type} [TopologicalSpace X] [T2Space X] [Topology.CWComplex Set.univ]
+  (h : HaefligerThurston.Cells.Bound Set.univ (2 * n + 1)) (b : C(X, PlainHaefliger.BGL n)) :
+  ∃ a, ({ toFun := PlainHaefliger.normal n, continuous_toFun := ⋯ }.comp a).Homotopic b
+PlainHaefliger.normal_iso {n : ℕ} (x : PlainHaefliger.BGamma n) (i : ℕ) (hi : i + 1 ≤ 2 * n) :
+  HomotopyGroup.Pi (i + 1) (PlainHaefliger.BGamma n) x ≃*
+    HomotopyGroup.Pi (i + 1) (PlainHaefliger.BGL n) (PlainHaefliger.normal n x)
+PlainHaefliger.onto_last {n : ℕ} (x : PlainHaefliger.BGamma n) :
+  Function.Surjective ⇑(PlainHaefliger.normal_map x (2 * n))
+Target and definitions HTSupplement
+HaefligerThurston.Geometric.OrthoBar.answer : HaefligerThurston.Geometric.OrthoBar.MatrixQuestion
+HaefligerThurston.Geometric.OrthoBar.extend {n i : ℕ} (hn : 0 < n) (hi : i ≤ 2 * n)
+  (f : C(↑(Metric.sphere 0 1), HaefligerThurston.Geometric.OrthoBar.MatrixFiber n)) :
+  ∃ g, ∀ (z : ↑(Metric.sphere 0 1)), g ⟨↑z, ⋯⟩ = f z
+HaefligerThurston.Consequences.adjacent (n i : ℕ) (y : HaefligerThurston.Geometric.Nerve.AdjacentFramed n)
+  (hi : i ≤ 2 * n) : Subsingleton (HomotopyGroup.Pi i (HaefligerThurston.Geometric.Nerve.AdjacentFramed n) y)
+HaefligerThurston.Consequences.relative {X : Type} [TopologicalSpace X] [T2Space X] (n : ℕ) (hn : 0 < n) (D : Set X)
+  [Topology.RelCWComplex Set.univ D] (hd : HaefligerThurston.Cells.Bound Set.univ (2 * n))
+  (f g : C(X, HaefligerThurston.Geometric.Framed n)) (e : Set.EqOn (⇑f) (⇑g) D) : f.HomotopicRel g D
+HaefligerThurston.Consequences.orbit_five :
+  (HaefligerThurston.Consequences.rotate 5).Homotopic
+    (ContinuousMap.const (HaefligerThurston.Cells.SO 5) (HaefligerThurston.Geometric.basepoint 5))
+HaefligerThurston.Geometric.Above.range {n d : ℕ} (hn : 0 < n)
+  (h : HaefligerThurston.Strip.Acyclic (SmoothTransport.Box.transports n) d) (k : ℕ) (hk : k ≤ d + n) :
+  Subsingleton (HomotopyGroup.Pi k (HaefligerThurston.Geometric.Framed n) (HaefligerThurston.Geometric.basepoint n))
+IndependentTransport.answer : IndependentTransport.Question
+SmoothTransport.Prism.with_disjoint_balls (n : ℕ) [NeZero n] :
+  ∃ Q H A B,
+    SmoothTransport.Prism.SmoothFamily Q ∧
+      SmoothTransport.Prism.SmoothFamily H ∧
+        Q 0 = 1 ∧
+          H 0 = 1 ∧
+            Q 1 ≠ 1 ∧
+              H 1 ≠ 1 ∧
+                IsCompact A ∧
+                  IsCompact B ∧
+                    Disjoint A B ∧
+                      SmoothTransport.Prism.Supported Q A ∧
+                        SmoothTransport.Prism.Supported H B ∧
+                          SmoothTransport.Prism.SmoothFamily (SmoothTransport.Prism.loop Q) ∧
+                            SmoothTransport.Prism.Supported (SmoothTransport.Prism.loop Q) A ∧
+                              SmoothTransport.Prism.loop Q 0 = 1 ∧
+                                SmoothTransport.Prism.loop Q 1 = 1 ∧
+                                  SmoothTransport.Prism.loop Q (1 / 2) ≠ 1 ∧
+                                    have z := SmoothTransport.Prism.cycle (SmoothTransport.Prism.loop Q) H;
+                                    have b := SmoothTransport.Prism.filling (SmoothTransport.Prism.prism Q H);
+                                    SmoothTransport.Smooth z ∧
+                                      z ≠ 0 ∧
+                                        (SmoothTransport.boundary 1) z = 0 ∧
+                                          SmoothTransport.Smooth b ∧ (SmoothTransport.boundary 2) b = z
+HaefligerThurston.Geometric.Above.fit_simplex uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.separate uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.record_cut uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.value_peel uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.value_sum uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.zero_boundary uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.reading_cocycle uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.detect uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.near_uniform uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.sumAt_boundary uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Reader.commutes uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.movie_pair uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.cycle_faces uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.invisible_homotopic uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.invisible_transfer uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Local.ratio_chart uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Compatible.ratio_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.continuous_rooted uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.spatial_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.good_probes uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.read_agree uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.reader_good uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Thick.rooted_eq uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Transport.compatible uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Transport.label_cycle uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.mix_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Transport.sweep_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Transport.path_good uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Transport.first_match uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Transport.last_match uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.Transport.invisible uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.kill uses Classical.choice, Quot.sound, propext
+SmoothTransport.Prism.disjoint_cycle uses Classical.choice, Quot.sound, propext
+SmoothTransport.Prism.three_tetrahedra uses Classical.choice, Quot.sound, propext
+SmoothTransport.Prism.example_filled uses Classical.choice, Quot.sound, propext
+SmoothTransport.Prism.with_disjoint_balls uses Classical.choice, Quot.sound, propext
+HaefligerThurston.DerivativeLift.endpoint_prism uses Classical.choice, Quot.sound, propext
+HaefligerThurston.DerivativeLift.moving uses Classical.choice, Quot.sound, propext
+HaefligerThurston.DerivativeLift.pair uses Classical.choice, Quot.sound, propext
+PlainHaefliger.linear_joined uses Classical.choice, Quot.sound, propext
+PlainHaefliger.derivative_disks uses Classical.choice, Quot.sound, propext
+PlainHaefliger.derivative_lift uses Classical.choice, Quot.sound, propext
+PlainHaefliger.classify uses Classical.choice, Quot.sound, propext
+HaefligerThurston.DerivativeLift.onto uses Classical.choice, Quot.sound, propext
+HaefligerThurston.DerivativeLift.faithful uses Classical.choice, Quot.sound, propext
+PlainHaefliger.surjective uses Classical.choice, Quot.sound, propext
+PlainHaefliger.bijective uses Classical.choice, Quot.sound, propext
+PlainHaefliger.normal_map uses Classical.choice, Quot.sound, propext
+PlainHaefliger.normal_iso uses Classical.choice, Quot.sound, propext
+PlainHaefliger.onto_last uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.range uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.next_cycle uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Consequences.adjacent uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Consequences.orthogonal uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Consequences.relative uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Consequences.from_rotations uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Consequences.orbit uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Consequences.orbit_five uses Classical.choice, Quot.sound, propext
+PlainHaefliger.Zero.contract uses Classical.choice, Quot.sound, propext
+PlainHaefliger.Zero.every_degree uses Classical.choice, Quot.sound, propext
+PlainHaefliger.Zero.all_points uses Classical.choice, Quot.sound, propext
+PlainHaefliger.all_round uses Classical.choice, Quot.sound, propext
+PlainHaefliger.cells_fill uses Classical.choice, Quot.sound, propext
+PlainHaefliger.pair_extension uses Classical.choice, Quot.sound, propext
+PlainHaefliger.pair_uniqueness uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Consequences.orbit_five uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.answer uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.extend uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Above.range uses Classical.choice, Quot.sound, propext
+IndependentTransport.answer uses Classical.choice, Quot.sound, propext
+SmoothTransport.Prism.with_disjoint_balls uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.weights uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.weights_zero uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.weights_face uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.weights_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.ratios uses propext
+HaefligerThurston.Geometric.LiftFrame.append uses propext
+HaefligerThurston.Geometric.LiftFrame.cone uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.cone_zero uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.cone_one uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.cone_face uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.cone_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.point uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.point_fst uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.point_snd uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.drop uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.point_face uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.continuous_point uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.continuousOn_point uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.point_congr uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.anchored uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.anchored_at uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.anchored_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.anchored_start uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.anchored_end uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.anchored_change uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.agrees uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.cone uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.cone_at uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.cone_zero uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.cone_one uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.cone_eq uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.continuous_cone uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.point uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.point_fst uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.point_snd uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.continuous_point uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedString.point_eq_frame uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.Ready.start uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.Ready.move uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.sweep uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.advance uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.lift_paths uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.square uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.idempotent uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.unitLoop uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.cone_terminal uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.unitLoop_null uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.family_square uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.rebase uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.rebase_cone uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.can_cone uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.can_frame_over uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.can_frame uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.LiftFrame.joint_open uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Frame.continuous_joint uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.can_frame_joint uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrix_topology uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.answer uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.all_points uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.extend uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.Form.raw_unit uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.Form.Varies.factor uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.Form.isometry uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.metric_face uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.turn_end uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.turn_fixed uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.retraction uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.embedding uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.retractHomotopy uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.equivalence uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.leftHomotopy uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.rightHomotopy uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.fiberEquiv uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.homotopyEquiv uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.orthogonal_iff uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrixIso uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrixHomeo uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.barMatrix uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.barEquivalence uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrixFiberEquiv uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrices_retract uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrixRetraction uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.classifier_recovers uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.fullComparison uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrix_iff_plain uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.OrthoBar.matrix_iff uses Classical.choice, Quot.sound, propext
+PlainHaefliger.germ_eq uses Classical.choice, Quot.sound, propext
+PlainHaefliger.sheet_open uses Classical.choice, Quot.sound, propext
+PlainHaefliger.linear_inverse uses Classical.choice, Quot.sound, propext
+PlainHaefliger.germLevel uses Classical.choice, Quot.sound, propext
+PlainHaefliger.linearLevel uses Classical.choice, Quot.sound, propext
+PlainHaefliger.derivative_square uses Classical.choice, Quot.sound, propext
+PlainHaefliger.normal_continuous uses Classical.choice, Quot.sound, propext
+PlainHaefliger.fiberHomeo uses Classical.choice, Quot.sound, propext
+PlainHaefliger.fiber_basepoint uses Classical.choice, Quot.sound, propext
+PlainHaefliger.homotopyEquiv uses Classical.choice, Quot.sound, propext
+PlainHaefliger.Zero.components uses Classical.choice, Quot.sound, propext
+PlainHaefliger.answer uses Classical.choice, Quot.sound, propext
+PlainHaefliger.question_iff uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.rank_one_arrows uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.extract uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.cancel_left uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.cancel_right uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.parallel uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.pi_one uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Guided.transfer uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.follow_segment uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Guided.loop uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.trace_lift uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.loops_of_guided uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.arc_triangle uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.show_corner uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.side_restrict uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Connector.route_class uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Connector.via_eq uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Connector.guided uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Connector.loops uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.row_mark uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.row_edge_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.identity_side uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.rev_triangle uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Connector.reverse uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.Connector.move uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.slope_ne uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.sign_local uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.blend_unit uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.mix_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.joinLabel_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.access_cont uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.at_reference uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.crosses uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.joined_normal uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.other_orientation uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.coherent uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.RankOne.conclusion uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.rank_one_loop_at uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.rank_one_loop uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.isOpen_live uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.exists_live uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.edge_continuous uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.arrow_continuous uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.derivative_arrow uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.point_restrict uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.move_continuous uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.move_congr uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.finite_weights uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.ReadCut.Family.deformation uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.extract_from_frame uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.extract uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Fast.Coordinates.cone uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Fast.Coordinates.nonempty uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.Fast.cone_iff_coordinates uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedCover.realize_pull uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Geometric.FramedCover.slide uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Obj.pi uses Quot.sound
+HaefligerThurston.Strip.Obj.d_gen uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Obj.d_sq uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Obj.simplicial uses Quot.sound, propext
+HaefligerThurston.Strip.Obj.compare_d uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Obj.exact_iff uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Obj.acyclic_iff uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Map.push_gen uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Map.d_push uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Map.push_comp uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.retract uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Part.support_iff uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Part.Support.split uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Part.acyclic_iff uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Obj.Reduced.d_one uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Part.AcyclicOn.union uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Part.mayer uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Part.finite_labels uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.fragment uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.fragment_in uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Movie.band_boundary uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Movie.prism uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Movie.boundary uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Movie.cycle uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Map.constant_cycle uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Movie.to_map uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.squeeze uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.of_homotopy uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.tuples uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Product.Step.start uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Product.Step.natural_defect uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Product.Step.next uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Product.extend_natural uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Product.Step.advance uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Product.steps uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Product.move uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.prod uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.pi uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.pieces uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.descend uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Affine.divide_d uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Affine.track_d uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Affine.divide_support uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Affine.subdivide uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Cocycle.boundary uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Acyclic.cocycle_sum uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Movie.cocycle_sum uses Classical.choice, Quot.sound, propext
+HaefligerThurston.Strip.Obj.pull_comp uses no axioms
+HaefligerThurston.Strip.Obj.Reduced uses no axioms
+HaefligerThurston.Strip.Obj.prod uses no axioms
+HaefligerThurston.Strip.Movie.ofMap uses no axioms
+HaefligerThurston.Strip.Movie.endpoint_ofMap uses no axioms
+PASS (71 modules, 278 queried theorems, 272 distinct names)

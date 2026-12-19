@@ -1,0 +1,418 @@
+{
+  "auditor_files_sha256": {
+    "Compare.lean": "f0a931adda4692dcf118d83300d6541fd22d06d507dd23c22be7ee135b94a99b",
+    "Types.lean": "bd4e49b8484fdae943c98fabbb8a4621b6d3a6d229c888fb5139f0d04c784ffd",
+    "Walk.lean": "8ff9855fd709091e63c736cf4d12f14833ca3b634cee65932ab68999efa564c3",
+    "audit.py": "d52f8f86e3aaad66ac248f27a3c05105b7c541bbb9cc2fe17ed4e0ec641d3e91"
+  },
+  "body_path_checkpoints": {
+    "DirectQuestion.extend": {
+      "HaefligerThurston.Direct.UpTo.fills": {
+        "body_hops": 1,
+        "module": "DirectSpheres",
+        "node": 16
+      },
+      "HaefligerThurston.Direct.rim_null": {
+        "body_hops": 1,
+        "module": "DirectSpheres",
+        "node": 103
+      },
+      "HaefligerThurston.Finish.ordinary_step": {
+        "body_hops": 13,
+        "module": "FinishOrdinary",
+        "node": 33112
+      },
+      "HaefligerThurston.Finish.tail_step": {
+        "body_hops": 13,
+        "module": "FinishInduction",
+        "node": 33113
+      },
+      "HaefligerThurston.Finish.through": {
+        "body_hops": 12,
+        "module": "FinishInduction",
+        "node": 29747
+      },
+      "HaefligerThurston.Geometric.Above.kill": {
+        "body_hops": 4,
+        "module": "Above",
+        "node": 2118
+      },
+      "HaefligerThurston.Geometric.Front.thick_family": {
+        "body_hops": 4,
+        "module": "FrameThick",
+        "node": 2120
+      },
+      "HaefligerThurston.Geometric.Front.through_lower": {
+        "body_hops": 3,
+        "module": "FrameDirect",
+        "node": 838
+      },
+      "HaefligerThurston.Geometric.ball_extension": {
+        "body_hops": 2,
+        "module": "GermBall",
+        "node": 220
+      },
+      "HaefligerThurston.Geometric.can_frame": {
+        "body_hops": 4,
+        "module": "LiftFrame",
+        "node": 3639
+      },
+      "HaefligerThurston.Geometric.extract": {
+        "body_hops": 3,
+        "module": "ReadCut",
+        "node": 1805
+      },
+      "HaefligerThurston.Geometric.rank_one_arrows": {
+        "body_hops": 4,
+        "module": "LineArrows",
+        "node": 2148
+      },
+      "HaefligerThurston.Geometric.rank_one_loop": {
+        "body_hops": 2,
+        "module": "RankOne",
+        "node": 186
+      },
+      "HaefligerThurston.Strip.Acyclic.prod": {
+        "body_hops": 10,
+        "module": "StripProduct",
+        "node": 21834
+      },
+      "HaefligerThurston.Strip.Part.mayer": {
+        "body_hops": 10,
+        "module": "StripMayer",
+        "node": 21802
+      },
+      "HaefligerThurston.direct_from_one": {
+        "body_hops": 2,
+        "module": "DirectCore",
+        "node": 178
+      },
+      "HaefligerThurston.smooth": {
+        "body_hops": 1,
+        "module": "DirectAnswer",
+        "node": 4
+      },
+      "HaefligerThurston.step_direct": {
+        "body_hops": 3,
+        "module": "DirectCore",
+        "node": 839
+      },
+      "SmoothTransport.Box.cube": {
+        "body_hops": 4,
+        "module": "BoxCycle",
+        "node": 2119
+      },
+      "SmoothTransport.Box.fragment": {
+        "body_hops": 9,
+        "module": "Fold",
+        "node": 17966
+      },
+      "SmoothTransport.vanishing": {
+        "body_hops": 8,
+        "module": "TransportHomology",
+        "node": 14249
+      }
+    },
+    "PlainHaefliger.solution": {
+      "HaefligerThurston.Finish.ordinary_step": {
+        "body_hops": 13,
+        "module": "FinishOrdinary",
+        "node": 33112
+      },
+      "HaefligerThurston.Finish.tail_step": {
+        "body_hops": 13,
+        "module": "FinishInduction",
+        "node": 33113
+      },
+      "HaefligerThurston.Finish.through": {
+        "body_hops": 12,
+        "module": "FinishInduction",
+        "node": 29747
+      },
+      "HaefligerThurston.Geometric.Above.kill": {
+        "body_hops": 4,
+        "module": "Above",
+        "node": 2118
+      },
+      "HaefligerThurston.Geometric.Front.thick_family": {
+        "body_hops": 4,
+        "module": "FrameThick",
+        "node": 2120
+      },
+      "HaefligerThurston.Geometric.Front.through_lower": {
+        "body_hops": 3,
+        "module": "FrameDirect",
+        "node": 838
+      },
+      "HaefligerThurston.Geometric.can_frame": {
+        "body_hops": 6,
+        "module": "LiftFrame",
+        "node": 3639
+      },
+      "HaefligerThurston.Geometric.extract": {
+        "body_hops": 5,
+        "module": "ReadCut",
+        "node": 1805
+      },
+      "HaefligerThurston.Geometric.rank_one_arrows": {
+        "body_hops": 4,
+        "module": "LineArrows",
+        "node": 2148
+      },
+      "HaefligerThurston.Geometric.rank_one_loop": {
+        "body_hops": 2,
+        "module": "RankOne",
+        "node": 186
+      },
+      "HaefligerThurston.Strip.Acyclic.prod": {
+        "body_hops": 10,
+        "module": "StripProduct",
+        "node": 21834
+      },
+      "HaefligerThurston.Strip.Part.mayer": {
+        "body_hops": 10,
+        "module": "StripMayer",
+        "node": 21802
+      },
+      "HaefligerThurston.direct_from_one": {
+        "body_hops": 2,
+        "module": "DirectCore",
+        "node": 178
+      },
+      "HaefligerThurston.smooth": {
+        "body_hops": 1,
+        "module": "DirectAnswer",
+        "node": 4
+      },
+      "HaefligerThurston.step_direct": {
+        "body_hops": 3,
+        "module": "DirectCore",
+        "node": 839
+      },
+      "PlainHaefliger.Zero.components": {
+        "body_hops": 2,
+        "module": "PlainCompareZero",
+        "node": 167
+      },
+      "PlainHaefliger.answer": {
+        "body_hops": 1,
+        "module": "PlainCompare",
+        "node": 3
+      },
+      "PlainHaefliger.fiberHomeo": {
+        "body_hops": 3,
+        "module": "PlainCompareRealize",
+        "node": 830
+      },
+      "PlainHaefliger.fiber_basepoint": {
+        "body_hops": 4,
+        "module": "PlainCompareRealize",
+        "node": 2098
+      },
+      "PlainHaefliger.homotopyEquiv": {
+        "body_hops": 2,
+        "module": "PlainCompare",
+        "node": 174
+      },
+      "SmoothTransport.Box.cube": {
+        "body_hops": 4,
+        "module": "BoxCycle",
+        "node": 2119
+      },
+      "SmoothTransport.Box.fragment": {
+        "body_hops": 9,
+        "module": "Fold",
+        "node": 17966
+      },
+      "SmoothTransport.vanishing": {
+        "body_hops": 8,
+        "module": "TransportHomology",
+        "node": 14249
+      }
+    }
+  },
+  "build_source_timestamp_copy": false,
+  "byte_comparison_with_mirror": false,
+  "declarations_with_multiple_identical_records": 49,
+  "edges": {
+    "structural": 9405,
+    "type": 1917189,
+    "value": 3398179
+  },
+  "full_source_rebuild_performed_by_this_tool": false,
+  "identical_records_in_re_elaborated_modules": 0,
+  "import_inventory_by_kind": {
+    "axiom": 7,
+    "opaque": 2758,
+    "partial": 3189,
+    "quotient": 4,
+    "unsafe": 656
+  },
+  "imported_records": 549338,
+  "imports": 8235,
+  "independent_fresh_environment_per_root": true,
+  "independently_restated_types_elaborated": true,
+  "kernel_trust_level": 0,
+  "lean": "4.34.0-rc1",
+  "mathlib": "274ed6d67d9b226c557813b9ce437574cccdce11",
+  "negative_controls_rejected": [
+    "Lean.ofReduceBool",
+    "Lean.ofReduceNat",
+    "Lean.trustCompiler",
+    "lcProof",
+    "sorryAx"
+  ],
+  "project_inventory_by_kind": {
+    "partial": 185
+  },
+  "project_lines": 269623,
+  "project_modules_reached": 2616,
+  "project_nodes": 35107,
+  "project_object_tree_sha256": "0261c33d616700381ca4e16f96da4f2859a6198fcd0e22303302b473de002e53",
+  "project_source_tree_sha256": "47186a975d1bbc02576a94bc504eab83513b15cf03159b29e20d1d50fbb0a268",
+  "project_sources": 2986,
+  "reach_flags": [
+    "unused",
+    "connectivity",
+    "extension",
+    "both"
+  ],
+  "rechecked_records_including_both_copies": 213850,
+  "replayed_in_empty_kernel_environment": true,
+  "root_order": [
+    "PlainHaefliger.solution",
+    "DirectQuestion.extend"
+  ],
+  "roots": {
+    "DirectQuestion.extend": {
+      "all_modules": 4807,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declared_in": "DirectAnswer",
+      "flag": "extension",
+      "named_type_checked_in_kernel": true,
+      "node": 1,
+      "partial": 0,
+      "project_by_kind": {
+        "constructor": 710,
+        "definition": 7516,
+        "inductive": 655,
+        "recursor": 49,
+        "theorem": 26044
+      },
+      "project_modules": 2608,
+      "project_nodes": 34974,
+      "proof_type_checked_before_and_after_replay": true,
+      "question": "DirectQuestion.Extension",
+      "question_module": "DirectQuestion",
+      "quotient_primitives": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "reachable": 106863,
+      "reachable_by_kind": {
+        "axiom": 3,
+        "constructor": 2090,
+        "definition": 21463,
+        "inductive": 1897,
+        "opaque": 50,
+        "quotient": 4,
+        "recursor": 408,
+        "theorem": 80948
+      },
+      "unsafe": 0
+    },
+    "PlainHaefliger.solution": {
+      "all_modules": 4811,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declared_in": "HTSmooth",
+      "flag": "connectivity",
+      "named_type_checked_in_kernel": true,
+      "node": 0,
+      "partial": 0,
+      "project_by_kind": {
+        "constructor": 711,
+        "definition": 7563,
+        "inductive": 656,
+        "recursor": 50,
+        "theorem": 26108
+      },
+      "project_modules": 2612,
+      "project_nodes": 35088,
+      "proof_type_checked_before_and_after_replay": true,
+      "question": "PlainHaefliger.Question",
+      "question_module": "PlainQuestion",
+      "quotient_primitives": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "reachable": 106987,
+      "reachable_by_kind": {
+        "axiom": 3,
+        "constructor": 2091,
+        "definition": 21511,
+        "inductive": 1898,
+        "opaque": 50,
+        "quotient": 4,
+        "recursor": 409,
+        "theorem": 81021
+      },
+      "unsafe": 0
+    }
+  },
+  "separate_replay_without_other_root": true,
+  "shared_nodes": 106841,
+  "sources_newer_than_object": [],
+  "status": "PASS",
+  "strict_mtime": true,
+  "template_checks_at_import_and_replay": true,
+  "type_controls_by_root": {
+    "DirectQuestion.extend": {
+      "expected": "EndpointTypes.extensionTarget",
+      "extra_premise_rejected": "False",
+      "rejected": [
+        "EndpointTypes.extensionAllRanks",
+        "EndpointTypes.extensionPositiveDegree",
+        "EndpointTypes.extensionOpenEndpoint",
+        "EndpointTypes.extensionWrongDimension",
+        "EndpointTypes.extensionIgnoreBoundary",
+        "EndpointTypes.extensionUnframed"
+      ]
+    },
+    "PlainHaefliger.solution": {
+      "expected": "EndpointTypes.connectivityTarget",
+      "extra_premise_rejected": "False",
+      "rejected": [
+        "EndpointTypes.connectivityPositiveRank",
+        "EndpointTypes.connectivityPositiveDegree",
+        "EndpointTypes.connectivityOpenEndpoint",
+        "EndpointTypes.connectivityUnframed",
+        "EndpointTypes.connectivityConstantNormal"
+      ]
+    }
+  },
+  "typed_controls_per_phase": 13,
+  "union_by_kind": {
+    "axiom": 3,
+    "constructor": 2091,
+    "definition": 21518,
+    "inductive": 1898,
+    "opaque": 50,
+    "quotient": 4,
+    "recursor": 409,
+    "theorem": 81036
+  },
+  "unique_replayed_nodes": 107009,
+  "verified_per_node_reachability": true
+}

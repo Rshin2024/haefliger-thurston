@@ -1,0 +1,37 @@
+diff --git a/lake-manifest.json b/lake-manifest.json
+index 0d42444..f146980 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -5,10 +5,10 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+-   "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
++   "rev": "36cc05ca2d0e469bfbeea9437f460e19238e885e",
+    "name": "batteries",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.34.0",
++   "inputRev": "36cc05ca2d0e469bfbeea9437f460e19238e885e",
+    "inherited": false,
+    "configFile": "lakefile.toml"}],
+  "name": "lean4lean",
+diff --git a/lakefile.toml b/lakefile.toml
+index f2d3889..4b84b59 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -4,7 +4,7 @@ defaultTargets = ["Lean4Lean", "lean4lean", "Lean4Lean.Theory", "Lean4Lean.Verif
+ [[require]]
+ name = "batteries"
+ git = "https://github.com/leanprover-community/batteries"
+-rev = "v4.34.0"
++rev = "36cc05ca2d0e469bfbeea9437f460e19238e885e"
+ 
+ [[lean_lib]]
+ name = "Lean4Lean"
+diff --git a/lean-toolchain b/lean-toolchain
+index 12359f9..75def60 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.34.0
++leanprover/lean4:v4.34.0-rc1

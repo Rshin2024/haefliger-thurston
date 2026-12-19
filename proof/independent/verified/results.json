@@ -1,0 +1,213 @@
+{
+  "arch": "arm64",
+  "changed_source": "In PlainQuestion.lean let i range up to and including 2*n+1",
+  "checkers": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "control_lines_different": 516054,
+  "exporter_sha256": "a713af533017f7de5d02b8c2e88779dae2b22ee93ca96f46726c3dcca518b030",
+  "exporter_source_revision_for_reproduction": "b18d673bd29b476466a51a3be1012df2ed322b10",
+  "inventory": {
+    "objects_sha256": "0261c33d616700381ca4e16f96da4f2859a6198fcd0e22303302b473de002e53",
+    "source_files": 2986,
+    "source_sha256": "47186a975d1bbc02576a94bc504eab83513b15cf03159b29e20d1d50fbb0a268"
+  },
+  "inventory_sha256": "d27a5f0df2f25474a0531a5efbe277adadf9f5a5c355d8c24ba6538301fe23f0",
+  "lean": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+  "lean4lean_revision_for_reproduction": "0048ed71e784ecb5344de3c056cc415e8564f016",
+  "mathlib": "274ed6d67d9b226c557813b9ce437574cccdce11",
+  "os": "Darwin",
+  "packages": {
+    "LeanSearchClient": {
+      "head": "2bc7cf064315b26bc38dac2e9612fb581be9b75f",
+      "tracked_clean": true
+    },
+    "Qq": {
+      "head": "3b55e9d00c6b0018e5d984eb011b6f93c09bd163",
+      "tracked_clean": true
+    },
+    "aesop": {
+      "head": "c1c4362a130f12e632d252180a6c2a31d8fd4726",
+      "tracked_clean": true
+    },
+    "batteries": {
+      "head": "36cc05ca2d0e469bfbeea9437f460e19238e885e",
+      "tracked_clean": true
+    },
+    "importGraph": {
+      "head": "978b7ec9fbbf9a535114f1de8fe5b3778b358870",
+      "tracked_clean": true
+    },
+    "plausible": {
+      "head": "38e9c3ce15cbb63c92e90bb9a92e4eb82131f669",
+      "tracked_clean": true
+    },
+    "proofwidgets": {
+      "head": "99e8adeea3c3cd86b6b79ba01a1383bf2d31d055",
+      "tracked_clean": true
+    }
+  },
+  "status": "passed",
+  "steps": {
+    "challenge": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 159496984,
+      "export_sha256": "08a75a25c293234529e04b44305f92486d39fc570715ac04796c9843c3476371",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 8.8
+    },
+    "claim-PlainQuestion": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 3.18
+    },
+    "con-leche": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "a62681dd9bd826ee7a4a660eb8cb13f02b01f1bafc55c07354fcdbd88c68c095",
+      "passed": true,
+      "seconds": 37.49
+    },
+    "con-leche-negative": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "ce17dab7d46636d28ca8812e617b6e2d58a983f3ec7f4e8f9f0340c794940e2c",
+      "passed": true,
+      "seconds": 37.59
+    },
+    "con-ron": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "dabc3567dfe9852802ade28b7e08e717a872498e02ce76b2ef5276872b754fed",
+      "passed": true,
+      "seconds": 27.82
+    },
+    "con-ron-negative": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "f7ec67f856f7b392a892d28336e84166ce11351f3c527b2143a0c80c69100a51",
+      "passed": true,
+      "seconds": 30.73
+    },
+    "goals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.26
+    },
+    "lean4lean": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "5194fcd04a43c6a9235adf532de8b61ec3660c76f330bbfe710aad86642992d1",
+      "passed": true,
+      "seconds": 715.11
+    },
+    "leanchecker": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "passed": true,
+      "seconds": 226.43
+    },
+    "leanchecker-paranoid": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "passed": true,
+      "seconds": 217.72
+    },
+    "nanoda": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "07c12f6c4939fabac21233751aa34284c8cd268cf652c2a1c31ce0bc12695dad",
+      "passed": true,
+      "seconds": 70.71
+    },
+    "negative-CoreGoals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 3.05
+    },
+    "negative-PlainQuestion": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 4.04
+    },
+    "negative-export": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 159572183,
+      "export_sha256": "24d56620df738053de5aeea185e02a6cda0fcceeb71ef01cb9eac3ad21b34ad7",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 8.4
+    },
+    "solution": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 1143231663,
+      "export_sha256": "4b36e2513e39ea7dc8c1a7251587741d169c03502d98821df6d43c656142221f",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 50.14
+    }
+  },
+  "targets": [
+    "PlainHaefliger.solution"
+  ],
+  "tools": {
+    "con-leche": "dc922ec3445aa87a3938adff9c4fa5c0c5bca06bc8efa3f18946a36d295f9545",
+    "con-ron": "3d0c8b8ac24058c83d57dc22181492e0316c395a6abd42578aa991d8e524b86d",
+    "lean4lean": "c1ff95d5fffe31251169cfec79d7d8aed539c9c0cae2578c8aba1ee2c59bd2bb",
+    "leanchecker": "126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00",
+    "leanchecker-paranoid": "7a75f5cddf10542e453209c9b8b87fba4d022a86d275352ea81dae8a06da76f8",
+    "nanoda_bin": "cd46b91a3273d56e0c65e447e672a97f3fd9568c117ff6606d5602f1f14eaf91"
+  },
+  "workers": 3
+}

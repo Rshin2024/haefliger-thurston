@@ -1,0 +1,552 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=16pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,xcolor}
+\definecolor{brand}{HTML}{005D5A}
+\definecolor{dark}{HTML}{162D40}
+\definecolor{muted}{HTML}{3D5565}
+\definecolor{ruleclr}{HTML}{8DB5AF}
+\definecolor{accent}{HTML}{8B4227}
+\usepackage[colorlinks=true,linkcolor=brand,urlcolor=brand,citecolor=brand,
+pdftitle={Rotating a normal frame},
+pdfsubject={The Hurder--Vogt question in ranks five and six}]{hyperref}
+\pagestyle{myheadings}
+\makeatletter
+\def\@oddhead{\vbox{\hbox to\textwidth{\normalfont\sffamily\fontsize{8.5}{10}\selectfont
+ \color{brand}\bfseries GEOMETRIC TOPOLOGY\quad/\quad SMOOTH FOLIATIONS\hfil
+ \color{muted}\mdseries FRAME ORBITS\quad/\quad\thepage}
+ \vskip6pt{\color{ruleclr}\hrule height .45pt}}}
+\def\@oddfoot{}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.51em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.14}
+\raggedbottom
+\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec.#1}%
+ {\sffamily\bfseries\color{brand}#1\hspace{.9em}{\Large\color{dark}#2}\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{brand}#1}\par\nobreak}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\G}{\Gamma_n^\infty}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\hofib}{\operatorname{hofib}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\lean}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\nref}[1]{{\sffamily\small\bfseries\color{brand}[#1]}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\nr}[1]{\par\hangindent=1.8em\hangafter=1\nref{#1}\enspace}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Sq}{\mathrm{Sq}}
+\newcommand{\bn}{B\Gamma_q^{\infty,+}}
+\newcommand{\Gq}{\SO(q)}
+\newcommand{\iso}{\cong}
+\newcommand{\rc}{\widetilde H}
+\newcommand{\sn}{\Sigma^\infty}
+\newcommand{\pt}{\ast}
+\newcommand{\isoht}{\simeq}
+\newcommand{\src}[1]{\textsf{\small\color{brand}#1}}
+\begin{document}
+\phantomsection\pdfbookmark[1]{The results}{sec.1}
+{\LARGE\bfseries\color{dark}Rotating a normal frame\par}
+\smallskip
+{\sffamily\color{muted}The Hurder--Vogt question in ranks five and six\par}
+{\sffamily\small\color{accent}Supplementary research draft\quad 19 December 2026\par}
+\medskip
+
+On $\Gq\times\RR^q$ consider two foliations. Their leaves, indexed by
+$x\in\RR^q$, are the graphs of $g\mapsto x$ and $g\mapsto gx$.
+Both foliations have the same zero leaf. Keep the standard vertical
+frame along that leaf. Can the two resulting framed germs be joined
+through Haefliger structures? The change of variables
+$(g,x)\mapsto(g,gx)$ identifies the foliations but changes the frame.
+This is the difficulty in the Hurder--Vogt question \nref{1}.
+
+Write $F_q$ for the homotopy fiber of the derivative map
+$B\Gamma_q^\infty\to B\GL_q(\RR)$ on the smooth germ groupoid.
+Use the following input from the companion manuscript.
+\[
+\tag{H} F_q\ \text{is }2q\text{-connected for every }q\ge1.
+\]
+All foliation conclusions here depend on (H) in the relevant rank.
+The key extra result in rank six is independent of foliation theory.
+
+\sub{Orbit theorem}
+If $\SO(6)$ acts continuously on a $12$-connected space $Y$, every
+orbit map $\SO(6)\to Y$ is nullhomotopic.
+
+\sub{Consequences of (H)}
+The two framed germs above are homotopic for $1\le q\le6$. Through
+rank five every map $\Gq\to F_q$ is nullhomotopic, by dimension.
+In rank six the group has dimension $15$, leaving three possible
+obstructions. We use multiplication to eliminate all three.
+
+In every rank the frame orbit is zero on reduced integral homology.
+The pullback on ordinary cohomology by the oriented normal-bundle
+map is an isomorphism through degree $2q$ in the smooth category.
+For the $C^2$ conclusions in \nref{2} see pages 3 and 10.
+
+In particular the pullback along any $S^7\to\SO(5)$ bounds as a
+framed structure, answering Problem 14.8. For a smooth representative
+use the disk assertion directly, since $7\le 2\cdot5$.
+
+\sub{Scope}
+This is an unreviewed argument. The accompanying Lean files check the dimension
+argument through five from (H), including the actual matrix groups.
+The rank-six theorem and the cohomological consequences are written
+proofs. This note makes no claim of orbit nullity for $q\ge7$.
+\topic{02}{Which map represents a rotating frame?}
+Let $\nu_q\colon\bn\to B\SO(q)$ denote the oriented normal-bundle
+map, using $\GL_q^+(\RR)\simeq\Gq$. Its fiber up to homotopy is $F_q$.
+Restricting both nerves to positive determinants leaves the framed
+homotopy type unchanged. Propagate signs backwards along the linear
+path and change negatively framed vertices by one fixed reflection.
+See the companion proof and \lean{PlusGermFinal.lean}.
+
+Use the pullback $P_q$ of the universal $\GL_q^+(\RR)$ frame
+bundle along the positive derivative, before orthogonal reduction.
+Restrict the right action to $\Gq$. At the zero object choose the standard
+frame $p$. The map of interest, up to inversion, is
+\[
+                   j(g)=p\cdot g.
+\]
+For the twisted foliation a global transverse coordinate is $g^{-1}z$.
+Its vertical derivative is $g^{-1}$. The frame varies continuously.
+The zero-section object is constant and the single chart needs no
+transition germs.
+
+In homogeneous bar coordinates the edge $g$ has a lift with frames
+$(g^{-1},I)$ since the arrow is the second frame times the inverse of
+the first. For a bundle chart, cut strictly inside one weight
+interval and fix that vertex frame. The cut cover is numerable
+by the companion proof. Appending a unit frame contracts the total
+space and maps $j(g^{-1})$ to the cone with edge $g$.
+
+Thus an unbased nullhomotopy of the orbit gives a homotopy of the
+two cone maps. The constant cone uses the surviving identity edge.
+Apply the relative smooth recovery argument of the companion proof
+to $\Gq\times[0,1]$. It gives the prescribed germs with coordinates
+$z$ and $g^{-1}z$ on end collars. By compactness choose a uniform
+radius $\delta>0$ for this concordance. Pull it back by the radial
+diffeomorphism $z\mapsto z/\sqrt{1+\|z\|^2/\delta^2}$ onto the
+open ball. It commutes with rotations, so the two end foliations
+are exact on the whole product. The vertical vectors frame the normal
+quotient and give transversality to all slices. This proves existence
+in these ranks. Problem 14.4 asks for an explicit construction.
+
+\sub{The dimension argument}
+The compact manifold $\Gq$ has a finite CW structure of dimension
+$q(q-1)/2$ \nref{3}. For $q\le5$ this is at most $2q$. A homotopy of
+two maps to a $2q$-connected space extends over each cell prism. On a
+$j$-cell its boundary is a $j$-sphere, including the two endpoints
+when $j=0$. This proves the claim through five.
+
+The formal version \lean{Cells.through_five} uses the first-column map
+$\SO(k+1)\to S^k$ to make the extension over a $k$-disk times $\SO(k)$,
+with the values on its boundary already prescribed. Thus the dimension
+used is $1+\cdots+(q-1)$ without a triangulation assumption.
+\topic{03}{Two consequences in all ranks}
+\sub{Cohomology of the normal-bundle map}
+For every abelian group $D$ and $q\ge1$, the map
+\[
+ \nu_q^*\colon H^i(B\SO(q);D)\longrightarrow H^i(\bn;D)
+\]
+is an isomorphism for $i\le2q$ and injective for $i=2q+1$.
+Indeed, replace by a fibration on CW models. The fiber is connected
+with zero integral homology in degrees $1$ through $2q$ by (H).
+Universal coefficients leave only the constant row in this range of
+the cohomological Serre spectral sequence. The first differential
+into that row from a positive row lands in total degree at least
+$2q+2$. This proves the assertion about the edge map. In particular
+$p_1^2$ and $p_2$ stay linearly independent over $\RR$ in degree eight
+for $q=5$.
+
+\sub{Homology of the orbit}
+For multiplication $\mu$ in $\Gq$ and the frame action $a$, we have
+$j\mu=a(j\times\Id)$. The induced Pontryagin product consequently
+satisfies
+\[
+                 j_*(xy)=a_*(j_*x\times y).
+\]
+It suffices to kill algebra generators, with care about torsion.
+
+Over $\FF$, the Pontryagin ring is generated in degrees $1,\ldots,q-1$
+\nref{3}. Their images vanish by (H), hence so does reduced homology
+under $j$. Every integral torsion class of $\Gq$ is killed by two
+\nref{3}. It is therefore the image of a mod-two class under the
+connecting homomorphism for multiplication by two. Naturality kills
+its integral image under $j$, even if the target has higher torsion.
+
+Modulo torsion the integral Pontryagin ring is exterior on generators
+of degrees $4i-1$ for $1\le 2i<q$, and a further generator of degree
+$q-1$ when $q$ is even \nref{3}. Choose integral lifts. All degrees
+are below $2q$, so their images vanish by (H). The product formula
+and the torsion calculation finish the integral proof. In particular
+the same vanishing holds over every field of characteristic zero.
+
+The map forgetting smoothness to class $C^2$ preserves frames and
+commutes with the derivative. In class $C^2$ the orbit is therefore
+null through rank six and zero on reduced homology in all ranks.
+Composition with smooth pullback gives injectivity through $2q+1$.
+These are the indicated cases of Problems 14.3, 14.7 and 14.5.
+\topic{04}{Rank six and the first obstruction}
+Let $G=\SO(6)$, let $a$ be a continuous right action on a
+$12$-connected space $Y$, choose $y\in Y$, and put $f(g)=y\cdot g$.
+It suffices to treat right actions since inversion interchanges the
+two conventions. Here is the part of the action we use.
+If $u:U\to G$ and $v:V\to G$ have $fu$ and $fv$ nullhomotopic,
+then $f\mu(u\times v)$ is nullhomotopic. First contract $fu$ to $y$
+while acting by $v$, then contract $fv$.
+
+For homotopy calculations we may replace $Y$ by a pointed CW
+approximation $h:Y'\to Y$. Maps from CW complexes are detected
+up to homotopy by $h$ \nref{3}. Lift $f$ up to homotopy to $f'$ and
+choose $a':Y'\times G\to Y'$ lifting $a(h\times\Id)$ up to homotopy.
+The domain is CW since $G$ is finite CW. Then
+\[
+                    f'\mu\simeq a'(f'\times\Id).
+\]
+We need only this homotopy, so $a'$ need not be a strict action.
+Use $Y',f'$ as $Y,f$ henceforth, with the identity as source basepoint
+and a vertex as target basepoint. Since $Y$ is simply connected,
+unbased nullity suffices for based nullity on these finite sources.
+
+\sub{A degree-one product}
+For the first unit vector $e$ and a line $L$ let $r_L$ be reflection
+negating $L$ and fixing $L^\perp$. Set $s(L)=r_L r_{\RR e}$. Consider
+\[
+ p:\RP^5\times\SO(5)\longrightarrow G,\qquad
+        p(L,h)=s(L)\operatorname{diag}(1,h).
+\]
+For a unit $v$ spanning $L$, the first column is
+$-e+2\langle v,e\rangle v$. Given a first column $z\ne-e$,
+one recovers $L=\RR(z+e)$ and then the last block by multiplying by
+$s(L)^{-1}$. This is a single smooth sheet over an open set.
+Both manifolds are closed, connected, orientable and $15$-dimensional.
+Thus $p$ has degree $\pm1$. Pullback with any abelian coefficients is
+injective by cap product with the fundamental class and Poincar\'e
+duality.
+
+Each factor has dimension at most $10$. The action argument kills
+$fp$, so the image of $f$ in $H^{13}(G;A)$, $A=\pi_{13}Y$, vanishes.
+This kills the first Postnikov stage. The degree-one assertion alone
+does not dispose of the next stage.
+\topic{05}{A test for the second obstruction}
+All cohomology on this page has coefficients $\FF$. The group
+$G=\SO(6)$ has
+\[
+ H^*(G)=\FF[u,v,w]/(u^8,v^2,w^2),\qquad
+       |u|=1,\quad |v|=3,\quad |w|=5 .
+\]
+The generators are primitive for multiplication. Set
+$(x_1,\ldots,x_5)=(u,u^2,v,u^4,w)$. Then
+$\Sq^a x_i=\binom{i}{a}x_{i+a}$, taking $x_j=0$ for $j>5$.
+Here is a derivation that fixes all conventions.
+
+On $\SO(k)$ clutch the $k$-plane bundle over $S^1\times\SO(k)$
+by the variable rotation. Its $(i+1)$st Stiefel--Whitney class
+is $s x_i$, with $s$ the circle generator, since restriction to a
+slice is trivial. Clutching by a product is stably addition.
+Indeed $\operatorname{diag}(g,h)$ deforms to
+$\operatorname{diag}(gh,1)$ by conjugating the factor
+$\operatorname{diag}(1,h)$ through a block rotation. As $s^2=0$,
+the Whitney formula gives primitivity.
+
+On the reflection family of page~4 the tautological line has class
+$1+t$. Clutching by its reflection tensors this line with the
+M\"obius line and leaves its complement unchanged. The fixed reflection
+contributes $1+s$. The total class is therefore
+$(1+t+s)(1+s)/(1+t)$, so $x_i$ restricts to $t^i$.
+
+Induct in the bundle $\SO(k-1)\to\SO(k)\to S^{k-1}$, starting
+at $\SO(1)$. The squarefree monomials in $x_1,\ldots,x_{k-2}$
+restrict to a basis on the fiber. The nonzero $x_{k-1}$ restricts to
+zero since one trivial line splits off. By Leray--Hirsch it is the
+pullback of the sphere generator, and the full squarefree list is
+a basis. A monomial of length at least two contributes a tensor of
+two proper subwords to its coproduct that no other monomial contributes.
+Thus the only primitives in positive degrees are linear combinations
+of the $x_i$. Steenrod squares preserve primitivity by naturality
+and additivity. Restriction to projective space gives the stated
+formula by Cartan, including $x_i^2=x_{2i}$.
+
+\sub{The class to detect}
+Put $Z=G^{(12)}\times G^{(12)}$, with the identity a vertex,
+and let $m:Z\to G$ be multiplication. Both factor restrictions of
+$f$ contract, so $fm$ contracts. We claim that $\omega=u^6vw$,
+the generator in degree $14$, satisfies $m^*\omega\notin
+\Sq^2H^{12}(Z)$. This test sees more than the product $p$.
+\topic{06}{Why the square cannot occur}
+Project to bidegree $(6,8)$ on $Z$. In degree six let $\lambda$
+sum the coefficients of $uw$ and $u^6$. In degree eight let $\tau$
+select the coefficient of $vw$. These groups agree with those of $G$
+because all degrees used are below twelve. By primitivity,
+\[
+ m^*\omega=(u\otimes1+1\otimes u)^6
+        (v\otimes1+1\otimes v)(w\otimes1+1\otimes w).
+\]
+The tensor $u^6\otimes vw$ occurs once and $uw\otimes vw$ does
+not occur. So $(\lambda\otimes\tau)m^*\omega=1$.
+
+The Cartan formula for $\Sq^2$ has contributions to $(6,8)$
+from $(4,8),(5,7),(6,6)$. The following table gives the necessary
+values, ordered to match each basis in the middle column.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Operation & Source basis & Images \\ \midrule
+$\Sq^2:H^4\to H^6$ & $u^4,uv$ & $0,u^6+uw$ \\
+$\Sq^2:H^6\to H^8$ & $u^6,u^3v,uw$ & $0,u^5v+u^3w,0$ \\
+$\Sq^1:H^7\to H^8$ & $u^7,u^4v,u^2w$ & $0,0,0$ \\ \bottomrule
+\end{tabular}
+\end{center}
+Thus $\lambda$ kills the first contribution, and $\tau$ kills
+the other two. This proves the claim including the mixed Cartan term.
+
+\sub{The precise ambiguity}
+Put $B=\pi_{14}Y$. The principal Postnikov fibration gives a sequence
+\[
+ K(A,12)\xrightarrow{\Omega k}K(B,14)\xrightarrow{\iota}
+ P_{14}Y\longrightarrow K(A,13)\xrightarrow{k}K(B,15).
+\]
+By page~4, the class of $f$ in $[G,P_{14}Y]_{*}$ lifts to some
+$\xi\in H^{14}(G;B)$. Since $fm$ is null, exactness on pointed
+homotopy classes says
+\[
+                 m^*\xi=(\Omega k)_*(a)
+            \qquad\text{for some }a\in H^{12}(Z;A).
+\]
+There is no assumption that the chosen nullhomotopy in the first
+stage pulls back to the preferred one. The displayed ambiguity accounts
+for this choice. We must control it for arbitrary $A$, even if $A$
+is infinitely generated.
+\topic{07}{Arbitrary coefficients}
+\sub{A low-degree operation}
+For every abelian group $A$ one has
+\[
+       H^{14}(K(A,12);\FF)=\Sq^2 H^{12}(K(A,12);\FF).
+\]
+To prove this choose a free presentation
+$0\to L_1\to L_0\to A\to0$ and realize the first map by a map
+between wedges of $12$-spheres. Its cofiber $M$ is $11$-connected
+with $\pi_{12}M=A$. The stable homotopy sequence contains
+\[
+ L_1/2L_1\longrightarrow L_0/2L_0\longrightarrow
+ \pi_{13}^{\rm s} M\longrightarrow L_1\longrightarrow L_0.
+\]
+Here the first stable stem is generated by the suspended Hopf map
+$\eta$, of order two. Maps from compact spheres into CW wedges
+factor through finite subwedges, also for the homotopies.
+The last arrow is injective. By Freudenthal,
+$\pi_{13}M=\pi_{13}^{\rm s}M=A/2A$.
+
+Lift a basis of $A/2A$ to $L_0$. For each corresponding sphere map
+$b$ into the bottom wedge, attach a $14$-cell along $b\eta$.
+These kill $\pi_{13}$. Continue with cells of dimension at least $15$
+to obtain $K(A,12)$. There are no cellular coboundaries into degree
+$14$ since all those attaching maps land in the $12$-skeleton. A class
+in degree $14$ is therefore determined by its cellular coefficients.
+
+The map from $S^{12}\cup_\eta D^{14}$ given by $b$ below and the
+characteristic map of this cell above tests that coefficient.
+Its source is the tenfold reduced suspension of $\mathbb{CP}^2$,
+so $\Sq^2$ of the bottom generator is the top generator.
+The coefficient of $\Sq^2\ell$ is therefore $\ell(\bar b)$ for
+$\ell\in\operatorname{Hom}(A,\FF)=H^{12}(K(A,12);\FF)$.
+All assignments on the basis occur, proving the assertion.
+
+\sub{The obstruction vanishes}
+By Poincar\'e duality and universal coefficients,
+$H^{14}(G;B)\iso H_1(G;B)\iso B/2B$, naturally in $B$, since
+$\pi_1G=\ZZ/2$. If $\xi\ne0$ there is a homomorphism
+$\beta:B\to\FF$ with $\beta_*\xi=\omega$. Applying it on page~6
+expresses $m^*\omega$ as a pullback of a degree-$14$ class on
+$K(A,12)$. That would be a square by the calculation above.
+This contradicts the test. Thus $f$ is null in $P_{14}Y$.
+\topic{08}{The final obstruction}
+The CW structure of $\SO(6)$ in \nref{3} has one top cell.
+As $f$ is null through $P_{14}Y$, it lifts up to homotopy to the
+$14$-connected fiber of $Y\to P_{14}Y$. It is therefore null on
+$G^{(14)}$. Extend this homotopy and collapse the skeleton. With a
+disjoint basepoint denoted by $+$, the result is
+\[
+ q_Y f_+\simeq\alpha c,\qquad
+ c:G_+\longrightarrow G/G^{(14)}=S^{15},\quad
+ \alpha:S^{15}\longrightarrow(Y,y),
+\]
+where $q_Y:Y_+\to(Y,y)$ sends the extra point to $y$. The collapse
+$c$ has degree $\pm1$ since there is just one top cell.
+
+\sub{A small stable summand}
+Use integral suspension spectra. Write $R=\sn G_+$ and
+$K=\sn(\RP^5,\pt)$. There are maps
+\[
+             K\xrightarrow{j} R\xrightarrow{r}K,
+             \qquad rj=1,\qquad \epsilon j=0,
+\]
+where $\epsilon$ is augmentation. Indeed, $G$ is the space of
+orthonormal $5$-frames in $\RR^6$ by oriented completion.
+Miller's stable splitting \nref{4} of this Stiefel manifold has a
+first summand the Thom space of the tautological real line on
+$\RP^4$. The line bundle's one-point compactification is $\RP^5/\RP^0$,
+as seen by taking graphs of linear maps from those lines into
+the last coordinate. Split off the sphere spectrum in $R$ using
+the identity point and augmentation. Choose $j$ in the remaining
+reduced part. This gives the required augmentation condition.
+
+Let $E=jr$ and let $\Delta:G_+\to G_+\wedge G_+$ send $g$ to $(g,g)$.
+Use the same symbols for stable maps. Define
+\[
+                      T=\mu_+(E\wedge1)\Delta:R\to R .
+\]
+We have $f_+j=0$. Its augmentation component is zero and the other
+component maps a complex with cells in degrees $1$ through $5$
+to a $12$-connected spectrum. The orbit homotopy of page~4, after
+adjoining disjoint basepoints, now gives
+\[
+         f_+T=a_+(f_+\wedge1)(E\wedge1)\Delta=0.
+\]
+This argument needs the action on the entire second copy of $G$.
+\topic{09}{An integral degree-one test}
+The rational cohomology of $G$ is exterior on $z_3,z_5,z_7$
+in the indicated degrees \nref{3}. All three are primitive for
+multiplication, also immediate from the degrees and the unit.
+The idempotent $E^*$ is zero except in degree five, where it is
+the identity. This follows from $rj=1$ and the reduced rational
+cohomology of $\RP^5$. Consequently
+\[
+  (E^*\otimes1)\mu^*(z_3z_5z_7)=-z_5\otimes z_3z_7 .
+\]
+The diagonal pulls this back to $z_3z_5z_7$. Thus $T$ induces the
+identity on top integral homology, since it acts on an infinite
+cyclic group by an integer determined over $\QQ$. We have used
+no multiplicativity of $E^*$.
+
+\sub{An explicit stable fundamental class}
+The vector space of symmetric real six-by-six matrices has dimension
+$21$. Using the Frobenius norm, consider the map
+\[
+ G\times\{S=S^{\mathsf t}:\|S\|<1\}\longrightarrow M_6(\RR),
+               \qquad (g,S)\longmapsto g(I+S).
+\]
+It is a diffeomorphism onto an open set. The symmetric matrix $I+S$
+is positive definite, so the polar decomposition recovers it as
+$(X^{\mathsf t}X)^{1/2}$ for the image $X$. Collapse the complement
+of the open set inside $S^{36}$. A radial homeomorphism of the ball
+with $\RR^{21}$ identifies the result with a map
+\[
+             S^{36}\longrightarrow G_+\wedge S^{21}.
+\]
+After $c\wedge1$ this has degree $\pm1$, by the single sheet over
+an interior point of the top cell and an interior point of the ball.
+Desuspend by $21$ to get a stable map $\sigma:S^{15}\to R$.
+
+The composite $cT\sigma$ has degree $\pm1$ and is therefore an
+integral stable equivalence of the sphere. It follows that
+\[
+                 0=q_Y f_+T\sigma=\alpha cT\sigma .
+\]
+Hence $\alpha$ is stably null, including its possible torsion.
+Freudenthal applies after every $s\ge0$ suspensions since
+$15+s<2(13+s)-1$. Each suspension on this class is injective.
+So $\alpha$ is null as a map of spaces. This proves the orbit theorem
+and gives the asserted rank-six conclusion from (H).\hfill$\square$
+\topic{10}{Why degree one alone is insufficient}
+The first obstruction vanished by the degree of the reflection product
+$p$. A specific example shows why a different test was required next.
+Let
+\[
+ Y_0=\hofib\big(\Sq^2:K(\FF,13)\to K(\FF,15)\big)
+\]
+where the map represents $\Sq^2\iota_{13}$, with $\iota_{13}$
+the fundamental cohomology class. This space is $12$-connected.
+Compose the map representing $\omega$ with the fiber inclusion
+\[
+            f_0:G\longrightarrow K(\FF,14)\longrightarrow Y_0 .
+\]
+Because the loop of the operation represents $\Sq^2$ by suspension
+compatibility, $f_0$ is null precisely if
+$\omega\in\Sq^2H^{12}(G;\FF)$. But $\Sq^2$ vanishes on both
+basis elements $u^7w$ and $u^4vw$ of degree twelve. Thus $f_0$
+is essential.
+
+On $\RP^5\times\SO(5)$ write $u,v$ also for their restrictions
+to the group factor. The class $w$ restricts to zero there.
+Using the reflection calculation and primitivity we obtain
+\[
+ p^*\omega=(t+u)^6(t^3+v)t^5=t^5u^6v=\Sq^2(t^3u^6v).
+\]
+Indeed $\Sq^1$ and $\Sq^2$ both kill $u^6v$ on $\SO(5)$.
+By exactness $f_0p$ is null. Thus $p$ alone would miss a nonzero
+class for a $12$-connected target. The extra orbit identity is essential
+to the proof on pages 5--7.
+
+\sub{The loop-space consequence}
+Return to the oriented derivative map. Its homotopy fiber sequence
+continues to the left as
+\[
+ \Omega F_q\longrightarrow\Omega\bn\longrightarrow
+                 \Gq\longrightarrow F_q .
+\]
+The last arrow is the frame orbit up to inversion under
+$\Gq\simeq\Omega B\Gq$. Thus in ranks $1$ through $6$ there is a
+homotopy splitting
+$\Omega\bn\simeq\Gq\times\Omega F_q$.
+This follows by taking the homotopy fiber of a nullhomotopic map.
+It is a statement of homotopy types, with CW replacements understood.
+The same proof applies in class $C^2$ by page~3, giving the indicated
+cases of Problem 14.6. We assert a splitting of spaces only.
+\topic{11}{References and verification}
+\sub{The geometric question}
+\nr{1} G. Meigniez, in S. Nariman and M. Yazdi,
+\link{https://arxiv.org/pdf/2503.18274\#page=32}
+{\emph{Problem list on foliations and diffeomorphism groups}},
+\S9.1, Questions 9.1 and 9.2, pp.~30--33. The second question concerns
+the framed germ on the rotation group. The list records the affirmative
+answer through rank four.
+
+\nr{2} S. Hurder, \link{https://homepages.math.uic.edu/~hurder/papers/58manuscript.pdf\#page=21}
+{\emph{Foliation Geometry/Topology Problem Set}}, \S14, pp.~20--22
+of the author's copy. Problems 14.3--14.8 distinguish the orbit,
+explicit integrable homotopy, normal-bundle classes, loop splitting
+and homological questions. See also
+\link{https://homepages.math.uic.edu/~hurder/papers/39manuscript.pdf\#page=3}
+{\emph{A product theorem for $\Omega B\Gamma_G$}},
+Topology Appl. 50 (1993), 81--86, \S\S2--3.
+
+\sub{The topology used here}
+\nr{3} A. Hatcher, \link{https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf\#page=152}
+{\emph{Algebraic Topology}}, Cambridge, 2002. See \S3.D, pp.~295--301,
+for the cells, Pontryagin algebras and torsion of $\SO(k)$.
+For CW approximation and Freudenthal see Proposition 4.22 and
+Corollary 4.24. For the Postnikov fibration use Theorem 4.69.
+The Hopf generator and operations used above are treated in
+Corollary 4J.4 and \S4.L.
+
+\nr{4} H. Miller, \link{https://math.mit.edu/~hrm/papers/stable-splittings.pdf\#page=1}
+{\emph{Stable splittings of Stiefel manifolds}},
+Topology 24 (1985), 411--419, Theorem C. We use the integral splitting
+for real $5$-frames in $\RR^6$ and only its first positive summand.
+
+\sub{How to check the formal part}
+The companion manuscript \emph{The smooth Haefliger--Thurston
+conjecture} proves (H) directly. See \lean{PlainQuestion.lean}
+for the groupoid and the framing, \lean{HTSmooth.lean} for the
+terminal statement, and \lean{DirectAnswer.lean} for the main
+assembly. The proof of (H) has no geometric hypothesis.
+
+In the supplement, \lean{HTApplications.lean} contains
+\lean{Consequences.from_rotations} for the matrix groups. The
+declaration \lean{Consequences.orbit_five} specializes it to the
+actual inverse frame in rank five. It uses the pointed path
+model and its cone. The arguments on pages 3--10 require separate
+mathematical review. In particular the rank-six theorem is outside
+the Lean certificate.
+\end{document}
+
