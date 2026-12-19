@@ -2,7 +2,7 @@
 
 **Proposed proof · Lean 4 · Unreviewed research draft**
 
-[Read the manuscript](proof/Smooth-HT.pdf) · [Inspect the question](proof/PlainQuestion.lean#L144-L146) · [See the proof](proof/HTSmooth.lean#L18) · [Download the verification files](https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.1.0)
+[Full manuscript](manuscript/Smooth-HT.pdf) · [Short geometric proof](manuscript/Direct-geometric-proof.pdf) · [Inspect the question](proof/PlainQuestion.lean#L144-L146) · [See the proof](proof/HTSmooth.lean#L18) · [Download the verification files](https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.1.0)
 
 Let $\Gamma_q^\infty$ be the groupoid of germs of smooth local diffeomorphisms of $\mathbb R^q$. The proposed result is that the homotopy fiber
 
@@ -23,9 +23,11 @@ The compactly supported transport calculation fills finite integral cycles throu
 | How are the germs, topology, normal map and path fiber defined? | [The one-file formulation](proof/PlainQuestion.lean) |
 | Which statements include every basepoint and exact sphere extensions? | [The four main results](proof/HTSmooth.lean) |
 | Where does each part of the argument enter the proof? | [Section-by-section guide](proof/Reading-map.md) |
-| How do transport fillings imply connectivity? | [Short geometric argument](proof/Direct-geometric-proof.pdf), using the integral calculation as a lemma |
-| Where is the integral calculation proved? | [Full manuscript](proof/Smooth-HT.pdf), §§2–19, and [LaTeX source](proof/Smooth-HT.tex) |
+| How do transport fillings imply connectivity? | [Short geometric proof](manuscript/Direct-geometric-proof.pdf) (34 pages) · [LaTeX source](manuscript/Direct-geometric-proof.tex) |
+| Where is the integral calculation proved? | [Full manuscript](manuscript/Smooth-HT.pdf) (169 pages), §§2–19 · [LaTeX source](manuscript/Smooth-HT.tex) |
 | How do the other conventions compare? | [Orthogonal classifier and ordinary composable arrows](proof/supplement/README.md) · [Orientation-preserving version](proof/orientation/README.md) |
+
+Both articles use the AMS `amsart` class. See the [typesetting instructions](manuscript/README.md#typesetting) to rebuild the PDFs. The [original manuscripts](proof/) remain part of the archived proof project.
 
 ## Verification
 

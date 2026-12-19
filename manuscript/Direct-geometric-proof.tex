@@ -1,0 +1,2855 @@
+% AMS-LaTeX manuscript. Compile with Tectonic or run LaTeX until references stabilize.
+\documentclass[10pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+
+% A single text column with space for long displays.
+\setlength{\textwidth}{32pc}
+\setlength{\textheight}{54pc}
+\calclayout
+\setlength{\emergencystretch}{2.2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {1.0\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.35\linespacing}{\normalfont\bfseries}}
+\makeatother
+
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.55\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+% Identifiers in the accompanying formalization.
+\ExplSyntaxOn
+\tl_new:N \l_ht_identifier_tl
+\NewDocumentCommand{\code}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_ht_identifier_tl { #1 }
+    \tl_replace_all:Nnn \l_ht_identifier_tl {.}{.\allowbreak}
+    \textnormal{\small\ttfamily \tl_use:N \l_ht_identifier_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+% Mathematical notation.
+
+\title[Transport fillings and Haefliger structures]{\large From transport fillings to the smooth Haefliger--Thurston conjecture}
+% Insert \author, \address and \email here for a signed version.
+\date{December 19, 2026}
+\subjclass[2020]{Primary 57R32; Secondary 57R30, 57R50}
+\keywords{Haefliger structures, foliations, classifying spaces, homotopy fibers}
+\thanks{Unreviewed manuscript. The formalization and exposition were developed with AI assistance.}
+\hypersetup{pdftitle={From transport fillings to the smooth Haefliger–Thurston conjecture},
+  pdfsubject={Smooth foliations and the homotopy fiber of the normal bundle map},
+  pdfkeywords={Haefliger structures, foliations, classifying spaces, formal proof, Lean}}
+
+\begin{document}
+\begin{abstract}
+The smooth Haefliger--Thurston conjecture asks for $2n$-connectivity
+of the framed germ space. We present a proof from a finite integral
+chain calculation through degree $n$. The extra $n$ degrees are
+obtained by freeing spatial coordinates one at a time. We give the
+geometric proof in detail, taking the chain calculation from the
+full manuscript and its Lean proof. The accompanying formal proof
+includes the chain calculation and requires no geometric premise.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:statement}
+
+Let $\Gamma_n^\infty$ be the topological groupoid of germs of smooth
+local diffeomorphisms of $\mathbb R^n$. The derivative gives a map
+on classifying spaces. Write $G_n=\operatorname{GL}_n(\mathbb R)$ and
+\[
+               F_n=\operatorname{hofib}\bigl(
+                  B\Gamma_n^\infty \xrightarrow{\,\nu\,} BG_n\bigr).
+\]
+The question is how much information a smooth Haefliger structure
+can carry once a framing of its normal bundle has been specified.
+We consider Question~9.1 in the list of Nariman and Yazdi
+\cite{NY}, in the smooth category specified there. See also Nariman's formulation
+\cite[Conjecture~2.1]{Nsurvey}.
+
+\begin{theorem}[Smooth Haefliger--Thurston conjecture]\label{thm:main}
+For every $n\geq 0$ the space $F_n$ is $2n$-connected.
+More explicitly, $F_n$ is path connected and
+\[
+                    \pi_i(F_n,y)=0
+         \qquad(y\in F_n,\quad 1\leq i\leq 2n).
+\]
+For $n\geq1$ and $0\leq i\leq2n$, every continuous map
+$S^i\to F_n$ extends over $D^{i+1}$ with its given boundary values.
+\end{theorem}
+
+The first case beyond the classical $(n+1)$-connectivity theorem
+\cite[Theorem~2]{Thu} is $\pi_4(F_2)=0$. In particular, every smooth
+framed Haefliger structure of codimension two on $S^4$ extends over
+$D^5$. Proposition~\ref{prop:smooth-recovery} proves this
+geometric assertion with the original boundary germ fixed.
+The structure is a germ of foliation near the zero section,
+transverse to the fibers of the framed two-plane bundle.
+The zero section need not be transverse. This also gives a
+direct route from a classifying map back to smooth data in
+the concordance theory of \cite{Hae}.
+
+The argument uses neither the Mather--Thurston theorem nor a
+Hurewicz isomorphism. It is independent of the classification of
+foliations on open manifolds. The formal proof concerns the
+explicit spaces defined below. Appendix~\ref{sec:verification}
+identifies the corresponding declarations in Lean. The geometric
+interpretations and further consequences use the classical results
+cited where they enter. We restrict throughout to smooth transverse
+regularity.
+
+\subsection{Outline of the proof}
+The geometric input to our argument is a chain calculation on
+Euclidean space. A transverse foliation with a common compact
+support over a simplex gives maps between its spatial fibers.
+In positive degrees through $n$, finite integral cycles of these
+families admit finite integral fillings. We first state the precise
+calculation and then prove how to pass from it to $2n$-connectivity.
+
+Write $\mathcal T_n$ for the compactly supported smooth transport
+complex in dimension $n\ge1$. The geometric implication works in
+any filling range $d$.
+\[
+      H_j(\mathcal T_n;\mathbb Z)=0\quad(1\le j\le d)
+        \quad\Longrightarrow\quad
+      F_n\ \text{is }(n+d)\text{-connected}.
+\]
+\noindent For Haefliger--Thurston take $d=n$. In codimension two
+this gives the extension of any prescribed map from $S^4$ to the
+framed space across the closed $5$-ball.
+
+Here is the source of the factor two. On a spatial $n$-cube
+require horizontality near both faces in each of $a$ marked
+coordinate directions. Marking all $n$ directions amounts to
+compact support, and gives vanishing through $n$. Freeing one
+direction increases the range by one. A cycle can be cut up so
+that each piece is horizontal along some intermediate slice.
+At a single slice the two outer pieces can be compressed away.
+Requiring two slices at once also leaves a middle piece fixed at
+both ends, where one uses the previous range. The loss of one
+degree on intersections is exactly what the chain argument
+requires. At $a=0$ this gives vanishing through $2n$ on the
+unmarked cube.
+
+To transfer the calculation to $F_n$, we extract finite framed
+charts from an arbitrary sphere map, thicken them over the cube,
+and read a filling on sufficiently small parameter simplices.
+This is a direct argument with finite chains. The full disk
+comparison in the literature supplies a different route
+\cite{Ndisk,Nar,Thu}. The argument here uses only the operations
+on charts and the first nonzero homotopy group. We treat the
+fundamental group in rank one separately.
+
+\subsection{The space and the framing}\label{sec:germ-target}
+Use the fat realization of the topological nerve, as in
+\cite[Example~2.6, Definitions~2.6 and 3.1, Theorem~2.1]{Car}.
+In detail, a germ is represented by a diffeomorphism $g$ between
+open subsets of $\mathbb R^n$ and a point $x$ of its domain.
+Identify representatives at the same source if they agree on a
+neighborhood of that source. Give the arrow space the quotient
+topology from the disjoint union of all these domains.
+For fixed $g$ the map $x\mapsto[g]_x$ is an open embedding.
+Indeed the inverse image of the image of an open subset in any
+other chart consists of the points of that subset where the
+two germs agree, an open condition. These embeddings cover.
+Both source and target are local homeomorphisms, inversion is
+continuous, and on matching pairs the product is given locally
+by the composition of the two representatives. No separation
+property of the arrow space is used.
+
+A $j$-simplex of the nerve has vertices $x_i$ and germs
+$g_{il}:x_i\to x_l$ for every ordered pair, satisfying
+\[
+       g_{ii}=1_{x_i},\qquad g_{lm}g_{il}=g_{im}.
+\]
+This presentation, with its subspace topology, is homeomorphic
+to the usual space of composable consecutive arrows. The omitted
+coordinates are recovered by multiplication and inversion. The
+same convention for a topological group gives the usual powers
+of that group. Write $N_j$ for these spaces. Take the quotient of
+$\coprod_j\Delta^j\times N_j$ by the face identifications. Fat
+realization imposes no further identifications from degeneracies.
+For a germ at $x$ take $Dg_x$ in the group of invertible linear maps.
+Continuity follows in each open chart from smoothness. The chain
+rule gives a map on realizations. For local transverse submersions
+$u_j=g_{ij}\circ u_i$ in a microfoliation, differentiation in the
+fiber direction at the zero section gives
+\[
+          D_z u_j=Dg_{ij}\,D_z u_i .
+\]
+Both vertical derivatives are isomorphisms by transversality.
+Thus the transition matrices of the normal bundle are precisely
+the derivatives in this map.
+
+Let $v$ be the object vertex of $B\operatorname{GL}_n(\mathbb R)$.
+A point of $F_n$ is a pair $(z,\lambda)$ where $z$ belongs to
+the germ realization and $\lambda$ is a path from its derivative
+image to $v$. Use the compact-open topology on paths. The base point
+is the origin vertex with the constant path. Remembering the path is
+essential. It records the trivialization in the homotopy lifting
+problem, even for a bundle already known to be trivial.
+
+\stephead{The orthogonal convention.}
+The group $G_n$ in the definition can be replaced on the target
+by $\operatorname{O}(n)$ after applying the following homotopy
+equivalence of classifying spaces. For a linear string $(A_{ij})$
+with weights $t_j$ put
+\[
+        H_i=\sum_j t_j A_{ij}^{\mathsf T}A_{ij}.
+\]
+Each $H_i$ is positive definite, and
+$H_i=A_{ij}^{\mathsf T} H_j A_{ij}$. Let $R_i$ be the upper
+triangular factor with positive diagonal in $H_i=R_i^{\mathsf T}R_i$.
+It varies continuously, for instance by the usual successive
+square roots of positive pivots. Put $R_i(s)=(1-s)I+sR_i$.
+Replace $A_{ij}$ by $R_j(s)A_{ij}R_i(s)^{-1}$ without changing
+the weights. This retains the string laws and agrees on deletion
+of a zero weight. The formulas descend continuously through the
+quotient since product with a compact interval preserves quotient
+maps. At time one all transitions are orthogonal. A string of
+orthogonal matrices is fixed throughout. This gives a retraction
+and a homotopy back to the identity, fixing the object vertex.
+Composing the derivative map with this equivalence gives the
+corresponding $B\operatorname{O}(n)$ formulation and the same
+homotopy groups of the fiber. This explains the normal-bundle
+convention without requiring a homomorphism $G_n\to\operatorname{O}(n)$.
+The supplement \code{OrthoBarAll.lean} uses a successive orthogonalization
+of the same forms, and \code{OrthoBarAnswer.lean} proves connectivity
+for the resulting composite with the orthogonal reduction.
+
+\subsection{The integral filling theorem}
+For $j\ge0$ and $a,b\in\Delta^j$, write $T_{ab}$ for transport
+from $a$ to $b$ on $\mathbb R^n$. Require
+\begin{equation}\label{ht:transport}
+ T_{aa}=\operatorname{id},\qquad T_{bc}T_{ab}=T_{ac}.
+\end{equation}
+All these maps are the identity outside one ball, and for each
+$a$ the map $(b,x)\mapsto T_{ab}(x)$ is smooth, including at
+the corners. More precisely, at each $(b,x)$ this evaluation
+has a smooth extension to an open neighborhood in
+$\mathbb R^{j+1}\times\mathbb R^n$. Each map is a diffeomorphism
+by \eqref{ht:transport}. For the free abelian group on such
+families, define the boundary in degrees $j\ge1$ by
+\[
+ \partial[T]=\sum_{i=0}^{j}(-1)^i[T\circ(\delta_i,\delta_i)],
+ \qquad (\delta_i:\Delta^{j-1}\hookrightarrow\Delta^j),
+\]
+where $\delta_i$ inserts a zero in coordinate $i$. The boundary
+from degree zero is zero.
+
+\begin{theorem}[Integral filling]\label{ht:formal}
+For $1\le j\le n$ every cycle in this complex is the boundary
+of a finite integral chain of transports.
+\end{theorem}
+
+The Lean proof of Theorem~\ref{ht:formal} uses the unnormalized
+chains just described. The statement appears in
+\code{TransportStatement.lean}, which imports only mathlib.
+The proof is \code{SmoothTransport.exactness} in
+\code{TransportExact.lean}. We record the equivalent model
+used in the full construction. Appendix~\ref{sec:verification}
+gives a guide to the formal argument. The direct passage to
+homotopy groups is proved in Sections~\ref{sec:plaque-comparison}--\ref{sec:direct-finish}.
+All the chains below have integral coefficients unless specified otherwise.
+
+Let $X=X_n$ consist of smooth families $g_t$ of compactly supported
+diffeomorphisms on the standard simplex, modulo constant right
+translation. The support lies in a common ball for a given simplex.
+The corresponding transport is $T_{ab}=g_b g_a^{-1}$. Conversely
+transport from the last vertex $e_j$ gives $g_b=T_{e_j b}$.
+Changing the initial point multiplies the whole family by one
+constant on the right. For any map of vertex sets
+$\alpha:[i]\to[j]$ and its affine extension $\alpha_*$ the
+pullback on these representatives is
+\[
+               (\alpha^*g)_s=g_{\alpha_*s}\,g_{e_{\alpha(i)}}^{-1}.
+\]
+The two endpoint factors cancel on the transport. Thus the models
+are isomorphic as simplicial sets. The free chain complex above
+also computes the homology of the realization with only the face
+identifications, by the skeletal cellular filtration. Quotienting
+by degenerate simplices does not change it.
+
+To compare smoothness conventions, first note that a family of
+diffeomorphisms smooth up to the corners and with common compact
+support has an extension by diffeomorphisms over a neighborhood
+of the closed simplex. Extend its displacements locally and use
+a partition of unity on a neighborhood of the product of the simplex
+with a larger closed ball. Multiply by a spatial cutoff equal to
+one on the support and vanishing near the boundary of the larger
+ball. The spatial derivative of the resulting family of maps stays
+invertible on a common parameter neighborhood by compactness.
+Each map is proper and a local diffeomorphism. It is therefore
+a covering of Euclidean space, hence a diffeomorphism. The
+parameter-preserving inverse function theorem gives a jointly
+smooth inverse. The auxiliary extensions do not enter equality
+of simplices. This argument also appears in
+\code{PathsAuditCorners.lean}.
+
+This paper proves the transfer from the integral calculation to
+the framed germ space. We use the verified integral calculation as
+a lemma. Its analytic and algebraic construction occupies the
+companion full manuscript. The Lean proof supplied with both texts
+includes all the steps of the calculation. We briefly describe
+why that part is substantial.
+
+On small pieces one can replace smooth families by affine
+interpolations of their vertex maps. A contraction on weighted
+vector-field chains gives identities to arbitrarily high finite
+order. Correcting successive errors gives a sequence of relations
+$\partial b_i=z_i-\phi_i z_{i+1}$. A limit of small diffeomorphisms
+does not let us discard the residual cycle. The homology here uses
+discrete labels. Instead the calculation proves a stronger assertion
+for simultaneous families with rapidly shrinking supports.
+A controlled subdivision and changes of spatial charts allow
+infinitely many small representatives to enter a single smooth
+family on disjoint supports. Uniform bounds on incidences let the
+required pairings be made using only finitely many such families.
+At the last permitted degree one transverse direction remains
+available for this placement. The resulting identity in the
+ordinary integral chain complex is finite.
+
+\section{From transverse plaques to global transport}\label{sec:plaque-comparison}
+
+Local foliation charts and a finite number of bisections give a
+geometric model for the transports of Section~\ref{sec:statement}. The key point is to obtain a triangle
+identity for \emph{all} spatial inputs with a single positive bound on
+the lengths of the sides.
+
+\begin{proposition}\label{prop:plaque-iso}
+In degree $j$ consider smooth codimension-$n$ foliations of
+$\Delta^j\times D^n$ transverse to the fibers over $\Delta^j$ and
+horizontal on $\Delta^j\times U$ for some collar $U$ of $\partial D^n$.
+The resulting simplicial set is isomorphic to the simplicial set
+of smooth transports of Section~\ref{sec:statement}. The germs of
+motion within plaques determine the transport uniquely.
+\end{proposition}
+
+The collar may depend on the simplex and serves for its whole
+parameter domain. Equality of foliations means equality of plaque
+germs at every point of the product. Auxiliary smooth extensions
+past the parameter faces only witness smoothness.
+
+Fix $\Delta=\Delta^j\subset P=\mathbb R^{j+1}$ and write $E=\mathbb R^n$.
+Use a fixed diffeomorphism $E\cong\operatorname{int}D^n$. A collar
+of horizontality leaves a compact subset of the interior, whose
+preimage lies in a ball. Conversely, horizontality outside a ball in
+$E$ allows extension by the horizontal foliation across the boundary
+of the disk. On $\Delta\times E$, horizontal plaques have constant
+$E$-coordinate. We work in these coordinates throughout. Neighborhoods
+on the simplex are relative, and smooth functions have local smooth
+extensions to open sets in the ambient variables. An extension in the
+affine span suffices, by precomposition with affine projection.
+
+\subsection{Transverse coordinates and plaque germs}
+
+At a point $p=(a,x)$ transversality allows foliation coordinates
+of the form
+\[
+ (s,y)\longmapsto(s,\phi_s(y)),\qquad
+ (s,z)\longmapsto(s,\psi_s(z))
+\]
+with the second map inverse to the first. Indeed the transverse
+coordinate of any foliation box has invertible spatial differential,
+since its kernel is tangent to the foliation. Retain that coordinate
+and use the simplex projection for the other coordinate. The inverse
+function theorem on a smooth extension applies also at a corner,
+as the map and its inverse preserve the first coordinate. Translate
+the transverse coordinate to arrange $\phi_a(x)=\psi_a(x)=x$.
+The plaques are given locally by $\phi_s(y)=z$ for fixed $z$.
+
+Put $Z=\Delta\times\Delta\times E$ and $d(a,x)=(a,a,x)$. Following
+a plaque from the fiber over $s$ to the fiber over $t$ defines
+a map germ at $d(p)$ by
+\begin{equation}\label{plaque:motion}
+             L^p_{st}(y)=\psi_t(\phi_s(y)).
+\end{equation}
+All compositions here and below are taken after shrinking the
+neighborhoods. In particular $(t,\phi_s(y))$ lies in the domain of
+the inverse chart by continuity at $(a,a,x)$.
+
+Two such charts $(\phi,\psi)$ and $(\phi',\psi')$ at $p$ yield the
+same germ precisely when they differ by a change of transverse
+coordinate independent of the base,
+\begin{equation}\label{plaque:change}
+       \phi'_s(y)=h(\phi_s(y)),\qquad h=\phi'_a\circ\psi_a .
+\end{equation}
+Indeed equality in \eqref{plaque:motion} with $t=a$, followed by
+$\phi'_a$, gives \eqref{plaque:change}. The displayed $h$ is a
+smooth local diffeomorphism with inverse $\phi_a\circ\psi'_a$.
+Any transverse change must have this germ by restriction to $s=a$.
+Conversely, for $w=\psi_t(\phi_s(y))$, the change gives
+$\phi'_t(w)=h(\phi_s(y))=\phi'_s(y)$. Applying $\psi'_t$ gives the
+required equality. This proves independence of the chart and also
+detects equality of the local foliations.
+
+Write $[f]_v$ for the germ of $f$ at $v$, so equality means
+agreement on a neighborhood of $v$. Choose a function $L^p:Z\to E$
+for each germ, with arbitrary values away from the chart. For every
+$p$ the resulting functions satisfy
+\begin{equation}\label{plaque:field}
+ [L^p]_{d(q)}=[L^q]_{d(q)}
+           \quad\text{for all $q$ sufficiently close to $p$}.
+\end{equation}
+In fact the chart at $p$ still gives \eqref{plaque:motion} near
+$d(q)$, and recentering the chart does not change the formula.
+Horizontality means that for some $R>0$ the germ at every
+$d(a,x)$ with $\|x\|>R$ is the germ of $(s,t,y)\mapsto y$.
+Call a family $\mathcal L=(L^p)_p$ with these compatibility
+and exterior conditions and a centered chart expression
+\eqref{plaque:motion} at every point a \emph{field of plaque germs}.
+Two fields agree when their germs at $d(p)$ agree for every $p$.
+The construction so far assigns a field up to this relation to each
+foliation. We next reconstruct a foliation from any such field.
+
+\subsection{A representative along the diagonal}
+
+\begin{lemma}\label{plaque:gluing}
+Let $K$ be a compact subset of a metric space $Z$ and $Y$ a
+nonempty set. Suppose $f_u:Z\to Y$ is given for $u\in K$, and for
+each $u$ one has $[f_u]_v=[f_v]_v$ for all $v\in K$ sufficiently
+close to $u$. There is a function $F:Z\to Y$ with
+$[F]_v=[f_v]_v$ for every $v\in K$.
+\end{lemma}
+
+\begin{proof}
+Choose $r_u>0$ so the hypothesis holds for $d_Z(u,v)<r_u$.
+Cover $K$ by finitely many open balls $B(u,r_u/2)$ and retain
+the corresponding closed balls. At $z$ use $F(z)=f_u(z)$ from
+any retained closed ball containing $z$, with an arbitrary fixed
+value if none does. This also works for empty $K$.
+
+Fix $v\in K$. One selected open ball contains a neighborhood of
+$v$. Every retained closed ball missing $v$ misses a neighborhood
+of $v$. For each retained closed ball containing $v$ we have
+$d_Z(u,v)\le r_u/2<r_u$, so $f_u=f_v$ near $v$ in $Z$.
+Intersect these finitely many neighborhoods. At each point of the
+intersection at least one ball is available and every available
+choice gives $f_v$ there.
+\end{proof}
+
+Apply Lemma~\ref{plaque:gluing} to
+$K=d(\Delta\times\overline B(0,R+1))$ with $f_{d(p)}=L^p$.
+The hypothesis follows from \eqref{plaque:field}, since $d$ is a
+homeomorphism onto its image. Set
+\[
+ L_{st}(y)=
+ \begin{cases}
+ F(s,t,y),&\|y\|\le R+1,\\
+ y,&\|y\|> R+1.
+ \end{cases}
+\]
+At $\|x\|=R+1$ the germ of $F$ at $(a,a,x)$ is already the spatial
+projection, by the strict inequality $R+1>R$. Thus $L$ represents
+every prescribed germ. We make no smoothness assertion away from
+the diagonal neighborhoods.
+
+Call $L$ a \emph{local transport} if it fixes the exterior of a
+single ball for all pairs of endpoints, $L_{aa}=\operatorname{id}$
+for every $a$, and the following two conditions hold for every
+$(a,x)$. First, $(s,t,y)\mapsto L_{st}(y)$ has a smooth extension
+near $(a,a,x)$ in $P\times P\times E$. Second,
+\begin{equation}\label{plaque:flat}
+ L_{tu}(L_{st}(y))=L_{su}(y)
+           \quad\text{near }(a,a,a,x)
+             \text{ in }\Delta\times\Delta\times\Delta\times E.
+\end{equation}
+Identify two local transports if they have equal germs at each
+$(a,a,x)$.
+
+Our $L$ is a local transport. The inverse identities give
+$L_{aa}(x)=x$. For smoothness use the two ambient chart maps in
+\eqref{plaque:motion}. The relative neighborhood of agreement
+contains the restriction of an ambient open neighborhood. Shrink
+it so that $(s,y)$ and $(t,\phi_s(y))$ lie in the two smoothness
+domains. For the triangle identity put $z=\phi_s(y)$ and
+$w=\psi_t(z)$. As $(s,t,u,y)$ tends to $(a,a,a,x)$ both $z$ and
+$w$ tend to $x$. Hence \eqref{plaque:motion} holds also with input
+$(t,u,w)$, and
+\[
+ L_{tu}(w)=\psi_u(\phi_t(\psi_t(z)))=\psi_u(z)=L_{su}(y).
+\]
+
+Conversely, from a local transport take the slices
+\begin{equation}\label{plaque:slices}
+        \phi_s(y)=L_{sa}(y),\qquad \psi_s(z)=L_{as}(z)
+\end{equation}
+near $(a,x)$. Both are restrictions of smooth maps obtained by
+fixing one endpoint of the ambient extension. Their center values
+are $x$. Applying \eqref{plaque:flat} to the triples $(s,a,s)$,
+$(a,s,a)$ and $(s,a,t)$ gives both inverse identities and
+\eqref{plaque:motion} for $L$. These are simultaneous neighborhood
+identities, since each intermediate point tends to $x$ at the center.
+
+\stephead{Open boxes and overlaps.}
+Choose a relatively open product $Q=I\times B$ about $(a,x)$ small
+enough that the two maps in \eqref{plaque:slices} are smooth there,
+both inverse identities hold on $Q$, and
+$L_{st}(y)=\psi_t(\phi_s(y))$ whenever $s,t\in I$, $y\in B$.
+This uses the intersection of finitely many product neighborhoods,
+taking the same smaller base set for both endpoints. Write
+$A(s,y)=(s,\phi_s(y))$ and $C(s,z)=(s,\psi_s(z))$.
+They restrict to inverse smooth maps between the open sets
+\[
+       Q\cap A^{-1}(Q)\qquad\text{and}\qquad Q\cap C^{-1}(Q).
+\]
+Both contain the center. For two points $(s,y),(t,w)$ in the
+source of this chart,
+\[
+       \phi_s(y)=\phi_t(w)\quad\Longleftrightarrow\quad
+       L_{st}(y)=w.
+\]
+For the reverse implication apply $\phi_t$ and use
+$\phi_s(y)\in B$. For the forward implication apply $\psi_t$.
+
+Take a second box for the same local transport $L$, with
+chart $A'$ and inverse $C'$. Let $O$ be the
+intersection of the sources. At fixed $s$ the change
+$\phi'_s\circ\psi_s$ takes the open slice of $A(O)$ over $s$
+diffeomorphically onto the slice of $A'(O)$, with inverse
+$\phi_s\circ\psi'_s$. If $(s,z),(t,z)\in A(O)$, the points
+$C(s,z),C(t,z)$ have equal transverse coordinates in the first
+chart. By the equivalence just proved, they also have equal transverse
+coordinates in the second chart. Thus on a product neighborhood in
+$A(O)$ the transverse change is independent of the base point.
+On triple overlaps the inverse chart cancels the intervening chart,
+so the transverse changes satisfy the cocycle identity.
+
+Restrict each chart image further to a product of a relative ball
+in $\Delta$ and a ball in $E$. The relative ball is convex. Its
+product with a single transverse point pulls back to one path
+connected plaque. These charts form a foliation atlas transverse
+to every fiber. Outside the support ball the slices are the identity
+near every point. The resulting field has the prescribed germs by
+\eqref{plaque:motion}, and \eqref{plaque:change} gives equality with
+the original foliation if we started with one. Conversely a local
+transport gives a field by taking the same representative $L$ at
+every $p$, since \eqref{plaque:slices} supplies the charts and
+\eqref{plaque:field} is automatic. Thus all three descriptions agree
+after passing to equality of germs.
+
+\subsection{Doubling the radius of the triangle law}
+
+Give $\Delta$ the maximum coordinate metric and products the
+maximum of their factor metrics. For $r>0$ write $\mathcal T(r)$
+for the assertion that the equation in \eqref{plaque:flat} holds for every
+spatial input whenever the three side lengths are less than $r$.
+Write $\mathcal S(r)$ for the assertion that $L_{st}:E\to E$
+is smooth when $\operatorname{dist}(s,t)<r$.
+
+\stephead{Uniformity.}
+A local transport has both properties for some $r>0$.
+In the space of quadruples $(s,t,u,y)$ consider the two conditions
+that $L_{tu}(L_{st}(y))=L_{su}(y)$ and that $L$ has an
+ambient smooth extension at $(s,t,y)$. The second condition is
+open, since any extension works on the interior of its domain.
+The interior of the set where both conditions hold therefore
+contains every $(a,a,a,x)$. Let $B$ be a closed support ball.
+The points $(a,a,a,x)$ with $x\in B$ form a compact subset of
+that interior. Hence some open $r$-neighborhood of the subset
+lies in the interior, by positive distance to the closed complement
+when it is nonempty. For $y\in B$, compare $(s,t,u,y)$ with
+$(s,s,s,y)$. Their distance is
+$\max\{\operatorname{dist}(s,t),\operatorname{dist}(s,u)\}$.
+For $y\notin B$ the spatial projection supplies
+the extension, and both sides of the law equal $y$. This proves
+$\mathcal T(r)$, and taking $u=s$ gives $\mathcal S(r)$ by
+restriction of the extensions to fixed endpoints.
+
+Likewise, two supported families with the same germs agree as
+maps $E\to E$ whenever the endpoints are sufficiently close.
+Apply the same argument to the interior of their equality set in
+$Z$, using a closed ball containing both support balls.
+
+\stephead{The four triangles.}
+Write $m_{ab}=(a+b)/2$ and define
+\begin{equation}\label{plaque:step}
+       (\mathcal D L)_{ab}=L_{m_{ab},\,b}\circ L_{a,\,m_{ab}}.
+\end{equation}
+A step preserves the identity on the diagonal and the support bound.
+Under $\mathcal T(r)$ the new maps agree with the old ones for
+$\operatorname{dist}(a,b)<r$, by applying the law at $(a,m_{ab},b)$.
+Under $\mathcal S(r)$ they satisfy $\mathcal S(2r)$, by smoothness
+of both factors.
+
+Suppose all sides of $abc$ have length less than $2r$ and put
+$p=m_{ab}$, $q=m_{ac}$, $v=m_{bc}$. Each segment from a vertex
+to an adjacent midpoint and each segment between midpoints has
+length less than $r$. For example
+$\operatorname{dist}(p,q)=\operatorname{dist}(b,c)/2$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.67cm,y=.69cm,>={Stealth[length=4.2pt,width=3.5pt]},shorten >=2.6pt]
+\coordinate (a) at (0,0);
+\coordinate (b) at (4.2,4);
+\coordinate (c) at (10,0);
+\coordinate (p) at ($(a)!.5!(b)$);
+\coordinate (v) at ($(b)!.5!(c)$);
+\coordinate (q) at ($(a)!.5!(c)$);
+\fill[black!4] (a)--(b)--(c)--cycle;
+\fill[black!17] (p)--(v)--(q)--cycle;
+\draw[black,thick,->] (a)--(p);
+\draw[black,thick,->] (p)--(b);
+\draw[black,thick,->] (b)--(v);
+\draw[black,thick,->] (v)--(c);
+\draw[black,thick,densely dashed,->] (a)--(q);
+\draw[black,thick,densely dashed,->] (q)--(c);
+\draw[black!75] (p)--(v)--(q)--cycle;
+\foreach \vertex/\side in {a/below left,b/above,c/below right,p/above left,v/above right,q/below}{
+ \fill (\vertex) circle (1.45pt);
+ \node[\side,inner sep=2.5pt] at (\vertex){$\vertex$};}
+\end{tikzpicture}
+\caption{The two routes from $a$ to $c$ give equal transports. The first
+small triangle replaces $p,b,v$ by $p,v$. The middle triangle
+then allows us to insert $q$ between $p$ and $v$. The last two
+triangles remove $p$ and $v$.}\label{fig:four-triangles}
+\end{figure}
+
+For the two paths in Figure~\ref{fig:four-triangles}, write composition from right to left. Applying $\mathcal T(r)$
+at $(p,b,v)$, $(p,q,v)$, $(a,p,q)$ and $(q,v,c)$ in order gives
+\[
+\begin{aligned}
+ (\mathcal D L)_{bc}(\mathcal D L)_{ab}
+   &=L_{vc} L_{bv} L_{pb} L_{ap}
+     =L_{vc} L_{pv} L_{ap}\\
+   &=L_{vc} L_{qv} L_{pq} L_{ap}
+     =L_{vc} L_{qv} L_{aq}
+     =L_{qc} L_{aq}=(\mathcal D L)_{ac}.
+\end{aligned}
+\]
+Thus the new triangle radius is $2r$. The uniformity in the spatial
+input permits every substitution in this computation.
+
+After $m$ steps both properties hold with radius $2^m r$, and the
+result still has the original diagonal germs. Explicitly, let
+$N=2^m$ and $a_i=(1-i/N)a+(i/N)b$ for $0\le i\le N$. Then
+\[
+     (\mathcal D^m L)_{ab}
+        =L_{a_{N-1},\,a_N}\circ\cdots\circ L_{a_0,\,a_1}.
+\]
+This follows by induction, since \eqref{plaque:step} uses the two
+halves of the same segment. Choose $m$ with $2^m r>1$. Every
+barycentric coordinate belongs to $[0,1]$, so the diameter of
+$\Delta$ is at most one. Thus $T=\mathcal D^m L$ satisfies
+\eqref{ht:transport} everywhere and has smooth spatial maps,
+with $T_{ba}=T_{ab}^{-1}$.
+
+If two global transports have the same germs they agree within
+some uniform positive radius. Equation~\eqref{plaque:step} doubles
+the radius of agreement, since only the two half-segments enter.
+By \eqref{ht:transport} this operation fixes both transports.
+Iteration proves equality everywhere. In particular the choices of
+representatives, radius and number of steps do not affect the answer.
+
+\subsection{Smoothness and restriction}
+
+Fix $a,b\in\Delta$ and $x\in E$. The germ of $T$ at
+$(b,b,T_{ab}(x))$ has a smooth ambient extension $G$ because it
+equals the corresponding germ of $L$. For fixed $a$ the formula
+\[
+                    (t,y)\longmapsto G(b,t,T_{ab}(y))
+\]
+is smooth on an ambient neighborhood of $(b,x)$. On the simplex
+it equals $T_{bt}(T_{ab}(y))=T_{at}(y)$. This is precisely the
+endpoint smoothness required in Section~\ref{sec:statement}.
+
+Conversely, suppose a global transport is given with just that
+smoothness. Fix $o\in\Delta$ and put $g_t=T_{ot}$. Then
+$g_t^{-1}=T_{to}$ is smooth in space for each $t$, so the spatial
+derivative of $g_t$ is invertible. For a local smooth extension
+$\widetilde g$, apply the inverse function theorem to
+$(s,y)\mapsto(s,\widetilde g_s(y))$ at $(t,g_t^{-1}(x))$.
+The inverse preserves $s$, and on the simplex its spatial part
+must be $g_s^{-1}$ by uniqueness. Hence
+$T_{st}(y)=g_t(g_s^{-1}(y))$ has local smooth extensions jointly
+in both endpoints and the spatial variable. This makes $T$ a
+local transport. Its plaques are the graphs $t\mapsto(t,g_t(z))$
+locally, and the resulting foliation is the image of the horizontal
+one by $(t,z)\mapsto(t,g_t(z))$.
+
+Finally a vertex map $\alpha:[i]\to[j]$ acts by
+\[
+ (\alpha_*s)_l=\sum_{h:\,\alpha(h)=l}s_h,\qquad
+       (\alpha^*L)_{st}(y)=L_{\alpha_*s,\,\alpha_*t}(y).
+\]
+On a field use the representative at the image point, so that
+\[
+       (\alpha^*\mathcal L)^{(a,x)}_{st}(y)
+          = L^{(\alpha_*a,x)}_{\alpha_*s,\,\alpha_*t}(y).
+\]
+In particular \eqref{plaque:field} pulls back by the continuous
+maps $(a,x)\mapsto(\alpha_*a,x)$ and
+$(s,t,y)\mapsto(\alpha_*s,\alpha_*t,y)$.
+The map $\alpha_*$ is linear in the ambient coordinates. Pulling back
+the ambient extensions by it in both endpoints proves joint
+regularity near the new diagonal. Continuity pulls back the local
+triangle law and equality of germs, and the same support bound
+works. In a chart these are exactly the coordinates
+$\phi_{\alpha_*s}$ and $\psi_{\alpha_*s}$ of the pulled-back
+foliation. The sums give $(\alpha\circ\beta)_*=\alpha_*\beta_*$
+and the identity acts literally. An elementary face map inserts a
+zero, and an elementary degeneracy adds the two coordinates over
+the repeated vertex. Thus restriction on germ classes is defined
+before extension.
+Pullback of a global transport is global and has the prescribed
+pulled-back germs. Uniqueness therefore makes the correspondence
+commute with every face and degeneracy. This proves
+Proposition~\ref{prop:plaque-iso}.
+
+In the Lean formulation \code{PlaqueGlobal.lean} gives the unique
+global transport for each field. The retraction needed
+in the direct proof is \code{SmoothTransport.Box.Window.retract}
+in \code{BoxCompact.lean}. The uniform support argument for a
+rectangle appears below.
+
+\section{Fragmentation at a spatial level}\label{sec:direct-fold}
+
+Let $E=\mathbb R^n$, let $K=\prod_{i=1}^n[\ell_i,u_i]$ with
+$\ell_i<u_i$, and let $B$ be a union of sides of $K$. We use the
+simplicial set $\mathcal F(K,B)$ of transverse germs on
+$\Delta^p\times K$ that are horizontal near $\Delta^p\times B$.
+All spatial germs are taken in $E$, also at a side of $K$.
+Apply the gluing argument on the compact diagonal image of
+$\Delta^p\times K$ in $\Delta^p\times\Delta^p\times E$,
+without an exterior cutoff. The local boxes agree on overlaps
+after shrinking and cover a neighborhood of that image.
+A level $t$ in coordinate $j$ is \emph{blank} for a simplex if it
+is horizontal near
+$\Delta^p\times\{x\in K\mid x_j=t\}$. Chains are finite integral
+chains with all degeneracies retained.
+
+\begin{proposition}\label{prop:direct-fold}
+Fix $j$ and $\ell_j\leq a<b\leq u_j$. For every cycle $z$ of
+positive degree $p$ in $\mathcal F(K,B)$ there is a chain $w$ of
+degree $p+1$ such that each simplex occurring in $z+\partial w$
+has a blank level in $(a,b)$ in coordinate $j$. The level can
+depend on the simplex.
+\end{proposition}
+
+The construction chooses several parallel walls and a different
+change of simplex parameters near each wall. It uses two independent
+estimates. The changes will be uniformly close to the identity
+in value, which makes their \emph{spatial} derivatives small after
+interpolation. Their derivatives in the simplex variables can be
+large. A subsequent subdivision ensures that on each piece at
+least one of these changes is constant.
+
+\subsection{Pullback by graphs}
+
+Write $s$ for the simplex variable and $x$ for the spatial variable.
+Near each point a transverse germ has a smooth first integral
+$f(s,x)$ with $D_x f$ invertible. The smoothness uses local
+extensions to the ambient barycentric coordinates. For pairs of
+nearby points the relation of being on the same plaque is
+\[
+            (s,x)\sim (t,y)
+              \quad\Longleftrightarrow\quad f(s,x)=f(t,y).
+\]
+Equivalently $y=T(s,t,x)$ with $T(s,t,x)=f_t^{-1}f_s(x)$, using
+local inverses. The inverse theorem for $(s,x)\mapsto(s,f(s,x))$
+gives the joint smoothness in this formula. If two such relations agree near the diagonal,
+they determine the same transport germ.
+Indeed one can substitute $y=T(s,t,x)$, since this tends to the
+initial spatial point as the pair of parameters coalesces there.
+
+For a smooth graph $G(s,x)=(P(s,x),x)$ require
+$P(s,x)\in\Delta^p$ for every source parameter $s$ and every $x$
+in an open spatial neighborhood of $K$. Only the derivative
+estimate below is tested on $K$. Pull back the relation on both points.
+In transport coordinates the resulting germ $U$ satisfies
+\[
+             U(s,t,x)=T\bigl(P(s,x),P(t,U(s,t,x)),x\bigr).
+\]
+This implicit equation expresses the need to change parameters
+at both the initial and the final spatial positions. We solve it
+using the first integral $f(P(s,x),x)$, whose spatial derivative is
+\[
+           v\longmapsto Df(P(s,x),x)\bigl(D_xP(s,x)v,v\bigr).
+\]
+For a finite collection of input simplices there is a $\delta>0$
+such that a suitable local first integral has this derivative
+invertible wherever $\|D_xP(s,x)\|<\delta$ over $K$.
+Indeed consider the triples $(t,x,L)$ admitting a local
+first integral $f$ for the given relation with
+$v\mapsto Df(t,x)(Lv,v)$ invertible. These form an open set. A single
+formula works near each such triple. The set contains
+$\Delta^p\times K\times\{0\}$, so compactness gives the assertion.
+Use the maximum norm for the barycentric coordinates.
+
+Under this bound the local pullbacks agree as germs by the
+relation test. If a single representative is desired, cover the
+compact diagonal by finitely many closed neighborhoods whose
+interiors cover it and on each of which a local formula works.
+Use any available formula at a point of their union. Near a fixed
+diagonal point only neighborhoods containing it can contribute,
+and their finitely many formulas agree on a neighborhood there.
+This also proves compatibility with any further restriction
+of the parameters. On $B$ the pulled-back relation is still
+$x=y$. If $P$ is constant on a neighborhood of a wall in the
+parameter and spatial variables, the relation is likewise
+horizontal there by the diagonal identity $T(t,t,x)=x$.
+These facts are proved in \code{FoldRelation}, \code{FoldChart},
+\code{FoldOpen} and \code{FoldPull}.
+
+\subsection{Staircases and the signed prism}
+
+\begin{proof}[Proof of Proposition~\ref{prop:direct-fold}]
+Choose $N>2(p+1)$, and let $0\leq d<N$ index the levels
+\[
+ w_0=\frac{b-a}{N+1},\qquad t_d=a+(d+1)w_0.
+\]
+Use a smooth nondecreasing $\tau$ with values in $[0,1]$, zero
+on $(-\infty,0]$ and one on $[1,\infty)$. The functions
+\[
+       \chi_d(x)=\tau\left(2-9\left(\frac{x_j-t_d}{w_0}\right)^2\right)
+\]
+have disjoint supports and $\chi_d=1$ near $x_j=t_d$.
+Choose $C>0$ bounding $\sum_d\|D\chi_d(x)\|$ on $K$.
+
+For a positive integer $L$ put
+\[
+ h_d(v)=\frac1L \sum_{r=0}^{L-1}
+      \tau\bigl(2(NLv-Nr-d)\bigr).
+\]
+Each $h_d$ is smooth and nondecreasing. It takes $m/L$ to $m/L$
+for every integer $0\le m\le L$. Indeed the first $m$ terms
+are one and the others zero there. Hence $|h_d(v)-v|\le 1/L$
+on $[0,1]$. At any real $v$ at most one index $d$ can fail to
+give a locally constant function. Failure requires $2NLv$ to lie
+in one of the closed intervals
+\[
+              [\,2(Nr+d),\,2(Nr+d)+1\,],
+\]
+which are pairwise disjoint as $(r,d)$ varies.
+
+For $s\in\Delta^p$ put $l_i(s)=\sum_{h<i}s_h$ and
+$r_i(s)=l_i(s)+s_i$, using indices $0,\ldots,p$. Set
+\[
+          H_d(s)_i=h_d(r_i(s))-h_d(l_i(s)).
+\]
+These coordinates are nonnegative, sum to one by telescoping,
+and differ from $s_i$ by at most $2/L$. Inserting a zero
+barycentric coordinate repeats a partial sum. It follows that
+$H_d$ commutes with every face inclusion when the same $h_d$ is
+used in every dimension.
+
+At time $0\leq v\leq1$ change the simplex parameter to
+\[
+               P_v(s,x)
+          =s+v\sum_d\chi_d(x)\bigl(H_d(s)-s\bigr).
+\]
+At most one summand is active at a point, so $P_v$ takes values in
+the simplex. Its ambient formula is smooth and
+$\|D_xP_v\|\le 2C/L$. Choose $L$ so large that $2C/L<\delta$
+for the finitely many original simplices. By the graph test this
+gives a transverse family on their parameter prisms, unchanged
+in the required horizontal germs. These formulas are the content
+of \code{FoldStair}, \code{FoldSimplex}, \code{FoldWall}
+and \code{FoldBlend}.
+
+Write $e_i$ for the parameter vertices. Triangulate the prism by
+the lists
+\[
+       (e_0,0),\ldots,(e_i,0),(e_i,1),\ldots,(e_p,1)
+              \qquad\text{with sign }(-1)^i .
+\]
+The induced pullback on an input face agrees with the restriction
+from the whole prism by the face identity for $H_d$. Thus the
+side terms cancel in the sum for the cycle, including whenever an
+input face is repeated. Adjacent prism simplices give opposite coefficients on their
+common face. The upper end
+has coefficient $+1$ and the lower end $-1$. If $z'$ is the sum
+at time one, this gives a chain $u$ with
+$\partial u=z'-z$. This is the calculation in
+\code{FoldGraph}, \code{FoldMovie} and \code{StripPrism}.
+
+At each $s\in\Delta^p$ the $2(p+1)$ values $l_i(s),r_i(s)$
+exclude at most $2(p+1)$ indices $d$. For some remaining $d$,
+$H_d$ is constant throughout a neighborhood of $s$. These
+neighborhoods cover $\Delta^p$. Subdivide $z'$ by one sufficiently
+fine affine subdivision, with a common depth for every term.
+Its small simplices lie in members of this cover by a Lebesgue
+number. The image of an affine simplex has diameter bounded by
+the maximum distance between its vertices.
+
+For specificity, one subdivision of an ordered tuple
+$(v_0,\ldots,v_p)$ can be obtained by summing over all cuts
+$0\leq h\leq p$ and all paths from $(0,h)$ to $(h,p)$ with
+positive unit coordinate steps. Replace each visited pair
+$(i,j)$ by $(v_i+v_j)/2$ and use the shuffle sign of the two
+kinds of steps. This is the Alexander--Whitney diagonal followed
+by shuffle and midpoint, hence a chain map. Concretely, count
+second-coordinate steps preceding first-coordinate steps for
+the sign. Exchanging the steps at a corner gives opposite signs
+after deletion of that corner. Between consecutive cuts the common
+path starts at $(0,h+1)$ and ends at $(h,p)$. At cut $h$ prepend a
+second-coordinate step and delete the initial vertex, obtaining
+the extra sign $(-1)^h$. At cut $h+1$ append a first-coordinate
+step and delete the last vertex, obtaining the extra sign
+$(-1)^{p-h-1}(-1)^p=(-1)^{h+1}$. These terms cancel.
+The remaining faces give the subdivision of the original boundary.
+
+Each step has length at most half the maximum
+length of a step of the original tuple. Thus after $k$ iterations
+the diameter is at most $p2^{-k}$ in the maximum norm, including
+the interior by convexity.
+
+Here one uses the ordinary chain homotopy for affine subdivision.
+In the free chains of ordered tuples in a simplex, write $S$ for
+the chosen subdivision. It commutes with the boundary and fixes
+vertices. One obtains $\partial D+D\partial=S-1$ by setting $D=0$
+on vertices and, in each higher degree, coning
+$S\sigma-\sigma-D\partial\sigma$ to the first vertex of $\sigma$.
+This is a cycle by induction, and the coning operation prepends
+that vertex. The rule is natural under affine maps, so the identity
+passes to the corresponding pullbacks of transverse simplices.
+In particular the subdivision is $z'+\partial v$ for some $v$.
+The implementation uses the affine subdivision of
+\code{StripSubdivision} and \code{StripMesh}.
+
+On each resulting simplex choose $d$ as above. For all $x$ near
+the level $t_d$ the parameter at time one is $H_d(s)$, constant
+on the whole small simplex. Its pullback is therefore horizontal
+there. Taking $w=u+v$ proves the proposition. See
+\code{FoldMesh} and \code{Fold}.
+\end{proof}
+
+\subsection{A slab with one free end}
+
+\begin{lemma}\label{lem:direct-fold-end}
+Suppose that for some $j$ exactly one of the two sides perpendicular
+to the $j$-th axis belongs to $B$. Then the integral homology of
+$\mathcal F(K,B)$ vanishes in every positive degree.
+\end{lemma}
+
+\begin{proof}
+Write $[a,b]=[\ell_j,u_j]$, put $y=x_j$, and call the remaining
+coordinates passive. Let $z$ be a finite cycle of degree $p>0$.
+Choose a common open neighborhood $U$ of $B$ in $E$ over which all
+its simplices are horizontal at points of $K$. This is possible
+because the locus where a germ agrees with the horizontal germ
+is open and the parameter simplices are compact. There is a
+$\delta>0$ such that any point of $K$ whose distance to a marked
+side is at most $\delta$ lies in $U$. Indeed the complement of
+$U$ in $K$ is compact and disjoint from each marked side.
+
+For each marked passive side $S$, let $d_S(x)$ be the affine
+coordinate distance to its supporting hyperplane, positive in
+the interior of $K$. With $\tau$ as above put
+\[
+              \psi(x)=\prod_S \tau\bigl(2d_S(x)/\delta-1\bigr).
+\]
+The empty product is one. This function is independent of $y$,
+is zero near each marked passive side, and equals one if all the
+indicated distances are at least $\delta$.
+
+We construct a smooth nondecreasing function $C$ carrying
+$[a,b]$ to within distance at most $\delta/4$ of the marked end and equal to
+the identity near that end. For $w=\min(b-a,\delta/4)$ put
+\[
+              T(d)=d+\tau(2d/w-1)(w-d).
+\]
+This function equals $d$ for $d\le w/2$ and equals $w$ for
+$d\ge w$. Between these values its derivative is
+\[
+          1-\tau(2d/w-1)+(2/w)\tau'(2d/w-1)(w-d)\ge0 .
+\]
+For a marked lower end use $C(y)=a+T(y-a)$, and for a marked upper
+end use $C(y)=b-T(b-y)$.
+
+Choose $0<c<1$ with $(1-c)(b-a)<\delta/2$. At time $s\in[0,1]$
+the map $g_s$ fixes the passive coordinates and replaces $y$ by
+\[
+                   y+s c\,\psi(x)\bigl(C(y)-y\bigr).
+\]
+It takes $K$ into itself by convexity. It equals the identity on
+a fixed ambient neighborhood of $B$ for the entire homotopy. Its
+spatial derivative is invertible, since the passive components are
+unchanged and the active diagonal entry is
+$1-s c\psi(x)+s c\psi(x)C'(y)\ge1-c>0$.
+Moreover $g_1(K)\subset U$. Indeed any point in a marked
+passive collar stays there. At all other points $\psi=1$ and
+the final distance to the marked end is at most
+$(1-c)(b-a)+c\delta/4<\delta$.
+
+On the parameter prism, pull the original relation back by
+$(t,s,x)\mapsto(t,g_s(x))$. Each first integral becomes
+$f(t,g_s(x))$ and has invertible spatial derivative by the chain
+rule. The homotopy is fixed near $B$, so the pulled-back simplices
+satisfy the same boundary condition. This use of a fixed collar
+throughout the prism is essential. Even the horizontal coordinate
+becomes $g_s(x)$ under this pullback, and may vary with $s$ away
+from the collar. At time one the spatial map $g_1$ is independent
+of the simplex parameter and takes values in $U$ on $K$. The
+terminal pullbacks of the chosen simplices are therefore horizontal.
+
+The signed prism used above gives a chain whose boundary is the
+difference between $z$ and a cycle supported on the single
+horizontal $p$-simplex. In the
+unnormalized complex, the boundary of the horizontal simplex is
+zero in odd degree and the preceding horizontal simplex in positive
+even degree. Thus a cycle of this form vanishes in even degree and
+bounds in odd degree. This proves the lemma. The spatial construction
+and its pullback are in \code{FoldEndCap}, \code{FoldEndGate},
+\code{FoldEndDerivative}, \code{FoldEndBase} and
+\code{FoldEndMove}. The file \code{FoldEnd} applies
+\code{StripSqueeze} to finite chains. There the marked
+passive sides occur in opposite pairs, as needed in the strip
+induction.
+\end{proof}
+
+\section{From marked rectangles to the free cube}\label{sec:direct-strips}
+
+For a rectangle $K$ and a subset $A$ of its coordinate indices let
+$B_A$ be the union of both sides in each direction belonging to $A$.
+We prove the following vanishing uniformly over all such rectangles.
+
+\begin{proposition}\label{prop:direct-strips}
+Let $K=\prod_{i=1}^n[\ell_i,u_i]$ with $\ell_i<u_i$.
+Then
+\[
+      H_j\bigl(\mathcal F(K,B_A);\mathbb Z\bigr)=0
+             \qquad (0<j\le 2n-|A|).
+\]
+In particular every positive cycle through degree $2n$ on the
+unmarked spatial cube has an integral filling.
+\end{proposition}
+
+\stephead{The chain model.}
+Every vertex map between nonempty finite ordinals acts by
+restricting both parameters along the induced affine map of simplices.
+Thus the alternating face differential on the free integral groups
+can be used together with arbitrary vertex restrictions.
+All degeneracies remain in the groups. In degree zero a germ is
+necessarily horizontal because there is only one parameter value.
+Accordingly the spatial objects have a single vertex.
+Say an object fills through $N$ if every cycle of degree $j$ with
+$0<j\le N$ bounds. This is \code{Strip.Acyclic}. The coproduct
+description of the integral simplicial chain complex identifies
+its basis and differential with the ones just described, as checked
+in \code{StripHomology}.
+
+\stephead{Products.}
+Suppose $D$ and $E$ fill through $N$ and $D$ has one vertex.
+Then $D\times E$ fills through $N$. Here the product is degreewise,
+with a single common simplex parameter. We give the argument
+on integral generators.
+
+In each degree let $*$ be the constant simplex of $D$ at its vertex.
+Write $P$ for the map $(a,b)\mapsto(*,b)$.
+For every second factor $E$ construct operators $K_j$ through
+degree $N$, naturally in $E$, using at this stage only the
+hypotheses on $D$. We require
+\[
+          \partial K_j+K_{j-1}\partial=1-P_* .
+\]
+Take $K_0=0$, which gives the identity in degree zero since $D$
+has one vertex. Given the earlier degrees, for each $j$-simplex
+$a$ of $D$ consider the universal label object $T_j$. Its
+$m$-simplices are all functions $[m]\to[j]$, with restriction
+by precomposition. On $D\times T_j$ form the chain
+\[
+        c_a=[a,\mathrm{id}]-[*,\mathrm{id}]
+                      -K_{j-1}\partial[a,\mathrm{id}] .
+\]
+This is a cycle by the previous identity and $\partial^2=0$.
+The object $D\times T_j$ fills through $N$. Indeed its projection
+to $D$ has a section by the constant label zero, and a signed
+prism gives a chain homotopy to the composite through $D$.
+In a prism simplex retain the pulled back $D$-coordinate and
+replace the upper labels by zero, leaving the lower labels unchanged.
+These assignments restrict on faces, so the internal faces cancel
+and the two ends give the claimed difference.
+
+Choose a filler of $c_a$ there. Evaluate it on any $j$-simplex
+$b$ of $E$ by the map $T_j\to E$ sending a label list $v$ to the
+restriction of $b$ along $v$. Define $K_j[a,b]$ by this evaluation.
+Naturality of the previous operator gives the required boundary,
+and the evaluation itself is natural in $E$. This finishes the
+induction. Consequently every cycle of degree $1\le j\le N$
+is homologous to its image under $P$. This image bounds by
+the hypothesis on $E$.
+The construction is \code{StripFactor}, \code{StripStep}
+and \code{StripProduct}.
+
+\stephead{Finite unions.}
+In an object with one vertex, consider a finite family of
+subobjects. Suppose each fills through $N\ge1$ and the intersection
+of any two or more fills through $N-1$. Then their union fills
+through $N$. A chain supported on a subobject is literally a chain
+of that subobject, since inclusion is injective on generators.
+
+For two subobjects write a $j$-cycle as $u+v$ by assigning each
+generator to one of the two sides. Then $\partial u=-\partial v$
+is supported on the intersection. When $j=1$ this boundary is
+already zero by the single vertex condition. Otherwise take a
+$j$-chain $c$ in the intersection with $\partial c=\partial u$.
+With $c=0$ in the first case, $u-c$ and $v+c$ are cycles filling
+on their respective sides. For a finite family adjoin the last
+subobject to the union of the earlier ones. Its intersection with
+that union is the union of the pairwise intersections with it.
+Induction on the family size applies to this latter family with
+bound $N-1$, since all its nonempty intersections have that bound.
+The case of bound zero is vacuous. This proves the assertion,
+formalized in \code{StripUnion} and \code{StripMayer}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:direct-strips}]
+First mark all coordinates. A product of smooth line charts
+identifies $\mathbb R^n$ with $\operatorname{int} K$. Explicitly the
+$i$th coordinate and its inverse are
+\[
+       t\longmapsto\frac{\ell_i+u_i e^t}{1+e^t},
+       \qquad z\longmapsto\log\frac{z-\ell_i}{u_i-z}.
+\]
+The closed
+nonhorizontal locus of any germ simplex in $\Delta^j\times K$
+is compact and disjoint from $\Delta^j\times\partial K$.
+Its spatial projection therefore pulls back into a compact set.
+Conjugate the transport germs by the chart. At each interior
+diagonal center, continuity and the diagonal identity keep the
+transported point in the chart after shrinking. Outside one ball
+every diagonal germ is horizontal. The germs are now
+uniformly compactly supported on $\mathbb R^n$, and the
+global transport construction for transverse plaques gives a
+unique transport on the entire parameter simplex.
+Uniqueness makes this operation commute with affine restrictions.
+
+In the other direction, conjugate a compactly supported transport
+back to the interior of $K$ and extend by the identity across
+the boundary. This is valid on an ambient neighborhood of each
+boundary point, since the image of the compact support is a
+compact subset of the interior. The composite starting on $K$
+is the identity on germs, by the coordinate change in the
+interior and by horizontality at boundary points. This retraction
+and Theorem~\ref{ht:formal} give filling through
+degree $n$. See \code{BoxWindow}, \code{BoxCompact} and
+\code{BoxLogistic}.
+
+Now suppose $A$ leaves a free coordinate $r$, and put $N=2n-|A|$.
+Assume the assertion with $A\cup\{r\}$ for every rectangle.
+For each interior level $t$ of that coordinate let $D_t$ be the
+subobject of simplices blank there. Restriction to the two
+rectangles separated by the level gives an identification with
+the product of the corresponding objects, now marked along their
+new common side. To recover a germ use the lower representative
+at spatial points $x$ with $x_r\le t$ and the upper one
+otherwise. At every point on the cut, both are the identity on
+a neighborhood of the two equal parameters and the spatial point.
+Hence the splice agrees with both as a germ there, also at corners.
+This reasoning takes place in ambient spatial neighborhoods.
+It gives mutually inverse maps commuting with restrictions.
+The same splitting works with additional marked levels. See
+\code{BoxSplit} and \code{BoxSlabCut}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.91cm,y=.92cm,font=\footnotesize]
+ \begin{scope}
+  \fill[black!3] (0,0) rectangle (6,1.95);
+  \draw[black!80,thin] (0,0) rectangle (6,1.95);
+  \draw[line width=1.3pt,black] (0,0)--(6,0) (0,1.95)--(6,1.95);
+  \draw[black,line width=1.5pt] (3,0)--(3,1.95);
+  \node[black!80] at (1.5,1.4) {free end};
+  \node[black!80] at (4.5,1.4) {free end};
+  \draw[black,thick,->] (.65,.65)--(2.65,.65);
+  \draw[black,thick,->] (5.35,.65)--(3.35,.65);
+  \node[black] at (3,-.33) {one marked level};
+ \end{scope}
+ \begin{scope}[xshift=6.2cm]
+  \fill[black!3] (0,0) rectangle (6,1.95);
+  \fill[black!17] (1.85,0) rectangle (4.15,1.95);
+  \draw[black!80,thin] (0,0) rectangle (6,1.95);
+  \draw[line width=1.3pt,black] (0,0)--(6,0) (0,1.95)--(6,1.95);
+  \draw[black,line width=1.5pt] (1.85,0)--(1.85,1.95) (4.15,0)--(4.15,1.95);
+  \node[black!80] at (.93,1.4) {free end};
+  \node[black!80] at (5.08,1.4) {free end};
+  \node[black,align=center] at (3,1) {both ends\\marked};
+  \draw[black,thick,->] (.35,.65)--(1.53,.65);
+  \draw[black,thick,->] (5.65,.65)--(4.47,.65);
+  \node[black] at (3,-.33) {two marked levels};
+ \end{scope}
+\end{tikzpicture}
+\caption{A spatial section through the cutting direction. Heavy lines
+indicate horizontal germs. The arrows show the spatial compression
+used in the pullback. An internal strip needs the preceding filling
+range.}\label{fig:direct-cuts}
+\end{figure}
+
+A single cut produces two rectangles with one free end each (Figure~\ref{fig:direct-cuts}).
+They fill in every positive degree by Lemma~\ref{lem:direct-fold-end}.
+An intersection with at least two distinct cuts gives two such
+outer rectangles and internal rectangles with both ends marked.
+The latter fill through $N-1$ by induction, so the product
+argument gives the intersection bound $N-1$.
+By Proposition~\ref{prop:direct-fold} every cycle of degree at
+most $N$ and greater than zero is homologous to one supported
+on a union of these subobjects. Choose one level for each
+occurring generator. Only finitely many are needed. The finite
+union argument fills this new cycle and hence the original one.
+This proves the assertion by induction on the number of free
+coordinates. The final steps are \code{StripGaps},
+\code{BoxSlabFill}, \code{BoxWalls} and \code{BoxCycle}.
+\end{proof}
+
+\section{Finite framed atlases from cuts}\label{sec:direct-cuts}
+
+We return to the space of Section~\ref{sec:germ-target}.
+A \emph{framed string} has matrices $M_i\in G_n$ with
+$Dg_{ij}M_i=M_j$. It gives a point of $F_n$ by the following cone.
+For $0\leq u\leq1$, append one final matrix $1$ to the list of frames,
+take the arrows given by matrix ratios $M_jM_i^{-1}$ in the enlarged
+list, and give it weights
+\[
+                 ((1-u)t_0,\ldots,(1-u)t_m,u).
+\]
+Deleting an original zero-weight vertex commutes with this formula
+for every $u$. Even for a single vertex with frame $1$, the cone
+traverses the identity edge, which survives in fat realization.
+The framed point depends continuously on the full
+string and weights by compact-open adjunction. These conventions are
+implemented in \code{GermFiber} and
+\code{LiftFramePoint}.
+
+\stephead{Finite framed atlases.}
+On a space $K$ take a finite ordered open cover $(U_i)$, continuous
+objects $v_i:U_i\to\mathbb R^n$, continuous frames $M_i:U_i\to G_n$,
+and continuous germ arrows $g_{ij}$ on $U_i\cap U_j$, with the
+preceding laws wherever defined. Give each label a continuous
+nonnegative weight $w_i$ on $K$, with
+$\sum_i w_i=1$ and $\operatorname{supp}w_i\subset U_i$.
+The resulting map to $F_n$ uses the positive-weight entries in order.
+Near each point one may retain all labels whose domains contain it
+and discard the others, whose weights vanish nearby. The retained
+labels have a common neighborhood of definition. This proves
+continuity. In particular, a framed atlas on $[0,1]\times K$ gives a
+homotopy. To identify either end with an atlas having the same
+ordered weights, it suffices that the objects and frames at all
+positive-weight labels coincide and that the arrows between those
+labels coincide. See
+\code{FrameRealize} and \code{ReadCutSlide}.
+
+\stephead{Finite extraction.}
+Every continuous map $f:K\to F_n$ from a compact metric space is
+freely homotopic to the realization of a finite framed atlas.
+
+To prove this, write $b:K\to B\Gamma_n^\infty$ for its projection.
+Use the weights of a string as successive interval lengths in
+$[0,1]$. A cut $r\in(0,1)$ is \emph{live} if it lies strictly inside
+one of these intervals. Its index is characterized by
+\[
+              \sum_{j<i}t_j<r<\sum_{j\leq i}t_j .
+\]
+The live locus $V_r$ is open, and the $V_r$ cover the realization.
+Deleting a zero weight preserves the selected vertex and all arrows
+between selected vertices. The object $v_r$ and arrows $g_{rs}$ read
+at live cuts are continuous on their domains. On each defining summand
+the relevant indices are locally constant, and restriction of a
+quotient map over an open set is a quotient map. These assertions
+also hold for matrix strings, and reading an arrow commutes with
+taking its derivative. See \code{ReadCutBasic},
+\code{ReadCutGroup} and \code{ReadCutGerm}.
+
+Use Lemma~\ref{lem:direct-lift} in the following
+form. Over $b^{-1}V_r$ there are continuous frames $M_r(x)$,
+compatible for all live cuts by
+$D(g_{rs}(b(x)))M_r(x)=M_s(x)$. Keeping $b$ fixed, the given paths
+can be deformed to the cones of these frames on the original
+strings. Here the frame for a positive-weight vertex is read
+at any cut in its interval. Compatible frames agree for two cuts
+in the same interval.
+
+Choose cuts $r_0,\ldots,r_m$ with $U_i=b^{-1}V_{r_i}$ covering
+$K$, and a subordinate partition of unity with closed supports in
+these open sets. The selected objects, arrows, frames and weights $w_i$ form
+the required atlas. To compare the maps, concatenate a representative
+of $b(x)$ with the selected list, using the original arrows also
+between the two blocks. At time $s$ use weights
+\[
+                      ((1-s)t_j)_j,\qquad (s w_i(x))_i .
+\]
+Always take the cone on this whole framed string. Deleting a zero
+weight in the original list preserves the answer, including its
+path. At $s=0$ only the original list remains, and at $s=1$ only
+the selected one.
+
+For continuity, work near a fixed $x$ and replace each unavailable
+label by a repetition of one available cut. The replaced weights
+vanish throughout a neighborhood, so the answer is unchanged.
+For this fixed list of cuts, intersect their open live loci in the
+realization. On each cell over this intersection, use one selected
+vertex $j$ and a frame $M$ there to assign $Dg_{jl}M$ to \emph{every}
+vertex $l$, even one of weight zero. This depends continuously on the
+cell data and $M$. Changing the selected vertex and transporting $M$
+to it gives the same frames by the chain rule. The concatenation and
+cone therefore descend, continuously, on the open intersection times
+the parameter space $G_n\times[0,1]\times\Delta^m$ of frame, time
+and new weights. Here we used that product with a locally compact
+Hausdorff space preserves quotient maps, by compact-open adjunction.
+Now substitute $b(x)$ and the continuous frame, time and weights.
+This argument requires no continuous choice of a representative of
+$b(x)$ in a cell. The descent and the homotopy are proved in
+\code{ReadCutProduct}, \code{ReadCutMove} and
+\code{ReadCutHomotopy}, giving \code{Geometric.extract}
+in \code{ReadCut}.
+
+\stephead{The universal cocycle.}
+Here is a direct check of the classifying convention. It works for
+any topological groupoid. The live rational cuts give an open cover
+of its fat realization. On this cover use the objects and arrows
+just read. The cover is numerable, even without separation of the
+arrow space. Enumerate the rational cuts in $(0,1)$ as $r_i$,
+$i\ge1$. For a weighted list let $B$ be the finite set of its
+partial sums, including 0 and 1. Put
+\[
+       d_i=2^{-i}\operatorname{dist}(r_i,B),\qquad b=\sup_i d_i .
+\]
+Each $d_i$ is continuous on the quotient, since deleting a zero
+does not change $B$. The tail bound gives continuity of $b$, and
+some $d_i$ is positive. Normalize the functions
+$\max(d_i-b/2,0)$ by their sum. They are locally finite by the
+same tail bound and positivity of $b$. Each closed support lies
+in its live locus.
+
+Conversely, for a groupoid cocycle with an ordered, locally finite
+partition of unity with closed supports inside the chart domains,
+form its weighted classifying map. We use this convention also
+on concordance cylinders.
+Use the transitions to the slots selected by the live cuts to
+identify the cocycle with the pullback of the preceding one.
+These arrows are continuous on overlaps, since the selected slot
+of a live cut is locally constant in each local presentation.
+Isomorphic cocycles give homotopic maps by juxtaposing the ordered
+lists with their isomorphism as cross arrows and scaling the two
+blocks by $1-s$ and $s$. This also allows changes of order and
+weights. A numerable concordance gives a homotopy by applying the
+same construction to the cylinder. Conversely pull the universal
+cocycle and partition back along a homotopy to get a numerable
+concordance. Finally the classifying map of
+the cut cocycle itself is homotopic to the identity. Append the
+slots selected by the cuts to the original list, using the original
+arrows and the same two-block rule. This is continuous on each
+full summand $\Delta^j\times N_j\times I$ by local finiteness,
+with the arrows allowed to vary. The homotopy descends since
+product with the interval preserves quotient maps. Thus the
+realization classifies numerable cocycles up to concordance.
+The construction is compatible with applying the derivative
+to the germ cocycle.
+
+\stephead{A useful test for adjoining one more vertex.}
+Suppose a continuous pair $(r,M):K\to\mathbb R^n\times G_n$ is given.
+For $x\in U_i$ let $h_{i,x}$ be smooth near $r(x)$, with
+\[
+ h_{i,x}(r(x))=v_i(x),\qquad Dh_{i,x}(r(x))M(x)=M_i(x).
+\]
+Suppose that for all $y$ sufficiently near $x$ the germs of
+$h_{i,x}$ and $h_{i,y}$ at $r(y)$ agree. On overlaps require
+$g_{ij}(x)[h_{i,x}]_{r(x)}=[h_{j,x}]_{r(x)}$.
+The derivative equation makes each map a local diffeomorphism.
+The nearby agreement makes its germ a continuous arrow, since a
+single sheet works locally. Thus the global vertex may be given
+weight $s$ and the old weights scaled by $1-s$, yielding a homotopy
+to the one-vertex family. Conversely, continuous arrows from that
+vertex respecting the frames and products supply such formulas by
+choosing representatives and using openness of their sheets.
+For construction of the cone see \code{ReadCutGermCone},
+for the converse see \code{ReadCutGermIff} in the supplement,
+and for the homotopy see \code{FastCone}.
+
+\subsection{Lifting the linear path}\label{sec:direct-lift}
+
+We give the frame lifting argument used in finite extraction.
+No local contractibility or separation of either realization is needed.
+Put $I=[0,1]$. Write $V_r$ also for the open locus of a live cut in $BG_n$,
+and $A_{rs}(z)$ for its matrix arrow from $r$ to $s$.
+On a common domain $A_{su}A_{rs}=A_{ru}$.
+A frame over a map $p:Y\to BG_n$ consists of continuous
+$M_r:p^{-1}V_r\to G_n$ with $M_s=A_{rs}(p)M_r$.
+
+\begin{lemma}\label{lem:direct-lift}
+Let $Y$ be a compact metric space and $L:Y\times I\to BG_n$ a
+continuous family of paths ending at the vertex. There is a frame
+over $L(-,0)$ whose cones are homotopic to the given paths relative
+to both ends, continuously in $Y$.
+\end{lemma}
+
+\begin{proof}
+First, given $H:Z\times I\to BG_n$ with $Z$ compact metric, a frame
+over $H(-,0)$ can be transported to $H(-,1)$, unchanged at points
+of $Z$ where $H$ is constant in time. Using the maximum product metric, take
+$d>0$ so small that each open ball of radius $2d$ lies in one of
+the inverse images of the $V_r$. Subdivide time into intervals $[a,b]$ shorter than
+$d$. At each center $z\in Z$ one cut works on
+$B(z,d)\times[a,b]$.
+
+Start a step at constant time $f=a$ and use finitely many centers
+whose balls of radius $d/4$ cover $Z$. At each center take a
+continuous function $u$ valued in $I$, equal to one on the closed
+ball of radius $d/4$ and zero outside the ball of radius $d/2$.
+Replace $f$ by $f'=(1-u)f+ub$. On the ball of radius $d$, keep
+the matrix at the chosen cut unchanged and recover every other
+live matrix over $H(-,f')$ by the arrow law. Away from the
+closed ball of radius $d/2$ retain the old frame. On the overlap
+the times are equal and so are these prescriptions. Thus each
+new coordinate is continuous on its live domain. Points already
+at time $b$ stay there, so the finite sweep ends at constant
+time $b$. This proves the transport assertion.
+
+Apply it with $Z=Y\times I$ to
+$H((y,t),v)=L(y,(1-v)+vt)$, starting with the unit frame over
+the vertex. We get a frame over all of $L$ equal to the unit frame
+at $t=1$.
+
+On a string representing a point in $V_r$, let $i$ be the vertex
+read by $r$. For one matrix $M$ at this vertex assign matrices
+$A_{ij}M$ to all vertices, even those of zero weight. The cone
+is unchanged by cutting out a zero weight or by using another
+live vertex with the transported matrix. On each cell it gives
+a continuous map to $C(G_n,C(I,BG_n))$, since the selected index
+is locally constant there. It therefore descends to such a map
+on $V_r$. Evaluation on the given frame is continuous by local
+compactness of $G_n$. This proves continuity of the cones.
+
+Cone the resulting frames along $L$, with horizontal variable $t$
+and vertical cone time. The square has bottom $L$, left the desired
+cone, top constant and right the identity edge $e$ of the fat
+realization. The same construction on the edge $e$ with all
+frames equal to the identity gives a square with bottom, left
+and right equal to $e$ and top constant. Comparing the two
+routes across this square gives $ee\simeq e$ relative to the
+endpoints. Hence $e$ is null by path cancellation. Comparing
+routes in the first square, now in the mapping space $C(Y,BG_n)$,
+gives the desired homotopy since the common final edge is a
+constant family of such null loops. Compact-open adjunction
+returns the continuous homotopy over $Y$.
+\end{proof}
+
+The formal transport statement keeps the unit frame on a
+prescribed stationary subset, as needed at the terminal vertex.
+For any initial frame the same pointwise update above applies.
+The transport, identity-edge calculation and compact-family
+argument are formalized in \code{LiftFrameLift},
+\code{LiftFrameUnit} and \code{LiftFramePath}.
+Pairing the homotopy with the unchanged germ map gives
+\code{Geometric.can\_frame\_over} in \code{LiftFrame}.
+
+\subsection{The oriented convention}\label{sec:positive-fiber}
+There is a useful point-set comparison. Restrict both nerves
+to arrows with positive determinant, using the derivative for germ
+arrows, and denote the resulting path fiber by $F_n^+$.
+Inclusion identifies $F_n^+$ with a strong deformation retract
+of $F_n$. We give the construction since keeping the oriented
+part fixed requires attention to identity edges.
+
+If $n=0$ there is no change. Otherwise fix an orientation-reversing linear
+isomorphism $R$ of $E=\mathbb R^n$, for instance a reflection.
+Along a path in $BG_n$ ending at the vertex, take signs locally
+constant in time on the live locus of each cut and positive
+at the terminal vertex. Wherever cuts $r,s$ are live, require
+\[
+         \epsilon_s=\operatorname{sgn}(\det A_{rs})\epsilon_r .
+\]
+The path lift just proved supplies such signs. They are unique,
+since the ratio of two choices is independent of the cut and
+locally constant on the interval. Moreover each sign is continuous
+jointly in the path and time on the locus where its cut is live.
+To see this, cover the remaining path up to the terminal vertex
+by a finite chain of closed subintervals, each with a fixed live
+cut, using the prescribed cut on a neighborhood of the initial
+time in question. Each closed piece stays in that open cut locus
+for all sufficiently nearby paths by the compact-open topology.
+At the finitely many switches the signs of the connecting
+matrices stay constant. Propagating backwards proves the assertion,
+also at an endpoint using one-sided neighborhoods.
+
+At a point of this path give each vertex $i$ of positive weight
+the sign read in its interval. At time zero give the germ point
+the same signs. Put $U_i=I$ for a positive sign and $U_i=R$ for
+a negative one. Change the linear arrows to
+$U_j A_{ij} U_i^{-1}$, and the germ arrows to
+$U_j g_{ij} U_i^{-1}$ at the transformed objects $U_i x_i$.
+Every new arrow is positive. The two operations commute with
+the derivative and leave the terminal vertex unchanged.
+
+Here are the continuity and homotopy details. Locally choose one
+live cut with fixed sign. On a cell with that cut at $i$ propagate
+the sign to \emph{all} vertices by the matrix arrows out of $i$.
+The list of coordinate changes is locally constant on this cell.
+In particular each linear change in a germ formula is fixed,
+as required by the germ topology. Deleting a zero weight commutes
+with the construction. The cell formulas therefore descend on
+the open cut locus to a continuous map into the positive
+realization. The choices give identical results wherever both
+apply, since only positive weights survive.
+
+For the homotopy, interleave each original vertex with its
+changed copy, with the evident change of coordinates on each
+arrow, including the arrow between the copies. For a negative
+vertex split its weight $w$ into $((1-s)w,sw)$ at homotopy time $s$.
+For a positive vertex use $(w,0)$ throughout. The same descent
+applies, now with an interval factor, which preserves quotient
+maps. Applying the construction to the germ point and along its
+linear path gives a homotopy in $F_n$ by compact-open adjunction.
+At the end it is inclusion after the continuous correction into
+$F_n^+$. On a positive path all signs are positive, so the
+correction is a left inverse and the homotopy is stationary.
+This also explains the asymmetric rule for the weight of an
+unchanged vertex.
+
+The orientation supplement contains this homotopy in
+\code{PlusGermFinal.lean}. For the fiber maps see
+\code{PlusGermRetraction.lean} and for the transfer of
+connectivity see \code{PlusGerm.lean}.
+
+\section{Moving a framed atlas}\label{sec:direct-coordinate}
+
+The atlas of Section~\ref{sec:direct-cuts} has continuous transverse
+values and frames. We will need smooth formulas for them. There are
+two distinct tasks. For a sphere in an arbitrary degree we will add
+a small spatial variable and get smooth local submersions. In degrees
+below $n$ we will use a rapidly varying coordinate to contract the
+sphere map outright. The same change of variables handles both.
+
+Put $E=\mathbb R^n$, $L=\operatorname{End}(E)$, and let $X$ be compact
+metric. Fix a finite ordered framed atlas with labels $I$, sets $U_i$,
+points $v_i$, arrows $g_{ij}$, matrices $M_i$ and weights $w_i$ as in
+Section~\ref{sec:direct-cuts}. Support means closed support. Take
+closed sets $K_i$ with
+\[
+  \operatorname{supp}w_i\subset\operatorname{int}K_i
+           \subset K_i\subset U_i .
+\]
+Ultimately the domains will be $\operatorname{int}K_i$.
+We allow a parameter $C=(A,b)$ in the vector space
+$\mathcal P=L^I\times E$. Use the Euclidean norm on $E$, the operator
+norm on $L$ and the maximum norm on products.
+At $x\in X$ let $\mathcal P_x$ be the linear subspace given by
+$A_i=0$ for $x\notin K_i$. Write $\iota:E\to\mathcal P$ for
+$u\mapsto(0,u)$. Define the central parameter by
+\begin{equation}\label{eq:direct-center}
+ A_i^0(x)=w_i(x)M_i(x)^{-1},\qquad
+ b^0(x)=\sum_i A_i^0(x)v_i(x),\qquad
+ W(x)=(A^0(x),b^0(x)).
+\end{equation}
+The products are extended by zero outside $U_i$. They are continuous,
+since the weights have support inside their respective domains.
+In particular $W(x)\in\mathcal P_x$. For $y$ sufficiently close to
+$x$, $\mathcal P_y\subset\mathcal P_x$, by closedness and finiteness.
+
+\subsection{Inverse coordinates}
+
+Fix $x_0$. Choose an anchor $a$ with $x_0\in U_a$.
+For every $i$ with $x_0\in U_i$ choose a representative
+$g_i$ of $g_{ai}(x_0)$, using the identity for $g_a$.
+By the sheet topology, for $x$ close to $x_0$ all these maps
+represent the corresponding germs at $v_a(x)$. We keep all these
+labels, and can suppose they include every $i$ with $x\in K_i$.
+For missing labels put $g_i=\operatorname{id}$. For $y$ in the
+common open domain of the $g_i$ define the smooth map
+\[
+  B(A,y)=\left(A,\sum_i A_i g_i(y)\right).
+\]
+At $(A^0(x_0),v_a(x_0))$ the derivative of the second component
+in $y$ equals
+\[
+  \sum_{i:\,w_i(x_0)>0} w_i(x_0) M_i(x_0)^{-1}Dg_i(v_a(x_0))=M_a(x_0)^{-1}.
+\]
+Indeed $Dg_i(v_a(x_0))M_a(x_0)=M_i(x_0)$ for every retained label,
+even if the anchor has weight zero.
+The full derivative is block triangular with invertible diagonal.
+Consequently a smooth local inverse exists, say
+$B^{-1}(C)=(A,Y(C))$, defined near $W(x_0)$. For $x$ close to $x_0$
+the equality $B(A^0(x),v_a(x))=W(x)$ holds on this inverse branch.
+For each retained label put
+\[
+       Y_i(C)=g_i(Y(C)),\qquad
+       G_{ij}=g_j\circ g_i^{-1}.
+\]
+Thus $Y_i(W(x))=v_i(x)$ and $G_{ij}$ represents $g_{ij}(x)$
+at $v_i(x)$. Differentiating the inverse in the last variable gives
+\begin{equation}\label{eq:direct-frame}
+           D Y_i(W(x))\iota=M_i(x).
+\end{equation}
+The calculation at $x_0$ used only identities valid at all nearby $x$.
+These are the constructions in \code{FrameMixDerivative},
+\code{FramePatchExist} and \code{FramePatchInitial}.
+
+\subsection{Agreement on overlaps}
+
+Choose finitely many closed neighborhoods covering $X$ in their
+interiors, each lying in an open set where the preceding construction
+works. We call one such choice of local data $P$, with closed domain
+$D_P$, and write $Y^P,Y_i^P,G^P_{ij}$ for its formulas. At
+$x\in D_P\cap D_Q$ call $i$ active when $x\in K_i$. There is at
+least one such index since the weights sum to one.
+
+\begin{lemma}\label{lem:direct-agree}
+For $C$ near $W(x)$ in $\mathcal P_x$ and all active $i,j$ we have
+\[
+ Y_i^P(C)=Y_i^Q(C),\qquad
+ [G^P_{ij}]_{Y_i^P(C)}=[G^Q_{ij}]_{Y_i^Q(C)}.
+\]
+The derivatives of the two readings $Y_i^P,Y_i^Q$ agree on
+$\mathcal P_x$ there.
+\end{lemma}
+\begin{proof}
+Fix one active $i$. For every active $j$ the two changes of chart
+agree on a neighborhood of $v_i(x)$, because they represent the
+same given arrow there. Use the candidate
+\[
+                y'=(g_i^Q)^{-1}(Y_i^P(C))
+\]
+for the second anchor coordinate. At $C=W(x)$ it is the correct
+one, so for nearby $C$ it is in the local inverse domain with $A$.
+The preceding agreement gives
+$g_j^Q(y')=Y_j^P(C)$ for every active $j$. The other coefficients
+$A_j$ are zero. Hence $\sum_j A_j g_j^Q(y')=b$, and uniqueness
+gives $y'=Y^Q(C)$. This proves both equalities, after shrinking
+for the finitely many pairs. The first equality holds on a relative
+neighborhood in the vector space $\mathcal P_x$, so differentiation
+along every line in this space gives the derivative assertion.
+\end{proof}
+
+\begin{proposition}[Motion of an atlas]\label{prop:direct-motion}
+There is a number $\delta>0$ with the following property.
+Let $C:X\to\mathcal P$ and $J:X\to\operatorname{Hom}(E,\mathcal P)$
+be continuous, with
+\begin{equation}\label{eq:direct-admit}
+ \begin{gathered}
+ C(x)\in\mathcal P_x,\qquad J(x)E\subset\mathcal P_x,\\
+ \|C(x)-W(x)\|<\delta,\qquad\|J(x)-\iota\|<\delta .
+ \end{gathered}
+\end{equation}
+At $x$ choose any $P$ with $x\in D_P$. On
+$\operatorname{int}K_i$ use the object $Y_i^P(C(x))$ and
+the frame $DY_i^P(C(x))J(x)$, and on overlaps use the germ of
+$G^P_{ij}$ at this object. With the original weights this is a
+continuous framed atlas, and its realization is homotopic to the
+original one.
+\end{proposition}
+
+\begin{proof}
+Near $(x,W(x),\iota)$ we require three conditions.
+Every system whose closed domain contains the base point must have
+its formulas defined at the current parameters. For every active
+label the new frame must be invertible. Finally, at a triple
+$(y,C,J)$ each pair of systems available at $y$ must admit an
+open neighborhood $V$ of $C$ in $\mathcal P$ such that the
+equalities of Lemma~\ref{lem:direct-agree} hold for all
+$C'\in V\cap\mathcal P_y$ and all labels active at $y$.
+This condition makes sense for arbitrary ambient $C$.
+
+These conditions hold in a product neighborhood of the given
+triple. The first two follow from openness and
+\eqref{eq:direct-frame}. For the third, first work at $x$ and
+shrink the neighborhood of $W(x)$ simultaneously for the finitely
+many pairs. When the base point varies near $x$, the available
+systems and the active labels can only be lost, and the permitted
+subspace can only shrink. Thus the same formulas and agreement
+neighborhoods work. Applying compactness to the graph of
+$(W,\iota)$ now gives the common $\delta$. Equivalently pull back
+the set of good triples by translation in the two vector spaces
+and use the tube lemma at $X\times\{(0,0)\}$.
+
+The object and arrow values agree by the lemma, and the derivative
+agreement applies to every vector in the image of $J(x)$. On an
+overlap the chain rule gives the frame law because
+$G^P_{ij}Y_i^P=Y_j^P$ locally. For continuity, fix $x$ and a
+system $P$ there. Every system used sufficiently near $x$ also
+contains $x$. The agreement at $x$, valid on a neighborhood in
+$\mathcal P_x$, therefore identifies all the nearby readings
+with the single formula from $P$. This works even if the nearby
+base point $y$ lies outside $D_P$. In particular the arrows locally lie
+in one germ sheet. The argument holds with the extra variable
+$s\in[0,1]$ for the segments
+\[
+           C_s=W+s(C-W),\qquad J_s=\iota+s(J-\iota).
+\]
+Their values remain permitted and obey the two strict bounds.
+At the start all positive-weight entries are the original ones.
+This gives the claimed homotopy. See \code{FramePatchOverlap},
+\code{FrameTolerance}, \code{FrameTransfer},
+\code{FrameMotion} and \code{FrameSegment}.
+\end{proof}
+
+\subsection{Making the parameters smooth}\label{sec:direct-approx}
+
+There is considerable freedom in the approximation of $W$.
+Given $\eta>0$, use the open cover indexed by $y\in X$
+\[
+ U(y)=\{x:\|W(y)-W(x)\|<\eta/2,\quad
+         A_i^0(y)\ne0\ \Longrightarrow\
+                x\in\operatorname{int}K_i\text{ for all }i\}.
+\]
+Here $y\in U(y)$ by the support condition. A convex combination
+of the samples $W(y)$ for which $x\in U(y)$ belongs to
+$\mathcal P_x$ and is within $\eta$ of $W(x)$.
+
+Suppose $X$ is embedded by $r$ in a Euclidean space $V$.
+We can realize the approximation by a smooth map $g:V\to\mathcal P$
+with $g(r(x))\in\mathcal P_x$. Choose finitely many $y$ whose
+$U(y)$ cover. For each of them take a smooth nonnegative function
+on $V$ positive precisely on $V\setminus r(X\setminus U(y))$.
+Take one more positive precisely off $r(X)$. Such functions for an
+open set are obtained by summing a countable family of nonnegative
+bumps with positive sets covering it. Choose the $j$th coefficient
+positive and small enough that the term and its derivatives through
+order $j$ have suprema at most $2^{-j}$. Divide the functions by
+their everywhere positive sum. The weighted sum of the $W(y)$,
+using zero for the additional sample, has the desired properties.
+This is \code{FrameAmbient} and \code{FrameApprox}.
+
+\section{Thickening a spherical family}\label{sec:direct-thick}
+
+Take $X=\Sigma_p=\partial\Delta^{p+1}$ and $Q=[-1,1]^n$. We regard $\Sigma_p$
+as a compact subset of the vector space of all $p+2$ barycentric
+coordinates. Take all spatial germs on $\Sigma_p\times E$ along
+$\Sigma_p\times Q$. In particular the functions and their identities
+as germs hold on open spatial neighborhoods, including at
+$\partial Q$. Only the parameter variable is restricted to $\Sigma_p$
+in these identities. Smoothness means the existence of smooth local
+extensions also in the ambient barycentric variables. No upper
+bound on $p$ is needed here.
+
+\begin{proposition}\label{prop:direct-thick}
+Every map $\Sigma_p\to F_n$ is freely homotopic to the realization of
+a finite framed atlas admitting functions $h_i(x,z)$ on
+neighborhoods of $U_i\times Q$ in $U_i\times E$,
+smooth in the above sense, with invertible spatial
+derivative. For a single $B\in G_n$ they satisfy
+\[
+       h_i(x,0)=v_i(x),\qquad D_z h_i(x,0)B=M_i(x).
+\]
+On each overlap at $x$, a fixed representative of the germ
+$g_{ij}(x)$ carries $h_i$ to $h_j$ in a neighborhood of $(x,z)$,
+for each $z\in Q$. The representative can be taken to be defined at
+$h_i(x,z)$ as well as at $v_i(x)$.
+\end{proposition}
+\begin{proof}
+Extract a finite atlas and use the preceding smooth approximation
+$g$ with $r$ the inclusion and $\eta=\delta/2$.
+Choose $c>0$ with $c\|z\|<\delta/2$ on $Q$ and put
+\[
+                      C(x,z)=g(x)+\iota(cz).
+\]
+The strict bound on $c\|z\|$ persists on an open neighborhood
+of $Q$. Use the formula there as well. For all these parameters
+the estimates of
+Proposition~\ref{prop:direct-motion} hold with $J=\iota$.
+Use that proposition at $z=0$ to obtain a homotopic atlas, now
+with domains $\operatorname{int}K_i$. Write $v_i,M_i,g_{ij}$ for
+the data of this moved atlas. For $x\in\operatorname{int}K_i$ read
+\[
+                    h_i(x,z)=Y_i^P(C(x,z))
+\]
+using a system at $x$. This is independent of that choice.
+Near a specified $(x,z)$ the same fixed formula works, by the open
+agreement condition in the proof of the proposition. It gives an
+ambient smooth extension. For any $x$ in two domains, choose
+a system $P$ at $x$. The switch $G^P_{ij}$ is defined at the
+zero-section reading $h_i(x,0)=v_i(x)$ and at $h_i(x,z)$.
+It carries $h_i(y,w)$ to $h_j(y,w)$ on a neighborhood of $(x,z)$
+in $\Sigma_p\times E$, also for $z\in\partial Q$. The spatial derivative is
+$cDY_i^P(C(x,z))\iota$ and is invertible. At zero the desired frame
+formula holds with $B=c^{-1}\operatorname{id}$. The construction is
+verified in \code{FrameSheet}, \code{FrameSheetRead} and
+\code{FrameThick}.
+\end{proof}
+
+\subsection{One transport on all the faces}
+
+There is a single function $T:\Sigma_p\times \Sigma_p\times E\to E$ specified
+as a germ at every $(x,x,z)$, $z\in Q$, with $T(x,x,z)=z$, continuous
+there, and satisfying
+\begin{equation}\label{eq:direct-carries}
+                h_i(y,T(x,y,z))=h_i(x,z)
+\end{equation}
+as a germ for every available label $i$. Indeed, invert the spatial
+map on one chart locally, using an ambient smooth extension of the
+function $(x,z)\mapsto(x,h_i(x,z))$. The inverse sends the pair
+$(y,h_i(x,z))$ to a point whose spatial coordinate gives $T$.
+The fixed transitions show that the same solution preserves all
+available readings near the center. At any nearby diagonal point
+in this chart the argument applies again. Local injectivity forces
+the resulting germs to agree there. Use the compact diagonal gluing
+argument to get one representative.
+
+On each face, restriction is along an affine insertion, so the
+formula supplies smooth ambient extensions at its corners.
+The chart may be centered by adding the constant $z-h_i(x,z)$
+at the chosen center before inversion. Thus every face gives a
+genuine spatial germ simplex, and all common subfaces use the same
+transport. See \code{FrameParamInverse}, \code{FrameTrackGlue},
+\code{BoxReading} and \code{FrameTrackFaces}.
+
+\section{Contraction below the codimension}\label{sec:direct-low}
+
+We give a second use of the motion proposition. In place of the
+ambient coordinates of a sphere, we encode its partition of unity in
+a proper linear plane. An ambient map locally invertible and
+expanding in every direction at the points of that plane supplies
+one global vertex for the framed atlas.
+
+\begin{lemma}\label{lem:direct-colors}
+Let $0\le p<n$, $X=\Sigma_p$ and $P=\mathbb R^p\times\{0\}^{n-p}\subset E$.
+For every $\eta>0$ there is a continuous $r:X\to P$ and there are
+smooth functions $W_x:E\to\mathcal P$ with the following properties.
+\begin{enumerate}
+\item For $y$ sufficiently close to $x$, $W_x$ and $W_y$ have
+equal germs at $r(y)$.
+\item On a neighborhood of $r(x)$ the values of $W_x$ belong to
+$\mathcal P_x$, and $\|W_x(r(x))-W(x)\|<\eta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Identify $X$ with the boundary of the $(p+1)$-cube $[-1,1]^{p+1}$
+by radial homeomorphisms. For each $d=0,\ldots,p$ use the open
+grid boxes
+\[
+           j_a<Nx_a-\frac{d+1}{p+2}<j_a+1
+               \qquad (0\le a\le p),\qquad j_a\in\mathbb Z .
+\]
+The integer $N$ is common to all grids. For a fixed $d$ the boxes
+are disjoint. At every point of the boundary at least one coordinate
+has absolute value one and is on no grid wall. Each remaining
+coordinate rules out at most one grid. Thus these boxes cover,
+including when $p=0$. By compactness and the diameter bound $1/N$
+in maximum norm, for large $N$ they refine the cover $U(y)$ of
+Section~\ref{sec:direct-approx}.
+
+Take a subordinate continuous partition on the finite collection of
+boxes meeting $X$. Call $d$ the color of a box and let $m_d(x)$
+be the total weight of its color. Use the first $p$ masses as the
+coordinates of $r(x)$. On $E$ let $\ell_d$ for $d<p$ be the
+corresponding linear coordinate, and set
+$\ell_p=1-\sum_{d<p}\ell_d$. Using a smooth nondecreasing function
+$\tau$ equal to zero on $(-\infty,0]$ and one on $[1,\infty)$ put
+\[
+ \sigma_d(u)=\frac{\tau(2(p+1)\ell_d(u)-1)}
+                  {\sum_{e=0}^p\tau(2(p+1)\ell_e(u)-1)} .
+\]
+The denominator is everywhere positive since the affine coordinates
+sum to one. For each box $D$ choose $y_D$ with $D\cap X\subset U(y_D)$.
+Define
+\[
+              W_x(u)=\sum_{D\ni x}\sigma_{d(D)}(u)W(y_D).
+\]
+If a color has no box containing $x$, its mass is zero, so its
+$\sigma_d$ vanishes on an entire neighborhood of $r(x)$. For a
+color present at $x$, a single box of that color works near $x$.
+These two facts and continuity of $r$ prove the equality of germs.
+At $r(x)$ we have a convex combination of available samples.
+Every sample in the displayed formula belongs to the linear
+subspace $\mathcal P_x$, proving both assertions. The proof is
+in \code{FastGrid}, \code{FastPartition}, \code{FastCover}
+and \code{FastLift}.
+\end{proof}
+
+\begin{lemma}\label{lem:direct-fast}
+For every $\eta>0$ and $L>0$ there is a smooth map $\Phi:E\to E$
+with
+\[
+       \|\Phi(u)\|<\eta,\qquad \|D\Phi(u)v\|\ge L\|v\|
+                    \qquad (u\in P,\ v\in E).
+\]
+\end{lemma}
+\begin{proof}
+First find a smooth map $F$ bounded on $P$ whose derivative
+there does not decrease lengths. Starting with the last of the
+$p$ free coordinates, use it as an angle $s$ and use the next
+coordinate as a radial displacement $t$. When $|t|\le B$ the
+replacement
+\[
+               (s,t)\longmapsto
+         ((B+1+t)\sin s,(B+1+t)\cos s)
+\]
+has orthogonal derivative columns of lengths $B+1+t$ and one.
+Both resulting coordinates have absolute value at most $2B+1$.
+Initially the transverse coordinates are zero. After each step
+we have extended the bounded block one coordinate to the left.
+Repeat until every coordinate is bounded. All other coordinates
+are left unchanged at each step. When $p=0$ take $F$ to be the
+identity. For small $c>0$ and then large $N>0$ the map
+$\Phi(u)=cF(Nu)$ works, since $Nu$ still belongs to $P$ and
+$cN$ can exceed $L$. This is the step using $p<n$ in
+\code{FastPolar} and \code{Fast}.
+\end{proof}
+
+\begin{proposition}\label{prop:direct-low}
+Every continuous map $\Sigma_p\to F_n$ for $0\le p<n$ is freely
+nullhomotopic. In particular $F_n$ is $(n-1)$-connected.
+\end{proposition}
+\begin{proof}
+Extract the atlas, then take $\delta$ as in the motion proposition
+and use Lemma~\ref{lem:direct-colors} with $\eta=\delta/2$. The
+map $x\mapsto DW_x(r(x))$ is continuous by local equality of
+germs, hence has a finite norm bound $B$. Choose $\Phi$ as in
+Lemma~\ref{lem:direct-fast} with the same $\eta$ and $L$ large
+enough that $B/L<\delta$. Put
+\[
+ \begin{aligned}
+        Z_x(u)&=W_x(u)+\iota\Phi(u),&
+        M(x)&=D\Phi(r(x))^{-1},\\
+        C(x)&=Z_x(r(x)),&
+        J(x)&=DZ_x(r(x))M(x)=\iota+DW_x(r(x))M(x).
+ \end{aligned}
+\]
+We have $\|M(x)\|\le1/L$. The functions are continuous where
+required, and the two errors in \eqref{eq:direct-admit} are
+strictly below $\delta$. Since the germ of $Z_x$ takes values in
+$\mathcal P_x$, both $C(x)$ and every value of $J(x)$ are permitted.
+Thus Proposition~\ref{prop:direct-motion} applies.
+
+The terminal atlas has an extra global vertex given by $(r,M)$.
+For $x\in\operatorname{int}K_i$ choose a local inverse system $P$
+with $x\in D_P$. Use the germ of $Y_i^P\circ Z_x$ at $r(x)$.
+Its value is the required point and its derivative times $M(x)$
+is precisely the new frame. This implies local invertibility.
+For nearby $y\in\operatorname{int}K_i$ every system available at $y$
+also contains $x$ in its closed domain. By continuity, $C(y)$ lies
+in the common agreement neighborhood of $C(x)$ from the proof of
+Proposition~\ref{prop:direct-motion}. At $r(y)$ the germs of $Z_x$
+and $Z_y$ agree and take values in $\mathcal P_y\subset\mathcal P_x$.
+Thus the single formula $Y_i^P\circ Z_x$ represents the arrow at
+all such $y$, independently of the system chosen there.
+The transition law follows from the formulas for the $G_{ij}^P$.
+By the one-vertex test of Section~\ref{sec:direct-cuts}, the
+realization is homotopic to this one vertex. Contract $r$ linearly
+to zero in the plane, using the inverse derivative of $\Phi$ at
+the moving point as its frame. This contracts the map.
+See \code{FastAdjust}, \code{FrameOscillation},
+\code{FrameTerminal} and \code{FastCone}.
+
+For $p=0$ the two values of a map can be prescribed independently,
+so we have path connectedness. For positive $p$, a free
+nullhomotopy gives an extension over the ball. To see the based
+conclusion, put a based $p$-simplex on one face of the sphere and
+the basepoint on all other faces. Contract that first face toward
+the opposite vertex in the filling. Its boundary stays in the
+other faces throughout. The resulting homotopy contracts the
+simplex relative to its boundary. This is the deduction of
+\code{FastInitial} and \code{FrameDirect}.
+\end{proof}
+
+\section{Paths of germs in rank one}\label{sec:direct-line}
+
+We use one property of the arrow space in dimension one. In the
+germ topology we can move the source through the domain of a
+\emph{fixed} local diffeomorphism. To change the formula along a path
+we will arrange agreement on a neighborhood of the switching point.
+
+\begin{lemma}\label{lem:direct-line}
+The arrow space of $\Gamma_1^\infty$ has two path components,
+distinguished by the sign of the derivative. Each arrow can be joined
+to the identity germ at $0$ or to the germ $q$ of $t\mapsto -t$ at $0$.
+In particular $q$ has source and target $0$, satisfies $q^{-1}=q$
+and has derivative $-1$.
+\end{lemma}
+
+\begin{proof}
+First let $[f]_x$ have positive derivative. Work in an interval
+about $x$ on which $f$ is smooth and $f'>0$. If $f$ agrees with the
+identity near $x$, move the identity germ to $0$. Otherwise choose
+$y$ in this interval with $f(y)\ne y$ and slide the source from $x$
+to $y$ along $f$.
+
+Set $s=1$ if $f(y)<y$ and $s=-1$ if $f(y)>y$. Choose $r>0$ such
+that throughout $(y-r,y+r)$ we have $f'>0$ and $s(t-f(t))>0$.
+Let $\tau$ be a smooth nondecreasing function on $\mathbb R$, zero
+on $(-\infty,0]$ and one on $[1,\infty)$. Put
+\[
+ z=y+3sr/4,\qquad
+ \chi(t)=\tau\bigl(6s(t-y)/r-1\bigr),\qquad
+ g(t)=f(t)+\chi(t)(t-f(t)).
+\]
+The cutoff is zero near $y$ and one near $z$. On the interval
+between them,
+\[
+ g'(t)=(1-\chi(t))f'(t)+\chi(t)+\chi'(t)(t-f(t))>0 .
+\]
+Indeed the first two terms form a positive convex combination
+and the last term is nonnegative. We can thus continue the path
+from $[f]_y=[g]_y$ to $[g]_z=[\mathrm{id}]_z$ along $g$, and
+then along the identity to $0$. Local invertibility along the
+interval suffices, since each point has a neighborhood on which
+the indicated formula defines an open sheet.
+
+For a germ with negative derivative apply the construction to
+$-f$ and negate the transverse outputs of the whole path. The
+same local agreements hold after negation, and the endpoint is $q$.
+The sign is continuous on each sheet and hence on the arrow
+space, so these two components are distinct. The construction is
+implemented in \code{LineArcStep}, \code{LineArcModel} and
+\code{LineArrows}.
+\end{proof}
+
+\subsection{The fundamental group in rank one}\label{sec:direct-rank-one}
+
+\begin{proposition}\label{prop:direct-rank-one}
+Every loop in $F_1$ is null-homotopic relative to its basepoint.
+\end{proposition}
+
+\begin{proof}
+Write $I=[0,1]$. A vertex has a label $v=(x,M)$, with
+$x\in\mathbb R$ and $M\in G_1$. Write $V(v)\in F_1$ for the
+vertex with its normal cone and put $o=V(0,1)$. This auxiliary
+point has the identity edge as normal path.
+
+For each label $v$ choose a path $P_v:o\to V(v)$.
+Write $q$ for the reflection germ of Lemma~\ref{lem:direct-line}.
+For $M>0$ first take the constant path at $o$. For $M<0$ first
+take the framed edge of $q$ from $(0,1)$ to $(0,-1)$.
+Then interpolate linearly in position and frame from the
+reference label of that sign to $v$. The scalar frame stays
+nonzero, and the sign is locally constant. Thus the paths depend
+continuously on the label.
+
+For any framed edge $e$ from $v$ to $w$ we claim
+\[
+                        P_v e\simeq P_w
+\]
+relative to both ends. A framed edge is determined continuously
+by its germ $a$ and its initial frame $M$, the terminal frame
+being $Da\cdot M$. Along any path of such pairs the loops
+$P_v e P_w^{-1}$ vary continuously with a fixed basepoint.
+The claim is therefore invariant under such paths. By
+Lemma~\ref{lem:direct-line} it suffices to consider units and
+the two signs of the reference frame on $q$.
+
+In the fat realization a unit edge $u$ need not be constant.
+The triangle with all three edges equal to $u$ gives $uu\simeq u$,
+so $u$ is null. For a framed edge with arrow $a$, take the triangle
+with consecutive arrows $a,a^{-1}$ and long arrow the unit.
+Its linearly weighted sides give a homotopy from the edge followed
+by its opposite to a unit edge.
+In particular the opposite edge acts as the inverse in path
+classes. The claim for $q$ with initial frame $1$ follows by the
+choice of paths. The one with initial frame $-1$ is its opposite
+edge since $q^{-1}=q$. This proves the claim.
+
+Suppose that a continuous map $f:X\to F_1$ is the realization of
+a finite framed atlas. At each $x$ choose any positive-weight
+vertex $v$ and follow $P_v$ by the straight segment in the
+weight simplex from that vertex to the given point. Denote this
+path by $Q_x$. Its class is independent of the choice. Indeed
+order two chosen vertices in the order of the list, apply the
+edge relation above and use the triangle of the two vertices and
+the given point in the weight simplex. Throughout this comparison
+no absent label becomes active. Locally one can keep a selected
+index positive and complete the other entries continuously by
+the local rule for the realization. Thus the classes of $Q_x$
+have continuous representatives on a neighborhood of every $x$.
+This property persists under a free homotopy of $f$, by adjoining
+the homotopy tracks to the representatives.
+
+For every continuous $f$ on a compact metric $X$ the property
+therefore holds by finite extraction. For a loop $a:I\to X$
+compare the paths from $o$ to $f(a(1))$ obtained by following
+$Q_{a(t)}$ by the remaining segment of $f\circ a$ from $t$ to $1$.
+Their class is constant on each subinterval admitting continuous
+local representatives. A finite subdivision suffices. At the two
+ends we have $a(0)=a(1)$, so cancellation gives nullity of
+$f\circ a$ with endpoints fixed.
+
+Finally every loop in $F_1$ has this form. Take $X$ to be the
+image of $a(t)=(t(1-t),t^2(1-t))$ in the plane. The map $a:I\to X$
+identifies precisely the endpoints and is a quotient map since it is a
+continuous surjection from a compact space to a Hausdorff space.
+The loop descends to $f$ on $X$. In this way the two endpoints
+are identified before taking a free homotopy.
+\end{proof}
+
+The files \code{RankOneReverse} and \code{RankOneConnector}
+settle the edge relations. The loop criterion in
+\code{RankOneLoops} gives \code{rank\_one\_loop\_at} at every
+basepoint and \code{rank\_one\_loop} at the chosen one in
+\code{RankOne}.
+
+\section{From spatial fillings to homotopy}\label{sec:direct-above}
+
+Put $Q=[-1,1]^n$ and $\Sigma_p=\partial\Delta^{p+1}$. Write
+$\delta_i$ for insertion of a zero barycentric coordinate and
+$\iota_i:\Delta^p\to \Sigma_p$ for the corresponding face of the sphere.
+For $f:\Sigma_p\to Y$ let
+\[
+                 c(f)=\sum_{i=0}^{p+1}(-1)^i[f\iota_i]
+\]
+in ordinary integral singular chains. We will detect homotopy by
+testing this cycle against cocycles with arbitrary abelian values.
+
+\stephead{The spatial complex.}
+Let $A_j(Q)$ be free abelian on transverse transport germs over
+$\Delta^j\times Q$, with no boundary condition on $Q$. A representative
+$R(a,b,z)$ transports from parameter $a$ to parameter $b$. Only its
+germs at $(a,a,z)$, $z\in Q$, enter the definition. Near each such
+point it has the form
+$R(a',b',z')=H_{b'}^{-1}H_{a'}(z')$ in smooth local coordinates,
+with invertible spatial derivative. Smoothness uses ambient extensions
+at simplex corners, and spatial neighborhoods are open in
+$\mathbb R^n$ even at the faces of $Q$. Use the alternating boundary
+by restricting both parameters to each face. This is the unrestricted
+cube of \code{BoxData} and \code{BoxObject}.
+
+\stephead{Transfer statement.}
+Fix $2\leq p\leq 2n$. Suppose $F_n$ is path connected,
+$\pi_i(F_n)=0$ for $0<i<p$, and every $p$-cycle in $A_*(Q)$
+bounds. Then $\pi_p(F_n)=0$. We use the thickening
+of Proposition~\ref{prop:direct-thick} and \eqref{eq:direct-carries}.
+
+Given $f:\Sigma_p\to F_n$, replace it by a freely homotopic finite atlas
+realization with coordinates $h_a(x,z)$, $x\in U_a$, near $Q$.
+These are smooth in ambient germs with invertible spatial derivative.
+For one fixed $B\in G_n$ they satisfy
+\[
+ h_a(x,0)=v_a(x),\qquad D_z h_a(x,0)B=M_a(x).
+\]
+On overlaps, for each $x$ a fixed representative of $g_{ab}(x)$
+takes $h_a$ to $h_b$ near $(x,0)$. There is a common transport $T(x,y,z)$ on
+the sphere, defining a spatial simplex on each face, with
+\[
+             h_a(y,T(x,y,z))=h_a(x,z)
+\]
+near each diagonal point with $x\in U_a$ and $z\in Q$.
+These are the outputs of \code{FrameThick} and
+\code{FrameTrackFaces}, with interfaces in \code{AboveData}
+and \code{AboveThickRead}. In particular the same $T$ restricts
+to all the faces. Their alternating sum $c_T$ is a cycle since
+each double restriction occurs twice with opposite signs.
+Choose a finite chain $b$ with $\partial b=c_T$.
+
+\stephead{Reading a small affine simplex.}
+Choose a representative $R$ for each germ simplex in the calculation.
+Inside its parameter simplex take a small ordered affine simplex
+$\beta:\Delta^j\to\Delta^\ell$ with vertices $s_i$. At $t\in\Delta^j$
+write $u=\beta(t)$ and form
+\[
+ \begin{aligned}
+ L_i(t,z)&=R(u,s_i,z),& P_i(t)&=[L_i(t,-)]_0,\\
+ y_i(t)&=L_i(t,0),& N_i(t)&=D_z L_i(t,0)B .
+ \end{aligned}
+\]
+Give $y_i$ weight $t_i$, frame $N_i$ and arrows $P_jP_i^{-1}$
+from $i$ to $j$. The chain rule gives the frame law. For every
+vertex list sufficiently close to a constant list these formulas
+define a continuous framed simplex in $t$. Indeed in a single
+transport chart the maps in $z$ are local diffeomorphisms. Their
+values and derivatives are continuous in the parameters, and for
+$u'$ near $u$ one has
+\[
+ R(u',s_i,-)=R(u,s_i,-)\circ R(u',u,-)
+ \quad\text{as germs at zero}.
+\]
+These assertions follow by shrinking the chart at the coincident
+parameters and spatial origin, using convexity to keep $\beta(t)$
+in that neighborhood. See \code{AboveRegular} and
+\code{AboveShort}.
+
+Keep the vertices $s_i$ fixed as $t$ varies. The individual $P_i$
+need not vary continuously in the germ topology. For a ratio at $t$,
+take a fixed local diffeomorphism $g$ such that
+$gL_i(t,-)=L_j(t,-)$ near zero. The displayed identity transports
+this equality to nearby $t'$, since $R(u',u,0)$ tends to zero.
+Consequently the same $g$ represents the ratio there, at the
+continuous source $y_i(t')$. This proves continuity on a germ sheet.
+The framed string and its cone now give an ordinary singular simplex
+in $F_n$. The argument applies equally to any list of coordinates
+transported by the same local law, including lists defined only on
+open sets containing their weight supports. See \code{AboveGerm},
+\code{AboveCompatible} and \code{AboveRealize}.
+
+\stephead{One mesh for a finite filling.}
+Subdivide each original simplex by a common ordered affine subdivision
+$S_N$, compatible with all faces and of mesh tending to zero. One
+can use iterated barycentric subdivision with vertices ordered by
+face dimension. The formal proof uses the staircase subdivision in
+\code{StripSubdivision}. Each staircase step halves the bound
+on distances between consecutive vertices. Thus after $N$ steps
+the mesh in dimension $\ell$ is at most $\ell 2^{-N}$ in the
+maximum norm. Write $J_N$ for the signed sum of the preceding
+readings of the small simplices. Each uses the chosen
+representative of the \emph{original} simplex. A fresh representative
+of a small restriction could be arbitrary at its vertex pairs.
+
+On an internal face of the subdivision, setting one weight to zero
+deletes exactly the omitted vertex, including in the cone path.
+The two induced ordered readings thus cancel. On an original face,
+its chosen representative agrees with the restricted one near every
+diagonal point at spatial zero. Therefore the two readings coincide
+on all sufficiently small affine simplices of that face. In both
+arguments a positive uniform mesh bound follows by taking a Lebesgue
+number on the parameter simplex. Indeed, near each parameter one
+can choose a ball such that any list of the required length in that
+ball satisfies the local conditions. Finiteness now gives, for all sufficiently
+large $N$,
+\[
+                      \partial J_N b=J_N c_T .
+\]
+The same argument permits using the common sphere representative $T$
+in every summand on the right, even if some of the original summands
+coincide as germs. This is the eventual boundary identity of
+\code{AboveMesh}, \code{AboveChains} and \code{AboveRead}.
+
+On each subdivided sphere face concatenate the sampled $L_i$ with
+the atlas coordinates $h_a$ at the corresponding sphere point.
+Give the two lists their former weights scaled by $1-s$ and $s$.
+Use all pairwise germ ratios and the same initial frame $B$.
+For a mixed arrow the same proof of continuity works because
+$h_a$ and $L_i$ obey the same transport equation.
+At $s=0$ we obtain the reading for $T$. At $s=1$ the coordinate
+and frame equations give the replacement atlas realization. These
+prisms agree on faces by zero-weight deletion and the common sphere
+data. For an ordered simplex $[0,\ldots,j]$ use the prism chain
+\[
+ \sum_{i=0}^j(-1)^i[0_0,\ldots,i_0,i_1,\ldots,j_1],
+\]
+where the subscript specifies the end. Its boundary is the final
+simplex minus the initial one minus the prism on the boundary,
+by cancellation of adjacent terms. Thus $J_N c_T$ is homologous to
+the subdivided cycle of the replacement map.
+
+Subdivision itself is chain homotopic to the identity. On the
+standard simplex, subtract the original chain and the homotopy
+already prescribed on its boundary from its subdivision. This is
+a cycle by induction, filled by coning to the barycenter, starting
+with zero homotopy in degree zero. Push these formulas forward
+along singular simplices to obtain $H_N$ with
+$\partial H_N+H_N\partial=S_N-1$. Write $g$ for the replacement
+map, $P_N$ for the comparison prism from $J_Nc_T$ to $S_Nc(g)$
+and $K$ for the prism on the sphere cycle from $f$ to $g$. Then
+\[
+             \partial\bigl(J_Nb+P_N-H_Nc(g)-K\bigr)=c(f).
+\]
+See \code{AboveMix}, \code{AboveSweep} and \code{AboveEnds}.
+The proof in \code{AboveBridge} tests against all abelian-valued
+cocycles. This also detects bounding, since projection of the
+singular $p$-chains onto their quotient by boundaries is itself
+such a cocycle.
+
+\stephead{Detecting the first possible homotopy group.}
+Here is a direct proof of the injectivity step. For the usual
+Hurewicz theorem compare \cite[Theorem~4.32]{Hat}.
+Let $Y$ be path connected and pointed at $y$, with
+$\pi_i(Y,y)=0$ for $0<i<p$. For $p\geq2$ we construct a singular
+$p$-cocycle with values in $\pi_p(Y,y)$ that reads the relative
+class of any simplex constant at $y$ on its boundary.
+
+Deform the singular simplices in increasing dimensions, making a
+single choice for each map so repeated faces receive identical
+homotopies. Move each vertex to $y$. In dimension $j\geq1$, first
+extend the prescribed face homotopies over the simplex, starting at
+the given map. They agree on intersections by induction. Indeed,
+putting $a=\min\{s/(2j+2),\min_i t_i\}$, a retraction of
+$[0,1]\times\Delta^j$ onto the bottom and sides is
+\[
+ (s,t)\longmapsto
+ \left(s-2(j+1)a,\left(\frac{t_i-a}{1-(j+1)a}\right)_i\right).
+\]
+When $j<p$, next contract the resulting based simplex relative
+to its boundary. Use a common time reparametrization on all faces
+and keep constant simplices at $y$ fixed throughout. In dimension $p$ record the resulting
+based class. An initially based simplex has undergone a relative
+homotopy. In dimension $p+1$ the extension step shows that the recorded
+face representatives still bound a simplex. See \code{HurStraight}.
+
+It remains to verify the alternating sum for based faces $f_i$
+which extend together. Glue them to a map $\Sigma_p\to Y$ and precompose
+with the map $P:\Delta^p\to \Sigma_p$ given, for
+$a=\min\{1/2,(p+1)\min_i t_i\}$, by
+\[
+ z_i=\frac{t_i-a/(p+1)}{1-a},\qquad
+ P(t)=(1-2a,2az_0,\ldots,2az_p).
+\]
+The boundary goes to vertex zero. The map is onto and injective
+off that boundary. Indeed the leading coordinate determines $a$,
+and for $a>0$ the others recover $z$, hence $t$. Conversely when
+$0<a<1/2$, a zero coordinate of $z$ ensures the recovered $t$ has
+the required minimum. For $a=1/2$ the minimum is at least the
+threshold and for $a=0$ the image is vertex zero. Call the resulting
+based class the trace.
+It is zero for a filled boundary by contracting $P$ to vertex zero
+inside $\Delta^{p+1}$.
+
+To see that the trace adds over the individual faces, use the
+stick-breaking quotient $I^p\to\Delta^p$, $I=[0,1]$, which reserves
+mass $1-u_1$ at the first vertex and divides the remaining mass
+$u_1$ recursively. It maps boundary to boundary and is bijective on
+interiors, hence induces a homeomorphism after collapsing boundaries.
+The composite with $P$ has a nonempty open inverse image for each
+relative face interior and is injective there. Choose one such point
+for each face under consideration. Perturb one having least first
+coordinate slightly downwards in that open set. A level $c$ now
+separates it from all the others. By compactness each selected point
+maps into an open patch of its face whose entire inverse image lies
+strictly on the designated side of $c$. Indeed the image of the
+opposite closed slab is closed and misses the chosen image point.
+
+Each based face map can be supported in its patch up to relative
+homotopy. In its own cube choose $v$ over the patch and precompose
+by $u\mapsto v+L(u-v)$ with coordinates clamped to $I$.
+Increasing $L$ from one preserves every boundary face. An interior
+output requires $|u_i-v_i|<1/L$ for every $i$, so for large $L$
+the map is constant off the chosen patch. These relative homotopies
+descend by the quotient property and glue. In the trace cube reparametrize the first
+coordinate by $\min(2s,c)$ on the first half and $\max(2s-1,c)$ on
+the second. This is homotopic to the identity fixing the endpoints
+and gives exactly the concatenation of the isolated trace and the
+remaining one. Induction and commutativity of $\pi_pY$ give additivity.
+
+With only face zero nonconstant the trace is $f_0(z)$, since
+$z$ lies on the boundary when $a<1/2$. In the formula for $z$
+decrease the cap $1/2$ in $a$ to zero. This gives a homotopy
+from $f_0(z)$ to $f_0(t)$ relative to the boundary.
+Two equal adjacent faces with all others constant
+extend by adding the corresponding adjacent barycentric coordinates.
+Their contributions therefore cancel. This proves the alternating
+sign rule and the cocycle assertion. The calculation is in
+\code{HurSphere}, \code{AboveRegions}, \code{AboveValue}
+and \code{AboveSign}.
+
+Finally put a based $p$-simplex in $F_n$ on face zero of $\Sigma_p$ and
+the constant map on the other faces. The cocycle evaluates on $c(f)$
+as the given relative class. Since $c(f)$ bounds, this class vanishes.
+This proves the transfer statement. The detector is
+\code{Above.detect} in \code{AboveDetect}. The theorem
+\code{Above.kill} takes spatial filling through $2n$ as input.
+In degree $p$ the proof in \code{AboveEnds} uses only the
+filling of $c_T$. The fundamental group requires separate
+treatment when $n=1$.
+
+\section{Conclusion of the connectivity proof}\label{sec:direct-finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In codimension zero the germ groupoid and the linear group have one
+object and just its identity arrow. The map of their fat realizations
+is a homeomorphism. Its path fiber contracts by retaining the final
+segment of each path and rescaling time. This argument respects the
+higher simplices in both realizations. The pointwise paths
+suffice for the main rank-zero assertion. Their joint continuity
+and the resulting pointed contraction are also checked in
+\code{HTPairs.lean}.
+
+Suppose $n>0$. By Proposition~\ref{prop:direct-low}, $F_n$ is path
+connected. Its fundamental group is trivial by that proposition when
+$n\ge2$, and by Proposition~\ref{prop:direct-rank-one} when $n=1$.
+The integral filling calculation of Theorem~\ref{ht:formal} and
+Proposition~\ref{prop:plaque-iso} give the fully marked case of
+Proposition~\ref{prop:direct-strips}. The latter gives vanishing of
+the spatial homology of the free cube in all positive degrees through
+$2n$. Now apply Section~\ref{sec:direct-above} successively for
+$p=2,\ldots,2n$. The lower homotopy groups required at each step have
+already vanished, and the spatial cycles in that step have finite
+fillings. In each degree we obtain $\pi_p(F_n)=0$.
+
+We spell out the basepoint and extension assertions. For $i>0$
+a map from $\Sigma_i=\partial\Delta^{i+1}$ becomes a based $i$-simplex
+after pulling it back along the collapse $P$ of
+Section~\ref{sec:direct-above}. The collapsed boundary may have value
+different from the chosen basepoint. First move that boundary along
+one path to the basepoint, extending the homotopy over the simplex
+using the bottom-and-sides retraction. Next apply based vanishing.
+The whole homotopy has a single value on the rim at each instant,
+so descends along $P$, which is a quotient map from a compact space
+to a Hausdorff space. The same holds after taking a product with
+the time interval. This gives a free nullhomotopy of the original
+map. In degree zero use path connectedness.
+
+Coning a nullhomotopy gives an extension with the prescribed boundary
+map. Equivalently apply the same prism retraction to the constant
+map at the bottom and the reversed nullhomotopy on the sides.
+Radial homeomorphisms give the corresponding extension over a round
+ball. Applying the last paragraph of the proof of
+Proposition~\ref{prop:direct-low} at any chosen point gives based
+vanishing there. The concluding steps are in \code{DirectCore},
+\code{DirectSpheres}, \code{DirectAnswer} and \code{HTSmooth}.
+\end{proof}
+The argument proves slightly more. Let $n>0$ and let $d$ be a
+nonnegative integer. If the compact transport complex in spatial
+dimension $n$ fills through degree $d$, the same proof gives
+$(n+d)$-connectivity of $F_n$. In
+Proposition~\ref{prop:direct-strips} the range becomes
+$d+n-|A|$. The induction starts with $d$ for a fully marked
+rectangle, and each use of a free direction increases it by one.
+No step in the sphere transfer requires a relation between $p$
+and $n$, beyond having a spatial filling in degree $p$. The
+supplement proves this in \code{DirectRange}.
+
+\subsection{Extending a prescribed smooth germ}\label{sec:smooth-recovery}
+
+The Lean theorem \code{round\_extension} in \code{HTSmooth}
+extends continuous maps to $F_n$. The geometric argument below
+recovers the prescribed smooth germ and lies outside the formalization.
+
+\begin{proposition}\label{prop:smooth-recovery}
+Let $n\geq1$, $0\leq i\leq2n$ and $E=\mathbb R^n$.
+Suppose a smooth codimension-$n$ foliation is given as a germ
+along the zero section in $S^i\times E$, transverse to the fibers.
+It extends to such a germ on $D^{i+1}\times E$, equal on a collar
+to the radial pullback in the original trivialization. In particular
+every smooth framed Haefliger structure of codimension two on $S^4$
+extends over $D^5$ \cite[Question~9.1]{NY}.
+\end{proposition}
+
+\begin{proof}
+Choose smooth submersions $h_j(y,z)$ to $E$ defining the given
+foliation near $z=0$ on a finite ordered cover of the sphere.
+Locally on overlaps $h_k=g_{jk}\circ h_j$ for a fixed local
+diffeomorphism of $E$. Its germ at $v_j(y)=h_j(y,0)$ is unique
+since $h_j$ is a submersion. These germs form a continuous cocycle.
+The frames $M_j(y)=D_z h_j(y,0)$ are invertible by transversality
+and satisfy $Dg_{jk}M_j=M_k$. Use a smooth subordinate partition
+of unity and the cone of Section~\ref{sec:direct-cuts} to obtain
+a map $S^i\to F_n$.
+
+Write $X=D^{i+1}$. Extend the map by Theorem~\ref{thm:main}
+and precompose with $x\mapsto x/\max\{\|x\|,3/4\}$.
+Write the result as $(b(x),L(x,-))$, where $L$ runs from
+$\nu b(x)$ to the vertex. On the collar $\|x\|\geq3/4$ this
+is precisely the given cone at $y=x/\|x\|$. The same formula
+gives two end collars when $i=0$.
+
+\stephead{Retaining the frames.}
+The proof of Lemma~\ref{lem:direct-lift} gives compatible frames
+$P_r(x,t)$ at the live cuts of $L(x,t)$, equal to $1$ at $t=1$.
+On the collar the cone itself has frames $N_r(x,t)$ given by
+the $M_j(y)$ and the appended $1$. They are continuous on their
+live loci since the selected index is locally constant there.
+Both families transform by left multiplication by the same arrows.
+Thus
+\[
+                K(x,t)=P_r(x,t)^{-1}N_r(x,t)
+\]
+is independent of the live cut $r$, continuous on the collar
+times the interval, and equal to $1$ at $t=1$.
+Choose a continuous function $a$ on the collar with values in
+$[0,1]$, zero near the boundary of $X$ and one near the inner edge.
+Multiply each $P_r(x,0)$ on the right by $K(x,a(x))$ on the
+collar and by $1$ elsewhere. This preserves compatibility and
+gives the prescribed frames near the boundary.
+
+\stephead{Smoothing relative to the collar.}
+The live cuts of $b(x)$ are those of $L(x,0)$ and their matrix
+arrows are the derivatives of the germ arrows. Select finitely
+many cuts covering $X$ and use the corrected frames and a smooth
+subordinate partition of unity. On a smaller collar each live
+cut locally reads an original chart, with its value and frame.
+Thus $W$ in \eqref{eq:direct-center} is smooth there, since the
+weights have closed supports in the chart domains.
+
+Choose the closed sets $K_r$ of Section~\ref{sec:direct-coordinate}
+and take $\delta$ from Proposition~\ref{prop:direct-motion}.
+By Section~\ref{sec:direct-approx} choose a smooth approximation
+to $W$ on $X$ within $\delta/2$, taking values in $\mathcal P_x$
+at each $x$.
+Using a smooth cutoff supported in the smaller collar and equal
+to one near the boundary, interpolate linearly to $W$ there.
+The result $C$ still satisfies $C(x)\in\mathcal P_x$ and
+$\|C(x)-W(x)\|<\delta/2$. For $x\in\operatorname{int}K_r$
+and $\|z\|<\delta/2$ put
+\[
+                   k_r(x,z)=Y_r^P(C(x)+\iota z)
+\]
+using any system $P$ at $x$. As in the proof of
+Proposition~\ref{prop:direct-thick}, the parameter satisfies
+\eqref{eq:direct-admit} with $J=\iota$. The local agreement in
+the proof of Proposition~\ref{prop:direct-motion} gives a single smooth
+formula near each $(x,z)$, invertible vertical derivative and
+locally fixed changes $G^P_{rs}$ on overlaps. Hence the $k_r$
+define a smooth foliation transverse to the fibers.
+
+\stephead{Matching the germ.}
+Where $C=W$ near the boundary and $r$ reads chart $j$, the
+inverse coordinates and \eqref{eq:direct-frame} give
+$k_r(x,0)=h_j(y,0)$ and $D_z k_r(x,0)=M_j(y)$.
+The inverse function theorem with parameters gives a smooth
+fiber germ fixing zero,
+\[
+               T_x(z)=k_r(x,\cdot)^{-1}\bigl(h_j(y,z)\bigr).
+\]
+If a second cut $s$ reads chart $\ell$, then $G^P_{rs}$ and
+$g_{j\ell}$ represent the same arrow of $b(x)$ at $h_j(y,0)$.
+Both changes are locally fixed, so after shrinking about $(x,0)$
+the same diffeomorphism carries $k_r$ to $k_s$ and $h_j$ to
+$h_\ell$. Thus $T$ is independent of the cut as a joint germ,
+with $T_x(0)=0$ and $DT_x(0)=1$.
+
+Choose a smooth cutoff $\beta$ equal to one near the boundary
+and supported in this last collar. To obtain one representative
+of $T$ near the zero section over $\operatorname{supp}\beta$,
+shrink a finite cover there to compact subsets whose interiors
+still cover. On each pairwise intersection the local formulas
+agree for all sufficiently small $z$ by compactness.
+Pull back the foliation of the $k_r$ by the fiber map
+\[
+          (x,z)\longmapsto (x,z+\beta(x)(T_x(z)-z)),
+\]
+extended by the identity off the collar. Its vertical derivative
+at zero is the identity, so after a further uniform shrinking
+it is a fiberwise diffeomorphism onto its image.
+Where $\beta=1$ the resulting submersions are exactly
+$h_j(y,z)$, as required.
+\end{proof}
+
+\stephead{Other boundary pairs.}
+The argument has the following relative form. Let $X$ be a compact
+smooth manifold with boundary $A$. Give a framed smooth germ on
+$A$, and suppose its cone map, for some smooth partition and some
+ordered charts, extends continuously to $X$. Then the germ extends
+over $X$ with its given values, constant in the collar direction
+near $A$. In the proof replace radial projection by a collar
+projection. First precompose the extension by a self-map of $X$
+which collapses a small collar onto its boundary and becomes the
+identity before leaving a larger collar. The frame correction works
+without change. For the approximation use a smooth partition on
+$X$ subordinate to the sets $U(y)$ of
+Section~\ref{sec:direct-approx}, taking the same convex combinations.
+All remaining steps are local or use compactness.
+
+In particular a homotopy between two such cone maps on a compact
+smooth manifold without boundary gives a smooth framed concordance
+with the prescribed end germs. Apply the relative form to the
+cylinder, using disjoint families of labels on the two ends.
+
+For a relative CW pair $(X,A)$ in the usual Hausdorff convention
+the continuous extension problem into $F_n$ always has a solution
+when all relative cells have dimension at most $2n+1$.
+Choose values at new vertices. On a cell of dimension $j>0$ the
+attaching sphere has dimension $j-1\le2n$, so the disk assertion
+applies. For $n=0$ use the contraction at the start of this
+section. The weak topology gives continuity. For relative cells
+of dimension at most $2n$, two extensions of the same map are
+homotopic relative to $A$. Here one fills the $j$-sphere forming
+the boundary of each $j$-cell prism. This last continuity check
+can be made in the path space, using the weak topology on $X$.
+The two statements on continuous maps are formalized in
+\code{HTPairs.lean}. The preceding smooth recovery uses the
+additional geometric argument above.
+
+\subsection{Lifting a normal-bundle classifier}\label{sec:der-lift}
+
+Write $E=B\Gamma_n^\infty$, $B=BG_n$, and $v$ for the vertex of
+$B$. In this subsection a lift of $b:X\to B$ means a map $u:X\to E$
+and a homotopy from $\nu u$ to $b$. The whole homotopy is part of
+the data. This convention makes sense without any local triviality
+assertion about $\nu$.
+
+\begin{proposition}\label{prop:der-lift}
+Let $(X,A)$ be a Hausdorff relative CW pair with relative cells of
+dimension at most $2n+1$. Every prescribed lift of $b|_A$ extends
+to a lift of $b$, keeping both the map and the entire homotopy on
+$A$. In particular every map $X\to B$ from a CW complex of dimension
+at most $2n+1$ lifts up to homotopy.
+
+At each $x\in E$, the induced map
+\[
+          \nu_*:\pi_i(E,x)\longrightarrow\pi_i(B,\nu x)
+\]
+is a bijection for $0\le i\le2n$ and a surjection for $i=2n+1$.
+In positive degrees these maps are group homomorphisms.
+\end{proposition}
+
+\begin{proof}
+We give the disk lifting argument in detail. The space of lifts uses
+the path space with the compact-open topology. Set
+\[
+    T=\{(u,\gamma)\in E\times C(I,B):\gamma(0)=\nu u\},\qquad
+    p(u,\gamma)=\gamma(1).
+\]
+Then $p^{-1}(v)=F_n$. Every $y\in B$ has a path to $v$. In a
+representative matrix list, choose one frame at one vertex, propagate
+by the arrows, and append the identity frame as in
+Section~\ref{sec:direct-lift}.
+
+Consider a $j$-disk $D$ with boundary $S$, $0\le j\le2n+1$, and a
+map $b:D\to B$. On $S$ suppose we have $(a_z,\gamma_z)\in T$
+ending at $b(z)$, continuously in $z$. Choose a continuous family
+$q_t$ of paths from $b(t)$ to $v$ for $t\in D$. First contract
+the disk to its center and apply $b$, then use a single path
+from the center image to $v$. Write $\star$ for concatenation
+with equal time intervals. On the boundary use the map
+\[
+              z\longmapsto(a_z,\gamma_z\star q_z)\in F_n .
+\]
+It extends over $D$ by the disk assertion, since $\dim S=j-1$
+for $j>0$. For $j=0$ choose any point of the fiber, and for $n=0$
+use the contraction already proved. Write the extension as
+$(u_t,\lambda_t)$.
+
+For exact recovery of the original paths use a second prism.
+Let $P_v$ be the space of all paths in $B$ ending at $v$. It is
+contractible by deleting initial segments and rescaling the
+remaining intervals. Prescribe a map to $P_v$ on the boundary
+of $D\times I$. Use $\lambda_t$ on the bottom and $q_t$ on the top.
+On the side use
+\[
+       (z,s)\longmapsto
+       \bigl[r\longmapsto
+       (\gamma_z\star q_z)\bigl(s/2+(1-s/2)r\bigr)\bigr].
+\]
+At $s=0$ and $s=1$ these are exactly the specified cap values,
+so the prescriptions glue. They extend across the prism by
+contractibility. If $R$ is such an extension, put
+$\mu_t(s)=R(t,s)(0)$. It runs from $\nu u_t$ to $b(t)$,
+and $\mu_z(s)=\gamma_z(s)$ on $S$. Thus $(u_t,\mu_t)$ gives
+the required lift, including the original parametrizations.
+The compact-open adjunction gives continuity throughout.
+Induction over relative cells and the weak topology prove the
+first assertion. We apply the weak topology to maps into $T$.
+
+For surjectivity use an $i$-cube representing a class in $B$,
+with constant boundary value $\nu x$. Prescribe $x$ and the
+constant path on its boundary. For injectivity take two based
+cubes in $E$ with based-homotopic images. Lift their homotopy on
+the $(i+1)$-dimensional prism with the original maps on its two
+caps and the constant value $x$ on the sides, prescribing
+the constant path at the image of each boundary point. The map part
+of the lift is the required based homotopy. These arguments
+also hold for $i=0$ with empty cube boundary. Composition with
+$\nu$ respects concatenation in a cubical coordinate, giving the
+homomorphism statement.
+
+In the supplement, \code{DerivativeQuestion.lean} states the
+relative problem. The disk construction is in
+\code{DerivativeMoving}. The file \code{DerivativeAnswer}
+proves the relative statement. The induced homomorphisms are
+in \code{DerivativeGroups}.
+\end{proof}
+
+\stephead{A consequence on closed manifolds.}
+For the smooth regularity considered here this proves the lifting
+condition in Thurston's integrability criterion. In particular, on
+a closed smooth $m$-manifold with $m\le 2n+1$, a smooth
+$(m-n)$-plane field of codimension $n\ge1$ is homotopic to the
+tangent plane field of a smooth foliation. Indeed the normal
+quotient bundle has a classifying map to $BG_n$. A triangulation
+gives a CW model of dimension $m$, so the proposition lifts
+the classifying map up to homotopy. Write $P$ for the given plane field and put $V=TM/P$.
+By the smooth classification theorem \cite{Hae} the lift gives
+a Haefliger structure with normal bundle isomorphic to $V$.
+The isomorphism may be taken smooth, since an approximation of a
+continuous bundle map on a compact base preserves invertibility
+if sufficiently close.
+
+For $n\ge2$, use the quotient epimorphism $TM\to V$ as the
+full-rank one-form in Thurston's regularization theorem, in the
+form \cite[Theorem~1.2]{Meig}. The boundary is empty. Taking
+kernels of the resulting homotopy of epimorphisms joins $P$ to
+the tangent field of the regular foliation. For $n=1$ use the
+codimension-one theorem \cite{Thu76}. Only $m=3$ needs it here,
+since fields of rank zero or one are already integrable. The
+conclusion concerns the homotopy class of the field.
+For the combined lifting criterion see
+\cite[Theorem~0.12]{Gab} and \cite[\S2]{Nsurvey}.
+In terms of the dimension $p=m-n$ of the planes, the inequality
+is $p\le(m+1)/2$. This is the range of Reeb's question indicated
+after \cite[Question~9.1]{NY}. The regularization step is external
+to the Lean argument.
+
+\subsection{The first excluded degree}\label{sec:limit}
+
+The following sharpness statement uses published nonvanishing
+results. Those results are independent of the proof above.
+
+\begin{proposition}
+For $n\ge1$ the first nonzero positive integral homology group of
+the transport complex is in degree $n+1$. The bound $2n$ in
+Theorem~\ref{thm:main} is optimal.
+\end{proposition}
+\begin{proof}
+The framed space has a nonzero homotopy group in degree $2n+1$.
+For $n=1$ use Thurston's $S^3$ examples with nonzero Godbillon--Vey
+pairing \cite[p.~513]{Thu72}. Their normal line is trivial, so the
+classifying maps lift to the framed space. For $n=2$ Hurder proves
+$\pi_5(F_2)\ne0$ in \cite[Theorem~2.5 and its proof]{Hur}.
+For $n\ge3$ use the degree $2n+1$ spherical evaluations in the
+proof of \cite[Theorem~2.7(b), pp.~119--121]{Hur}. The theorem
+\code{Above.next\_cycle} in \code{DirectRange} takes this
+nonvanishing as a hypothesis.
+
+Suppose every integral transport cycle in degree $n+1$ bounded.
+Together with Theorem~\ref{ht:formal} that would give filling
+through $d=n+1$ and hence $(2n+1)$-connectivity, a contradiction.
+All chains used here are finite. This proves the existence of a
+nonbounding finite cycle without choosing a specific representative.
+\end{proof}
+
+\appendix
+\section{Formalization and verification}\label{sec:verification}
+
+\subsection{The formal statement}
+Start with \code{PlainQuestion.lean}. This file has five mathlib
+imports. It specifies the entire space and the proposition in
+148 lines, including comments. The space uses the quotient of all
+smooth local diffeomorphism domains by agreement near the source.
+The fat realization is a second quotient, by the relations inserting
+a zero barycentric coordinate and deleting the corresponding vertex.
+A closed simplex uses the ordinary barycentric coordinates. A pair
+in the homotopy fiber is equipped with a continuous path on the real
+unit interval from its derivative image to the fixed vertex.
+
+The linear nerve in that file uses ordinary continuous linear
+endomorphisms, with identity and composition required for
+\emph{every} ordered pair and triple, including repetitions. This
+forces the reverse entry to be the two-sided inverse. The main proof
+uses instead the units of the endomorphism algebra. The two
+presentations agree as topological spaces. The conversion is proved
+in \code{PlainCompareGerms}, \code{PlainCompareNerves} and
+\code{PlainCompareRealize}. It commutes with the derivative and
+induces a pointed homeomorphism on the concrete path fibers. In
+particular continuity of the derivative map on the realization is
+checked, even though the question can be stated without a separate
+field recording that proof.
+
+In mathlib, $\pi_i$ is the quotient of continuous $i$-cubes based
+on their boundary by relative homotopy. With no coordinates the
+cube is a point with empty boundary, so this quotient is the set of
+path components. The file \code{PlainCompare} checks that the
+homeomorphism induces equivalences on all these quotients.
+In rank zero use \code{PlainCompareZero}. Thus the question
+\code{PlainHaefliger.Question} is equivalent to
+\code{HaefligerThurston.SmoothConjecture}, formulated for
+positive codimensions at the origin.
+
+\subsection{The main declarations}
+In \code{HTSmooth.lean} the theorem \code{PlainHaefliger.solution}
+has exactly the question as type. There are also
+\code{any\_point}, \code{round\_extension} and
+\code{sphere\_four}. In the main presentation,
+\code{DirectAnswer.lean} gives the result
+\code{HaefligerThurston.smooth}. The file \code{DirectQuestion.lean}
+specifies the types of three further statements in the
+\code{DirectQuestion} namespace, namely \code{answer},
+\code{extend} and \code{four}. The extension quantifies over an
+arbitrary continuous boundary map and demands equality on every
+boundary point.
+
+One can follow the proof backwards from \code{DirectCore}.
+The induction invokes \code{Above.kill} only after every lower
+degree has vanished. It takes as input the spatial calculation
+\code{Box.cube}, the thickening in \code{FrameThick} and
+the coherent transport in \code{FrameTrackFaces}. The initial
+range is proved in \code{FrameDirect} and the exceptional
+fundamental group in \code{RankOne}. These are theorems with
+proofs in the project. No classifying theorem about foliations
+is supplied as a hypothesis.
+
+For the spatial calculation begin with \code{BoxCycle} and look
+up the three uses of the marked-box argument. \code{BoxWalls}
+counts the free coordinates. \code{BoxSlabFill} proves the
+change in the range by cutting a finite collection of levels.
+\code{BoxCompact} reduces the case of all walls marked to
+\code{SmoothTransport.vanishing}. This last declaration is the
+entry point from the geometric proof into the integral computation.
+
+\subsection{Scope of the verification}
+The source package pins Lean 4.34.0-rc1 and
+\href{https://github.com/leanprover-community/mathlib4/commit/274ed6d67d9b226c557813b9ce437574cccdce11}{a public mathlib revision}.
+It contains instructions for a complete source build, a separate
+check of the proof terms and an audit of the declarations reached
+by the two stored proofs.
+The starting point for reproduction is \code{README.md} in the
+extracted project. An offline reader links the source to the
+declaration dependencies. A separate certificate permits checking
+the exported terms against the small question without building
+the entire project.
+
+The comparison uses a separate project containing only
+\code{PlainQuestion.lean} and a file specifying the single
+declaration to be justified. The proof project omits this second
+file and supplies a theorem of the specified type. In the control
+case the declaration retains its name, but the upper bound in the
+question increases to $2n+1$. The comparison programs must reject
+this change. This tests the matching of statements. The sharpness
+argument in Section~\ref{sec:limit} uses geometric nonvanishing.
+
+The connectivity theorem uses only \code{propext},
+\code{Classical.choice} and \code{Quot.sound} as foundational axioms. Inspecting the type is essential, since an
+axiom report alone would give no information about hypotheses
+bound inside a theorem. The name of the theorem, its full statement
+and the definitions of the spaces are all supplied. A kernel check
+concerns the formal statement. Identifying that statement with
+the geometric question and checking the expository arguments are
+separate tasks for mathematical review.
+
+\bigskip\phantomsection\addcontentsline{toc}{section}{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{Car}
+D.~Carchedi, \href{https://doi.org/10.1016/j.aim.2016.03.007}{\emph{On the homotopy type of higher orbifolds and Haefliger classifying spaces}},
+Adv. Math. \textbf{294} (2016), 756--818.
+Numbering follows \href{https://arxiv.org/pdf/1504.02394\#page=9}{arXiv:1504.02394}, pp.~9--11, 19.
+
+\bibitem{Gab}
+D.~Gabai, \href{https://web.math.princeton.edu/facultypapers/Gabai/Commentary-Thurston-Foliations.pdf\#page=3}{\emph{Commentary on foliations}},
+author's manuscript, version~0.32, 20~December 2020, p.~3, Theorem~0.12.
+
+\bibitem{Hae}
+A.~Haefliger, \href{https://doi.org/10.1007/BFb0068615}{\emph{Homotopy and integrability}},
+Manifolds---Amsterdam 1970 (Proc. Nuffic Summer School), Lecture Notes in Math.,
+vol.~197, Springer-Verlag, Berlin, 1971, pp.~133--163.
+
+\bibitem{Hat}
+A.~Hatcher, \href{https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf\#page=188}{\emph{Algebraic topology}},
+Cambridge Univ. Press, Cambridge, 2002.
+
+\bibitem{Hur}
+S.~Hurder, \href{https://homepages.math.uic.edu/~hurder/papers/15manuscript.pdf\#page=11}{\emph{The classifying space of smooth foliations}},
+\href{https://doi.org/10.1215/ijm/1256045844}{Illinois J. Math. \textbf{29} (1985), no.~1, 108--133}.
+
+\bibitem{Meig}
+G.~Meigniez, \href{https://doi.org/10.2140/gt.2021.25.643}{\emph{Quasicomplementary foliations and the Mather--Thurston theorem}},
+Geom. Topol. \textbf{25} (2021), no.~2, 643--710.
+See \href{https://arxiv.org/pdf/1808.02377v6\#page=3}{arXiv:1808.02377v6}, Theorem~1.2.
+
+\bibitem{Ndisk}
+S.~Nariman, \href{https://msp.org/gt/2017/21-5/gt-v21-n5-p11-p.pdf\#page=12}{\emph{Stable homology of surface diffeomorphism groups made discrete}},
+\href{https://doi.org/10.2140/gt.2017.21.3047}{Geom. Topol. \textbf{21} (2017), no.~5, 3047--3092}.
+
+\bibitem{Nar}
+S.~Nariman, \href{https://arxiv.org/pdf/2011.04156\#page=2}{\emph{Thurston's fragmentation and $c$-principles}},
+\href{https://doi.org/10.1017/fms.2023.29}{Forum Math. Sigma \textbf{11} (2023), Paper No.~e34}.
+
+\bibitem{Nsurvey}
+S.~Nariman, \href{https://doi.org/10.1090/noti3080}{\emph{Foliations and diffeomorphism groups}},
+Notices Amer. Math. Soc. \textbf{71} (2024), no.~11, 1471--1483.
+Numbering follows \href{https://arxiv.org/html/2401.04047v2\#S2}{arXiv:2401.04047v2}, \S2.
+
+\bibitem{NY}
+S.~Nariman and M.~Yazdi, \href{https://arxiv.org/abs/2503.18274}{\emph{Problem list on foliations and diffeomorphism groups}},
+preprint, \href{https://arxiv.org/pdf/2503.18274v2\#page=31}{arXiv:2503.18274v2} (2025).
+See \S9.1 by G.~Meigniez, Question~9.1.
+
+\bibitem{Thu72}
+W.~P.~Thurston, \href{https://doi.org/10.1090/S0002-9904-1972-12975-6}{\emph{Noncobordant foliations of $S^3$}},
+Bull. Amer. Math. Soc. \textbf{78} (1972), no.~4, 511--514.
+
+\bibitem{Thu}
+W.~P.~Thurston, \href{https://ncatlab.org/nlab/files/Thurston-FoliationsAndDiffeos.pdf}{\emph{Foliations and groups of diffeomorphisms}},
+\href{https://doi.org/10.1090/S0002-9904-1974-13475-0}{Bull. Amer. Math. Soc. \textbf{80} (1974), no.~2, 304--307}.
+
+\bibitem{Thu76}
+W.~P.~Thurston, \href{https://doi.org/10.2307/1971047}{\emph{Existence of codimension-one foliations}},
+Ann. of Math. (2) \textbf{104} (1976), no.~2, 249--268.
+
+\end{thebibliography}
+
+\end{document}
