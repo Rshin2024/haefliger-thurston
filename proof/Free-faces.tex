@@ -1,104 +1,142 @@
-\documentclass[12pt,letterpaper]{article}
-\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=16pt,headsep=19pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,xcolor,tikz}
-\definecolor{brand}{HTML}{005D5A}
-\definecolor{dark}{HTML}{162D40}
-\definecolor{muted}{HTML}{3D5565}
-\definecolor{ruleclr}{HTML}{8DB5AF}
-\definecolor{accent}{HTML}{8B4227}
-\usepackage[colorlinks=true,linkcolor=brand,urlcolor=brand,citecolor=brand,
-pdftitle={What a free face does for a foliation},
-pdfsubject={A spatial cutting argument for the smooth Haefliger--Thurston conjecture}]{hyperref}
-\pagestyle{myheadings}
-\makeatletter
-\def\@oddhead{\vbox{\hbox to\textwidth{\normalfont\sffamily\fontsize{8.5}{10}\selectfont
- \color{brand}\bfseries GEOMETRIC TOPOLOGY\quad/\quad SMOOTH FOLIATIONS\hfil
- \color{muted}\mdseries STUDY NOTE\quad/\quad\thepage}
- \vskip6pt{\color{ruleclr}\hrule height .45pt}}}
-\def\@oddfoot{}
-\makeatother
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{.51em}
+% AMS-LaTeX. Standalone source. Run Tectonic or XeLaTeX until the references stabilize.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{53pc}
+\calclayout
 \setlength{\emergencystretch}{2em}
-\linespread{1.10}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
 \raggedbottom
-\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec.#1}%
- {\sffamily\bfseries\color{brand}#1\hspace{.9em}{\Large\color{dark}#2}\par}\smallskip}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{brand}#1}\par\nobreak}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.92\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.28\linespacing}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.57\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% A short name for a declaration in the formal development.
+\ExplSyntaxOn
+\tl_new:N \l_ht_identifier_tl
+\NewDocumentCommand{\code}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_ht_identifier_tl { #1 }
+    \tl_replace_all:Nnn \l_ht_identifier_tl {.}{.\allowbreak}
+    \tl_replace_all:Nnn \l_ht_identifier_tl {/}{/\allowbreak}
+    \textnormal{\small\ttfamily \tl_use:N \l_ht_identifier_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+% Mathematical notation.
 \newcommand{\RR}{\mathbb R}
-\newcommand{\ZZ}{\mathbb Z}
 \newcommand{\G}{\Gamma_n^\infty}
 \newcommand{\GL}{\operatorname{GL}}
-\newcommand{\Id}{\mathrm{id}}
-\newcommand{\Diff}{\operatorname{Diff}}
 \newcommand{\hofib}{\operatorname{hofib}}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\cF}{\mathcal F}
-\newcommand{\lean}[1]{{\small\texttt{\detokenize{#1}}}}
-\newcommand{\nref}[1]{{\sffamily\small\bfseries\color{brand}[#1]}}
-\newcommand{\link}[2]{\href{#1}{#2}}
-\newcommand{\nr}[1]{\par\hangindent=1.8em\hangafter=1\nref{#1}\enspace}
-
 \newcommand{\D}{\Delta}
 \newcommand{\Cl}{\mathcal F}
 \newcommand{\Fam}{\Cl(K,B)}
 \newcommand{\cut}{\mathcal D}
-\newcommand{\fr}[1]{\textsf{\bfseries\small\color{brand}#1}}
-\newcommand{\ds}{\mathrm d}
+
+\title[Spatial cutting and free faces]{\large Spatial cutting and free faces for transverse foliations}
+% An author, address and electronic address may be specified here.
+\date{December 2026}
+\subjclass[2020]{Primary 57R32. Secondary 57R30, 57R50}
+\keywords{Foliations, compact support, integral homology, fragmentation}
+\thanks{The exposition was developed with AI assistance.}
+\hypersetup{pdftitle={Spatial cutting and free faces for transverse foliations},
+  pdfsubject={An integral filling theorem on a marked rectangle},
+  pdfkeywords={Foliations, compact support, integral homology, fragmentation}}
+
 \begin{document}
-\phantomsection\pdfbookmark[1]{The question}{sec.01}
-{\LARGE\bfseries\color{dark}What a free face does for a foliation\par}
-\smallskip
-{\sffamily\color{muted}A cutting argument for the smooth Haefliger--Thurston problem\par}
-{\sffamily\small\color{accent}Expository draft\quad 19 December 2026\par}
-\medskip
-Take a square as the spatial fiber of a family of transverse
-foliations. Require horizontality near its boundary. What happens to families of such foliations if we
-remove the prescription on the left and right edges? One might
-expect more families and therefore more homology. The effect on the
-first possible nonzero group goes in the other direction.
+\begin{abstract}
+Let \(K\) be a rectangle in \(\RR^n\) and suppose the complex of
+transverse families horizontal near \(\partial K\) has zero
+integral homology in degrees \(1\) through \(d\). We prove that
+removing the boundary condition on \(j\) pairs of opposite faces
+extends this range through \(d+j\). A face-compatible deformation
+gives a choice of cut for each simplex. A single cut permits
+compression at a free end, while simultaneous cuts reduce the
+problem to a product of smaller rectangles.
+\end{abstract}
+\maketitle
+\markboth{SPATIAL CUTTING AND FREE FACES}{SPATIAL CUTTING AND FREE FACES}
+
+\section{Spatial cutting}\label{sec:1}
+
+Consider a family of transverse foliations on a square, horizontal
+near its four edges. Freeing the two vertical edges changes the
+first degree in which homology can occur. A single vertical cut
+creates two rectangles, each of which can be compressed towards
+the cut. The gain in the vanishing range is one degree.
 
 Let $K=\prod_{r=1}^n[a_r,b_r]$ be a closed rectangle with all
 $a_r<b_r$. For a union $B$ of marked sides, let $\Fam$ be the
-complex of transverse families defined on page 2. They are required
+complex of transverse families defined in Section~\ref{sec:2}. They are required
 to be horizontal near $B$. Say this complex \emph{fills through
 $d$} if every integral cycle of degree $1\le p\le d$ is a boundary.
 For $A\subset\{1,\ldots,n\}$ mark both sides perpendicular to
 each coordinate in $A$, and call their union $B_A$.
 
-\sub{Spatial cutting theorem}
+\begin{theorem}[Spatial cutting]\label{cutting}
 Let $d\ge0$ be an integer. Suppose $\Cl(K,\partial K)$ fills
 through $d$ for every such
 rectangle in dimension $n$. Then
 \[
                 \Cl(K,B_A)\text{ fills through }d+n-|A|.
 \]
-In the square, freeing the first pair of opposite edges gains
-one degree. Freeing the second pair gains another.
+\end{theorem}
+In the square, freeing the first pair of opposite edges gains one
+degree. Freeing the second pair gains another, as in
+Figure~\ref{fig:mark}.
 
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
 \foreach \x in {0,4.6,9.2}{
    \begin{scope}[xshift=\x cm]
-   \fill[brand!4] (0,0) rectangle (3,1.2);
-   \draw[muted!80] (0,0) rectangle (3,1.2);
+   \fill[black!3] (0,0) rectangle (3,1.2);
+   \draw[black!62] (0,0) rectangle (3,1.2);
    \end{scope}}
-\draw[brand,line width=1.6pt] (0,0) rectangle (3,1.2);
-\draw[brand,line width=1.6pt] (4.6,0)--(7.6,0) (4.6,1.2)--(7.6,1.2);
-\draw[->,thick,accent] (3.25,.6)--(4.32,.6);
-\draw[->,thick,accent] (7.85,.6)--(8.92,.6);
-\node[muted] at (1.5,.6) {$d$};
-\node[muted] at (6.1,.6) {$d+1$};
-\node[muted] at (10.7,.6) {$d+2$};
-\node[brand] at (1.5,-.34) {four marked edges};
-\node[brand] at (6.1,-.34) {two marked edges};
-\node[brand] at (10.7,-.34) {no marked edges};
+\draw[black,line width=1.6pt] (0,0) rectangle (3,1.2);
+\draw[black,line width=1.6pt] (4.6,0)--(7.6,0) (4.6,1.2)--(7.6,1.2);
+\draw[->,thick,black!73] (3.25,.6)--(4.32,.6);
+\draw[->,thick,black!73] (7.85,.6)--(8.92,.6);
+\node[black!84] at (1.5,.6) {$d$};
+\node[black!84] at (6.1,.6) {$d+1$};
+\node[black!84] at (10.7,.6) {$d+2$};
+\node[black] at (1.5,-.34) {four marked edges};
+\node[black] at (6.1,-.34) {two marked edges};
+\node[black] at (10.7,-.34) {no marked edges};
 \end{tikzpicture}
-\end{center}
+\caption{The heavy lines mark the prescribed boundary. Each diagram gives the resulting filling range.}\label{fig:mark}
+\end{figure}
 
+\subsection{The cutting argument}
 
-\sub{Why this works}
 Cut the square by a vertical line on which the family is horizontal.
 Each half has a free end. A spatial compression of either half
 toward the line kills its positive homology. Two cuts leave a middle
@@ -107,12 +145,15 @@ filling result, which is one degree weaker. That is precisely the
 difference in degree between the two terms of a Mayer--Vietoris
 argument.
 
-The main geometric task is to make a cut available. Each simplex
-in a cycle will get its own cut. We must arrange this while keeping
+The deformation must provide a cut for each simplex of a cycle. We must arrange this while keeping
 the cancellation of faces exact. The proof uses local submersions,
 an explicit deformation, and the alternating simplex boundary.
-Page 10 explains how this theorem enters the conjecture.
-\topic{02}{What a simplex records}
+For the application to the framed space see Section~\ref{sec:10}.
+For the relation with the classical fragmentation method see
+\cite{Nar}. The application to open manifolds uses the
+classification in~\cite{Hae}.
+
+\section{Transverse families on a rectangle}\label{sec:2}
 Write $E=\RR^n$. For the standard closed $p$-simplex $\D^p$,
 a $p$-simplex of $\Fam$ is a germ of a smooth foliation near
 $\D^p\times K$ of codimension $n$, transverse to the spatial fibers
@@ -122,7 +163,7 @@ $\D^p$ in the parameter variable.
 The foliation is horizontal near $\D^p\times B$, meaning that its
 local leaves there are pieces of $\D^p\times\{x\}$.
 
-\sub{The coordinate description}
+\subsection{The coordinate description}
 Use local first integrals $f(s,x)\in E$. Their level sets are the
 local pieces of leaves, called plaques. A change of first integral
 is a fixed local diffeomorphism of $E$ applied to the values of $f$.
@@ -142,7 +183,7 @@ The inverse function theorem for $(t,y)\mapsto(t,f(t,y))$
 gives a unique local solution with $T(s,s,x)=x$. A change of
 first integral leaves it unchanged. Horizontality gives $T(s,t,x)=x$.
 
-\sub{The integral chains}
+\subsection{The integral chains}
 Let $C_p$ be free abelian on these families. If $\delta_i$ inserts
 a zero in slot $i$ of the parameter simplex, define
 \[
@@ -152,7 +193,8 @@ In degree zero put $\partial=0$. Every double face occurs twice
 with opposite signs, giving $\partial^2=0$. We keep degenerate
 simplices. There is only one vertex since the parameter at a
 vertex cannot move. Every edge is therefore a cycle.
-\topic{03}{Pulling back along a moving graph}
+
+\section{Pullback along a moving graph}\label{sec:3}
 A smooth substitution $s\mapsto P(s)$ preserves invertibility
 of the spatial derivative of $f(P(s),x)$. For a cut the substitution
 also depends on $x$. Require $P(s,x)$ to be smooth and simplex-valued
@@ -164,7 +206,7 @@ of $K$. We want to use
 as a first integral. Transitions between the old first integrals
 stay valid. The issue is the new spatial derivative.
 
-\sub{A uniform transversality test}
+\subsection{A uniform transversality test}
 For any finite list of simplex families there exists $\epsilon>0$
 such that all these pullbacks are transverse whenever
 $\|D_xP\|<\epsilon$ on the product. We use the maximum norm on
@@ -183,7 +225,7 @@ Take a finite subcover and the minimum of these bounds, also over
 the finite list of inputs. Set $t=P(s,x)$ and $L=D_xP(s,x)$.
 The operator above is exactly the new spatial derivative.
 
-\sub{The two positions are different}
+\subsection{Separation of the two positions}
 If $U$ is the transport after substitution, the defining equation is
 \[
              U(s,t,x)=T\big(P(s,x),P(t,U(s,t,x)),x\big).
@@ -194,7 +236,8 @@ Where the old relation is horizontal the new one remains horizontal,
 since the spatial input of the graph is unchanged. And wherever
 $P$ is locally constant the new first integral depends only on the
 spatial variable. This also makes the new germ horizontal.
-\topic{04}{A choice of cuts for each simplex}
+
+\section{Face-compatible cuts}\label{sec:4}
 Fix a free coordinate $r$ and an integral $p$-cycle, $p>0$.
 Choose $N>2(p+1)$ distinct levels $t_d\in(a_r,b_r)$, indexed by
 $0\le d<N$. Choose smooth bumps $\chi_d(x)$ valued in $[0,1]$
@@ -212,23 +255,26 @@ define the staircases
 Each $h_d$ fixes $0,1/L,\ldots,1$ and therefore moves any point
 in $[0,1]$ by at most $1/L$. At a given $v$, at most one $d$ can
 fail to be locally constant, since the possible rising intervals
-$2NLv\in[2(Nj+d),2(Nj+d)+1]$ are disjoint.
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+$2NLv\in[2(Nj+d),2(Nj+d)+1]$ are disjoint, as in Figure~\ref{fig:rising}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
 \foreach \d in {0,1,2,3,4}{
 \pgfmathsetmacro{\z}{.32*(4-\d)}
-\draw[muted!50,thin] (0,\z)--(10,\z);
-\node[muted,anchor=east] at (-.12,\z) {$h_{\d}$};
+\draw[black!42,thin] (0,\z)--(10,\z);
+\node[black!84,anchor=east] at (-.12,\z) {$h_{\d}$};
 \foreach \j in {0,1}{
 \pgfmathsetmacro{\leftedge}{5*\j+\d}
-\fill[brand] (\leftedge,\z-.08) rectangle (\leftedge+.5,\z+.08);}}
+\fill[black] (\leftedge,\z-.08) rectangle (\leftedge+.5,\z+.08);}}
 \foreach \x/\lab in {0/0,5/{1/2},10/1}{
-\draw[muted!75,densely dotted] (\x,-.15)--(\x,1.46);
-\node[muted] at (\x,-.37) {$\lab$};}
-\end{tikzpicture}\par
-{\small\color{muted}Possible rising intervals for $p=1$, $N=5$, $L=2$.}
-\end{center}
-\sub{A change of parameters that respects faces}
+\draw[black!54,densely dotted] (\x,-.15)--(\x,1.46);
+\node[black!84] at (\x,-.37) {$\lab$};}
+\end{tikzpicture}
+\caption{Possible rising intervals of \(h_d\) for \(p=1\), \(N=5\) and \(L=2\).}\label{fig:rising}
+\end{figure}
+
+\subsection{Reparametrization compatible with faces}
 For $s\in\D^p$ set $l_i=\sum_{j<i}s_j$, $u_i=l_i+s_i$ and
 \[
           H_d(s)_i=h_d(u_i)-h_d(l_i).
@@ -241,12 +287,13 @@ maps commute with face insertions. At time $v\in[0,1]$ take
 \]
 This is a convex combination because the supports are disjoint.
 Its spatial derivative has norm at most $2C/L$. Choose $L$ so
-large that the test on page 3 applies on the whole prism.
+large that the test in Section~\ref{sec:3} applies on the whole prism.
 
 At any $s$, the $2(p+1)$ partial sums exclude at most $2(p+1)$
 choices. For at least one $d$, $H_d$ is constant near $s$.
 Thus the time-one family is horizontal there near level $t_d$.
-\topic{05}{Keeping the boundary exact}
+
+\section{The boundary of the deformation}\label{sec:5}
 We need the time-one family to represent the same homology class.
 For any deformation over $\D^p\times[0,1]$ compatible on faces,
 use the prism operator $P$ given by the signed lists
@@ -262,12 +309,12 @@ at the top and bottom. Hence
 \[
                  \partial P + P\partial = F_1-F_0 .
 \]
-For the cycle on page 4 use the same $H_d$ and $\chi_d$ on all
+For the cycle in Section~\ref{sec:4} use the same $H_d$ and $\chi_d$ on all
 faces. For instance, over an edge the two terms are
 $[0_0,0_1,1_1]-[0_0,1_0,1_1]$. Their diagonals cancel. In every
 degree the time-one chain is homologous to the original.
 
-\sub{One mesh for a finite sum}
+\subsection{One mesh for a finite sum}
 Each time-one parameter simplex has an open cover by neighborhoods
 on which some $H_d$ is constant. Subdivide until each piece belongs
 to one such neighborhood. A single depth of barycentric subdivision
@@ -288,7 +335,8 @@ simplex and pull the family back along the resulting affine lists.
 
 We now have a homologous cycle for which every summand is horizontal
 near an entire spatial slice. We call that level \emph{blank}.
-\topic{06}{A rectangle with one free end}
+
+\section{Compression at a free end}\label{sec:6}
 Suppose exactly one end of the $r$-interval $[a,b]$ is marked.
 Then every positive cycle bounds. We prove this for the upper
 end. Reverse the coordinate for the lower end. Write $y=x_r$.
@@ -304,7 +352,7 @@ let $d_S$ be signed coordinate distance, positive inside. Put
 The empty product is one. This cutoff is independent of $y$,
 vanishes near those sides and is one away from their collars.
 
-\sub{A compression fixed on the marked sides}
+\subsection{A compression fixed on the marked sides}
 Set $w=\min(b-a,\delta/4)$ and
 \[
  T(d)=d+\tau(2d/w-1)(w-d),\qquad C(y)=b-T(b-y).
@@ -329,11 +377,12 @@ Pull back by $(s,v,x)\mapsto(s,g_v(x))$. The new spatial derivative
 is invertible by the chain rule. Throughout the prism a neighborhood
 of the marks is fixed. At time one the spatial image is in the old
 horizontal region, and the spatial map is independent of $s$. The
-prism on page 5 now moves the
+prism in Section~\ref{sec:5} now moves the
 cycle to a multiple of the horizontal $p$-simplex. Its boundary is
 zero in odd degree and the horizontal simplex one degree lower in
 positive even degree. Thus a cycle of this form always bounds.
-\topic{07}{Why the product of two pieces fills}
+
+\section{Filling in a product}\label{sec:7}
 Two pieces share the same parameter simplex. Their product in
 degree $p$ consists of pairs of $p$-simplices, with faces taken
 simultaneously. We need the following elementary chain argument.
@@ -351,7 +400,7 @@ Here naturality means that applying any map of the second factor
 commuting with vertex restrictions before or after $K_j$ gives the
 same result. Put $K_0=0$, since the two end maps agree on vertices.
 
-\sub{Use one universal list}
+\subsection{A universal list of simplices}
 Let $L_j$ have as $k$-simplices all lists of $k+1$ entries from
 $\{0,\ldots,j\}$. Restriction just selects entries. First,
 $D\times L_j$ fills through $N$. Replace every list by the all-zero
@@ -378,13 +427,14 @@ $K_{j-1}$ gives the required boundary. It is itself natural in $E$.
 Consequently each positive cycle through degree $N$ is homologous to
 one in the copy of $E$ over the constant $D$-simplex. That copy fills,
 which proves the product assertion.
-\topic{08}{Where the extra degree comes from}
+
+\section{The finite union lemma}\label{sec:8}
 A subcomplex here means a selection of simplices closed under
 restriction. The union is taken before forming the free abelian
 groups. A chain supported on a subcomplex is therefore literally
 a chain in it.
 
-\sub{The finite union lemma}
+\begin{lemma}[Finite unions]\label{unions}
 Suppose a finite family of subcomplexes in a one-vertex complex
 has the following properties.
 \begin{itemize}
@@ -394,7 +444,8 @@ has the following properties.
 through degree $N-1$.
 \end{itemize}
 Then the union fills through degree $N$.
-
+\end{lemma}
+\begin{proof}
 For two members, write a $p$-cycle $z=u+v$ by assigning each
 summand to one of them, with $1\le p\le N$. The chain
 \[
@@ -415,20 +466,24 @@ intersections with the last member. Induction on the number of members,
 with the degree bound allowed to vary, applies to this new family at
 $N-1$. For a bound of zero there is nothing to prove. The two-member
 case completes the induction.
+\end{proof}
+\subsection{Reduction to a finite set of levels}
 
-\sub{Why we needed individual cuts}
 For each level $t\in(a_r,b_r)$ let $\cut_t$ consist of the families
 blank at $t$. A restriction preserves blankness. The construction
-on pages 3--5 put our cycle, up to a boundary, into a union of these
+in Sections~\ref{sec:3}--\ref{sec:5} put our cycle, up to a boundary, into a union of these
 subcomplexes. Choosing one level for each summand reduces the problem
 to a finite union, even though the set of possible levels is infinite.
-\topic{09}{Cut, fill and glue}
+
+\section{Proof of the spatial cutting theorem}\label{sec:9}
+
+\begin{proof}[Proof of Theorem~\ref{cutting}]
 Fix $A$ and a free coordinate $r\notin A$. Put $N=d+n-|A|$.
 Assume the theorem is known for $A\cup\{r\}$, for \emph{all} side
 lengths. The assertion when every coordinate is marked is the
 initial hypothesis.
 
-\sub{A blank slice separates two independent families}
+\subsection{A blank slice separates two independent families}
 Restriction above and below $t$ identifies $\cut_t$ with a product.
 The factors are the complexes of the two rectangles with their
 new common side marked. To invert restriction, use the lower
@@ -439,39 +494,41 @@ smooth, including at the corners. This gluing commutes with
 restriction in the parameter simplex. It works equally well at
 several levels in increasing order.
 
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
  \begin{scope}
-  \fill[brand!6] (0,0) rectangle (6,1.95);
-  \draw[muted,thin] (0,0) rectangle (6,1.95);
-  \draw[line width=1.3pt,brand] (0,0)--(6,0) (0,1.95)--(6,1.95);
-  \draw[brand,line width=1.5pt] (3,0)--(3,1.95);
-  \node[muted] at (1.5,1.4) {free end};
-  \node[muted] at (4.5,1.4) {free end};
-  \draw[brand,thick,->] (.65,.65)--(2.65,.65);
-  \draw[brand,thick,->] (5.35,.65)--(3.35,.65);
-  \node[brand] at (3,-.33) {one marked level};
+  \fill[black!4] (0,0) rectangle (6,1.95);
+  \draw[black!84,thin] (0,0) rectangle (6,1.95);
+  \draw[line width=1.3pt,black] (0,0)--(6,0) (0,1.95)--(6,1.95);
+  \draw[black,line width=1.5pt] (3,0)--(3,1.95);
+  \node[black!84] at (1.5,1.4) {free end};
+  \node[black!84] at (4.5,1.4) {free end};
+  \draw[black,thick,->] (.65,.65)--(2.65,.65);
+  \draw[black,thick,->] (5.35,.65)--(3.35,.65);
+  \node[black] at (3,-.33) {one marked level};
  \end{scope}
  \begin{scope}[xshift=6.8cm]
-  \fill[brand!6] (0,0) rectangle (6,1.95);
-  \fill[brown!16] (1.85,0) rectangle (4.15,1.95);
-  \draw[muted,thin] (0,0) rectangle (6,1.95);
-  \draw[line width=1.3pt,brand] (0,0)--(6,0) (0,1.95)--(6,1.95);
-  \draw[brand,line width=1.5pt] (1.85,0)--(1.85,1.95) (4.15,0)--(4.15,1.95);
-  \node[muted] at (.93,1.4) {free end};
-  \node[muted] at (5.08,1.4) {free end};
-  \node[brown!70!black,align=center] at (3,1) {both ends\\marked};
-  \draw[brand,thick,->] (.35,.65)--(1.53,.65);
-  \draw[brand,thick,->] (5.65,.65)--(4.47,.65);
-  \node[brand] at (3,-.33) {two marked levels};
+  \fill[black!4] (0,0) rectangle (6,1.95);
+  \fill[black!18] (1.85,0) rectangle (4.15,1.95);
+  \draw[black!84,thin] (0,0) rectangle (6,1.95);
+  \draw[line width=1.3pt,black] (0,0)--(6,0) (0,1.95)--(6,1.95);
+  \draw[black,line width=1.5pt] (1.85,0)--(1.85,1.95) (4.15,0)--(4.15,1.95);
+  \node[black!84] at (.93,1.4) {free end};
+  \node[black!84] at (5.08,1.4) {free end};
+  \node[black,align=center] at (3,1) {both ends\\marked};
+  \draw[black,thick,->] (.35,.65)--(1.53,.65);
+  \draw[black,thick,->] (5.65,.65)--(4.47,.65);
+  \node[black] at (3,-.33) {two marked levels};
  \end{scope}
 \end{tikzpicture}
-\end{center}
+\caption{The heavy edges denote marked germs. The arrows indicate the compression of Section~\ref{sec:6}. With two cuts the interior strip has both ends marked.}\label{fig:strip}
+\end{figure}
 
-In this section of the rectangle, the heavy edges denote marked
-germs. The arrows indicate the compression of page 6.
+Figure~\ref{fig:strip} illustrates the two cases.
+
 A single cut gives two pieces with one free end each. Both fill
-in all positive degrees. Hence so does their product by page 7.
+in all positive degrees. Hence so does their product by Section~\ref{sec:7}.
 
 With at least two cuts, the outer pieces still have a free end.
 Every interior piece now has both ends marked. The induction
@@ -482,8 +539,10 @@ hypothesis on each such rectangle gives filling through
 By repeated use of the product argument, the intersection of all
 these cut conditions fills through $N-1$. The finite union lemma
 therefore applies through degree $N$. Undoing the initial chain
-homotopies completes the induction and proves the theorem.\hfill$\square$
-\topic{10}{Why the number is twice the codimension}
+homotopies completes the induction.
+\end{proof}
+
+\section{Application to the framed classifying space}\label{sec:10}
 For smooth foliations the normal bundle is classified by the
 derivative of transverse changes of coordinates. Write $\G$ for
 the groupoid of germs of smooth local diffeomorphisms of $\RR^n$.
@@ -491,14 +550,14 @@ The space of framed Haefliger structures is modeled by
 \[
  F_n=\hofib\bigl(B\G\longrightarrow B\GL_n(\RR)\bigr).
 \]
-The smooth Haefliger--Thurston question \nref{1} asks if this space
+The smooth Haefliger--Thurston question~\cite[Question~9.1]{NY} asks if this space
 is $2n$-connected. Here are the two additional results needed to
 situate the cutting theorem within that problem. We state them to
-explain the application. The proofs are in the companion manuscript.
+explain the application. The two proofs are in~\cite{Smooth}.
 
-\sub{The two ends of the argument}
+\subsection{From compact support to the free cube}
 Identify the open rectangle with $\RR^n$. Horizontality at every
-face gives compact support. The local transports of page 2 extend
+face gives compact support. The local transports of Section~\ref{sec:2} extend
 uniquely over the parameter simplex. The companion proof fills
 their positive-degree cycles through $n$. Conjugating a filling
 back and extending by the identity across the boundary commutes
@@ -514,20 +573,35 @@ concrete. All sides marked gives degree two. Removing one pair gives
 degree three, and removing the other gives degree four. The final
 conclusion includes extension of every $S^4\to F_2$ over $D^5$.
 
-\sub{Further reading}
-{\small
-\nr{1} G. Meigniez in S. Nariman and M. Yazdi,
-\link{https://arxiv.org/pdf/2503.18274\#page=31}{\emph{Problem list
-on foliations and diffeomorphism groups}}, Question~9.1.
-\nr{2} A. Haefliger, \link{https://doi.org/10.1007/BFb0068615}
-{\emph{Homotopy and integrability}} (1971), for the relation with
-foliations on open manifolds.
-\nr{3} S. Nariman, \link{https://doi.org/10.1017/fms.2023.29}
-{\emph{Thurston's fragmentation and c-principles}} (2023), for
-the classical fragmentation method.
-\nr{4} \emph{The smooth Haefliger--Thurston conjecture},
-unreviewed computer-assisted manuscript accompanying this note.
-See the Lean modules \lean{Fold}, \lean{StripMayer} and \lean{BoxWalls}.
-}
-\end{document}
+\clearpage
+\appendix
+\section{The corresponding chain constructions}
+In the smooth development of~\cite{Smooth}, \code{Fold} constructs
+the deformation of the family. The finite union argument occurs
+in \code{StripMayer}, and \code{BoxWalls} treats the additional
+marked levels. The cutting theorem starts from the filling
+assertion on fully marked rectangles.
 
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.32\baselineskip}
+
+\bibitem{Hae}
+A.~Haefliger, \href{https://doi.org/10.1007/BFb0068615}{\emph{Homotopy and integrability}},
+Manifolds---Amsterdam 1970 (Proc. Nuffic Summer School), Lecture Notes in Math.,
+vol.~197, Springer-Verlag, Berlin, 1971, pp.~133--163.
+
+\bibitem{Nar}
+S.~Nariman, \href{https://arxiv.org/pdf/2011.04156\#page=2}{\emph{Thurston's fragmentation and $c$-principles}},
+\href{https://doi.org/10.1017/fms.2023.29}{Forum Math. Sigma \textbf{11} (2023), Paper No.~e34}.
+
+\bibitem{NY}
+S.~Nariman and M.~Yazdi, \href{https://arxiv.org/abs/2503.18274}{\emph{Problem list on foliations and diffeomorphism groups}},
+preprint, \href{https://arxiv.org/pdf/2503.18274v2\#page=31}{arXiv:2503.18274v2} (2025).
+See \S9.1 by G.~Meigniez, Question~9.1.
+
+\bibitem{Smooth}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/Smooth-HT.pdf}{\emph{The smooth Haefliger--Thurston conjecture}},
+companion manuscript, December 2026.
+\end{thebibliography}
+
+\end{document}

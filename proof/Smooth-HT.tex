@@ -1,46 +1,111 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.02in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage{xcolor}
+% AMS-LaTeX. Standalone source. Run Tectonic or XeLaTeX until the references stabilize.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,longtable,microtype}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
-\definecolor{link}{HTML}{035F60}
-\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
-\setlength{\emergencystretch}{2em}
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{theorem}[lemma]{Theorem}
-\newtheorem{proposition}[lemma]{Proposition}
-\numberwithin{equation}{section}
-\setcounter{tocdepth}{1}
-\makeatletter
-\renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.1em}}
-\makeatother
-\setlength{\parskip}{0pt plus .5pt}
-\widowpenalty=6000
-\clubpenalty=6000
-\displaywidowpenalty=6000
-\title{The smooth Haefliger--Thurston conjecture}
-\author{A direct computer-assisted proof}
-\date{19 December 2026 \enspace $\cdot$ \enspace Unreviewed manuscript}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
 
-\hypersetup{pdftitle={The smooth Haefliger--Thurston conjecture},pdfsubject={A direct formal proof by integral filling and spatial subdivision}}
-\definecolor{headgray}{HTML}{576372}
-\definecolor{headrule}{HTML}{8CB5B1}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{53pc}
+\calclayout
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
 \makeatletter
-\def\ps@research{%
- \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot
- \def\@oddhead{\vbox{\hbox to\textwidth{%
-   \normalfont\sffamily\fontsize{8}{10}\selectfont
-   \color{link}\bfseries GEOMETRIC TOPOLOGY\quad/\quad SMOOTH FOLIATIONS\hfil
-   \color{headgray}\mdseries RESEARCH DRAFT\quad/\quad UNREVIEWED}%
-   \vskip7pt{\color{headrule}\hrule height .45pt}}}
- \let\@evenhead\@oddhead}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.92\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.28\linespacing}{\normalfont\bfseries}}
 \makeatother
-\setlength{\headheight}{16pt}
-\setlength{\headsep}{20pt}
-\pagestyle{research}
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.57\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% A short name for a declaration in the formal development.
+\ExplSyntaxOn
+\tl_new:N \l_ht_identifier_tl
+\NewDocumentCommand{\code}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_ht_identifier_tl { #1 }
+    \tl_replace_all:Nnn \l_ht_identifier_tl {.}{.\allowbreak}
+    \tl_replace_all:Nnn \l_ht_identifier_tl {/}{/\allowbreak}
+    \textnormal{\small\ttfamily \tl_use:N \l_ht_identifier_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+% Mathematical notation.
+\newcommand{\htaQ}{\mathbb Q}
+\newcommand{\htaR}{\mathbb R}
+\newcommand{\htaW}{\mathfrak w}
+\newcommand{\htaD}{\mathcal D}
+\newcommand{\htaE}{\mathcal E}
+\newcommand{\htag}{\mathfrak g}
+\newcommand{\htagl}{\mathfrak{gl}}
+\newcommand{\htasl}{\mathfrak{sl}}
+\newcommand{\htaSym}{\operatorname{Sym}}
+\newcommand{\htaCE}{\operatorname{CE}}
+\newcommand{\htaTr}{\operatorname{tr}}
+\newcommand{\htaAd}{\operatorname{ad}}
+\newcommand{\htaK}{\mathfrak k}
+\newcommand{\htaL}{\mathfrak l}
+\newcommand{\htaV}{\mathfrak v}
+\newcommand{\htaBCH}{\operatorname{BCH}}
+\newcommand{\htaId}{\operatorname{id}}
+\newcommand{\htwZ}{\mathbb Z}
+\newcommand{\htwQ}{\mathbb Q}
+\newcommand{\htwT}{\mathbb T}
+\newcommand{\htwN}{\mathcal N}
+\newcommand{\htwId}{\operatorname{id}}
+\newcommand{\htwW}{\mathcal W}
+\newcommand{\htwBCH}{\operatorname{BCH}}
+\newcommand{\rrR}{\mathbb R}
+\newcommand{\rrZ}{\mathbb Z}
+\newcommand{\rrC}{\widetilde C}
+\newcommand{\rrP}{\mathcal P}
+\newcommand{\rrH}{\widetilde H}
+\newcommand{\rrtiny}{\mathbin{\prec}}
+\newcommand{\sdF}{\mathcal F^{\rm loc}}
+\newcommand{\sdM}{\mathcal M}
+\newcommand{\sdT}{\mathbb T}
+\newcommand{\sdR}{\mathbb R}
+\newcommand{\sdZ}{\mathbb Z}
+\newcommand{\sdid}{\mathrm{id}}
+\newcommand{\sdred}{\widetilde C}
+\newcommand{\svE}{\mathcal E}
+\newcommand{\svM}{\mathcal M}
+\newcommand{\svQ}{\mathcal Q}
+\newcommand{\svA}{\mathcal A}
+\newcommand{\svC}{\mathrm C}
+
+\title[The smooth Haefliger--Thurston conjecture]{\large The smooth Haefliger--Thurston conjecture}
+% An author, address and electronic address may be specified here.
+\date{December 2026}
+\subjclass[2020]{Primary 57R32. Secondary 57R30, 57R50}
+\keywords{Haefliger structures, foliations, classifying spaces, homotopy fibers}
+\thanks{The proofs, exposition and Lean~4 formalization were developed with AI assistance.}
+\hypersetup{pdftitle={The smooth Haefliger--Thurston conjecture},
+  pdfsubject={Smooth foliations and the homotopy fiber of the derivative},
+  pdfkeywords={Haefliger structures, foliations, classifying spaces, homotopy fibers}}
+
 \begin{document}
-\maketitle\thispagestyle{research}
 \begin{abstract}
 We give a computer-assisted proof of the smooth Haefliger--Thurston
 conjecture. The homotopy fiber of the derivative of the groupoid of
@@ -51,50 +116,12 @@ by intermediate slices raises the filling range by one for each
 coordinate whose boundary condition is removed. We then use local
 coordinates and finite subdivisions to pass directly from these
 fillings to homotopy groups. The theorem is formalized in Lean
-without hypotheses from foliation theory. This manuscript has
-not received external peer review.
+without hypotheses from foliation theory.
 \end{abstract}
+\maketitle
+\markboth{THE SMOOTH HAEFLIGER--THURSTON CONJECTURE}{THE SMOOTH HAEFLIGER--THURSTON CONJECTURE}
 
-
-
-\bigskip
-\noindent\textsf{\bfseries\color{link}Reading the argument}\par
-\smallskip
-\noindent Read the statement in \texttt{PlainQuestion.lean} and the
-theorem \texttt{PlainHaefliger.solution} in \texttt{HTSmooth.lean}.
-For the geometry alone, read Section~\ref{sec:statement} through
-the formulation of Theorem~\ref{ht:formal}, then continue at
-Section~\ref{sec:plaque-comparison}. For the integral calculation
-read the guide in Section~\ref{sec:statement} before the
-construction in Sections~\ref{hta:weyl}--\ref{sec:concl}.
-
-\medskip
-\begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{@{}p{.48\textwidth}p{.42\textwidth}@{}}
-\hline
-\textsf{Mathematical step} & \textsf{Formal entry point}\\
-\hline
-Finite integral transport fillings & \texttt{SmoothPlotVanishing}\\
-Acyclicity after slicing a cube & \texttt{BoxCycle}\\
-Finite charts of a spherical family & \texttt{FrameThick}\\
-Initial connectivity and rank one & \texttt{FrameDirect}, \texttt{RankOne}\\
-Transfer to homotopy groups & \texttt{Above}, \texttt{DirectCore}\\
-All ranks and exact extensions & \texttt{DirectAnswer}, \texttt{HTSmooth}\\
-\hline
-\end{tabular}
-\end{center}
-\vfill
-\noindent{\small The formal source and the proof export are part of this
-research draft. The statement is specific to smooth local diffeomorphisms.
-The conventional foliation interpretations and the use of known
-nonvanishing beyond the endpoint are identified separately.}
-\clearpage
-
-
-{\small\setlength{\parskip}{0pt}\tableofcontents}
-\clearpage
-\section{The theorem and its proof}\label{sec:statement}
+\section{Introduction}\label{sec:statement}
 
 Let $\Gamma_n^\infty$ be the topological groupoid of germs of smooth
 local diffeomorphisms of $\mathbb R^n$. The derivative gives a map
@@ -131,22 +158,27 @@ The zero section need not be transverse. This also gives a
 direct route from a classifying map back to smooth data in
 the concordance theory of \cite{Hae}.
 
-\paragraph{Status and scope.}
-This is an unreviewed research manuscript developed with AI
-assistance. The proof code and exposition both require scrutiny.
-The formal proof establishes the theorem for the explicit spaces
-below with no geometric premise. Its final statement can be read
-in \texttt{PlainQuestion.lean}, which imports only mathlib.
-The proof is \texttt{PlainHaefliger.solution} in
-\texttt{HTSmooth.lean}. The argument does not assume the
-Mather--Thurston theorem, the open-manifold classification of
-foliations, or a Hurewicz isomorphism. We use published results
-to interpret the theorem, give context and derive further
-consequences. No conclusion about the entire classifying space
-in finite differentiability or in the piecewise linear category
-is intended.
+The argument uses neither the Mather--Thurston theorem nor a
+Hurewicz isomorphism. It is independent of the classification of
+foliations on open manifolds. The formal proof concerns the
+explicit spaces defined below. Appendix~\ref{sec:verification}
+identifies the corresponding declarations in Lean. The geometric
+interpretations and further consequences use the classical results
+cited where they enter. We restrict throughout to smooth transverse
+regularity.
 
-\subsection{What has to be proved}
+\par\medskip
+\begingroup
+\small
+
+\makeatletter
+\renewcommand{\tocsection}[3]{%
+  \@ifnotempty{#2}{\makebox[1.5em][r]{#2.}\quad}#3}
+\makeatother
+\tableofcontents
+\endgroup
+
+\subsection{Outline of the proof}
 The geometric input to our argument is a chain calculation on
 Euclidean space. A transverse foliation with a common compact
 support over a simplex gives maps between its spatial fibers.
@@ -172,7 +204,7 @@ charts from an arbitrary sphere map, thicken them over the cube,
 and read a filling on sufficiently small parameter simplices.
 This is a direct argument with finite chains. The full disk
 comparison in the literature supplies a different route
-\cite{Thu,Ndisk,Nar}. The argument here uses only the operations
+\cite{Ndisk,Nar,Thu}. The argument here uses only the operations
 on charts and the first nonzero homotopy group. We treat the
 fundamental group in rank one separately.
 
@@ -225,8 +257,7 @@ is the origin vertex with the constant path. Remembering the path is
 essential. It records the trivialization in the homotopy lifting
 problem, even for a bundle already known to be trivial.
 
-
-\paragraph{The orthogonal convention.}
+\stephead{The orthogonal convention.}
 The group $G_n$ in the definition can be replaced on the target
 by $\operatorname{O}(n)$ after applying the following homotopy
 equivalence of classifying spaces. For a linear string $(A_{ij})$
@@ -250,9 +281,6 @@ Composing the derivative map with this equivalence gives the
 corresponding $B\operatorname{O}(n)$ formulation and the same
 homotopy groups of the fiber. This explains the normal-bundle
 convention without requiring a homomorphism $G_n\to\operatorname{O}(n)$.
-The supplement \texttt{OrthoBarAll.lean} uses a successive orthogonalization
-of the same forms, and \texttt{OrthoBarAnswer.lean} proves connectivity
-for the resulting composite with the orthogonal reduction.
 
 \subsection{The integral filling theorem}
 For $j\ge0$ and $a,b\in\Delta^j$, write $T_{ab}$ for transport
@@ -279,14 +307,11 @@ For $1\le j\le n$ every cycle in this complex is the boundary
 of a finite integral chain of transports.
 \end{theorem}
 
-The proof of Theorem~\ref{ht:formal} is supplied in Lean.
-The statement file \texttt{TransportStatement.lean} imports
-only mathlib. The proof of \texttt{SmoothTransport.exactness}
-in \texttt{TransportExact.lean} uses the unnormalized chain
-description just given. We record the equivalent model used
-in the full construction. Section~\ref{sec:verification}
-gives a guide to the formal argument. The direct passage to
-homotopy groups is proved in Sections~\ref{sec:plaque-comparison}--\ref{sec:direct-finish}.
+The statement uses the unnormalized chains just described.
+We record the equivalent model used in the construction.
+The passage from the chain statement to homotopy groups occupies
+Sections~\ref{sec:plaque-comparison}--\ref{sec:direct-finish}.
+The formal proof is described in Appendix~\ref{sec:verification}.
 All the chains below have integral coefficients unless specified otherwise.
 
 Let $X=X_n$ consist of smooth families $g_t$ of compactly supported
@@ -320,10 +345,9 @@ Each map is proper and a local diffeomorphism. It is therefore
 a covering of Euclidean space, hence a diffeomorphism. The
 parameter-preserving inverse function theorem gives a jointly
 smooth inverse. The auxiliary extensions do not enter equality
-of simplices. This argument also appears in
-\texttt{PathsAuditCorners.lean}.
+of simplices.
 
-\paragraph{Conventions.}
+\stephead{Conventions.}
 The composition convention is $fg=f\circ g$ and $[f,g]=fgf^{-1}g^{-1}$.
 The bracket on vector fields is the bracket of derivations, so
 the corresponding formal group calculations use the time-one flow
@@ -340,7 +364,7 @@ $(g_1\cdots g_d,g_2\cdots g_d,\ldots,g_d,1)$.
 Our estimates concern only finite lists of operations at each
 stage, with explicit control as the stages increase.
 
-\subsection{Guide to the argument}
+\subsection{Outline of the integral calculation}
 
 The central difficulty is a distinction between approximation and
 equality. Knowing that a cycle is homologous to cycles on smaller
@@ -349,7 +373,7 @@ not be continuous as a function of those elements. We describe
 the three transitions in the proof, and the separate
 roles of the dimension restrictions.
 
-\paragraph{1. Finite-order identities.}
+\stephead{1. Finite-order identities.}
 In Section~\ref{hta:weyl} we compute with the polynomial vector
 fields on $n$ variables, with a further positive current parameter.
 The Weyl algebra acts on coefficients by differentiation and
@@ -373,7 +397,7 @@ directly for the truncated nilpotent groups and use torsion-freeness
 to return to integral chains. For the related classical comparison
 see Suslin and Wodzicki \cite[Theorem~5.11]{SW}.
 
-\paragraph{2. Retaining the larger entries.}
+\stephead{2. Retaining the larger entries.}
 A pair $[g|h]-[g'|h']$ with very small differences need not
 itself be a chain on very small elements. The change of resolution
 in Sections~\ref{htw:section} and \ref{sec:refine} stores the
@@ -410,7 +434,7 @@ The high derivative estimates preserve the derivative index.
 This point is needed even if all starting maps are smooth, as
 their successive derivatives have no prescribed growth bound.
 
-\paragraph{3. Realizing the infinite diagram.}
+\stephead{3. Realizing the infinite diagram.}
 The identity of the tower is still only a formal filling. We
 lift the lists to smooth plots, recording the terms connecting
 adjacent levels by a mapping cone. Cuts allow the torus plots to
@@ -444,30 +468,6 @@ of families. The infinite sums of functions used to define those
 families converge in every fixed derivative norm.
 
 \section{A vanishing calculation over the Weyl algebra}\label{hta:weyl}
-\newtheorem{htalem}{Lemma}[section]
-\newtheorem{htaprop}[htalem]{Proposition}
-\newtheorem{htathm}[htalem]{Theorem}
-\newtheorem{htacor}[htalem]{Corollary}
-\newcommand{\htaQ}{\mathbb Q}
-\newcommand{\htaC}{\mathbb C}
-\newcommand{\htaR}{\mathbb R}
-\newcommand{\htaW}{\mathfrak w}
-\newcommand{\htaD}{\mathcal D}
-\newcommand{\htaE}{\mathcal E}
-\newcommand{\htag}{\mathfrak g}
-\newcommand{\htagl}{\mathfrak{gl}}
-\newcommand{\htasl}{\mathfrak{sl}}
-\newcommand{\htaEnd}{\operatorname{End}}
-\newcommand{\htaSym}{\operatorname{Sym}}
-\newcommand{\htaCE}{\operatorname{CE}}
-\newcommand{\htaGL}{\operatorname{GL}}
-\newcommand{\htaTr}{\operatorname{tr}}
-\newcommand{\htaAd}{\operatorname{ad}}
-\newcommand{\htaK}{\mathfrak k}
-\newcommand{\htaL}{\mathfrak l}
-\newcommand{\htaV}{\mathfrak v}
-\newcommand{\htaBCH}{\operatorname{BCH}}
-\newcommand{\htaId}{\operatorname{id}}
 
 We first prove a universal algebraic statement about polynomial vector
 fields. Its role is to produce identities involving only finitely many
@@ -502,7 +502,7 @@ on it. We say $v$ has trace weight $a$ for a representation $g$ if
 $g(X)v=a\,\htaTr(X)v$ for all $X$. This is a condition on a single
 vector, and $a$ may be real.
 
-\begin{htalem}\label{hta:interp}
+\begin{lemma}\label{hta:interp}
 Let $g_0,g_1,\ldots,g_m$ be representations of $\htag$ on the same
 finite-dimensional real inner product space $E$. Assume their images
 for distinct indices commute with one another and
@@ -520,7 +520,7 @@ character of $U(\htag^+)$ by $\chi$. For the polynomial family
 \]
 there is $u\in U(\htag^+)$ with $\chi(u)=1$ and $\rho(u)=0$
 identically over $\htaR[z_1,\ldots,z_m]$.
-\end{htalem}
+\end{lemma}
 
 \begin{proof}
 We first record an elementary matrix calculation. Let $U$ be a
@@ -679,9 +679,9 @@ The Jacobi identity now proves the representation property,
 since polynomial differential operators are determined by their
 action on polynomial test functions.
 
-\begin{htaprop}\label{hta:univ}
+\begin{proposition}\label{hta:univ}
 For $p\ge1$ and $i+p\le n$ one has $H_i(\htaW^+;M_p)=0$.
-\end{htaprop}
+\end{proposition}
 
 \begin{proof}
 \emph{Anchor the first copy.}
@@ -801,7 +801,7 @@ acts on $U_R$ and the other copies carry the original actions at
 $\tau_2,\ldots,\tau_p$. The reduction proves surjectivity on
 homology of the inclusion of \eqref{hta:anchor}, which suffices.
 
-\emph{Infinitesimal action.}
+\stephead{Infinitesimal action.}
 Set
 \[
  f(t)=1-\prod_{b=1}^p(1-t/\tau_b).
@@ -827,7 +827,7 @@ $H=H_i(\mathcal C)$ Cartan's homotopy gives
  \Theta(E_{ij}z^a)h=-h Z_{ij}\qquad(a\ge1).                 \label{hta:right}
 \end{equation}
 
-\emph{Selecting a minor.}
+\stephead{Selecting a minor.}
 Suppose $H\ne0$. Let $L$ be the chain space in degree $i$ of
 \eqref{hta:anchor}, $Z$ its cycle subspace and $B_0$ its boundary
 subspace. The entries of the coordinate matrix $Y=(y_{jb})$ act
@@ -937,7 +937,7 @@ now says that the nonzero image $h$ of $v$ in $L/K$ satisfies
 \end{equation}
 The argument includes $r=0$ and $r=m$ with the appropriate blocks empty.
 
-\emph{Exclusion of the character.}
+\stephead{Exclusion of the character.}
 Extend the already constructed spaces and maps from $\htaQ$ to
 $\htaR$. The nonzero class survives because this is a field extension.
 For the lower $d$ rows, $\Theta$ acts on $L/I$ and on its quotient
@@ -1110,7 +1110,7 @@ with degree zero omitted and with CE differential. In the presence
 of $T$ the total degree of a simple wedge of homogeneous fields is
 the sum of their $T$-degrees.
 
-\begin{htathm}\label{hta:weighted}
+\begin{theorem}\label{hta:weighted}
 For each $s<s'$ the inclusion of reduced CE complexes from $\htaV_s$
 to $\htaV_{s'}$ admits a chain homotopy to zero in degrees $1$ through
 $n$. In the Laurent version there is an integer $C\ge1$ such that for
@@ -1132,7 +1132,7 @@ of the $e_i$, $a$ and the arity of the jet algebra. Each output field
 apart from its indicated power of $T$ uses just the inputs in the
 corresponding part, once each, by fixed multilinear differential
 expressions involving polynomial coefficients and cutoffs.
-\end{htathm}
+\end{theorem}
 
 \begin{proof}
 \emph{Horizontal homotopy.}
@@ -1206,7 +1206,7 @@ polynomial slots, by homogeneity of the lifts. The tensor products
 over $\htaQ$ keep the Laurent exponents in the different slots
 independent.
 
-\emph{Separated supports.}
+\stephead{Separated supports.}
 To turn $U$ into an ordinary field-chain homotopy, one must cut off
 the polynomial slots. We first construct the necessary correction.
 We induct on the highest requested chain degree $k$, the lower cases
@@ -1270,7 +1270,7 @@ $J=\sum_{\ell=1}^k h'_\ell S_{\ell-1}\cdots S_1$ and including
 all outputs in the final level gives the claimed homotopy by
 telescoping.
 
-\emph{Corrected cutoff.}
+\stephead{Corrected cutoff.}
 Choose a fixed cutoff equal to one on a neighborhood of $K_{s''}$
 and supported in $K_{s'}$. Define the exterior map $\pi$ by replacing
 each $Pt^h$ by the cutoff times $T^{bh}P$, leaving all other fields
@@ -1292,7 +1292,7 @@ $\pi'=\pi-Je$. On ordinary field chains
 $\pi'$ is inclusion. Therefore $\pi'U$ restricted to ordinary field
 chains proves the required chain identity through degree $k$.
 
-\emph{Choice of relative scales.}
+\stephead{Choice of relative scales.}
 We explain why all empty slots can be kept strictly positive in
 this argument. Prior to applying $J$, the homogeneous expressions
 have input parts as stated, exponent shifts bounded multiples of
@@ -1318,8 +1318,8 @@ at exponent zero and evaluate the output at $T=1$. Both maps
 commute with the differential.
 \end{proof}
 
-\begin{htacor}\label{hta:cap}
-Fix $s<s'$ and write
+\begin{corollary}
+Fix $s<s'$\label{hta:cap} and write
 $\htaV_s[d,N)=T^d\htaV_s[T]/T^N\htaV_s[T]$ for $1\le d<N$.
 Fix $1\le k\le n$, $d\ge(C+1)d'$ and $1\le d'<N'$.
 Suppose that at least one of
@@ -1333,7 +1333,7 @@ holds. Then the natural map
 annihilates degree-$k$ CE homology. Under the second bound the
 map of reduced complexes is chain homotopic to zero through
 degree $n$.
-\end{htacor}
+\end{corollary}
 
 \begin{proof}
 Use Theorem~\ref{hta:weighted} with $a=d'$. Each resulting
@@ -1376,8 +1376,7 @@ quasi-isomorphism from rational group chains to the CE complex.
 We prove directly the implication needed here, including the
 passage to integral coefficients.
 
-% Insert in nilpotent.tex after the heading on nilpotent groups.
-\begin{htalem}[Comparison on individual maps]\label{hta:directcomparison}
+\begin{lemma}[Comparison on individual maps]\label{hta:directcomparison}
 Let $L,M$ be nilpotent Lie algebras over $\htaQ$, of arbitrary
 dimension. Suppose that in exponential coordinates their groups
 $G_L,G_M$ have the same associative multiplication formula
@@ -1389,7 +1388,7 @@ at least three.
 Let $u\colon L\to M$ be a Lie map. In any degree $k>0$ in which
 $u$ induces zero on CE homology, $G_u\colon G_L\to G_M$ induces zero
 on integral homology of the discrete groups.
-\end{htalem}
+\end{lemma}
 
 \begin{proof}
 We give a direct argument for this implication. In particular the
@@ -1401,7 +1400,7 @@ All brackets in one element vanish, so the inverse of $x$ is $-x$
 and the $m$th power of $x$ is $mx$ for $m>0$. In particular every
 positive power map is bijective.
 
-\paragraph{An extension argument.}
+\stephead{An extension argument.}
 Write $\delta$ for alternating deletion on homogeneous cochains,
 with degree $j$ corresponding to $j+1$ vertices. For a right
 $G$-module $A$ use equivariant cochains
@@ -1464,7 +1463,7 @@ Translation by $s(Q)$ preserves this vanishing, as does $H$.
 Thus in row zero the bicocycle, being constant in the $G$-vertex
 and zero on the section, vanishes. No quotient hypothesis is needed.
 
-\paragraph{The integral step.}
+\stephead{The integral step.}
 For any abelian group $A$ killed by $m>0$ and nilpotent group $G$
 with bijective $m$th powers, $H^k(G,A)=0$ for trivial coefficients
 and $k>0$. First let $G$ be abelian and induct on $k$. Subtract a
@@ -1495,7 +1494,7 @@ injectivity. For $G_M$ these conclusions hold for every $m>0$.
 Thus it suffices to find a rational filling of any projected
 integral cycle, clear its finite denominators and divide as above.
 
-\paragraph{Two polynomial coefficient complexes.}
+\stephead{Two polynomial coefficient complexes.}
 First take $L$ and $M$ finite-dimensional. Let $P_L$ be the
 rational polynomial functions on $L$. Left translation acts on functions by
 pullback, giving a right action of $G_L$. The commuting Lie action is
@@ -1581,7 +1580,7 @@ the old lattice and stabilize on every finite tuple. The limit
 is equivariant since any tuple and translating element lie in
 a common lattice.
 
-\paragraph{Comparison.}
+\stephead{Comparison.}
 In bidegree $(i,j)$ take equivariant homogeneous group $i$-cochains
 with values in $\operatorname{Hom}_{\htaQ}(\Lambda^j L,P_L)$.
 The group acts trivially on the exterior argument. The vertical
@@ -1632,7 +1631,6 @@ is zero on CE homology in the required degree, so the
 finite-dimensional argument fills the cycle rationally.
 The integral step finishes the proof.
 \end{proof}
-
 
 In $\htaV_s[d,N)$ every bracket of length $\ell$ has order at
 least $\ell d$ in $T$, so brackets of length $\ell\ge N$ vanish.
@@ -1721,7 +1719,7 @@ We obtain
  \partial\sigma_j=\delta_j\sigma_{j-1}\ (j\ge1).
 \]
 
-\begin{htaprop}\label{hta:integral}
+\begin{proposition}\label{hta:integral}
 For $1\le k\le k_*$ the group $G_k(s_k,d_k,N_k)$
 admits finite integral bar chains $P_k$ of degree $k+1$ satisfying
 \[
@@ -1729,7 +1727,7 @@ admits finite integral bar chains $P_k$ of degree $k+1$ satisfying
           \qquad P_0=0,
 \]
 where preceding terms are projected to the current stage.
-\end{htaprop}
+\end{proposition}
 \begin{proof}
 Work first at stage $k-1$ in arity $k$. At $k=1$ the single
 bar entry is a cycle. For $k\ge2$ the preceding chain identity gives
@@ -1746,7 +1744,7 @@ single list before any evaluation of the fields or the support
 parameter.
 \end{proof}
 
-\paragraph{Normalization.}
+\stephead{Normalization.}
 One can precompose the tuple formulas with the section
 $[g_1|\cdots|g_k]\mapsto[g_1-1|\cdots|g_k-1]$, expanded in the
 unnormalized bar, and project the output to normalized chains.
@@ -1786,7 +1784,7 @@ For $n\ge2$ there is also a version using group words.
 Put $k_*=2$ and let $F(G)$ be the free group on the underlying set of a group
 $G$, with $R(G)$ the kernel of the canonical map onto $G$.
 
-\begin{htaprop}\label{hta:hopf}
+\begin{proposition}\label{hta:hopf}
 Write $Q_i=G_i(s_i,d_i,N_i)$. There is a finite product
 $S(u)$ of commutators of free symbols in $F(Q_1)$ mapping to
 $\exp(T^D\chi u)$ in $Q_1$. Writing $u*v$ for
@@ -1798,7 +1796,7 @@ $\exp(T^D\chi u)$ in $Q_1$. Writing $u*v$ for
 On the left use the indicated substitutions and the stage projection.
 The letters on both sides are fixed finite $T$-polynomials of
 differential polynomials in exponential coordinates.
-\end{htaprop}
+\end{proposition}
 \begin{proof}
 Use \eqref{hta:projectgroup} for $k=1$ to write the universal input
 as a product of commutators at stage one. Lifting each entry to a free
@@ -1829,7 +1827,7 @@ the integral identities before any infinite iteration. Write
 $\|g\|_h=\|g-\htaId\|_{C^h}$ for a compactly supported
 diffeomorphism.
 
-\begin{htalem}\label{hta:evaluate}
+\begin{lemma}\label{hta:evaluate}
 Fix the preceding templates and $N$. There are integers $L,A\ge0$
 and a $\delta>0$ such that the following holds whenever
 $0<t,\beta\le1$ and $t\beta^{-A}\le\delta$. Evaluate
@@ -1854,7 +1852,7 @@ of the identity, and the word $S(g)$ evaluates within this bound
 of $g$. The constants may be enlarged for any fixed finite number
 of compositions or a fixed multiplicative constant in the input
 bounds.
-\end{htalem}
+\end{lemma}
 
 \begin{proof}
 Use the formal Taylor inverse $W$ of $X\mapsto E(X)-\htaId$ in
@@ -1956,7 +1954,7 @@ constant. Taylor's formula along $0\le T\le t$ now gives the
 claimed $t^N$ bound.
 \end{proof}
 
-\paragraph{Variation of a fixed occurrence.}
+\stephead{Variation of a fixed occurrence.}
 A related estimate applies when both input lists satisfy the low
 bounds of Lemma~\ref{hta:evaluate} through order $r+L$, enlarging
 $L$ by one if necessary. If their displacement differences in that
@@ -2121,7 +2119,6 @@ These estimates also control any fixed number of compositions.
 We will distinguish their lower-order terms from the exact
 top-order terms below.
 
-
 \subsection*{Separation of frequencies}
 We use a compactly supported convolution operator $S_N$ with
 $N=\delta^{-2}$. Its kernel is $\rho_N*\check\rho_N$, where $\rho$
@@ -2164,8 +2161,10 @@ of $N$. The support of $p$ will have radius at most $1+\delta/8$.
 
 Take $\tau=\delta^7$ and the fields
 \[
- (P_i,F_i)=(-e_i,x_i p_0/(n+1)),\quad 1\le i\le n,\qquad
- (P_{n+1},F_{n+1})=(E,p_0/(n+1)),\quad E(x)=x .
+\begin{aligned}
+ (P_i,F_i)&=(-e_i,x_i p_0/(n+1)),&&1\le i\le n,\\
+ (P_{n+1},F_{n+1})&=(E,p_0/(n+1)),&&E(x)=x .
+\end{aligned}
 \]
 Cut off the $P_i$ outside the ball of radius two, leaving
 them unchanged on the ball of radius $3/2$. The $F_i$ are
@@ -2576,7 +2575,7 @@ The term $(D^r y\circ\Phi_M)(D\Phi_M)^{\otimes r}$ is
 bounded in $L^2$ by $C_r\|y\|_r$ using the derivative and
 inverse Jacobian bounds of $\Phi_M$.
 
-\paragraph{A uniform gap in the leading term.}
+\stephead{A uniform gap in the leading term.}
 Take $C\ge1$ large enough, independently of $s,r$, that
 the leading coefficient in \eqref{est:dsharp} multiplied by
 the two factors $1+C_{\rm out}\zeta$ and $1+C_{\rm in}\eta$
@@ -2641,7 +2640,7 @@ estimate
 The last term can be large. Its supremum on any bounded
 interval is finite.
 
-\paragraph{One invariant compact set.}
+\stephead{One invariant compact set.}
 Choose $c>0$ with $c\le1$ and $P_s K_s c\le1$. Fix a
 target with $\zeta\le c\delta^{17}$. In increasing order
 $r\ge s$ define finite nonnegative numbers $M_r$. Whenever
@@ -2686,7 +2685,7 @@ to obtain uniform convergence first in order zero, then
 differentiate the inverse identity inductively. This covers
 all the finite operations defining $\mathcal T$.
 
-\paragraph{Existence of a fixed point.}
+\stephead{Existence of a fixed point.}
 For completeness we give the compact convex argument.
 For a convex open neighborhood $U$ of zero, cover $\mathcal K$
 by finitely many translates $h_i+U$ with $h_i\in\mathcal K$.
@@ -2774,7 +2773,7 @@ This proves the rescaled assertion with constants fixed
 once the ball has been chosen.
 \end{proof}
 
-\paragraph{Use with supremum norms.}
+\stephead{Use with supremum norms.}
 The same-order estimate \eqref{est:smallfactors} is in the
 Sobolev norms. Here is the precise consequence used when the
 data are measured by supremum norms. With a smaller fixed
@@ -2811,7 +2810,7 @@ smooth coefficients are supported in a closed set $U$. The same
 notation for supports applies after adjoining a Laurent variable
 $T$ constant under the $D_i$. The arity is suppressed in $V$.
 
-\begin{htaprop}\label{hta:torusce}
+\begin{proposition}\label{hta:torusce}
 On the reduced Chevalley--Eilenberg chains of $V[T^{\pm1}]$ there is,
 through degree $n$, a homotopy of the identity to zero with all the
 weight, finiteness and differential-order bounds of
@@ -2827,7 +2826,7 @@ $\sum_l b_l=0$, $|b_l|\le C$ for a fixed $C$, with $b_l\ge1$
 if $I_l$ is empty. Each slot apart from its power of $T$ is a fixed
 multilinear differential expression in its indicated inputs, once
 each, with smooth coefficients.
-\end{htaprop}
+\end{proposition}
 
 \begin{proof}
 First, for a closed flat ball of radius $R$ such that its concentric
@@ -2952,7 +2951,7 @@ The remaining bounds follow from the fixed finite number of
 compositions.
 \end{proof}
 
-\begin{htacor}\label{hta:toruscap}
+\begin{corollary}\label{hta:toruscap}
 Put $V[d,N)=T^d V[T]/T^N V[T]$ for $1\le d<N$.
 For $1\le k\le n$, $d\ge(C+1)d'$, $1\le d'<N'$ and
 either $N>k(N'-1)$ or $N\ge N'+Cd'$, the projection and inclusion
@@ -2960,7 +2959,7 @@ either $N>k(N'-1)$ or $N\ge N'+Cd'$, the projection and inclusion
             \exp V[d,N)\longrightarrow\exp V[d',N')
 \]
 induces zero in integral homology in degree $k$.
-\end{htacor}
+\end{corollary}
 
 \begin{proof}
 For Lie homology use Proposition~\ref{hta:torusce} with $a=d'$.
@@ -2971,7 +2970,7 @@ groups use Lemma~\ref{hta:directcomparison} with a common BCH
 truncation beyond the two nilpotence classes.
 \end{proof}
 
-\paragraph{Bar templates on the torus.}
+\stephead{Bar templates on the torus.}
 Apply the construction of Proposition~\ref{hta:integral} to the groups
 $G_j(d,N)=\exp V[d,N)$ in arity $j$, with no support parameter
 and with $\chi=1$. Fix $1\le k_*\le n$ and take
@@ -3011,7 +3010,7 @@ inputs, faces and flow products in these finite formulas use
 their small periodic lifts, so there is no ambiguity by lattice
 translations.
 
-\paragraph{Smoothing before evaluation.}
+\stephead{Smoothing before evaluation.}
 For use in Section~\ref{sec:tower}, smooth the scaled input
 displacements before evaluating each template. Here $t$ is the
 template time. Let $A$ be convolution on periodic functions with
@@ -3068,7 +3067,7 @@ on a bounded small $C^1$ chart. The time exponent is independent
 of $r$. The assertion requires small input bounds in fixed low
 orders only, and no upper restriction on $r$.
 
-\paragraph{Small commutators on the torus.}
+\stephead{Small commutators on the torus.}
 For $n\ge2$, Lemma~\ref{lem:factor} holds on $\mathbb T^n$
 with the same smallness and high-norm exponents, after changing
 the fixed constants. Choose a fixed smooth partition of unity
@@ -3097,29 +3096,6 @@ $\delta\le\delta_r$. This factorization does not impose support
 conditions on any of the global torus inputs.
 
 \section{A one-step differential graded resolution}\label{htw:section}
-\newtheorem{htwprop}{Proposition}[section]
-\newtheorem{htwlem}[htwprop]{Lemma}
-\newcommand{\htwZ}{\mathbb Z}
-\newcommand{\htwR}{\mathbb R}
-\newcommand{\htwQ}{\mathbb Q}
-\newcommand{\htwT}{\mathbb T}
-\newcommand{\htwA}{\mathcal A}
-\newcommand{\htwB}{\mathcal B}
-\newcommand{\htwN}{\mathcal N}
-\newcommand{\htwId}{\operatorname{id}}
-\newcommand{\htwG}{\mathcal G}
-\newcommand{\htwF}{\mathcal F}
-\newcommand{\htwU}{\mathcal U}
-\newcommand{\htwW}{\mathcal W}
-\newcommand{\htwE}{\mathcal E}
-\newcommand{\htwD}{\mathcal D}
-\newcommand{\htwsh}{\operatorname{sh}}
-\newcommand{\htwAW}{\operatorname{AW}}
-\newcommand{\htwBCH}{\operatorname{BCH}}
-\newcommand{\htwSpan}{\operatorname{span}}
-\newcommand{\htwsupp}{\operatorname{supp}}
-\newcommand{\htwdeg}{\operatorname{deg}}
-\newcommand{\htwFil}{\operatorname{Fil}}
 
 In this section all chain groups have integral coefficients. Write
 $EX$ for the simplicial set of tuples in a set $X$, with
@@ -3214,7 +3190,7 @@ Such a word has an input containing a nonidentity vertex,
 since a tuple of identical vertices is degenerate in positive
 degrees and the unit difference in degree zero is omitted.
 
-\begin{htwprop}\label{htw:one-step}
+\begin{proposition}\label{htw:one-step}
 There is a based semifree right resolution $B$ of $\htwZ$ over $A(G)$
 with an integral augmented contraction. Each degree-$q$ basis label
 $u$ has an assigned subspace $S_u$ spanned by at most $q$ frequencies
@@ -3237,7 +3213,7 @@ For each $h\ge1$ its order-$h$ displacement is bounded by
 where $C$ is independent of $h$. Thus the width on an input of
 width $m$ grows at most linearly in $m$, with no dependence of
 this exponent on the precision.
-\end{htwprop}
+\end{proposition}
 
 The algebraic resolution and contraction are defined in all
 degrees. The estimates apply in the fixed finite degree range.
@@ -3247,7 +3223,7 @@ degree. Width concerns the resulting integral expansions.
 
 \subsection{Some chain constructions}
 
-\paragraph{Fillings and filtrations.}
+\stephead{Fillings and filtrations.}
 We give the linear formulas since their cost will matter.
 Suppose $F_q$ is additive and provides primitives for cycles
 of degree $q$, requiring zero augmentation at $q=0$. An
@@ -3309,7 +3285,7 @@ With the right module convention the degree-one homotopy is
 extended by $h(ea)=h(e)a$. The terms containing $da$ then
 cancel in $dh+hd$.
 
-\paragraph{Normalized products.}
+\stephead{Normalized products.}
 For $M\ge1$ tuple spaces $EX_a$ let $s$ be the shuffle
 from the tensor product of their normalized chains to the
 chains of $E(\prod_a X_a)$, and let $u$ be Alexander--Whitney
@@ -3384,9 +3360,7 @@ map. Hence the construction restricts to the simultaneous kernels
 of the corresponding projections, including the reduced input
 slots of the bar construction below.
 
-
-
-\paragraph{A retraction on free modules.}
+\stephead{A retraction on free modules.}
 Suppose the coefficients carry a chain projection $P$ with
 $dH+Hd=1-P$ as above. Put $K=H(1-P)$. Thus $KP=0$ and
 $dK+Kd=1-P$.
@@ -3421,9 +3395,7 @@ $\pi R=\pi$ and $\pi L=0$. These formulas use the signed Leibniz
 rule and stability of $J$ under $\mathcal D$. They require no
 multiplicativity of the chosen chain projection on coefficients.
 
-
-
-\paragraph{The right bar construction.}
+\stephead{The right bar construction.}
 For an augmented DG algebra $D$ of this kind write $\bar D$
 for its augmentation kernel. Use a homogeneous integral basis
 of $\bar D$, available in the tuple algebras here. It consists
@@ -3572,7 +3544,7 @@ The cost of a shuffle over all coordinates has already been
 included above. The comparison operations preserve unused
 coordinates by naturality for the insertion of a constant entry.
 
-\paragraph{Binary assembly and cost.}
+\stephead{Binary assembly and cost.}
 One can also induce at every node of a binary tree.
 This is the version using balanced products in the formal
 calculation. At a node with two child resolutions $X,Y$, the
@@ -3617,9 +3589,7 @@ depth $\lceil\log_2 M\rceil$ therefore gives polynomial losses
 in $M$. Both constructions work with the same generators and
 frequency restrictions.
 
-
-
-\begin{htwlem}\label{htw:kernel}
+\begin{lemma}\label{htw:kernel}
 Set $D_c=A(F_c)$ and $D_{c-1}=A(F_{c-1})$. The map
 \[
  W=P_Z\otimes_{A(Z)}D_c\longrightarrow D_{c-1}
@@ -3627,7 +3597,7 @@ Set $D_c=A(F_c)$ and $D_{c-1}=A(F_{c-1})$. The map
 given by the augmentation of $P_Z$ and the projection on the
 coefficient is surjective, has a controlled graded section, and its
 kernel has a controlled contraction as a complex of abelian groups.
-\end{htwlem}
+\end{lemma}
 
 \begin{proof}
 Let $\pi$ be the displayed map. The composite of
@@ -3743,8 +3713,6 @@ telescoping, with $E^q=0$ already on the boundary of a
 degree-$q$ chain in the kernel. Each occurrence
 involves at most $q+1$ calls in sequence to the central contraction.
 
-
-
 For the estimates, a cut of a controlled tuple gives an initial
 $Z$ tuple and a final $U$ tuple. Number the vertices of the
 latter starting with $b_0$ at the cut. By the rectangle
@@ -3770,9 +3738,7 @@ Since $\pi R=\pi$ and $\pi L=0$, the result stays in the
 kernel. Its differential anticommutator is $(1-R)+R=1$.
 \end{proof}
 
-
-
-\paragraph{Lifting one layer.}
+\stephead{Lifting one layer.}
 Let $P_{c-1}$ denote the inductive resolution over $D_{c-1}$.
 As a graded right $D_c$-module set
 \[
@@ -3858,7 +3824,7 @@ differ by a constant lattice vector. The definition preserves
 every frequency subspace. For the inverse and product
 formulas on flows we always keep the negative sign in $\omega$.
 
-\begin{htwlem}\label{htw:represent}
+\begin{lemma}\label{htw:represent}
 The following operations preserve the stated bounds, replacing $R$
 by $C R^C$ in each operation, provided $tR^C$ is sufficiently small.
 They preserve any common frequency subspace.
@@ -3879,7 +3845,7 @@ fixed increase of the bound, is that its displacements are at most
 $Rt$ in $C^{s+L_0}$, its pairwise differences at most $Rt^N$
 there, and its displacement tails outside frequency $H$ at most
 $Rt^N$ there, with $L_0$ fixed by $n,s,N$.
-\end{htwlem}
+\end{lemma}
 
 \begin{proof}
 If $X\in\mathfrak f$ is bounded as above, for each fixed $h$ its
@@ -4070,7 +4036,7 @@ order-zero tail and transport estimates at precision $2N$
 and order-two bounds on the raw factors. The resolution
 itself uses precision $N$.
 
-\begin{htwlem}\label{htw:clusters}
+\begin{lemma}\label{htw:clusters}
 The augmented contraction in Proposition~\ref{htw:one-step} can
 be used on finite cycles whose coefficient vertices are not themselves
 near the identity but lie in clusters admitting a common right
@@ -4079,7 +4045,7 @@ the coefficient tuples of the differential and require every
 term to stay in its cluster, with the same cluster on coincident
 terms used for cancellation. In degree zero require augmentation
 zero separately in each cluster.
-\end{htwlem}
+\end{lemma}
 \begin{proof}
 The cancellation hypothesis splits the cycle into cycles
 on the individual clusters. If right multiplication by $h$ gives
@@ -4224,7 +4190,7 @@ witness has no such term and the remainder is $O(t^N)$
 in the supremum norm. Thus even the order-zero test would
 fail. The choice of radius using high norms is essential.
 
-\paragraph{The local comparison.}
+\stephead{The local comparison.}
 Let $c$ on $A$ prepend the identity vertex. Alternating
 deletion gives $d_A c+c d_A=1-[1]\epsilon_A$ and
 $c([1])=0$ by degeneracy. Define a right $A$-linear map
@@ -4296,7 +4262,7 @@ old degree. Terms on a lower old generator may use higher
 new degrees. The bound on total degree permits computing
 the needed rows first.
 
-\paragraph{A single differential for the comparison.}
+\stephead{A single differential for the comparison.}
 Use the convention
 \[
     C=E\oplus sE',\qquad
@@ -4339,7 +4305,7 @@ In particular
 This is a right module differential. The sign on the shifted
 contraction is also $(-1)^{|e|}$.
 
-\paragraph{Correcting one row.}
+\stephead{Correcting one row.}
 Set $\mathcal D=d_E$ on the old summand. At a suspended
 generator $u=s(eb)$ of total basis degree $j$, start with
 $D_0u$ as the tentative row. Assume the preceding rows
@@ -4418,7 +4384,7 @@ The choice of a primitive may depend on the cycle. Only
 the rows, once chosen on generators, are extended right
 linearly.
 
-\paragraph{Bounds for the local calculation.}
+\stephead{Bounds for the local calculation.}
 In the cone the old summand requires coarse variation
 of its tuples. The suspended new summand requires fine
 variation. We describe the tests before passing to constant
@@ -4481,7 +4447,7 @@ uses just the old finite closure. The quantitative tests
 are imposed only on the used labels and calls, with
 room for this closure.
 
-\paragraph{A bound independent of global width.}
+\stephead{A bound independent of global width.}
 We give explicit upper bounds on the number of enlargements
 in the comparison step. They also specify what is needed
 of the two proximity scales in the later argument. Let $l$
@@ -4578,10 +4544,9 @@ since changing centers only selects an existing vertex,
 and the one-step operations have the bounded-word property
 of Proposition~\ref{htw:one-step}.
 
-
 \subsection{Lifting a paired cycle}
 
-\paragraph{Two ways of filling a cone cycle.}
+\stephead{Two ways of filling a cone cycle.}
 Write $C=E\oplus sE'$ for the comparison cone just constructed.
 Call a term positive if its \emph{coefficient} has
 positive dimension. In degree $j$ the positive subgroup $C_j^+$
@@ -4612,8 +4577,6 @@ fine bound. An entry going to the old summand needs only the
 coarse bound. The procedure preserves the bound on old degree
 as well. Thus a positive cycle of degree $j$ is filled using
 only basis degrees strictly below $j$.
-
-
 
 \begin{proposition}\label{prop:paired}
 Assume the witness and label conditions above for the finite
@@ -4653,7 +4616,7 @@ with $\sigma$ a nondegenerate tuple normalized at its last vertex.
 A degenerate tuple is assigned zero, including when a normalized
 basis term becomes degenerate under one of the operations below.
 
-\paragraph{Finite graphs of vertices.}
+\stephead{Finite graphs of vertices.}
 Take the finite closure of the old labels under $d_E$.
 Let $\mathcal B$ consist of ordered pairs $(g,h)$ occurring
 as vertices of \emph{one and the same} coefficient simplex of
@@ -4684,7 +4647,7 @@ In particular every renormalized face or shuffle belongs to
 the next graph, and applying $P_j$ before that operation leaves
 its rounded result unchanged.
 
-\paragraph{Induction.}
+\stephead{Induction.}
 Fix the choices in $U,V$ once for each input. At degree $j$
 put $T=\iota-F_{j-1}d_E$. By induction $\mathcal D T=0$.
 On a normalized nondegenerate generator $x=e\sigma$ with
@@ -4761,8 +4724,6 @@ $d_E w$ vanishes in that quotient. Positivity gives
 membership in the kernels in \eqref{ref:kernel}. Finally $w$
 uses only old degrees at most $p-1$, and the same is true of $h$.
 \end{proof}
-
-
 
 \section{Fourier approximation in the presence of earlier actions}
 \label{sec:transport}
@@ -4904,7 +4865,7 @@ of \eqref{est:nonstationary}. No high derivative of $h^{-1}$
 has entered either bound.
 \end{proof}
 
-\paragraph{Finite formal words.}
+\stephead{Finite formal words.}
 Write $E(Y)$ for the time-one flow of $-Y$.
 Let $T>0$, $t=e^{-T}$ and consider a field
 $X(t)=\sum_{a=1}^{N-1} t^a X_a$ where $X_a$ has frequencies
@@ -4945,8 +4906,7 @@ constant. This version uses the available derivative order
 of the old word itself. The Sobolev version with the extra
 fixed offset in Section~\ref{sec:tower} suffices as well.
 
-
-\paragraph{Uniform use over a range of radii.}
+\stephead{Uniform use over a range of radii.}
 For clarity, with fixed $A\ge1$, take input cube radius
 $R\ge L\ge1$ and Euclidean cutoff $2A\sqrt n\,R$.
 The output is supported in the cube of radius
@@ -5211,7 +5171,7 @@ flow commute with the corresponding translations and the
 multiplier preserves this invariance.
 \end{proof}
 
-\paragraph{Derivative estimates on the actual letters.}
+\stephead{Derivative estimates on the actual letters.}
 Any field satisfying \eqref{est:effective} has
 $\|X(t)\|_{C^r}\le C_{r,N} t R (NH)^{n+r}$.
 The same bounds up to fixed constants hold for the
@@ -5232,7 +5192,7 @@ flow letter and its inverse have bound
 $C_r tR^C H^r$ with $C$ independent of $r$. No inverse
 power of $t$ acts on a high derivative norm of a raw input.
 
-\paragraph{Compatibility with the resolution estimates.}
+\stephead{Compatibility with the resolution estimates.}
 When the witnessing errors are given from the start in
 $C^s$ for a fixed $s\ge1$, they are propagated at polynomial
 cost. For products, inverses and $\lambda_H$ use
@@ -5291,7 +5251,7 @@ Only return from actual maps by $\lambda_H$ and the
 separately estimated conjugations need larger effective
 radii.
 
-\paragraph{A bounded word with earlier factors.}
+\stephead{A bounded word with earlier factors.}
 Here is the form needed when one calculation feeds another.
 Keep a signed alphabet of raw lifts, including inverses.
 An expression is a word of bounded length in these lifts
@@ -5355,7 +5315,7 @@ last required radius before capping it. These choices
 depend on the depth of an individual expression, and do
 not depend on the number of expressions in the chain.
 
-\paragraph{Recovering first derivatives from double precision.}
+\stephead{Recovering first derivatives from double precision.}
 One can also work throughout the algebra with order-zero
 errors. We give the separate estimate which recovers the
 needed order-one accuracy of actual ratios in this case.
@@ -5399,8 +5359,7 @@ nor the resolution. In particular order-zero comparisons
 at finite depth can deliver the required spatial estimate
 without a derivative loss on the comparison error.
 
-
-\paragraph{Tests on the actual mixed inputs.}
+\stephead{Tests on the actual mixed inputs.}
 In particular, suppose a centered tuple has pairwise distances
 $O(t^N R^C)$ in the supremum norm and consists of the bounded
 words considered above. The canonical representatives are
@@ -5604,7 +5563,7 @@ factor $A^{7r+n+1}$ in \eqref{est:nonstationary} has the
 same admissible size. In the tower we will have a stronger,
 uniform first derivative bound.
 
-\paragraph{Avoiding accumulation of older motion in successive cones.}
+\stephead{Avoiding accumulation of older motion in successive cones.}
 Use the refinements of Section~\ref{sec:refine}. Number a
 motion introduced in passing from level $k-1$ to level $k$
 by its age $k$, beginning at $k=1$. For a generator $e$ of
@@ -5799,7 +5758,7 @@ cycle in $E\otimes_A D$ as $\sum_e e\otimes z_e$. Here $D$ is
 the reduced normalized bar complex, and the part of the boundary
 keeping the basis label $e$ is $(-1)^{|e|}\partial z_e$.
 
-\paragraph{The two normalizations.}
+\stephead{The two normalizations.}
 Represent a homogeneous simplex by $x=(x_0,\ldots,x_j)$ up to
 constant right translation. Its inhomogeneous entries are
 $g_i=x_{i-1}x_i^{-1}$ for $1\le i\le j$. To go back take
@@ -5835,7 +5794,7 @@ the same pairing property by making the same choices of retained
 edges in both lists. Either choice works if used consistently
 in the two consecutive degrees of a pass.
 
-\paragraph{One pass at a given scale.}
+\stephead{One pass at a given scale.}
 Use the torus templates of Section~\ref{sec:torus} through degree
 $p$. Write $d_{\rm in}$ for their initial exponent $d_0$, independent
 of precision, and put $I=2(d_{\rm in}+1)$. Fix $1\le j\le p$, a working
@@ -5894,7 +5853,7 @@ choice of $k$ pays for all low-order tests in these arguments.
 The number of occurrences per input depends on the chosen
 precision and the degrees alone.
 
-\paragraph{Descending through the basis degrees.}
+\stephead{Descending through the basis degrees.}
 Put $t=e^{-T}$. Fix a positive integer $P$ for the final precision
 $t^P$. We will correct $z$ by a boundary to a cycle $w$ satisfying
 the hypothesis on pairs in Proposition~\ref{prop:paired}.
@@ -6115,7 +6074,6 @@ A long path increases neither the length of the word chosen
 as center nor the number of summands contributed by a single
 call to $F_j$.
 
-
 \subsection{Fourier control in changes of center}
 
 During a change of basis the one-step resolution may be interspersed
@@ -6134,7 +6092,7 @@ vertex, independently of the number of vertices in the component.
 Increase the length bound to include ratios of two such words
 and discrepancies with a single additional flow.
 
-\paragraph{Control at order zero.}
+\stephead{Control at order zero.}
 Take $L\ge1$. Assume that every raw subword up to this length
 has derivative and inverse derivative bounded by two in the
 small periodic chart. We will arrange two estimates at order zero.
@@ -6178,7 +6136,7 @@ by \eqref{est:twofields}. The canonical representatives keep
 all the exact translation symmetries required by the common
 frequency subspace.
 
-\paragraph{Recovering order one.}
+\stephead{Recovering order one.}
 Apply the double precision estimate at the end of
 Section~\ref{sec:witness} to the following words. For a coarse
 or fine pair use $g_jg_k^{-1}$. Its displacement supremum
@@ -6197,7 +6155,7 @@ is bounded. This gives precisely the $s=1$ hypothesis of
 Proposition~\ref{htw:one-step}. The comparison is available
 before every such call and leaves the actual diagram unchanged.
 
-\paragraph{The allowances.}
+\stephead{The allowances.}
 Suppose $H$, $l$ and the required low norms of raw words
 are bounded by $e^{\epsilon T}$, with $\epsilon$ as small as
 necessary. The costs of the local components are polynomial in
@@ -6225,7 +6183,6 @@ into a \emph{single} value of $F_{j-1}$. Later conings use
 only local counts. Hence no global factor involving $m$ is
 charged to the newly produced errors of order $t^N$.
 
-
 The input vertices of the graphs start with displacement
 $O(t^2)$ in order zero. Local coarse edges have bounds
 $C t e^{C\epsilon T}$ and fine ones $C t^N e^{C\epsilon T}$
@@ -6246,7 +6203,7 @@ occurrences, of displacement norms in $C^r$. Include the
 displacement itself at every order. In particular an order-one
 test includes the supremum of the displacement.
 
-\paragraph{Order of choices.}
+\stephead{Order of choices.}
 First fix $A_0=\beta_p$ from the preliminary correction and
 $A_1>4A_0$. Require at the beginning of each step that all
 ratios in the cycle and in the differential rows have order-one
@@ -6269,7 +6226,7 @@ powers in the double precision estimates. All these choices
 precede the bootstrap order. The first time $T_0$ can be
 increased after that order is fixed.
 
-\paragraph{Algebra and earlier motions.}
+\stephead{Algebra and earlier motions.}
 When the tests hold, use the preliminary correction and
 Proposition~\ref{prop:paired}. Set $z_{i+1}=w'$. Since
 \[
@@ -6310,7 +6267,7 @@ in the paired-cycle calculation are not passed on as individual old vertices.
 This argument uses just the earlier successful steps to enter
 the current one.
 
-\paragraph{Bounds for one step.}
+\stephead{Bounds for one step.}
 Let $M_{i,r}$ be the maximum of one and the order-$r$
 displacement norms of the old differential vertices, their
 within-tuple ratios, and the normalized cycle vertices and
@@ -6367,7 +6324,7 @@ $\log H_i\le\epsilon'T_i$ and $1\le\epsilon'T_i$. At the start
 $l_0$ can be taken to be two, so $w_0\le T_0$ for sufficiently
 large $T_0$, even when the allowed global width is attained.
 
-\paragraph{Entering the adaptive iteration.}
+\stephead{Entering the adaptive iteration.}
 Choose
 \[
  B_*>100(1+C+N+P+A_1),\qquad B=B_*+2,\qquad
@@ -6417,7 +6374,7 @@ where the second inequality uses $B=B_*+2$ and large $T_0$.
 All our bounds on the initial time can be imposed before
 the particular cycle is chosen.
 
-\paragraph{Selecting a radius.}
+\stephead{Selecting a radius.}
 Use the cap $r_0+i$ at step $i$, or a larger nondecreasing
 cap tending to infinity. Call an order $r$ admissible when it
 is between $r_0$ and the cap and
@@ -6451,7 +6408,7 @@ $3\le e^{T_i}$. Thus $r_0$ remains admissible. Together
 with the chart, diameter and width inductions this proves
 existence of all the steps.
 
-\paragraph{Reaching every fixed order.}
+\stephead{Reaching every fixed order.}
 Suppose $r\ge r_0$ is eventually admissible. Then
 $(r+1)\log H_i\le(2D_*+1)T_i$ eventually, as the rounding
 condition concerns a fixed order. Put
@@ -6505,7 +6462,7 @@ order passes the initial tests eventually, the derivative
 estimates in that order are uniform over the late trials.
 The width estimates still apply to each trial separately.
 
-\paragraph{Simultaneous inputs.}
+\stephead{Simultaneous inputs.}
 Write $b_\nu\to\infty$ for the prescribed proper log scales.
 Choose integers $R_\nu\to\infty$ slowly and put
 \[
@@ -6621,7 +6578,7 @@ normalized chains are free on the nondegenerate simplices.
 We can therefore read the resulting identities in the smooth
 complexes once we have checked the lists of plots that occur.
 
-\paragraph{The vertical section and kernel contraction.}
+\stephead{The vertical section and kernel contraction.}
 For a tuple $u=(u_0,\ldots,u_d)$ suppose first that the vertices
 have lifts $U_j$ with periodic displacement of $C^1$ norm at
 most $1/8$. Such lifts are unique, since their differences for
@@ -6699,7 +6656,7 @@ On the cover the displacement is unchanged, since the difference
 is lattice valued and has norm less than one. Thus the same
 construction respects every common frequency restriction.
 
-\paragraph{Solving in the kernel.}
+\stephead{Solving in the kernel.}
 Suppose the lifted differential is already defined on a
 collection of generators closed under the differential.
 It is triangular in generator degree, and its evaluation
@@ -6741,7 +6698,7 @@ modulo such relations, then $Q^{m+1}u$ and $Bdu$ do too,
 so $dB(u)=u$ in the quotient. The positive-degree outputs
 belong to the augmentation kernel there.
 
-\paragraph{Differential and comparison.}
+\stephead{Differential and comparison.}
 Proceed in increasing generator degree. If
 $de=\sum_f f a_{ef}$ originally, take the tentative lifted
 value $r_e=\sum_f f S(a_{ef})$. Its already defined differential
@@ -6769,7 +6726,7 @@ lower source labels and their comparison targets all have
 spaces contained in $F_e$. A degree-zero generator has
 zero defect, so the comparison there is unchanged.
 
-\paragraph{Cycles and transitions.}
+\stephead{Cycles and transitions.}
 Lift $z_i$ coefficientwise by $S$ and subtract the kernel
 primitive of the resulting boundary. At $i=0$ the basis has
 one generator in degree zero and $S$ commutes with the
@@ -6789,7 +6746,7 @@ most $p-1$. Thus the vertical coefficients have degree at
 least one in $\widetilde z_i$ and at least two in
 $\widetilde b_i$.
 
-\paragraph{Uniformity.}
+\stephead{Uniformity.}
 The construction first processes generator degrees in
 increasing order, using a decreasing filtration of length at
 most $p+2$ in each kernel calculation. The comparison then
@@ -6919,7 +6876,7 @@ width of the selected trial for the level and counting
 estimates.
 \end{proof}
 
-\paragraph{One total diagram.}
+\stephead{One total diagram.}
 One can encode all the lifted equations in a single based module.
 Use the direct sum of the lifted modules, with an additional copy
 $s\widetilde E_{i+1}$ shifted up by one for each comparison. Set
@@ -6954,24 +6911,6 @@ stable finite-coordinate identities.
 
 \section{Placing families of cycles in small supports}
 \label{sec:rr-sum}
-\newcommand{\rrR}{\mathbb R}
-\newcommand{\rrZ}{\mathbb Z}
-\newcommand{\rrC}{\widetilde C}
-\newcommand{\rrP}{\mathcal P}
-\newcommand{\rrF}{\mathcal F}
-\newcommand{\rrL}{\mathcal L}
-\newcommand{\rrD}{\mathcal D}
-\newcommand{\rrY}{\mathcal Y}
-\newcommand{\rrH}{\widetilde H}
-\newcommand{\rro}{\operatorname{o}}
-\newcommand{\rrsupp}{\operatorname{supp}}
-\newcommand{\rrid}{\mathrm{id}}
-\newcommand{\rrtr}{\operatorname{tr}}
-\newcommand{\rrTot}{\operatorname{Tot}}
-\newcommand{\rrCone}{\operatorname{Cone}}
-\newcommand{\rrtiny}{\mathbin{\prec}}
-\newcommand{\rrV}{\mathcal V}
-\newcommand{\rrA}{\mathcal A}
 
 Let $X$ be the simplicial set of smooth simplices in compactly supported
 diffeomorphisms of $\rrR^n$ modulo constant right multiplication.
@@ -6986,7 +6925,7 @@ Write $\rrC$ for reduced normalized simplicial chains over $\rrZ$.
 Our simplicial sets have one vertex, so $\rrC_0=0$. Equivalently,
 before normalization one can use the subgroup spanned in each
 degree $k$ by $[\sigma]-[*_k]$, where $*_k$ is the constant simplex.
-This is the reduced complex used in \texttt{PlaceComplex.lean}.
+
 The usual section from normalized chains applies the factors
 $1-s_jd_j$ to a representative in the order $j=0,\ldots,k-1$,
 killing these faces successively.
@@ -7018,14 +6957,15 @@ On a countable index set, $a\rrtiny b$ means $a/b\to0$ off finite
 sets. Weights are positive with finite sublevel sets. A quantity
 is \emph{rapid at $b$} if it is $O_M(e^{-M b})$ for every $M>0$.
 
-\paragraph{Thin arrays.}
+\stephead{Thin arrays.}
 For $1\le d\le n$, let $\rrP_d(I,a)$ be the simplicial set of families
 of simplices, normalized as for $X$, satisfying the following bounds for
 some positive weight $w$ with $a\rrtiny w$. We require
 \begin{equation}\label{rr:thin}
-   |x_\nu|\le C e^{-w_s}\quad(1\le\nu\le d)
-   \quad\text{on the support},\qquad
-   \|\sigma_s\|_l\le C_{l,M}e^{-M w_s}\quad(l\ge0,\ M>0).
+\begin{aligned}
+ |x_\nu|&\le C e^{-w_s}&& (1\le\nu\le d)\quad\text{on the support},\\
+ \|\sigma_s\|_l&\le C_{l,M}e^{-M w_s}&& (l\ge0,\ M>0).
+\end{aligned}
 \end{equation}
 The remaining, or passive, coordinates range in a common compact box.
 In
@@ -7062,7 +7002,7 @@ of admissible supports, take the union over those supports, using
 identity entries elsewhere. A finite chain and its boundary lie
 at one such stage.
 
-\paragraph{Induction hypothesis in degree $p\ge2$.}
+\stephead{Induction hypothesis in degree $p\ge2$.}
 Assume
 \begin{equation}\label{rr:ind}
   \rrH_i(X)=\rrH_i(\rrP_d(I,a))=0\qquad
@@ -7072,7 +7012,7 @@ for every proper weight and every index set as above. In the
 simultaneous application we also use $\rrH_p(X)=0$ to deal with
 finite exceptions. We therefore apply the ordinary case first.
 
-\paragraph{The starting degree.}
+\stephead{The starting degree.}
 We include the finite slots in the degree-one argument.
 Use $[g]$ for the affine edge with values $(g,1)$. Whenever the
 vertices and products are sufficiently $C^1$-close to the identity,
@@ -7121,7 +7061,7 @@ by identities as needed. The finite complement consists of ordinary
 slots. The degree-one product formula joins their fillings to the
 tail argument, proving the base case of \eqref{rr:ind}.
 
-\paragraph{From bounded families to products.}
+\stephead{From bounded families to products.}
 For $Y=\rrP_d(D,A)$ let $Q(Y)$ be the complex of families
 $(z_i)_{i\in D}$ of reduced chains on the individual slots, with
 coordinatewise differential. In each degree require a uniform
@@ -7240,7 +7180,7 @@ Constants can be absorbed since a positive proper weight has a
 positive lower bound on a nonempty index set. A specified initial
 slot per outer index can always be given address zero.
 
-\paragraph{The slot chart.}
+\stephead{The slot chart.}
 Use $\phi(u)=u/(1-u)$ for $u<1$, with
 $\phi^{-1}(v)=v/(1+v)$ for $v>-1$. For $\tau\ge0$ put
 \[
@@ -7278,7 +7218,7 @@ $H_\tau(u)$ is $(1+\tau(1-u))^{-1}$.
 Differentiation therefore gives polynomial costs in $1+\tau$
 for $|u|\le1/6$. The remaining linear costs use $L_s\le D_s\le A_i$.
 
-\paragraph{The subcomplex on which the slots fit.}
+\stephead{The subcomplex on which the slots fit.}
 Write $J$ for the slot set and put $Y=\rrP_1(J,A)$.
 Let $Y^\circ\subset Y$ consist of arrays with support compactly
 inside $U_i$ at each individual index, still with the common bounds
@@ -7318,7 +7258,7 @@ as well. Intersections of finitely many fitting conditions use
 the minimum of the radii. For an all-thin family the same proof
 works with boxes, shrinking one coordinate at a time.
 
-\paragraph{Packing the plots.}
+\stephead{Packing the plots.}
 For a simplex of $Y^\circ$, conjugate each value in slot $i$ by
 $F_i$ on its image and extend by the identity. Every value preserves
 its own strip, as it fixes the complement. Denote its normalized
@@ -7375,7 +7315,7 @@ any finite list of outer indices contributes zero by
 $\rrH_p(X)=0$ and the finite product formula. Only this last
 discard uses the current ordinary degree.
 
-\paragraph{Address changes.}
+\stephead{Address changes.}
 Consider two address lists for the same slots in each row, with
 distinct sources and distinct destinations, all nonnegative
 multiples of ten. Both lists must satisfy \eqref{rr:addr} at
@@ -7474,7 +7414,7 @@ therefore gives equality of the endpoint classes, including for
 paths of length zero. Apply this argument to the three sweeps in
 turn. Only finite sums of homology classes have been used.
 
-\paragraph{Detecting equality before placement.}
+\stephead{Detecting equality before placement.}
 We now prove the spatial comparisons in the proposition.
 The equality will already hold in $H_p(Q(Y))$, hence after
 \emph{any} placement. There are two tests, one at each ordinary
@@ -7499,7 +7439,7 @@ split as two disjoint infinite subfamilies. In the free bar chain
 group the edge labeled by the product is in general distinct
 from the sum of the edges of the two factors.
 
-\paragraph{Recovering the tail.}
+\stephead{Recovering the tail.}
 For any finite calculation with bar simplices, choose representatives
 for all the labels and use affine interpolation. For a tuple
 $(g_0,\ldots,g_k)$ the formula in slot $i$, before right normalization,
@@ -7543,7 +7483,7 @@ complement use the individual tests and the finite product formula,
 then use the two-part splitting into that complement and the tail.
 This proves joint detection without using $\rrH_p(X)=0$.
 
-\paragraph{Action of spatial maps.}
+\stephead{Action of spatial maps.}
 We record how to apply these tests. A slotwise conjugation preserving
 the array bounds commutes with vertex evaluation and with
 \eqref{rr:prod}. To check these bounds, suppose a smooth coordinate
@@ -7600,7 +7540,7 @@ which is conjugation after passage to the quotient. Thus inner
 conjugation acts trivially on homology. The conjugator may be
 chosen after seeing the finitely many labels of a cycle.
 
-\paragraph{Internal transport along a short interval.}
+\stephead{Internal transport along a short interval.}
 We now treat the changes of the passive coordinates and the
 positive scalings. The following endpoint computation avoids
 placing the intermediate cycles in the final target.
@@ -7746,7 +7686,7 @@ compose to the required conjugation. Each is trivial on the ordinary
 slots and on the tail group in degree $p$, hence on the projected
 homology by joint detection.
 
-\paragraph{Linear maps on families thin in all directions.}
+\stephead{Linear maps on families thin in all directions.}
 Allow a linear functional $\lambda_i$ on the narrow block
 with $\lambda_i(v)=1$ for a fixed unit vector $v$ and
 $\|\lambda_i\|\le\exp(O(A_i))$. For $0<d_i\le1$ use the chart
@@ -7803,7 +7743,7 @@ since only shears were used. It has the same reciprocal bound.
 Clear the other entries by this pivot and apply a positive scaling.
 Reversing the bounded list of operations proves the claim.
 
-\paragraph{Comparing first directions.}
+\stephead{Comparing first directions.}
 Suppose the two arrays of actual $p$-cycles in first-direction
 coordinates differ slotwise by an orientation-preserving linear change
 $M_i$ with norm and inverse norm bounded by $\exp(O(A_i))$.
@@ -7831,7 +7771,7 @@ orientation. There is no estimate involving the angle between the
 two directions. This proves the proposition.
 \end{proof}
 
-\paragraph{The initial position.}
+\stephead{The initial position.}
 Given a finite simultaneous input on an outer set with weight
 $a$, choose a common witness $w$ and take
 $a\rrtiny L\rrtiny D\rrtiny b\rrtiny w$ with
@@ -7866,7 +7806,6 @@ original class at weight $a$.
 In the ordinary case the single initial slot is evaluated
 using the finite-support convention.
 
-
 \subsection{An elementary filling for the position complex}\label{htw:positions}
 
 An ordered $j$-simplex is a tuple $(x_0,\ldots,x_j)$ of positions,
@@ -7890,7 +7829,7 @@ Use the ordinary differential, zero on vertices, throughout the
 construction. A filling has positive degree, so its boundary is
 unchanged by this convention.
 
-\paragraph{Moving a tuple onto a grid.}
+\stephead{Moving a tuple onto a grid.}
 Use the tensor product of $d$ copies of the integral chain complex of
 the unit grid on $[0,M]$, with the tuple complex as last factor.
 Write $H_i$ for the point $i$, $V_i$ for the edge from $i$ to $i+1$,
@@ -7937,7 +7876,7 @@ composite of augmentation and insertion of $*$ to the identity.
 With the same tensor sign its realization gives $G$ with
 $\partial G=RZ-R_*C$.
 
-\paragraph{The local count.}
+\stephead{The local count.}
 Each $A$ costs at most $1+2M$ terms and $K$ at most $M$, so
 $B,G,C$ have width $O_d(m(1+M)^d)$. Fix a grid vertex $v$.
 At most five terms of $A$ per previous term can meet its next
@@ -7956,7 +7895,7 @@ This bounds incidence at
 $(v,*)$ and gives $|C(F)|=O_d(D)$ at every unit $(d-1)$-cell $F$
 by considering any one of its corners.
 
-\paragraph{Filling by integer layers.}
+\stephead{Filling by integer layers.}
 On the first coordinate set $h(H_i u)=I_i u$, $h(V_i u)=0$.
 Erasing that coordinate by $E(H_i u)=u$, $E(V_i u)=0$ gives
 a chain map, and $\partial h+h\partial=1-H_0E$ by telescoping.
@@ -8003,16 +7942,6 @@ and using the joint input incidence proves both claims.
 
 \section{Cutting a torus diagram and separating its lifts}
 \label{sec:slitdeck}
-\newcommand{\sdF}{\mathcal F^{\rm loc}}
-\newcommand{\sdM}{\mathcal M}
-\newcommand{\sdV}{\mathcal V}
-\newcommand{\sdT}{\mathbb T}
-\newcommand{\sdC}{\mathcal C}
-\newcommand{\sdD}{\mathcal D}
-\newcommand{\sdR}{\mathbb R}
-\newcommand{\sdZ}{\mathbb Z}
-\newcommand{\sdid}{\mathrm{id}}
-\newcommand{\sdred}{\widetilde C}
 
 We keep the degree of the semifree basis elements throughout this
 construction. An expansion of their coefficients into a rectangular
@@ -8126,7 +8055,6 @@ They are linear in the common small variation scale, with constants
 depending on the fixed bounds and collars.
 \end{lemma}
 
-
 \begin{proof}
 Resolve one coordinate at a time. The following operation applies
 to any finite collection of disjoint closed collars, with slightly
@@ -8139,7 +8067,7 @@ components. We allow other, previously protected regions to meet
 these collars. The exact substitution rule below preserves their
 tests as well.
 
-\paragraph{A degreewise section.}
+\stephead{A degreewise section.}
 On a list of vertices use the formal tensor
 \[
  R[x_0,\ldots,x_d]=
@@ -8163,7 +8091,7 @@ satisfying one or several kernel equations has a representative
 satisfying those same equations before normalization. The section
 costs at most $2^d$ occurrences.
 
-\paragraph{Subdividing the parameters.}
+\stephead{Subdividing the parameters.}
 Work on lists of smooth graphs $u_j:x\mapsto u_j(x)\in\Delta^d$,
 starting with the constant vertex graphs. For each $i\in B$,
 once in a fixed order, perform the following operation on every
@@ -8238,7 +8166,7 @@ with that multiplication. This defines the same natural
 operation on faces, with the first rule throughout the
 controlled calculations.
 
-\paragraph{Finding an available cut.}
+\stephead{Finding an available cut.}
 After each step, consecutive graphs in every output simplex
 agree on all but at most one of the collars processed so far.
 For a staircase edge changing the first factor, the old assertion
@@ -8256,7 +8184,7 @@ separately to the signed summands of $S$ on every list produced
 by $R$. The choice of the new cut need not commute with a
 vertical face.
 
-\paragraph{Filling the augmented complex.}
+\stephead{Filling the augmented complex.}
 For this coordinate let a list of length $r$ have augmented
 degree $r$, using the empty list for the old module. On a nonempty
 list the first differential deletes a cut with the usual signs,
@@ -8316,7 +8244,6 @@ levels. Equivalently one may apply the same linear formulas to finite
 truncations and use their identities on every fixed set of levels
 once the far boundary lies beyond this range.
 \end{proof}
-
 
 \subsection{A finite set of sheet labels}
 
@@ -8403,7 +8330,7 @@ in either direction has bounded width for fixed $n$. On
 normalized cycles we may pass to this description using $R$
 and then project back.
 
-\paragraph{Horizontal contraction.}
+\stephead{Horizontal contraction.}
 Write $D_j=\{1,\ldots,j\}$, with $D_0=\varnothing$, and put
 \[
                       T_j=P_{D_{j-1}}-P_{D_j}.
@@ -8427,7 +8354,7 @@ the indices with repetitions, counting the word length as degree
 and imposing the kernels of all letters present. Prepending
 without sorting gives exactly the same contraction proof.
 
-\paragraph{Including the other differentials.}
+\stephead{Including the other differentials.}
 In the convention with the sheet degree first write the total
 differential as $\partial=\delta+\beta$, where $\beta$ is the
 old differential multiplied by $(-1)^{|J|}$. Thus $\beta^2=0$
@@ -8466,7 +8393,7 @@ error on the given window. Iterating this observation gives
 stable coefficients at every level.
 \end{proof}
 
-\paragraph{Resulting diagram and degree budget.}
+\stephead{Resulting diagram and degree budget.}
 The objects are $(e,C,J)$ with $e$ a basis label, of total
 nonvertical degree
 \[
@@ -8628,7 +8555,7 @@ surviving filling and its differential closure. Every permitted
 face enlarges $V$, possibly leaving it fixed. A change of first
 cut can occur only in a coordinate reserved at the source.
 
-\paragraph{Estimates.}
+\stephead{Estimates.}
 Fix $n,p$ and the finite cut set. The depths of the cone formulas,
 the number of shuffles in the relevant degrees and the number
 of support relaxations on a branch have fixed bounds. At one
@@ -8671,7 +8598,6 @@ This procedure needs no common positive threshold for all
 derivative orders. In particular one may choose all support
 margins and the number of passes before the initial
 smallness test.
-
 
 \subsection{Unwrapping the sheets}\label{sd:unwrap}
 For the first cut $c_j$ in each coordinate list, and
@@ -8728,7 +8654,7 @@ each forgetting map. A sum killed by $r_j$ therefore has zero
 restriction to that selected sheet. No simultaneous pairing for
 the different projections is asserted.
 
-\paragraph{Changing the first cuts.}
+\stephead{Changing the first cuts.}
 Let $q_c,q_d$ denote the period indices for the old and new
 systems. Write
 \[
@@ -8752,7 +8678,7 @@ piecewise translations. Conjugation by the discontinuous
 bijection $P_{cd}$ need not agree with it. For a large plot
 we will use the identity on short relative increments instead.
 
-\paragraph{Restrictions and actions.}
+\stephead{Restrictions and actions.}
 Let $v,w$ be the affine maps from a shuffle simplex to the
 actor and coefficient simplices. First take \eqref{sd:deck}
 with destination cuts $d$. Write $A_t$ for the actual periodic
@@ -8800,16 +8726,6 @@ the prescribed bounded paths with their support margins.
 
 \section{The vertical relative comparison in the lifted diagram}
 \label{sec:sv}
-\newcommand{\svE}{\mathcal E}
-\newcommand{\svM}{\mathcal M}
-\newcommand{\svY}{\mathcal Y}
-\newcommand{\svQ}{\mathcal Q}
-\newcommand{\svA}{\mathcal A}
-\newcommand{\svK}{\mathcal K}
-\newcommand{\svJ}{\mathcal J}
-\newcommand{\svV}{\mathcal V}
-\newcommand{\svC}{\mathrm C}
-\newcommand{\svsupp}{\operatorname{supp}}
 
 We specify the enlarged coefficient complex after putting the data
 in physical coordinates. Its two purposes are to permit noncompact
@@ -8970,7 +8886,7 @@ of the vertical degree. We write $\svA$ for the simplicial
 subset of $\svE$ whose forms are supported in the allowed compact
 marks, using \eqref{sv:strips} on the tail.
 
-\paragraph{Changing charts on the enlarged coefficients.}
+\stephead{Changing charts on the enlarged coefficients.}
 Consider a face on which the reserved and selected sets can
 only decrease and every retained cut is an old cut. The new
 first cuts $d$ agree with $c$ off the old reserved set.
@@ -9039,7 +8955,7 @@ by the formula on forms and $P_{df}P_{cd}=P_{cf}$. This uses
 the inherited first cuts even when a coordinate is subsequently
 released.
 
-\paragraph{Actors and their faces.}
+\stephead{Actors and their faces.}
 Here are sufficient bounds for the transformations used after
 a chart change. We state them in physical coordinates. Let
 $\Phi_s(x)=Lx+U_s(x)$ be the change of frame followed by the
@@ -9142,7 +9058,6 @@ For $J\ne\varnothing$, the homology of $\svM_J$ vanishes
 through degree $p$.
 \end{proposition}
 
-
 \subsection{The comparison on tails}
 
 By a tail we mean the quotient by agreement off a finite set of
@@ -9150,7 +9065,7 @@ slots. This is a filtered colimit under discarding finite subsets.
 Finite sums, normalized chains, intersections of finitely many kernels
 and homology commute with this colimit.
 
-\paragraph{The group model on a tail.}
+\stephead{The group model on a tail.}
 Let $E$ be the group of families of smooth maps of $\sdR^n$
 modulo agreement off a finite set, with rapid displacements
 as above and periodicity of the displacements on the prescribed
@@ -9173,7 +9088,7 @@ $O=\prod_{j\in J}O_j$ we have $O\cap A_c=1$ since $O$ fixes
 the intersection of the selected sheets and $A_c$ is supported
 inside that intersection.
 
-\paragraph{Uniformity in simplex parameters.}
+\stephead{Uniformity in simplex parameters.}
 In the simplicial tail, two plots agree if they agree as whole
 plots after a single finite discard. The discarded set cannot
 depend on the simplex parameter. For example bumps on pairwise
@@ -9262,7 +9177,7 @@ fixed dimension. They prove the chain equivalence with
 \end{equation}
 All classifying spaces here use discrete groups.
 
-\paragraph{The compact mark in one chamber.}
+\stephead{The compact mark in one chamber.}
 We prove the intersection assertion first. Work in one chamber
 and fix a nonempty finite list of directions. For each proper
 weight $a$ use the preceding group model with $a$ in place of
@@ -9311,7 +9226,7 @@ enlarging the allowed constants and decreasing the margins.
 These assertions also hold for $S(a)$ by using
 $|y|\le C e^{-w}$ as passive condition.
 
-\paragraph{Cancellation between two endpoint copies.}
+\stephead{Cancellation between two endpoint copies.}
 We work in degree $q>0$, assuming lower positive homology
 of $G(a)$ vanishes for \emph{every} proper weight $a$.
 Write $G[c]$ for the variant with the \emph{fixed} exponent
@@ -9362,7 +9277,7 @@ of the two endpoint maps
 \end{equation}
 for the single copies at $0$ and $l_\nu$.
 
-\paragraph{Compressing the passive variables.}
+\stephead{Compressing the passive variables.}
 Conjugation by $D_a(t,y)=(t,e^{-a_\nu}y)$ defines an
 endomorphism of $G(a)$ and of $G(b)$ under these hypotheses.
 The passive support conditions are preserved and fixed
@@ -9408,7 +9323,7 @@ cycle with the original one in $S(a)$. Starting at $q=1$,
 surjectivity gives lower vanishing of $G(a)$ for all weights
 at each $q<p$, justifying the induction through $q=p$.
 
-\paragraph{Unions and chambers.}
+\stephead{Unions and chambers.}
 We apply this calculation to a union of finitely many
 nonempty intersections in one chamber. Its support group is
 the product of the constituent support groups. All are normal
@@ -9440,7 +9355,7 @@ slower witness. The new conjugator lies in the indicated group
 and acts on this cycle exactly as before. The assertion is then
 inner invariance. This also works for intersections of the
 support conditions, using products of cutoffs.
- 
+
 We recall how little of the extension spectral sequence is
 needed. For an extension $K\to H\to Q$ with $H_j(K)=0$
 for $0<j<p$, filtering homogeneous tuples by the number
@@ -9488,7 +9403,7 @@ groups simply add. Thus a single prescribed direction,
 or any of the finite intersections, already gives the
 homology of $A_c$ through degree $p$.
 
-\paragraph{The relative kernels.}
+\stephead{The relative kernels.}
 Set $Q_0=E/A_c$. Choose a section $s:Q_0\to E$, normalized at
 one, equivariant for left multiplication by $O$. It exists by
 choosing representatives of the free left $O$-orbits, since
@@ -9515,7 +9430,7 @@ coordinate unchanged and can decrease the number of base
 transitions. We use the filtration on the intersection,
 without identifying its graded pieces with kernels of graded
 projections.
- 
+
 For the ordinary product differential the natural
 Eilenberg--Zilber maps and homotopies preserve the filtration.
 On the diagonal side they use faces and degeneracies of the
@@ -9558,7 +9473,6 @@ smaller. The inclusion of the fiber over the base vertex is
 the inclusion of compactly supported coefficients, so it
 induces the asserted isomorphism on the tail.
 
-
 \subsection{Finite exceptions and collars}
 
 A calculation on tails leaves open the contribution from
@@ -9585,7 +9499,7 @@ For $W=\sdZ$ and all $\eta_j$ the identity we use the
 original conclusions
 through $p$.
 
-\paragraph{Removing a finite number of slots.}
+\stephead{Removing a finite number of slots.}
 Fix a finite subset $D$ of the slots and let $T$ denote
 the full family on its complement, retaining every slot there.
 Each simplicial set and quotient in our tests splits as the
@@ -9605,14 +9519,14 @@ $\rho_j^D\otimes\rho_j^T\otimes\eta_j$ on chains.
 The reduced first factor follows from the projection to $T$,
 which has the constant extension as a section.
 In particular the finite factor now has positive degree.
- 
+
 We induct on positive degree $q$, proving the assertions for
 all index sets and all spectators at once for $q<p$, and for
 the original kernels for $q=p$. The needed hypotheses about
 \eqref{sv:spectator} for all smaller degrees on $T$ are therefore
 available.
 
-\paragraph{Fragmentation in the finite factor.}
+\stephead{Fragmentation in the finite factor.}
 Take a finite cycle in the intersection specified by
 \eqref{sv:pair}. Lift to unnormalized chains by the natural
 sections in each tensor factor, respecting all the kernels.
@@ -9704,7 +9618,7 @@ The total subdivision commutes with the differential on
 that list and the homotopy identities hold after taking
 the tensor product with the untouched factors.
 
-\paragraph{One or more gaps.}
+\stephead{One or more gaps.}
 Let $D_i$ be the subcomplex in \eqref{sv:pair} with the
 finite fields zero near $\partial U_i$ and with the compact
 condition on the finite side strengthened by replacing the
@@ -9768,7 +9682,7 @@ $\rho^{\rm out}_{j,r}\otimes\eta_j$. The complementary kernel
 has zero group in degree zero and vanishing in every needed
 positive degree by induction on $q$. This proves vanishing
 of the second summand through degree $q$.
- 
+
 The identifications for compact inner plots are compatible
 with enlargement of boxes. Indeed, in each component choose
 a center in the smaller box and shrink the compact supports
@@ -9784,8 +9698,8 @@ Cut off the velocity a second time in this smaller box,
 unchanged along this latter compact track. The two endpoint
 conjugations agree on the cycle and the second prism stays
 entirely in the smaller box.
- 
-\paragraph{Sums of gap subcomplexes.}
+
+\stephead{Sums of gap subcomplexes.}
 We must also compute intersections with a sum of gaps. Work
 first in one bidegree before simplicial normalization, with
 the finite factor reduced. On the ordinary groups let $\pi$
@@ -9831,7 +9745,6 @@ back. These chain maps preserve every reduction, vanishing
 gap and kernel equation. The degreewise projections $P_m$
 themselves need no compatibility with the differential.
 
-
 For each nonempty intersection of gaps the comparison from
 a common complex is now an isomorphism through the degree
 under consideration. Use the zero complex in the vanishing
@@ -9860,7 +9773,7 @@ preserve the zero exterior form by \eqref{sv:local}. Thus
 the isomorphism for the sum detects every relation, using
 the proved compatibility with enlarging boxes.
 
-\paragraph{Restoring all slots.}
+\stephead{Restoring all slots.}
 The quotient by the directed union of the finite-exception
 kernels is the tail complex. Every finite collection of
 equations valid on a tail holds on the full set after
@@ -10028,7 +9941,7 @@ coefficient becomes $(-1)^{b-1+w}$.
 Indexing the faces in reverse order would correspond to
 the change of basis $(-1)^{q(q+1)/2}$ in length $q$.
 
-\paragraph{The expansion with these signs.}
+\stephead{The expansion with these signs.}
 For a generator $[o]$ with coefficient $x$ take the sum of
 all descending paths in the differential matrix from $o$
 to an object of height zero, using the actual entries $a_{if}$
@@ -10216,7 +10129,7 @@ These properties are retained under deletion using the same
 ambient flag and bounds. Repetition of an owner does not
 require equality of its lifted vertices.
 
-\paragraph{A compatible signed lift.}
+\stephead{A compatible signed lift.}
 For each descending vertex list $\mathbf o$ construct a
 finite signed chain $\Lambda(\mathbf o)$ of lifted lists of
 the same length. Use unnormalized list chains. For a singleton
@@ -10275,7 +10188,7 @@ step cap on faces is $M'$, the width in dimension $q$ is
 bounded by $(q+1)(q(M'+2)+1)$ times the maximum width
 on a face. This is polynomial in $M'$ in fixed dimension.
 
-\paragraph{Including the coefficients.}
+\stephead{Including the coefficients.}
 For a monotone map $\theta:[q']\to[q]$ use the simplicial
 bar operation $P_\theta$ on the internal tensor. On each
 skipped interval compose its arrows in path order, using
@@ -10329,7 +10242,7 @@ partial filling through a larger window containing every
 possible contributing stage. The path identities on that
 finite list are independent of any farther truncation.
 
-\paragraph{The actual transformations between charts.}
+\stephead{The actual transformations between charts.}
 At a lifted vertex with compression $C$ first make the sheet
 reading of Section~\ref{sd:unwrap}, then conjugate by $C$.
 Both $C$ and $C^{-1}$ fix the reserved directions and the
@@ -10412,7 +10325,7 @@ Moreover $L_{ji}^{-1}\Phi(x)=x+C_i u(x)$. If the input
 actor has first derivative displacement at most $1/8$, the
 same bound holds after removing the linear ratio.
 
-\paragraph{Cut margins and composition.}
+\stephead{Cut margins and composition.}
 Here are quantitative choices for the lifts just used.
 Write $\lambda_0$ for the cut width of
 Section~\ref{sec:slitdeck}. By increasing the available
@@ -10477,7 +10390,7 @@ require only the actual products on bounded paths, and the
 resulting two-step identities on their admissible coefficient
 spaces.
 
-\paragraph{Uniformity in the choice of directions.}
+\stephead{Uniformity in the choice of directions.}
 The original frequency equations have height $\exp(o(\rho))$,
 as in \eqref{ex:rho}. For the compression along one flag the only
 linear estimates needed are the norm-one bounds on nonzero
@@ -10593,8 +10506,7 @@ its ancestor. Thus an ancestor of a label meeting this position
 also meets it. The stage counts require only a fixed enlargement of
 the window of stages. The original coefficient widths and the
 multiplicities in each face expansion control the signed incidence
-counts as well. See \texttt{PathsCarrierBound} and
-\texttt{PathsCarrierEvents}. In the family case
+counts as well. In the family case
 also include the placement cost $D'$ of Section~\ref{sec:concl},
 which absorbs $L\le D'$, and the fixed costs of the initial
 chart. The original narrow expansion has logarithm $b$ comparable
@@ -10607,7 +10519,7 @@ a primitive chosen for the former. When a stronger weight is
 used on particular representatives below, the stronger witness
 is chosen first and the comparison is by restriction to the
 weaker condition.
- 
+
 Unwrap the sheet labels and apply the compression of the
 initial vertex of each path. Use the complexes $\svM_J$ of
 Section~\ref{sec:sv}, with allowed space the $W$ at that
@@ -10656,7 +10568,7 @@ $J\ne\varnothing$. For $J=\varnothing$, its comparison with
 compact supports commutes with finite splitting. In degree
 $p$ the compact representative groups have the finite product
 formula by lower vanishing and K\"unneth.
- 
+
 The enlarged horizontal face maps are well defined on these
 lists. To check simultaneous control, form the bipartite multigraph
 of input and output horizontal labels of a face. Bounded expansion
@@ -10711,7 +10623,7 @@ derivatives use no collar slack. These conventions apply to
 the diagram and its faces. An action on all marked chains by
 unrestricted morphisms of the abstract category is unnecessary.
 
-\paragraph{The square on enlarged coefficients.}
+\stephead{The square on enlarged coefficients.}
 We give the algebraic verification since a comparison on the
 original small plots alone would not justify subtracting
 boundaries of later primitives. Retain the horizontal labels
@@ -10850,9 +10762,7 @@ The finiteness of the double incoming neighborhood justifies
 the calculation on arbitrary permitted lists. This proves the
 square identity on the enlarged complex.
 
-
-
-\paragraph{Reduction to edges.}
+\stephead{Reduction to edges.}
 Filter by the sum of position degree, bar length and the internal
 degrees of the actor slots. The leading differential is just
 the vertical coefficient differential up to sign. The internal
@@ -10950,7 +10860,7 @@ may take the restriction of the receiving frame on occupied slots.
 The unused slots have zero reduced chain, and different choices of
 frames give the same class by the preceding argument.
 
-\paragraph{A degree-zero arrow.}
+\stephead{A degree-zero arrow.}
 A change of position has the same placed value at the two ends by
 the address comparison. For a geometric action, retain a source
 direction in the target. First separate the finitely many connected
@@ -11011,7 +10921,7 @@ Proposition~\ref{sv:comparison} to represent the target class
 in the common strip intersection, as above. Its two readings
 agree by Proposition~\ref{rr:placement}.
 
-\paragraph{Cancellation.}
+\stephead{Cancellation.}
 Fix a vertical cycle $x$ on the horizontal labels of height one.
 For a subset $S$ of these labels denote the value on the restriction
 of $x$ to $S$ by $V(S)$. This is a finitely additive function of
@@ -11036,14 +10946,13 @@ marking. On each part the displayed sum is zero. Thus the placed
 class of the initial boundary is zero. Only finite sums appear
 in this calculation in homology.
 
-
 \section{Conclusion of the induction}\label{sec:concl}
 
 We verify that the initial placement tests the original integral
-class. The calculation is made on honest finite chains in
+class. The calculation uses finite chains in
 each outer family.
 
-\paragraph{Ordinary cycles.}
+\stephead{Ordinary cycles.}
 Take smooth compactly supported plots modulo constant right
 translation on Euclidean space. Lift a normalized cycle using the
 natural chain section before subdivision and project back after
@@ -11094,8 +11003,7 @@ then uniform on the tail of this sequence of trials. Enlarging
 the bounds for the finitely many exceptions gives a common
 list of constants. Apply the remaining fixed smallness tests
 to this list and select one trial sufficiently far out. Use
-its own counting bounds. This is the order of choices in
-\texttt{FourierLightAttempts} and \texttt{FourierLightResult}.
+its own counting bounds.
 
 The initial coefficient has empty reserved set and every direction
 available. It is the original affine chain in its fixed chart
@@ -11119,7 +11027,7 @@ $u-r$ fills $c$. Only the vanishing of the class was obtained
 from the unbounded diagram. No partial sum of that diagram is
 used as a finite primitive.
 
-\paragraph{Simultaneous cycles.}
+\stephead{Simultaneous cycles.}
 We now have the ordinary result in degree $p$. Choose coordinates
 $\rrR^n=(\rrR\times D)\times P$ so the narrow factor has
 dimension $d_*=1+\dim D$. Number the indices by natural
@@ -11231,7 +11139,7 @@ restricted cycle at weight $a$. The finite complement is
 handled by the ordinary degree-$p$ result and \eqref{rr:prod}.
 This proves the simultaneous assertion.
 
-\paragraph{Closing the induction.}
+\stephead{Closing the induction.}
 The base in degree one follows by small perfectness and
 affine straightening for the ordinary and simultaneous complexes.
 The induction above gives
@@ -11254,19 +11162,15 @@ $dv=q\operatorname{clean}(c)$. Then
  dw=\operatorname{clean}(c),\qquad d(Bc+w)=c.
 \]
 All three operators have finite width per generator in each fixed
-degree. The formal proof in \texttt{PlaceComplexExact.lean}
-can obtain $w$ directly on reduced unnormalized chains.
-
-For $n=1$ use \texttt{FactorRealSobolev.lean}. Its declaration
-\texttt{small\_commutators} gives the required Sobolev assertion
-with a singleton coordinate type. The supremum-norm consequence
-and the degree-one argument are in \texttt{FactorRealTransport}
-and \texttt{AffinePlotHomologyOne}.
+degree. Equivalently one can construct $w$ on the reduced
+unnormalized chains. In dimension one the small-commutator
+estimate uses the Sobolev norm with a singleton coordinate
+type. The corresponding supremum estimate then gives the
+assertion on transports.
 
 This proves Theorem~\ref{ht:formal}. We now establish the
 geometric implication directly, starting from this finite integral
 filling result.\hfill$\square$
-
 
 \section{From transverse plaques to global transport}\label{sec:plaque-comparison}
 
@@ -11440,7 +11344,7 @@ $(a,s,a)$ and $(s,a,t)$ gives both inverse identities and
 \eqref{plaque:motion} for $L$. These are simultaneous neighborhood
 identities, since each intermediate point tends to $x$ at the center.
 
-\paragraph{Open boxes and overlaps.}
+\stephead{Open boxes and overlaps.}
 Choose a relatively open product $Q=I\times B$ about $(a,x)$ small
 enough that the two maps in \eqref{plaque:slices} are smooth there,
 both inverse identities hold on $Q$, and
@@ -11496,7 +11400,7 @@ spatial input whenever the three side lengths are less than $r$.
 Write $\mathcal S(r)$ for the assertion that $L_{st}:E\to E$
 is smooth when $\operatorname{dist}(s,t)<r$.
 
-\paragraph{Uniformity.}
+\stephead{Uniformity.}
 A local transport has both properties for some $r>0$.
 In the space of quadruples $(s,t,u,y)$ consider the two conditions
 that $L_{tu}(L_{st}(y))=L_{su}(y)$ and that $L$ has an
@@ -11520,7 +11424,7 @@ maps $E\to E$ whenever the endpoints are sufficiently close.
 Apply the same argument to the interior of their equality set in
 $Z$, using a closed ball containing both support balls.
 
-\paragraph{The four triangles.}
+\stephead{The four triangles.}
 Write $m_{ab}=(a+b)/2$ and define
 \begin{equation}\label{plaque:step}
        (\mathcal D L)_{ab}=L_{m_{ab},\,b}\circ L_{a,\,m_{ab}}.
@@ -11536,38 +11440,35 @@ $p=m_{ab}$, $q=m_{ac}$, $v=m_{bc}$. Each segment from a vertex
 to an adjacent midpoint and each segment between midpoints has
 length less than $r$. For example
 $\operatorname{dist}(p,q)=\operatorname{dist}(b,c)/2$.
-\begin{center}
-\begin{minipage}{.50\linewidth}\centering
-\begin{tikzpicture}[x=.61cm,y=.66cm,>=Stealth]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.67cm,y=.69cm,>={Stealth[length=4.2pt,width=3.5pt]},shorten >=2.6pt]
 \coordinate (a) at (0,0);
 \coordinate (b) at (4.2,4);
 \coordinate (c) at (10,0);
 \coordinate (p) at ($(a)!.5!(b)$);
 \coordinate (v) at ($(b)!.5!(c)$);
 \coordinate (q) at ($(a)!.5!(c)$);
-\fill[link!9] (a)--(b)--(c)--cycle;
-\fill[headgray!17] (p)--(v)--(q)--cycle;
-\draw[link,thick,->] (a)--(p);
-\draw[link,thick,->] (p)--(b);
-\draw[link,thick,->] (b)--(v);
-\draw[link,thick,->] (v)--(c);
-\draw[brown!80!black,thick,->] (a)--(q);
-\draw[brown!80!black,thick,->] (q)--(c);
-\draw[headgray] (p)--(v)--(q)--cycle;
-\foreach \vertex/\side in {a/below left,b/above,c/below right,p/left,v/right,q/below}{
+\fill[black!4] (a)--(b)--(c)--cycle;
+\fill[black!17] (p)--(v)--(q)--cycle;
+\draw[black,thick,->] (a)--(p);
+\draw[black,thick,->] (p)--(b);
+\draw[black,thick,->] (b)--(v);
+\draw[black,thick,->] (v)--(c);
+\draw[black,thick,densely dashed,->] (a)--(q);
+\draw[black,thick,densely dashed,->] (q)--(c);
+\draw[black!75] (p)--(v)--(q)--cycle;
+\foreach \vertex/\side in {a/below left,b/above,c/below right,p/above left,v/above right,q/below}{
  \fill (\vertex) circle (1.45pt);
- \node[\side] at (\vertex){$\vertex$};}
+ \node[\side,inner sep=2.5pt] at (\vertex){$\vertex$};}
 \end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}{.47\linewidth}\small
-The two routes from $a$ to $c$ give equal transports. The first
+\caption{The two routes from $a$ to $c$ give equal transports. The first
 small triangle replaces $p,b,v$ by $p,v$. The middle triangle
 then allows us to insert $q$ between $p$ and $v$. The last two
-triangles remove $p$ and $v$.
-\end{minipage}
-\end{center}
+triangles remove $p$ and $v$.}\label{fig:four-triangles}
+\end{figure}
 
-Composition is written from right to left. Applying $\mathcal T(r)$
+For the two paths in Figure~\ref{fig:four-triangles}, write composition from right to left. Applying $\mathcal T(r)$
 at $(p,b,v)$, $(p,q,v)$, $(a,p,q)$ and $(q,v,c)$ in order gives
 \[
 \begin{aligned}
@@ -11658,11 +11559,7 @@ pulled-back germs. Uniqueness therefore makes the correspondence
 commute with every face and degeneracy. This proves
 Proposition~\ref{prop:plaque-iso}.
 
-In the Lean formulation \texttt{PlaqueGlobal.lean} gives the unique
-global transport for each field. The retraction needed
-in the direct proof is \texttt{SmoothTransport.Box.Window.retract}
-in \texttt{BoxCompact.lean}. The uniform support argument for a
-rectangle appears below.
+The uniform support assertion for a rectangle will be proved below.
 
 \section{Fragmentation at a spatial level}\label{sec:direct-fold}
 
@@ -11750,8 +11647,6 @@ of the parameters. On $B$ the pulled-back relation is still
 $x=y$. If $P$ is constant on a neighborhood of a wall in the
 parameter and spatial variables, the relation is likewise
 horizontal there by the diagonal identity $T(t,t,x)=x$.
-These facts are proved in \texttt{FoldRelation}, \texttt{FoldChart},
-\texttt{FoldOpen} and \texttt{FoldPull}.
 
 \subsection{Staircases and the signed prism}
 
@@ -11805,9 +11700,7 @@ the simplex. Its ambient formula is smooth and
 $\|D_xP_v\|\le 2C/L$. Choose $L$ so large that $2C/L<\delta$
 for the finitely many original simplices. By the graph test this
 gives a transverse family on their parameter prisms, unchanged
-in the required horizontal germs. These formulas are the content
-of \texttt{FoldStair}, \texttt{FoldSimplex}, \texttt{FoldWall}
-and \texttt{FoldBlend}.
+in the required horizontal germs.
 
 Write $e_i$ for the parameter vertices. Triangulate the prism by
 the lists
@@ -11822,8 +11715,7 @@ input face is repeated. Adjacent prism simplices give opposite coefficients on t
 common face. The upper end
 has coefficient $+1$ and the lower end $-1$. If $z'$ is the sum
 at time one, this gives a chain $u$ with
-$\partial u=z'-z$. This is the calculation in
-\texttt{FoldGraph}, \texttt{FoldMovie} and \texttt{StripPrism}.
+$\partial u=z'-z$.
 
 At each $s\in\Delta^p$ the $2(p+1)$ values $l_i(s),r_i(s)$
 exclude at most $2(p+1)$ indices $d$. For some remaining $d$,
@@ -11866,14 +11758,11 @@ This is a cycle by induction, and the coning operation prepends
 that vertex. The rule is natural under affine maps, so the identity
 passes to the corresponding pullbacks of transverse simplices.
 In particular the subdivision is $z'+\partial v$ for some $v$.
-The implementation uses the affine subdivision of
-\texttt{StripSubdivision} and \texttt{StripMesh}.
 
 On each resulting simplex choose $d$ as above. For all $x$ near
 the level $t_d$ the parameter at time one is $H_d(s)$, constant
 on the whole small simplex. Its pullback is therefore horizontal
-there. Taking $w=u+v$ proves the proposition. See
-\texttt{FoldMesh} and \texttt{Fold}.
+there. Taking $w=u+v$ proves the proposition.
 \end{proof}
 
 \subsection{A slab with one free end}
@@ -11951,13 +11840,7 @@ horizontal $p$-simplex. In the
 unnormalized complex, the boundary of the horizontal simplex is
 zero in odd degree and the preceding horizontal simplex in positive
 even degree. Thus a cycle of this form vanishes in even degree and
-bounds in odd degree. This proves the lemma. The spatial construction
-and its pullback are in \texttt{FoldEndCap}, \texttt{FoldEndGate},
-\texttt{FoldEndDerivative}, \texttt{FoldEndBase} and
-\texttt{FoldEndMove}. The file \texttt{FoldEnd} applies
-\texttt{StripSqueeze} to finite chains. There the marked
-passive sides occur in opposite pairs, as needed in the strip
-induction.
+bounds in odd degree. In the strip induction the marked passive sides occur in opposite pairs.
 \end{proof}
 
 \section{From marked rectangles to the free cube}\label{sec:direct-strips}
@@ -11977,7 +11860,7 @@ In particular every positive cycle through degree $2n$ on the
 unmarked spatial cube has an integral filling.
 \end{proposition}
 
-\paragraph{The chain model.}
+\stephead{The chain model.}
 Every vertex map between nonempty finite ordinals acts by
 restricting both parameters along the induced affine map of simplices.
 Thus the alternating face differential on the free integral groups
@@ -11986,12 +11869,11 @@ All degeneracies remain in the groups. In degree zero a germ is
 necessarily horizontal because there is only one parameter value.
 Accordingly the spatial objects have a single vertex.
 Say an object fills through $N$ if every cycle of degree $j$ with
-$0<j\le N$ bounds. This is \texttt{Strip.Acyclic}. The coproduct
-description of the integral simplicial chain complex identifies
-its basis and differential with the ones just described, as checked
-in \texttt{StripHomology}.
+$0<j\le N$ bounds. The coproduct description of the integral
+simplicial chain complex identifies its basis and differential
+with the ones just described.
 
-\paragraph{Products.}
+\stephead{Products.}
 Suppose $D$ and $E$ fill through $N$ and $D$ has one vertex.
 Then $D\times E$ fills through $N$. Here the product is degreewise,
 with a single common simplex parameter. We give the argument
@@ -12031,10 +11913,8 @@ and the evaluation itself is natural in $E$. This finishes the
 induction. Consequently every cycle of degree $1\le j\le N$
 is homologous to its image under $P$. This image bounds by
 the hypothesis on $E$.
-The construction is \texttt{StripFactor}, \texttt{StripStep}
-and \texttt{StripProduct}.
 
-\paragraph{Finite unions.}
+\stephead{Finite unions.}
 In an object with one vertex, consider a finite family of
 subobjects. Suppose each fills through $N\ge1$ and the intersection
 of any two or more fills through $N-1$. Then their union fills
@@ -12052,8 +11932,7 @@ subobject to the union of the earlier ones. Its intersection with
 that union is the union of the pairwise intersections with it.
 Induction on the family size applies to this latter family with
 bound $N-1$, since all its nonempty intersections have that bound.
-The case of bound zero is vacuous. This proves the assertion,
-formalized in \texttt{StripUnion} and \texttt{StripMayer}.
+When the bound is zero, the assertion is vacuous.
 
 \begin{proof}[Proof of Proposition~\ref{prop:direct-strips}]
 First mark all coordinates. A product of smooth line charts
@@ -12084,8 +11963,7 @@ compact subset of the interior. The composite starting on $K$
 is the identity on germs, by the coordinate change in the
 interior and by horizontality at boundary points. This retraction
 and Theorem~\ref{ht:formal} give filling through
-degree $n$. See \texttt{BoxWindow}, \texttt{BoxCompact} and
-\texttt{BoxLogistic}.
+degree $n$.
 
 Now suppose $A$ leaves a free coordinate $r$, and put $N=2n-|A|$.
 Assume the assertion with $A\cup\{r\}$ for every rectangle.
@@ -12100,36 +11978,34 @@ a neighborhood of the two equal parameters and the spatial point.
 Hence the splice agrees with both as a germ there, also at corners.
 This reasoning takes place in ambient spatial neighborhoods.
 It gives mutually inverse maps commuting with restrictions.
-The same splitting works with additional marked levels. See
-\texttt{BoxSplit} and \texttt{BoxSlabCut}.
+The same splitting works with additional marked levels.
 
-
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\begin{tikzpicture}[x=.91cm,y=.92cm,font=\footnotesize]
  \begin{scope}
-  \fill[link!6] (0,0) rectangle (6,1.95);
-  \draw[headgray,thin] (0,0) rectangle (6,1.95);
-  \draw[line width=1.3pt,link] (0,0)--(6,0) (0,1.95)--(6,1.95);
-  \draw[link,line width=1.5pt] (3,0)--(3,1.95);
-  \node[headgray] at (1.5,1.4) {free end};
-  \node[headgray] at (4.5,1.4) {free end};
-  \draw[link,thick,->] (.65,.65)--(2.65,.65);
-  \draw[link,thick,->] (5.35,.65)--(3.35,.65);
-  \node[link] at (3,-.33) {one marked level};
+  \fill[black!3] (0,0) rectangle (6,1.95);
+  \draw[black!80,thin] (0,0) rectangle (6,1.95);
+  \draw[line width=1.3pt,black] (0,0)--(6,0) (0,1.95)--(6,1.95);
+  \draw[black,line width=1.5pt] (3,0)--(3,1.95);
+  \node[black!80] at (1.5,1.4) {free end};
+  \node[black!80] at (4.5,1.4) {free end};
+  \draw[black,thick,->] (.65,.65)--(2.65,.65);
+  \draw[black,thick,->] (5.35,.65)--(3.35,.65);
+  \node[black] at (3,-.33) {one marked level};
  \end{scope}
- \begin{scope}[xshift=6.8cm]
-  \fill[link!6] (0,0) rectangle (6,1.95);
-  \fill[brown!16] (1.85,0) rectangle (4.15,1.95);
-  \draw[headgray,thin] (0,0) rectangle (6,1.95);
-  \draw[line width=1.3pt,link] (0,0)--(6,0) (0,1.95)--(6,1.95);
-  \draw[link,line width=1.5pt] (1.85,0)--(1.85,1.95) (4.15,0)--(4.15,1.95);
-  \node[headgray] at (.93,1.4) {free end};
-  \node[headgray] at (5.08,1.4) {free end};
-  \node[brown!70!black,align=center] at (3,1) {both ends\\marked};
-  \draw[link,thick,->] (.35,.65)--(1.53,.65);
-  \draw[link,thick,->] (5.65,.65)--(4.47,.65);
-  \node[link] at (3,-.33) {two marked levels};
+ \begin{scope}[xshift=6.2cm]
+  \fill[black!3] (0,0) rectangle (6,1.95);
+  \fill[black!17] (1.85,0) rectangle (4.15,1.95);
+  \draw[black!80,thin] (0,0) rectangle (6,1.95);
+  \draw[line width=1.3pt,black] (0,0)--(6,0) (0,1.95)--(6,1.95);
+  \draw[black,line width=1.5pt] (1.85,0)--(1.85,1.95) (4.15,0)--(4.15,1.95);
+  \node[black!80] at (.93,1.4) {free end};
+  \node[black!80] at (5.08,1.4) {free end};
+  \node[black,align=center] at (3,1) {both ends\\marked};
+  \draw[black,thick,->] (.35,.65)--(1.53,.65);
+  \draw[black,thick,->] (5.65,.65)--(4.47,.65);
+  \node[black] at (3,-.33) {two marked levels};
  \end{scope}
 \end{tikzpicture}
 \caption{A spatial section through the cutting direction. Heavy lines
@@ -12138,9 +12014,7 @@ used in the pullback. An internal strip needs the preceding filling
 range.}\label{fig:direct-cuts}
 \end{figure}
 
-
-
-A single cut produces two rectangles with one free end each.
+A single cut produces two rectangles with one free end each (Figure~\ref{fig:direct-cuts}).
 They fill in every positive degree by Lemma~\ref{lem:direct-fold-end}.
 An intersection with at least two distinct cuts gives two such
 outer rectangles and internal rectangles with both ends marked.
@@ -12152,8 +12026,7 @@ on a union of these subobjects. Choose one level for each
 occurring generator. Only finitely many are needed. The finite
 union argument fills this new cycle and hence the original one.
 This proves the assertion by induction on the number of free
-coordinates. The final steps are \texttt{StripGaps},
-\texttt{BoxSlabFill}, \texttt{BoxWalls} and \texttt{BoxCycle}.
+coordinates.
 \end{proof}
 
 \section{Finite framed atlases from cuts}\label{sec:direct-cuts}
@@ -12171,11 +12044,9 @@ Deleting an original zero-weight vertex commutes with this formula
 for every $u$. Even for a single vertex with frame $1$, the cone
 traverses the identity edge, which survives in fat realization.
 The framed point depends continuously on the full
-string and weights by compact-open adjunction. These conventions are
-implemented in \texttt{GermFiber} and
-\texttt{LiftFramePoint}.
+string and weights by compact-open adjunction.
 
-\paragraph{Finite framed atlases.}
+\stephead{Finite framed atlases.}
 On a space $K$ take a finite ordered open cover $(U_i)$, continuous
 objects $v_i:U_i\to\mathbb R^n$, continuous frames $M_i:U_i\to G_n$,
 and continuous germ arrows $g_{ij}$ on $U_i\cap U_j$, with the
@@ -12190,10 +12061,9 @@ continuity. In particular, a framed atlas on $[0,1]\times K$ gives a
 homotopy. To identify either end with an atlas having the same
 ordered weights, it suffices that the objects and frames at all
 positive-weight labels coincide and that the arrows between those
-labels coincide. See
-\texttt{FrameRealize} and \texttt{ReadCutSlide}.
+labels coincide.
 
-\paragraph{Finite extraction.}
+\stephead{Finite extraction.}
 Every continuous map $f:K\to F_n$ from a compact metric space is
 freely homotopic to the realization of a finite framed atlas.
 
@@ -12211,8 +12081,7 @@ at live cuts are continuous on their domains. On each defining summand
 the relevant indices are locally constant, and restriction of a
 quotient map over an open set is a quotient map. These assertions
 also hold for matrix strings, and reading an arrow commutes with
-taking its derivative. See \texttt{ReadCutBasic},
-\texttt{ReadCutGroup} and \texttt{ReadCutGerm}.
+taking its derivative.
 
 Use Lemma~\ref{lem:direct-lift} in the following
 form. Over $b^{-1}V_r$ there are continuous frames $M_r(x)$,
@@ -12252,12 +12121,9 @@ and new weights. Here we used that product with a locally compact
 Hausdorff space preserves quotient maps, by compact-open adjunction.
 Now substitute $b(x)$ and the continuous frame, time and weights.
 This argument requires no continuous choice of a representative of
-$b(x)$ in a cell. The descent and the homotopy are proved in
-\texttt{ReadCutProduct}, \texttt{ReadCutMove} and
-\texttt{ReadCutHomotopy}, giving \texttt{Geometric.extract}
-in \texttt{ReadCut}.
+$b(x)$ in a cell.
 
-\paragraph{The universal cocycle.}
+\stephead{The universal cocycle.}
 Here is a direct check of the classifying convention. It works for
 any topological groupoid. The live rational cuts give an open cover
 of its fat realization. On this cover use the objects and arrows
@@ -12300,7 +12166,7 @@ realization classifies numerable cocycles up to concordance.
 The construction is compatible with applying the derivative
 to the germ cocycle.
 
-\paragraph{A useful test for adjoining one more vertex.}
+\stephead{A useful test for adjoining one more vertex.}
 Suppose a continuous pair $(r,M):K\to\mathbb R^n\times G_n$ is given.
 For $x\in U_i$ let $h_{i,x}$ be smooth near $r(x)$, with
 \[
@@ -12316,9 +12182,6 @@ weight $s$ and the old weights scaled by $1-s$, yielding a homotopy
 to the one-vertex family. Conversely, continuous arrows from that
 vertex respecting the frames and products supply such formulas by
 choosing representatives and using openness of their sheets.
-For construction of the cone see \texttt{ReadCutGermCone},
-for the converse see \texttt{ReadCutGermIff} in the supplement,
-and for the homotopy see \texttt{FastCone}.
 
 \subsection{Lifting the linear path}\label{sec:direct-lift}
 
@@ -12391,11 +12254,6 @@ returns the continuous homotopy over $Y$.
 The formal transport statement keeps the unit frame on a
 prescribed stationary subset, as needed at the terminal vertex.
 For any initial frame the same pointwise update above applies.
-The transport, identity-edge calculation and compact-family
-argument are formalized in \texttt{LiftFrameLift},
-\texttt{LiftFrameUnit} and \texttt{LiftFramePath}.
-Pairing the homotopy with the unchanged germ map gives
-\texttt{Geometric.can\_frame\_over} in \texttt{LiftFrame}.
 
 \subsection{The oriented convention}\label{sec:positive-fiber}
 There is a useful point-set comparison. Restrict both nerves
@@ -12459,11 +12317,6 @@ $F_n^+$. On a positive path all signs are positive, so the
 correction is a left inverse and the homotopy is stationary.
 This also explains the asymmetric rule for the weight of an
 unchanged vertex.
-
-The separate orientation supplement formalizes this homotopy
-in \texttt{PlusGermFinal.lean}. The maps on the fiber and the
-transfer of connectivity are in \texttt{PlusGermRetraction.lean}
-and \texttt{PlusGerm.lean}.
 
 \section{Moving a framed atlas}\label{sec:direct-coordinate}
 
@@ -12535,8 +12388,6 @@ at $v_i(x)$. Differentiating the inverse in the last variable gives
            D Y_i(W(x))\iota=M_i(x).
 \end{equation}
 The calculation at $x_0$ used only identities valid at all nearby $x$.
-These are the constructions in \texttt{FrameMixDerivative},
-\texttt{FramePatchExist} and \texttt{FramePatchInitial}.
 
 \subsection{Agreement on overlaps}
 
@@ -12631,9 +12482,7 @@ $s\in[0,1]$ for the segments
 \]
 Their values remain permitted and obey the two strict bounds.
 At the start all positive-weight entries are the original ones.
-This gives the claimed homotopy. See \texttt{FramePatchOverlap},
-\texttt{FrameTolerance}, \texttt{FrameTransfer},
-\texttt{FrameMotion} and \texttt{FrameSegment}.
+This gives the claimed homotopy.
 \end{proof}
 
 \subsection{Making the parameters smooth}\label{sec:direct-approx}
@@ -12661,7 +12510,6 @@ positive and small enough that the term and its derivatives through
 order $j$ have suprema at most $2^{-j}$. Divide the functions by
 their everywhere positive sum. The weighted sum of the $W(y)$,
 using zero for the additional sample, has the desired properties.
-This is \texttt{FrameAmbient} and \texttt{FrameApprox}.
 
 \section{Thickening a spherical family}\label{sec:direct-thick}
 
@@ -12715,9 +12563,7 @@ zero-section reading $h_i(x,0)=v_i(x)$ and at $h_i(x,z)$.
 It carries $h_i(y,w)$ to $h_j(y,w)$ on a neighborhood of $(x,z)$
 in $\Sigma_p\times E$, also for $z\in\partial Q$. The spatial derivative is
 $cDY_i^P(C(x,z))\iota$ and is invertible. At zero the desired frame
-formula holds with $B=c^{-1}\operatorname{id}$. The construction is
-verified in \texttt{FrameSheet}, \texttt{FrameSheetRead} and
-\texttt{FrameThick}.
+formula holds with $B=c^{-1}\operatorname{id}$.
 \end{proof}
 
 \subsection{One transport on all the faces}
@@ -12743,8 +12589,7 @@ formula supplies smooth ambient extensions at its corners.
 The chart may be centered by adding the constant $z-h_i(x,z)$
 at the chosen center before inversion. Thus every face gives a
 genuine spatial germ simplex, and all common subfaces use the same
-transport. See \texttt{FrameParamInverse}, \texttt{FrameTrackGlue},
-\texttt{BoxReading} and \texttt{FrameTrackFaces}.
+transport.
 
 \section{Contraction below the codimension}\label{sec:direct-low}
 
@@ -12805,9 +12650,7 @@ color present at $x$, a single box of that color works near $x$.
 These two facts and continuity of $r$ prove the equality of germs.
 At $r(x)$ we have a convex combination of available samples.
 Every sample in the displayed formula belongs to the linear
-subspace $\mathcal P_x$, proving both assertions. The proof is
-in \texttt{FastGrid}, \texttt{FastPartition}, \texttt{FastCover}
-and \texttt{FastLift}.
+subspace $\mathcal P_x$, proving both assertions.
 \end{proof}
 
 \begin{lemma}\label{lem:direct-fast}
@@ -12836,8 +12679,7 @@ Repeat until every coordinate is bounded. All other coordinates
 are left unchanged at each step. When $p=0$ take $F$ to be the
 identity. For small $c>0$ and then large $N>0$ the map
 $\Phi(u)=cF(Nu)$ works, since $Nu$ still belongs to $P$ and
-$cN$ can exceed $L$. This is the step using $p<n$ in
-\texttt{FastPolar} and \texttt{Fast}.
+$cN$ can exceed $L$. It is here that we use $p<n$.
 \end{proof}
 
 \begin{proposition}\label{prop:direct-low}
@@ -12882,8 +12724,6 @@ By the one-vertex test of Section~\ref{sec:direct-cuts}, the
 realization is homotopic to this one vertex. Contract $r$ linearly
 to zero in the plane, using the inverse derivative of $\Phi$ at
 the moving point as its frame. This contracts the map.
-See \texttt{FastAdjust}, \texttt{FrameOscillation},
-\texttt{FrameTerminal} and \texttt{FastCone}.
 
 For $p=0$ the two values of a map can be prescribed independently,
 so we have path connectedness. For positive $p$, a free
@@ -12892,8 +12732,7 @@ conclusion, put a based $p$-simplex on one face of the sphere and
 the basepoint on all other faces. Contract that first face toward
 the opposite vertex in the filling. Its boundary stays in the
 other faces throughout. The resulting homotopy contracts the
-simplex relative to its boundary. This is the deduction of
-\texttt{FastInitial} and \texttt{FrameDirect}.
+simplex relative to its boundary.
 \end{proof}
 
 \section{Paths of germs in rank one}\label{sec:direct-line}
@@ -12943,9 +12782,7 @@ For a germ with negative derivative apply the construction to
 $-f$ and negate the transverse outputs of the whole path. The
 same local agreements hold after negation, and the endpoint is $q$.
 The sign is continuous on each sheet and hence on the arrow
-space, so these two components are distinct. The construction is
-implemented in \texttt{LineArcStep}, \texttt{LineArcModel} and
-\texttt{LineArrows}.
+space, so these two components are distinct.
 \end{proof}
 
 \subsection{The fundamental group in rank one}\label{sec:direct-rank-one}
@@ -13024,12 +12861,6 @@ The loop descends to $f$ on $X$. In this way the two endpoints
 are identified before taking a free homotopy.
 \end{proof}
 
-The files \texttt{RankOneReverse} and \texttt{RankOneConnector}
-settle the edge relations. The loop criterion in
-\texttt{RankOneLoops} gives \texttt{rank\_one\_loop\_at} at every
-basepoint and \texttt{rank\_one\_loop} at the chosen one in
-\texttt{RankOne}.
-
 \section{From spatial fillings to homotopy}\label{sec:direct-above}
 
 Put $Q=[-1,1]^n$ and $\Sigma_p=\partial\Delta^{p+1}$. Write
@@ -13042,7 +12873,7 @@ For $f:\Sigma_p\to Y$ let
 in ordinary integral singular chains. We will detect homotopy by
 testing this cycle against cocycles with arbitrary abelian values.
 
-\paragraph{The spatial complex.}
+\stephead{The spatial complex.}
 Let $A_j(Q)$ be free abelian on transverse transport germs over
 $\Delta^j\times Q$, with no boundary condition on $Q$. A representative
 $R(a,b,z)$ transports from parameter $a$ to parameter $b$. Only its
@@ -13052,10 +12883,9 @@ $R(a',b',z')=H_{b'}^{-1}H_{a'}(z')$ in smooth local coordinates,
 with invertible spatial derivative. Smoothness uses ambient extensions
 at simplex corners, and spatial neighborhoods are open in
 $\mathbb R^n$ even at the faces of $Q$. Use the alternating boundary
-by restricting both parameters to each face. This is the unrestricted
-cube of \texttt{BoxData} and \texttt{BoxObject}.
+by restricting both parameters to each face. No coordinate of the cube is marked.
 
-\paragraph{Transfer statement.}
+\stephead{Transfer statement.}
 Fix $2\leq p\leq 2n$. Suppose $F_n$ is path connected,
 $\pi_i(F_n)=0$ for $0<i<p$, and every $p$-cycle in $A_*(Q)$
 bounds. Then $\pi_p(F_n)=0$. We use the thickening
@@ -13075,14 +12905,12 @@ the sphere, defining a spatial simplex on each face, with
              h_a(y,T(x,y,z))=h_a(x,z)
 \]
 near each diagonal point with $x\in U_a$ and $z\in Q$.
-These are the outputs of \texttt{FrameThick} and
-\texttt{FrameTrackFaces}, with interfaces in \texttt{AboveData}
-and \texttt{AboveThickRead}. In particular the same $T$ restricts
+In particular the same $T$ restricts
 to all the faces. Their alternating sum $c_T$ is a cycle since
 each double restriction occurs twice with opposite signs.
 Choose a finite chain $b$ with $\partial b=c_T$.
 
-\paragraph{Reading a small affine simplex.}
+\stephead{Reading a small affine simplex.}
 Choose a representative $R$ for each germ simplex in the calculation.
 Inside its parameter simplex take a small ordered affine simplex
 $\beta:\Delta^j\to\Delta^\ell$ with vertices $s_i$. At $t\in\Delta^j$
@@ -13106,8 +12934,7 @@ $u'$ near $u$ one has
 \]
 These assertions follow by shrinking the chart at the coincident
 parameters and spatial origin, using convexity to keep $\beta(t)$
-in that neighborhood. See \texttt{AboveRegular} and
-\texttt{AboveShort}.
+in that neighborhood.
 
 Keep the vertices $s_i$ fixed as $t$ varies. The individual $P_i$
 need not vary continuously in the germ topology. For a ratio at $t$,
@@ -13119,15 +12946,13 @@ continuous source $y_i(t')$. This proves continuity on a germ sheet.
 The framed string and its cone now give an ordinary singular simplex
 in $F_n$. The argument applies equally to any list of coordinates
 transported by the same local law, including lists defined only on
-open sets containing their weight supports. See \texttt{AboveGerm},
-\texttt{AboveCompatible} and \texttt{AboveRealize}.
+open sets containing their weight supports.
 
-\paragraph{One mesh for a finite filling.}
+\stephead{One mesh for a finite filling.}
 Subdivide each original simplex by a common ordered affine subdivision
 $S_N$, compatible with all faces and of mesh tending to zero. One
 can use iterated barycentric subdivision with vertices ordered by
-face dimension. The formal proof uses the staircase subdivision in
-\texttt{StripSubdivision}. Each staircase step halves the bound
+face dimension. In the staircase subdivision each step halves the bound
 on distances between consecutive vertices. Thus after $N$ steps
 the mesh in dimension $\ell$ is at most $\ell 2^{-N}$ in the
 maximum norm. Write $J_N$ for the signed sum of the preceding
@@ -13151,8 +12976,7 @@ large $N$,
 \]
 The same argument permits using the common sphere representative $T$
 in every summand on the right, even if some of the original summands
-coincide as germs. This is the eventual boundary identity of
-\texttt{AboveMesh}, \texttt{AboveChains} and \texttt{AboveRead}.
+coincide as germs.
 
 On each subdivided sphere face concatenate the sampled $L_i$ with
 the atlas coordinates $h_a$ at the corresponding sphere point.
@@ -13184,13 +13008,12 @@ and $K$ for the prism on the sphere cycle from $f$ to $g$. Then
 \[
              \partial\bigl(J_Nb+P_N-H_Nc(g)-K\bigr)=c(f).
 \]
-See \texttt{AboveMix}, \texttt{AboveSweep} and \texttt{AboveEnds}.
-The proof in \texttt{AboveBridge} tests against all abelian-valued
+It suffices to test against all abelian-valued
 cocycles. This also detects bounding, since projection of the
 singular $p$-chains onto their quotient by boundaries is itself
 such a cocycle.
 
-\paragraph{Detecting the first possible homotopy group.}
+\stephead{Detecting the first possible homotopy group.}
 Here is a direct proof of the injectivity step. For the usual
 Hurewicz theorem compare \cite[Theorem~4.32]{Hat}.
 Let $Y$ be path connected and pointed at $y$, with
@@ -13214,7 +13037,7 @@ to its boundary. Use a common time reparametrization on all faces
 and keep constant simplices at $y$ fixed throughout. In dimension $p$ record the resulting
 based class. An initially based simplex has undergone a relative
 homotopy. In dimension $p+1$ the extension step shows that the recorded
-face representatives still bound a simplex. See \texttt{HurStraight}.
+face representatives still bound a simplex.
 
 It remains to verify the alternating sum for based faces $f_i$
 which extend together. Glue them to a map $\Sigma_p\to Y$ and precompose
@@ -13267,17 +13090,13 @@ from $f_0(z)$ to $f_0(t)$ relative to the boundary.
 Two equal adjacent faces with all others constant
 extend by adding the corresponding adjacent barycentric coordinates.
 Their contributions therefore cancel. This proves the alternating
-sign rule and the cocycle assertion. The calculation is in
-\texttt{HurSphere}, \texttt{AboveRegions}, \texttt{AboveValue}
-and \texttt{AboveSign}.
+sign rule and the cocycle assertion.
 
 Finally put a based $p$-simplex in $F_n$ on face zero of $\Sigma_p$ and
 the constant map on the other faces. The cocycle evaluates on $c(f)$
 as the given relative class. Since $c(f)$ bounds, this class vanishes.
-This proves the transfer statement. The detector is
-\texttt{Above.detect} in \texttt{AboveDetect}. The theorem
-\texttt{Above.kill} takes spatial filling through $2n$ as input.
-In degree $p$ the proof in \texttt{AboveEnds} uses only the
+This proves the transfer statement. The argument takes spatial
+filling through $2n$ as input. In degree $p$ it uses only the
 filling of $c_T$. The fundamental group requires separate
 treatment when $n=1$.
 
@@ -13288,10 +13107,7 @@ In codimension zero the germ groupoid and the linear group have one
 object and just its identity arrow. The map of their fat realizations
 is a homeomorphism. Its path fiber contracts by retaining the final
 segment of each path and rescaling time. This argument respects the
-higher simplices in both realizations. The pointwise paths
-suffice for the main rank-zero assertion. Their joint continuity
-and the resulting pointed contraction are also checked in
-\texttt{HTPairs.lean}.
+higher simplices in both realizations. The contraction fixes the constant path.
 
 Suppose $n>0$. By Proposition~\ref{prop:direct-low}, $F_n$ is path
 connected. Its fundamental group is trivial by that proposition when
@@ -13324,8 +13140,7 @@ map at the bottom and the reversed nullhomotopy on the sides.
 Radial homeomorphisms give the corresponding extension over a round
 ball. Applying the last paragraph of the proof of
 Proposition~\ref{prop:direct-low} at any chosen point gives based
-vanishing there. The concluding steps are in \texttt{DirectCore},
-\texttt{DirectSpheres}, \texttt{DirectAnswer} and \texttt{HTSmooth}.
+vanishing there.
 \end{proof}
 The argument proves slightly more. Let $n>0$ and let $d$ be a
 nonnegative integer. If the compact transport complex in spatial
@@ -13335,15 +13150,13 @@ Proposition~\ref{prop:direct-strips} the range becomes
 $d+n-|A|$. The induction starts with $d$ for a fully marked
 rectangle, and each use of a free direction increases it by one.
 No step in the sphere transfer requires a relation between $p$
-and $n$, beyond having a spatial filling in degree $p$. The
-supplement proves this in \texttt{DirectRange}.
-
+and $n$, beyond having a spatial filling in degree $p$.
 
 \subsection{Extending a prescribed smooth germ}\label{sec:smooth-recovery}
 
-The Lean theorem \texttt{round\_extension} in \texttt{HTSmooth}
-extends continuous maps to $F_n$. The geometric argument below
-recovers the prescribed smooth germ and lies outside the formalization.
+Theorem~\ref{thm:main} extends continuous maps to $F_n$.
+The next proposition recovers the prescribed smooth germ.
+This last geometric step is separate from the formal proof.
 
 \begin{proposition}\label{prop:smooth-recovery}
 Let $n\geq1$, $0\leq i\leq2n$ and $E=\mathbb R^n$.
@@ -13373,7 +13186,7 @@ $\nu b(x)$ to the vertex. On the collar $\|x\|\geq3/4$ this
 is precisely the given cone at $y=x/\|x\|$. The same formula
 gives two end collars when $i=0$.
 
-\smallskip\noindent\emph{Retaining the frames.}
+\stephead{Retaining the frames.}
 The proof of Lemma~\ref{lem:direct-lift} gives compatible frames
 $P_r(x,t)$ at the live cuts of $L(x,t)$, equal to $1$ at $t=1$.
 On the collar the cone itself has frames $N_r(x,t)$ given by
@@ -13392,7 +13205,7 @@ Multiply each $P_r(x,0)$ on the right by $K(x,a(x))$ on the
 collar and by $1$ elsewhere. This preserves compatibility and
 gives the prescribed frames near the boundary.
 
-\smallskip\noindent\emph{Smoothing relative to the collar.}
+\stephead{Smoothing relative to the collar.}
 The live cuts of $b(x)$ are those of $L(x,0)$ and their matrix
 arrows are the derivatives of the germ arrows. Select finitely
 many cuts covering $X$ and use the corrected frames and a smooth
@@ -13422,7 +13235,7 @@ formula near each $(x,z)$, invertible vertical derivative and
 locally fixed changes $G^P_{rs}$ on overlaps. Hence the $k_r$
 define a smooth foliation transverse to the fibers.
 
-\smallskip\noindent\emph{Matching the germ.}
+\stephead{Matching the germ.}
 Where $C=W$ near the boundary and $r$ reads chart $j$, the
 inverse coordinates and \eqref{eq:direct-frame} give
 $k_r(x,0)=h_j(y,0)$ and $D_z k_r(x,0)=M_j(y)$.
@@ -13455,7 +13268,7 @@ Where $\beta=1$ the resulting submersions are exactly
 $h_j(y,z)$, as required.
 \end{proof}
 
-\paragraph{Other boundary pairs.}
+\stephead{Other boundary pairs.}
 The argument has the following relative form. Let $X$ be a compact
 smooth manifold with boundary $A$. Give a framed smooth germ on
 $A$, and suppose its cone map, for some smooth partition and some
@@ -13486,9 +13299,6 @@ of dimension at most $2n$, two extensions of the same map are
 homotopic relative to $A$. Here one fills the $j$-sphere forming
 the boundary of each $j$-cell prism. This last continuity check
 can be made in the path space, using the weak topology on $X$.
-The two statements on continuous maps are formalized in
-\texttt{HTPairs.lean}. The preceding smooth recovery uses the
-additional geometric argument above.
 
 \subsection{Lifting a normal-bundle classifier}\label{sec:der-lift}
 
@@ -13573,14 +13383,9 @@ also hold for $i=0$ with empty cube boundary. Composition with
 $\nu$ respects concatenation in a cubical coordinate, giving the
 homomorphism statement.
 
-In the supplement, \texttt{DerivativeQuestion.lean} states the
-relative problem. The disk construction is in
-\texttt{DerivativeMoving}. The file \texttt{DerivativeAnswer}
-proves the relative statement. The induced homomorphisms are
-in \texttt{DerivativeGroups}.
 \end{proof}
 
-\paragraph{A consequence on closed manifolds.}
+\stephead{A consequence on closed manifolds.}
 For the smooth regularity considered here this proves the lifting
 condition in Thurston's integrability criterion. In particular, on
 a closed smooth $m$-manifold with $m\le 2n+1$, a smooth
@@ -13627,9 +13432,7 @@ pairing \cite[p.~513]{Thu72}. Their normal line is trivial, so the
 classifying maps lift to the framed space. For $n=2$ Hurder proves
 $\pi_5(F_2)\ne0$ in \cite[Theorem~2.5 and its proof]{Hur}.
 For $n\ge3$ use the degree $2n+1$ spherical evaluations in the
-proof of \cite[Theorem~2.7(b), pp.~119--121]{Hur}. The theorem
-\texttt{Above.next\_cycle} in \texttt{DirectRange} takes this
-nonvanishing as a hypothesis.
+proof of \cite[Theorem~2.7(b), pp.~119--121]{Hur}.
 
 Suppose every integral transport cycle in degree $n+1$ bounded.
 Together with Theorem~\ref{ht:formal} that would give filling
@@ -13637,8 +13440,6 @@ through $d=n+1$ and hence $(2n+1)$-connectivity, a contradiction.
 All chains used here are finite. This proves the existence of a
 nonbounding finite cycle without choosing a specific representative.
 \end{proof}
-
-
 
 \section{Foliations on open manifolds}\label{sec:open-manifolds}
 
@@ -13650,14 +13451,14 @@ $M\times[0,1]$ transverse to every slice $M\times\{t\}$.
 Intersecting its tangent planes with the tangent spaces of
 the slices gives a homotopy of plane fields.
 
-\begin{proposition}\label{open:classification}
-Let $1\le n\le m$, and let $M$ be a paracompact Hausdorff smooth
+\begin{proposition}
+Let $1\le n\le m$\label{open:classification}, and let $M$ be a paracompact Hausdorff smooth
 $m$-manifold without boundary and with no compact component.
 The map
 \[
  \frac{\{\text{smooth codimension-}n\text{ foliations on }M\}}
       {\text{integrable homotopy}}
- \quad\xrightarrow{\ \mathcal F\mapsto T\mathcal F\ }\quad
+ \;\xrightarrow{\ \mathcal F\mapsto T\mathcal F\ }\;
  \frac{\{(m-n)\text{-plane fields on }M\}}
       {\text{homotopy of plane fields}}
 \]
@@ -13710,7 +13511,6 @@ They transform by the derivatives of changes of coordinates and
 have kernel $T\mathcal F$. This proves that the resulting map
 on homotopy classes is the indicated forgetful map.
 
-
 Let $P=\operatorname{Gr}_{m-n}(TM)$, with quotient bundle
 $Q_{(x,E)}=T_xM/E$. Over $(x,E)\in P$ form the space
 \[
@@ -13744,7 +13544,6 @@ and homotopy equivalences. Thus sections and homotopies of sections
 extend from either end by homotopy lifting, in the latter case
 relative to the two given sections.
 
-
 By Theorem~\ref{thm:main}
 the fiber of $\mathcal L\to P$ is nonempty and $2n$-connected.
 Choose a lift of a plane field over the vertices of $K$.
@@ -13762,7 +13561,7 @@ polyhedral spine \cite[Proposition~6.1]{OpenLM},
 bounds on $m$.
 \end{proof}
 
-\paragraph{Why every slice matters.}
+\stephead{Why every slice matters.}
 On $S^1_\theta\times\mathbb R_t\times[0,1]_s$ the function
 $e^t(1-s+s\cos\theta)$ is a submersion, since its $t$- and
 $s$-derivatives cannot both vanish. Its level foliation is
@@ -13777,7 +13576,7 @@ $s$ to be constant near both ends and strictly increasing
 through $1/2$ with positive derivative there gives a product
 near each end.
 
-\paragraph{Codimension two on $S^4\times\mathbb R^2$.}
+\stephead{Codimension two on $S^4\times\mathbb R^2$.}
 Here $d=4$, so Proposition~\ref{open:classification} gives a
 bijection although $m=6$. In fact the complete invariant is
 \[
@@ -13812,7 +13611,7 @@ Maps of all integer degrees exist, so the formula gives a
 bijection. The product
 foliation by spheres has $h(x)=x$ and hence invariant one.
 
-\paragraph{The injectivity bound is sharp.}
+\stephead{The injectivity bound is sharp.}
 On $S^{2n+1}\times\mathbb R$ trivialize the tangent bundle
 using the radial line and fix a constant $(n+2)$-plane field.
 Its normal quotient is trivial. Thus every map from the sphere
@@ -13832,11 +13631,11 @@ become homotopic pairs even if the plane field moves.
 Haefliger's theorem therefore gives uncountably many integrable
 homotopy classes with the same tangent-field class.
 
+\appendix
+\section{Formalization and verification}\label{sec:verification}
 
-\section{How to check the proof}\label{sec:verification}
-
-\subsection{The independent question}
-Start with \texttt{PlainQuestion.lean}. This file has five mathlib
+\subsection{The formal statement}
+The model in \code{PlainQuestion.lean} has five mathlib
 imports. It specifies the entire space and the proposition in
 148 lines, including comments. The space uses the quotient of all
 smooth local diffeomorphism domains by agreement near the source.
@@ -13852,8 +13651,8 @@ endomorphisms, with identity and composition required for
 forces the reverse entry to be the two-sided inverse. The main proof
 uses instead the units of the endomorphism algebra. The two
 presentations agree as topological spaces. The conversion is proved
-in \texttt{PlainCompareGerms}, \texttt{PlainCompareNerves} and
-\texttt{PlainCompareRealize}. It commutes with the derivative and
+in \code{PlainCompareGerms}, \code{PlainCompareNerves} and
+\code{PlainCompareRealize}. It commutes with the derivative and
 induces a pointed homeomorphism on the concrete path fibers. In
 particular continuity of the derivative map on the realization is
 checked, even though the question can be stated without a separate
@@ -13862,50 +13661,69 @@ field recording that proof.
 In mathlib, $\pi_i$ is the quotient of continuous $i$-cubes based
 on their boundary by relative homotopy. With no coordinates the
 cube is a point with empty boundary, so this quotient is the set of
-path components. The file \texttt{PlainCompare} checks that the
+path components. The file \code{PlainCompare} checks that the
 homeomorphism induces equivalences on all these quotients.
-In rank zero use \texttt{PlainCompareZero}. Thus the question
-\texttt{PlainHaefliger.Question} is equivalent to
-\texttt{HaefligerThurston.SmoothConjecture}, formulated for
+In rank zero use \code{PlainCompareZero}. Thus the question
+\code{PlainHaefliger.Question} is equivalent to
+\code{HaefligerThurston.SmoothConjecture}, formulated for
 positive codimensions at the origin.
 
-\subsection{Where to read the proofs}
-In \texttt{HTSmooth.lean} the theorem \texttt{PlainHaefliger.solution}
+\subsection{The main declarations}
+
+Table~\ref{tab:modules} lists the principal modules in the order
+of the argument. We omit the extension \code{.lean} in the table.
+\begin{table}[htbp]
+\caption{Principal modules of the formal proof.}\label{tab:modules}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean module\\
+\midrule
+Finite integral transport fillings & \code{SmoothPlotVanishing}\\
+Acyclicity after slicing a cube & \code{BoxCycle}\\
+Finite charts of a spherical family & \code{FrameThick}\\
+Initial connectivity and rank one & \code{FrameDirect}, \code{RankOne}\\
+Transfer to homotopy groups & \code{Above}, \code{DirectCore}\\
+All ranks and exact extensions & \code{DirectAnswer}, \code{HTSmooth}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \code{HTSmooth.lean} the theorem \code{PlainHaefliger.solution}
 has exactly the question as type. There are also
-\texttt{any\_point}, \texttt{round\_extension} and
-\texttt{sphere\_four}. In the main presentation,
-\texttt{DirectAnswer.lean} gives the result
-\texttt{HaefligerThurston.smooth}. The additional statements
-\texttt{DirectQuestion.answer}, \texttt{DirectQuestion.extend}
-and \texttt{DirectQuestion.four} have their types specified in
-\texttt{DirectQuestion.lean}. The extension quantifies over an
+\code{any\_point}, \code{round\_extension} and
+\code{sphere\_four}. In the main presentation,
+\code{DirectAnswer.lean} gives the result
+\code{HaefligerThurston.smooth}. The file \code{DirectQuestion.lean}
+specifies the types of three further statements in the
+\code{DirectQuestion} namespace, namely \code{answer},
+\code{extend} and \code{four}. The extension quantifies over an
 arbitrary continuous boundary map and demands equality on every
 boundary point.
 
-One can follow the proof backwards from \texttt{DirectCore}.
-The induction invokes \texttt{Above.kill} only after every lower
+One can follow the proof backwards from \code{DirectCore}.
+The induction invokes \code{Above.kill} only after every lower
 degree has vanished. It takes as input the spatial calculation
-\texttt{Box.cube}, the thickening in \texttt{FrameThick} and
-the coherent transport in \texttt{FrameTrackFaces}. The initial
-range is proved in \texttt{FrameDirect} and the exceptional
-fundamental group in \texttt{RankOne}. These are theorems with
+\code{Box.cube}, the thickening in \code{FrameThick} and
+the coherent transport in \code{FrameTrackFaces}. The initial
+range is proved in \code{FrameDirect} and the exceptional
+fundamental group in \code{RankOne}. These are theorems with
 proofs in the project. No classifying theorem about foliations
 is supplied as a hypothesis.
 
-For the spatial calculation begin with \texttt{BoxCycle} and look
-up the three uses of the marked-box argument. \texttt{BoxWalls}
-counts the free coordinates. \texttt{BoxSlabFill} proves the
+For the spatial calculation begin with \code{BoxCycle} and look
+up the three uses of the marked-box argument. \code{BoxWalls}
+counts the free coordinates. \code{BoxSlabFill} proves the
 change in the range by cutting a finite collection of levels.
-\texttt{BoxCompact} reduces the case of all walls marked to
-\texttt{SmoothTransport.vanishing}. This last declaration is the
+\code{BoxCompact} reduces the case of all walls marked to
+\code{SmoothTransport.vanishing}. This last declaration is the
 entry point from the geometric proof into the integral computation.
 
-
-\subsection{The raw transport formulation}
-Begin with \texttt{TransportStatement.lean}. It imports only
+\subsection{The transport complex}
+Begin with \code{TransportStatement.lean}. It imports only
 mathlib. The ambient label in degree $k$ is a function of two
 points of the closed simplex and a vector in $\mathbb R^n$. The
-predicate \texttt{Valid} specifies the two transport identities,
+predicate \code{Valid} specifies the two transport identities,
 the uniform support bound, and local smooth extensibility on the
 closed simplex for each fixed source point. The face operator is
 restriction along the standard simplex map on both arguments.
@@ -13922,173 +13740,269 @@ SmoothTransport.finite\_filling \{n k : $\mathbb N$\}\\
 \quad $\exists$ b : Chain n (k+2), Smooth b $\land$ boundary (k+1) b = z
 \end{quote}
 
-\begingroup\raggedright In \texttt{TransportExact.lean} the proof of the filling result
-is the declaration \texttt{SmoothTransport.exactness}. The statement
-it proves is precisely \texttt{SmoothTransport.Statement}.
+\begingroup The declaration \code{SmoothTransport.exactness} in the
+file \code{TransportExact.lean} proves precisely the proposition
+\code{SmoothTransport.Statement}.
 
-For the simplicial version, see \texttt{SmoothPlotVanishing.lean}.
-The declaration \texttt{HaefligerThurston.plot\_vanishing} uses
-mathlib's integral simplicial homology and has no hypotheses beyond
+The simplicial version appears in \code{SmoothPlotVanishing.lean}.
+It uses mathlib's integral simplicial homology. The only hypotheses
+of \code{HaefligerThurston.plot\_vanishing} are
 $0<k\le n$. The normalized representatives and the literal
-right-action quotient are compared in \texttt{PathsAuditSSet.lean}.
-The isomorphism in \texttt{TransportHomology.lean} uses the
+right-action quotient are compared in \code{PathsAuditSSet.lean}.
+The isomorphism in \code{TransportHomology.lean} uses the
 transport model and includes every degeneracy map.
-The direct proof uses \texttt{SmoothTransport.vanishing} via
-\texttt{plot\_vanishing} and \texttt{plotIso}. The file
-\texttt{TransportExact} gives a parallel finite-chain formulation.
+The direct proof uses \code{SmoothTransport.vanishing} via
+\code{plot\_vanishing} and \code{plotIso}. The file
+\code{TransportExact} gives a parallel finite-chain formulation.
 \par\endgroup
 
-\subsection{Reading the proof from the conclusion}
+\subsection{Structure of the formal argument}
 The following list is an entry point to the source files. We
-use module names without the suffix \texttt{.lean} and common
+use module names without the suffix \code{.lean} and common
 prefixes for groups of modules.
 \begin{enumerate}
-\item \texttt{FinishInduction} supplies the two steps to
-\texttt{PathsThinInduction}. The ordinary step is
-\texttt{FinishOrdinary}. It takes as input the assertions in
+\setlength{\rightskip}{0pt plus 3em}
+\item \code{FinishInduction} supplies the two steps to
+\code{PathsThinInduction}. The ordinary step is
+\code{FinishOrdinary}. It takes as input the assertions in
 strictly lower degrees. The simultaneous step uses
-\texttt{FinishThin}, \texttt{PathsThinValue} and
-\texttt{PathsThinTail}. The current ordinary result is used
+\code{FinishThin}, \code{PathsThinValue} and
+\code{PathsThinTail}. The current ordinary result is used
 only after the vanishing on the tail, to recover the finite
-complement. \texttt{PathsThinIndex} and \texttt{PathsThinSplit}
+complement. \code{PathsThinIndex} and \code{PathsThinSplit}
 justify the countable indexing and the distinguished real
 coordinate. The induction starts at one by
-\texttt{AffinePlotHomologyOne} and \texttt{ThinPlotHomology}.
-\item \texttt{FinishEuclidean} identifies the original single
-cycle using \texttt{FourierRootOrdinary}. For the simultaneous
-cycle, \texttt{FourierRootPlaced} chooses a common tail and
-\texttt{FinishChart} verifies the exact linear formula.
-\texttt{FinishWeight}, \texttt{FinishStart} and \texttt{FinishZero}
+\code{AffinePlotHomologyOne} and \code{ThinPlotHomology}.
+\item \code{FinishEuclidean} identifies the original single
+cycle using \code{FourierRootOrdinary}. For the simultaneous
+cycle, \code{FourierRootPlaced} chooses a common tail and
+\code{FinishChart} verifies the exact linear formula.
+\code{FinishWeight}, \code{FinishStart} and \code{FinishZero}
 show that the same placement applies with the stronger weight on
 the root slots.
 
-\item \texttt{ValueRoot} identifies the value of the initial
+\item \code{ValueRoot} identifies the value of the initial
 cycle, including the finite partition by cut patterns.
-\texttt{ValueIdentify} uses a Riesz normal to allow any fixed
-chart at the root. \texttt{ValueBalanced} and
-\texttt{ValuePlacement} prove cancellation after placement in
-both target complexes. \texttt{ReceiptEdgeSum} verifies the
+\code{ValueIdentify} uses a Riesz normal to allow any fixed
+chart at the root. \code{ValueBalanced} and
+\code{ValuePlacement} prove cancellation after placement in
+both target complexes. \code{ReceiptEdgeSum} verifies the
 degree-zero conjugation calculation on a sum over the actual
-connected components. \texttt{ReindexValue} and
-\texttt{PlaceRelabelCanonical} supply compatibility with slot
+connected components. \code{ReindexValue} and
+\code{PlaceRelabelCanonical} supply compatibility with slot
 addresses.
-\item \texttt{PathsCollapsed} and \texttt{PathsEdges} remove
+\item \code{PathsCollapsed} and \code{PathsEdges} remove
 higher paths and isolate the last relations. Their input includes
 the square of the differential on the enlarged coefficients,
-proved in \texttt{DevelopmentSquare}. Here it is important to
+proved in \code{DevelopmentSquare}. Here it is important to
 work at the final chart of a pair of steps. The needed
 multiplicativity of the lift is proved for two small factors
-in \texttt{DevelopmentRecipe}. Each is within the one-eighth
+in \code{DevelopmentRecipe}. Each is within the one-eighth
 displacement range, so the product is within the one-quarter
-uniqueness range. \texttt{DevelopmentRetained} applies this to
+uniqueness range. \code{DevelopmentRetained} applies this to
 the actual restricted matrix. The signed chains embed into an
 ambient orbit model of permutations by
-\texttt{DevelopmentDetect}. Comparing there and using
-\texttt{DevelopmentOrbit} allows the lifted matrix to test
+\code{DevelopmentDetect}. Comparing there and using
+\code{DevelopmentOrbit} allows the lifted matrix to test
 the square.
-\item \texttt{ReceiptValue} factors the vertical value through
+\item \code{ReceiptValue} factors the vertical value through
 any one permitted direction. The underlying support comparisons
-are in \texttt{FullSlotStageNormalized},
-\texttt{FullSlotIntersection} and \texttt{FullSlotRooms}.
-\texttt{FiniteSlot} modules treat finite exceptions. The
-\texttt{Slit} modules handle germs of families modulo finite
-discards. \texttt{ThinCompareDirections} and
-\texttt{MotionInvariance} give independence of the frame,
+are in \code{FullSlotStageNormalized},
+\code{FullSlotIntersection} and \code{FullSlotRooms}.
+\code{FiniteSlot} modules treat finite exceptions. The
+\code{Slit} modules handle germs of families modulo finite
+discards. \code{ThinCompareDirections} and
+\code{MotionInvariance} give independence of the frame,
 including a deck translation preceding a nonlinear action.
-\item \texttt{FullSlotGrade} and \texttt{FullSlotPacketTotal}
+\item \code{FullSlotGrade} and \code{FullSlotPacketTotal}
 prove that the original marked filling belongs to the enlarged
 complex and has the intended boundary there.
-\texttt{PathsBatchComplex} works with the original transformed
-matrix. \texttt{PathsOutput} and \texttt{PathsLaunchResult}
+\code{PathsBatchComplex} works with the original transformed
+matrix. \code{PathsOutput} and \code{PathsLaunchResult}
 supply its path construction with controlled incidence.
-\texttt{AdjustOrdinary} and \texttt{AdjustPlaced} apply the
+\code{AdjustOrdinary} and \code{AdjustPlaced} apply the
 sheet correction to single and simultaneous inputs.
 
-\item \texttt{FourierLightScreen} is the reduction before
-the sheet labels. \texttt{CutWindow}, \texttt{GridIdentity}
-and \texttt{TelescopeActual} give the operations on compact
+\item \code{FourierLightScreen} is the reduction before
+the sheet labels. \code{CutWindow}, \code{GridIdentity}
+and \code{TelescopeActual} give the operations on compact
 pieces, parameter subdivisions and successive truncations.
-\texttt{FourierGaugeDiagram} and \texttt{FourierSeedTower}
+\code{FourierGaugeDiagram} and \code{FourierSeedTower}
 combine derivative estimates with the resolution. The
-\texttt{Wall} modules give integral matrix and product
-contractions. \texttt{HigherRealTorusTemplates},
-\texttt{HigherRealRatTemplates}, \texttt{HigherRealJets}
-and the \texttt{WeightedCE} modules are entry points to the
+\code{Wall} modules give integral matrix and product
+contractions. \code{HigherRealTorusTemplates},
+\code{HigherRealRatTemplates}, \code{HigherRealJets}
+and the \code{WeightedCE} modules are entry points to the
 finite-order input. For the small commutators use
-\texttt{FactorRealConclusion}, \texttt{FactorRealSobolev}
-and \texttt{CollarResult}.
+\code{FactorRealConclusion}, \code{FactorRealSobolev}
+and \code{CollarResult}.
 \end{enumerate}
 
+\subsection{Correspondence with the smooth constructions}\label{B:crosswalk}
+Table~\ref{table:modules-map} lists the modules and declarations
+for the principal comparisons. The smooth transport statement
+uses unnormalized integral chains.
+The comparison at the corners of the simplex passes to
+the equivalent family description. The orthogonal and oriented
+statements, relative CW pairs, other degree ranges and the
+derivative map refer to the supplements to the smooth development.
+The assertion about the next degree uses geometric nonvanishing
+as a hypothesis.
 
-\clearpage\subsection{Verification boundary}
-The source package pins Lean 4.34.0-rc1 and
+\begingroup
+\small
+\setlength{\tabcolsep}{0pt}
+\setlength{\LTpre}{.6\baselineskip}
+\setlength{\LTpost}{.6\baselineskip}
+\renewcommand{\arraystretch}{.96}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.304\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{.669\linewidth}@{}}
+\caption*{\textsc{\tablename~\thetable.}\enspace Modules used in the smooth comparisons.}\label{table:modules-map}\\
+\toprule
+Construction & Modules and declarations\\
+\midrule
+\endfirsthead
+\toprule
+Construction & Modules and declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Smooth families and their normal data \textup{(\S\ref{sec:statement})}}\\*
+Orthogonal reduction & \code{OrthoBarAll.lean}, \code{OrthoBarAnswer.lean}\\
+Integral filling & \code{TransportStatement.lean}, \code{SmoothTransport.exactness}, \code{TransportExact.lean}\\
+Simplex corners & \code{PathsAuditCorners.lean}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Conclusion of the induction \textup{(\S\ref{sec:concl})}}\\*
+Reduced complexes & \code{PlaceComplex.lean}\\
+Incidence estimates & \code{PathsCarrierBound}, \code{PathsCarrierEvents}\\
+Choice of scale & \code{FourierLightAttempts}, \code{FourierLightResult}\\
+Unnormalized chains and dimension one & \code{PlaceComplexExact.lean}, \code{FactorRealSobolev.lean}, \code{small\_commutators}, \code{FactorRealTransport}, \code{AffinePlotHomologyOne}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape From plaques to compactly supported transports \textup{(\S\ref{sec:plaque-comparison})}}\\*
+Global transport and the retraction & \code{PlaqueGlobal.lean}, \code{SmoothTransport.Box.Window.retract}, \code{BoxCompact.lean}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Fragmentation \textup{(\S\ref{sec:direct-fold})}}\\*
+Local pullback & \code{FoldRelation}, \code{FoldChart}, \code{FoldOpen}, \code{FoldPull}\\
+Horizontal germs & \code{FoldStair}, \code{FoldSimplex}, \code{FoldWall}, \code{FoldBlend}\\
+Prism identity & \code{FoldGraph}, \code{FoldMovie}, \code{StripPrism}\\
+Subdivision & \code{StripSubdivision}, \code{StripMesh}\\
+Choice of mesh & \code{FoldMesh}, \code{Fold}\\
+Compression at an end & \code{FoldEndCap}, \code{FoldEndGate}, \code{FoldEndDerivative}, \code{FoldEndBase}, \code{FoldEndMove}, \code{FoldEnd}, \code{StripSqueeze}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape The strip argument \textup{(\S\ref{sec:direct-strips})}}\\*
+Simplicial homology & \code{Strip.Acyclic}, \code{StripHomology}\\
+Product comparison & \code{StripFactor}, \code{StripStep}, \code{StripProduct}\\
+Unions & \code{StripUnion}, \code{StripMayer}\\
+The compact case & \code{BoxWindow}, \code{BoxCompact}, \code{BoxLogistic}\\
+Splitting at a level & \code{BoxSplit}, \code{BoxSlabCut}\\
+Removal of marks & \code{StripGaps}, \code{BoxSlabFill}, \code{BoxWalls}, \code{BoxCycle}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape The extraction of a framed atlas \textup{(\S\ref{sec:direct-cuts})}}\\*
+The framed point & \code{GermFiber}, \code{LiftFramePoint}\\*
+Realization & \code{FrameRealize}, \code{ReadCutSlide}\\*
+Evaluation at a cut & \code{ReadCutBasic}, \code{ReadCutGroup}, \code{ReadCutGerm}\\*
+Descent and homotopy & \code{ReadCutProduct}, \code{ReadCutMove}, \code{ReadCutHomotopy}, \code{Geometric.extract}, \code{ReadCut}\\*
+Cone construction & \code{ReadCutGermCone}, \code{ReadCutGermIff}, \code{FastCone}\\*
+Frame transport & \code{LiftFrameLift}, \code{LiftFrameUnit}, \code{LiftFramePath}, \mbox{\code{Geometric.can\_frame\_over}}, \code{LiftFrame}\\*
+Oriented structures & \code{PlusGermFinal.lean}, \code{PlusGermRetraction.lean}, \mbox{\code{PlusGerm.lean}}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Chart motion \textup{(\S\ref{sec:direct-coordinate})}}\\*
+Initial patches & \code{FrameMixDerivative}, \code{FramePatchExist}, \code{FramePatchInitial}\\
+Moving the charts & \code{FramePatchOverlap}, \code{FrameTolerance}, \code{FrameTransfer}, \code{FrameMotion}, \code{FrameSegment}\\
+Ambient approximation & \code{FrameAmbient}, \code{FrameApprox}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Thickening and transport \textup{(\S\ref{sec:direct-thick})}}\\*
+Thickening & \code{FrameSheet}, \code{FrameSheetRead}, \code{FrameThick}\\
+Tracking faces & \code{FrameParamInverse}, \code{FrameTrackGlue}, \code{BoxReading}, \code{FrameTrackFaces}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Initial connectivity \textup{(\S\ref{sec:direct-low})}}\\*
+Lifting a grid & \code{FastGrid}, \code{FastPartition}, \code{FastCover}, \code{FastLift}\\
+Dimension inequality & \code{FastPolar}, \code{Fast}\\
+Terminal contraction & \code{FastAdjust}, \code{FrameOscillation}, \code{FrameTerminal}, \code{FastCone}\\
+Relative filling & \code{FastInitial}, \code{FrameDirect}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape The fundamental group in rank one \textup{(\S\ref{sec:direct-line})}}\\*
+Germ arcs & \code{LineArcStep}, \code{LineArcModel}, \code{LineArrows}\\
+Relations on edges & \code{RankOneReverse}, \code{RankOneConnector}, \code{RankOneLoops}, \code{rank\_one\_loop\_at}, \code{rank\_one\_loop}, \code{RankOne}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Passage from integral fillings to homotopy groups \textup{(\S\ref{sec:direct-above})}}\\*
+Unmarked cube & \code{BoxData}, \code{BoxObject}\\
+Boundary transports & \code{FrameThick}, \code{FrameTrackFaces}, \code{AboveData}, \code{AboveThickRead}\\
+Short simplices & \code{AboveRegular}, \code{AboveShort}\\
+Compatibility & \code{AboveGerm}, \code{AboveCompatible}, \code{AboveRealize}\\
+Staircase subdivision & \code{StripSubdivision}\\
+Reading a filling & \code{AboveMesh}, \code{AboveChains}, \code{AboveRead}\\
+Boundary identity & \code{AboveMix}, \code{AboveSweep}, \code{AboveEnds}, \code{AboveBridge}\\
+Straightening & \code{HurStraight}\\
+Orientation and sign & \code{HurSphere}, \code{AboveRegions}, \code{AboveValue}, \code{AboveSign}\\
+Detection & \code{Above.detect}, \code{AboveDetect}, \code{Above.kill}, \code{AboveEnds}\\
+\addlinespace[.58\baselineskip]
+\multicolumn{2}{@{}l}{\itshape Conclusion and supplementary statements \textup{(\S\ref{sec:direct-finish})}}\\*
+Rank zero & \code{HTPairs.lean}\\
+Connectivity & \code{DirectCore}, \code{DirectSpheres}, \code{DirectAnswer}, \code{HTSmooth}\\
+Other degree ranges & \code{DirectRange}\\
+Round spheres & \code{round\_extension}, \code{HTSmooth}\\
+Relative CW pairs & \code{HTPairs.lean}\\
+Derivative map & \code{DerivativeQuestion.lean}, \code{DerivativeMoving}, \code{DerivativeAnswer}, \code{DerivativeGroups}\\
+First excluded degree & \code{Above.next\_cycle}, \code{DirectRange}\\
+\end{longtable}
+\endgroup
+
+\subsection{Scope of the verification}
+The \href{https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.1.0}{smooth source distribution} uses Lean 4.34.0-rc1 and
 \href{https://github.com/leanprover-community/mathlib4/commit/274ed6d67d9b226c557813b9ce437574cccdce11}{a public mathlib revision}.
 It contains instructions for a complete source build, a separate
 check of the proof terms and an audit of the declarations reached
 by the two stored proofs.
-The starting point for reproduction is \texttt{README.md} in the
+The starting point for reproduction is \code{README.md} in the
 extracted project. An offline reader links the source to the
 declaration dependencies. A separate certificate permits checking
 the exported terms against the small question without building
 the entire project.
 
-The question-only project for the independent comparison consists of
-\texttt{PlainQuestion.lean} and a harness. The harness marks the
-single statement to be justified by the solution. It is absent from
-the proof project. The proof export supplies the declaration as a
-theorem. A control increases the endpoint in the question to $2n+1$
-while keeping the declaration name. The independent comparators
-must reject this modified question. The control checks that the
-statement was matched, while the sharpness argument uses actual
-mathematics.
+The comparison uses a separate project containing only
+\code{PlainQuestion.lean} and a file specifying the single
+declaration to be justified. The proof project omits this second
+file and supplies a theorem of the specified type. In the control
+case the declaration retains its name, but the upper bound in the
+question increases to $2n+1$. The comparison programs must reject
+this change. This tests the matching of statements. The sharpness
+argument in Section~\ref{sec:limit} uses geometric nonvanishing.
 
-The connectivity theorem uses only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound} as foundational axioms. Inspecting the type is essential, since an
-axiom report alone would give no information about hypotheses
-bound inside a theorem. The name of the theorem, its full statement
-and the definitions of the spaces are all supplied. A kernel check
-concerns the formal statement. Identifying that statement with
-the geometric question and checking the expository arguments are
-separate tasks for mathematical review.
+The connectivity theorem uses only \code{propext},
+\code{Classical.choice} and \code{Quot.sound} as foundational axioms.
+The axiom report does not record the hypotheses quantified in a theorem.
+The comparison therefore tests the full type of the theorem,
+including the definitions of its spaces.
 
+The two proof terms in Table~\ref{tab:checks} share most of their
+dependencies. Each was checked in a fresh kernel environment.
+The union contains 107,009 declarations, of which 35,107 belong
+to the project.
 
-\paragraph{Which claim does each check cover?}
-Start with the statements in the first column. The two proof terms
-in the dependency audit share most of their declarations. Each is
-rechecked in a fresh environment.
-
-\medskip
-\noindent\begin{tabular}{@{}p{.39\linewidth}@{\hspace{.04\linewidth}}p{.56\linewidth}@{}}
-\hline
-\textbf{Claim}&\textbf{Evidence}\\
-\hline
-\raggedright\texttt{PlainHaefliger.solution}\par
-Connectivity through $2n$ in all ranks
-&
-The single-statement export matches the separately compiled
-question. The two-root audit reaches 106,987 declarations from
-this proof.\\[5pt]
-\raggedright\texttt{DirectQuestion.extend}\par
-Exact round disk extension, $n>0$
-&
-A second traversal of the project reaches 106,863 declarations
-for this theorem in the geometric model. The comparison with
-the question's coordinates is in \texttt{HTSmooth.lean}.\\[5pt]
-\raggedright Comparison of conventions and relative lifting
-&
-Separate supplements treat the consecutive-arrow, orthogonal and
-positive-determinant models, CW pairs and the derivative on
-homotopy groups.\\[5pt]
-\raggedright Smooth germ recovery, regularization, and the
-first excluded degree
-&
-Use the mathematical arguments and references in
-Sections~\ref{sec:direct-finish} and \ref{sec:open-manifolds}.
-These conclusions require review outside the formal proof.\\
-\hline
+\begin{table}[htbp]
+\centering\small
+\caption{Declarations reached by the two proof terms.}\label{tab:checks}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Statement & Declaration & Total\\
+\midrule
+Connectivity through $2n$ & \code{PlainHaefliger.solution} & 106,987\\
+Exact extension, $n>0$ & \code{DirectQuestion.extend} & 106,863\\
+\bottomrule
 \end{tabular}
+\end{table}
 
-\medskip
+The first statement is the subject of the single-theorem export.
+For the second statement the comparison between the geometric
+model and the coordinates of the question is in \code{HTSmooth.lean}.
+Separate supplements treat the consecutive-arrow, orthogonal and
+positive-determinant models, CW pairs and the derivative on homotopy
+groups. Smooth germ recovery, regularization and the first excluded
+degree require the additional arguments and references in
+Sections~\ref{sec:direct-finish} and~\ref{sec:open-manifolds}.
+
 The export comparison uses con-leche and con-ron in verified
 mode. Nanoda checks the exported proof with the three permitted
 axioms. Two builds of Lean's checker use a common kernel
@@ -14097,85 +14011,92 @@ modules. Declaration counts differ between exports, proof traversals
 and full import replays. The accompanying logs record the corresponding
 inputs and results.
 
-The guide \texttt{Reading-map.md} links each stage to the source.
+The guide \code{Reading-map.md} links each stage to the source.
 In particular it separates the finite transport statement of
 Section~\ref{sec:statement} from the simplicial version used in the
-proof term. To review the limiting argument, follow the two induction
-steps and inspect how the final filling returns to the ordinary
-chain complex.
+proof term. The two induction steps give the passage from simultaneous
+families to a filling in the ordinary chain complex.
 
-\clearpage\phantomsection\addcontentsline{toc}{section}{References}
-\par\vspace{1em}
-\begin{thebibliography}{99}\raggedright
+\clearpage
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.32\baselineskip}
+
 \bibitem{Car}
-D. Carchedi, \href{https://doi.org/10.1016/j.aim.2016.03.007}{\emph{On the homotopy
-type of higher orbifolds and Haefliger classifying spaces}},
+D.~Carchedi, \href{https://doi.org/10.1016/j.aim.2016.03.007}{\emph{On the homotopy type of higher orbifolds and Haefliger classifying spaces}},
 Adv. Math. \textbf{294} (2016), 756--818.
-Numbering as in the \href{https://arxiv.org/pdf/1504.02394\#page=9}{preprint}, pp.~9--11, 19.
+Numbering follows \href{https://arxiv.org/pdf/1504.02394\#page=9}{arXiv:1504.02394}, pp.~9--11, 19.
+
+\bibitem{OpenEM}
+Y.~Eliashberg and N.~Mishachev,
+\href{https://doi.org/10.1090/gsm/048}{\emph{Introduction to the $h$-principle}},
+Graduate Studies in Mathematics, vol.~48, Amer. Math. Soc., Providence, RI, 2002.
 
 \bibitem{Gab}
-D. Gabai, \href{https://web.math.princeton.edu/facultypapers/Gabai/Commentary-Thurston-Foliations.pdf\#page=3}{\emph{Commentary on foliations}},
-Theorem~0.12, p.~3, on Thurston's integrability criterion.
+D.~Gabai, \href{https://web.math.princeton.edu/facultypapers/Gabai/Commentary-Thurston-Foliations.pdf\#page=3}{\emph{Commentary on foliations}},
+author's manuscript, version~0.32, 20~December 2020, p.~3, Theorem~0.12.
+
 \bibitem{Hae}
-A. Haefliger, \href{https://doi.org/10.1007/BFb0068615}{\emph{Homotopy and integrability}}, in
-\emph{Manifolds---Amsterdam 1970}, Lecture Notes in Mathematics,
-vol.~197, Springer, 1971, 133--163.
+A.~Haefliger, \href{https://doi.org/10.1007/BFb0068615}{\emph{Homotopy and integrability}},
+Manifolds---Amsterdam 1970 (Proc. Nuffic Summer School), Lecture Notes in Math.,
+vol.~197, Springer-Verlag, Berlin, 1971, pp.~133--163.
+
 \bibitem{Hat}
-A. Hatcher, \href{https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf\#page=188}{\emph{Algebraic Topology}},
-Cambridge University Press, 2002, Theorems 2A.1 and 4.32.
+A.~Hatcher, \href{https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf\#page=188}{\emph{Algebraic topology}},
+Cambridge Univ. Press, Cambridge, 2002.
+
 \bibitem{Hur}
-S. Hurder, \href{https://homepages.math.uic.edu/~hurder/papers/15manuscript.pdf\#page=11}{\emph{The classifying space of smooth foliations}},
-Illinois J. Math. \textbf{29} (1985), 108--133.
+S.~Hurder, \href{https://homepages.math.uic.edu/~hurder/papers/15manuscript.pdf\#page=11}{\emph{The classifying space of smooth foliations}},
+\href{https://doi.org/10.1215/ijm/1256045844}{Illinois J. Math. \textbf{29} (1985), no.~1, 108--133}.
+
+\bibitem{OpenLM}
+F.~Laudenbach and G.~Meigniez,
+\href{https://www.numdam.org/item/10.5802/jep.27.pdf\#page=25}{\emph{Haefliger structures and symplectic/contact structures}},
+\href{https://doi.org/10.5802/jep.27}{J. \'Ec. polytech. Math. \textbf{3} (2016), 1--29}.
 
 \bibitem{Meig}
-G. Meigniez, \href{https://arxiv.org/pdf/1808.02377\#page=3}{\emph{Quasi-complementary foliations and the Mather--Thurston theorem}},
-arXiv:1808.02377, Theorem~1.2.
-\bibitem{Nar}
-S. Nariman, \href{https://arxiv.org/pdf/2011.04156\#page=2}{\emph{Thurston's
-fragmentation and c-principles}}, Forum Math. Sigma \textbf{11} (2023),
-\href{https://doi.org/10.1017/fms.2023.29}{e34}. See pp.~3 and~11
-of the published article for the compactly supported transverse
-foliation model.
-\bibitem{Ndisk}
-S. Nariman,
-\href{https://msp.org/gt/2017/21-5/gt-v21-n5-p11-p.pdf\#page=12}{\emph{Stable homology of
-surface diffeomorphism groups made discrete}}, Geom. Topol. \textbf{21} (2017),
-3047--3092. Theorem~1.3, Remark~1.5 and Definitions~1.6--1.7.
-\bibitem{Nsurvey}
-S. Nariman, \href{https://arxiv.org/html/2401.04047v2\#S2}
-{\emph{Foliations and diffeomorphism groups}}, arXiv:2401.04047,
-\S2, Conjecture~2.1.
-\bibitem{NY}
-S. Nariman and M. Yazdi,
-\href{https://arxiv.org/pdf/2503.18274\#page=31}{\emph{Problem list on
-Foliations and Diffeomorphism groups}}, arXiv:2503.18274, \S9.1 by G. Meigniez, Question~9.1.
-\bibitem{OpenEM}
-Y. Eliashberg and N. Mishachev,
-\href{https://doi.org/10.1090/gsm/048}{\emph{Introduction to the $h$-Principle}},
-Graduate Studies in Mathematics, vol.~48, Amer. Math. Soc., 2002.
-\bibitem{OpenLM}
-F. Laudenbach and G. Meigniez,
-\href{https://www.numdam.org/item/10.5802/jep.27.pdf\#page=25}{\emph{Haefliger structures and symplectic/contact structures}},
-J. \'Ec. polytech. Math. \textbf{3} (2016), 1--29.
+G.~Meigniez, \href{https://doi.org/10.2140/gt.2021.25.643}{\emph{Quasicomplementary foliations and the Mather--Thurston theorem}},
+Geom. Topol. \textbf{25} (2021), no.~2, 643--710. See also
+\href{https://arxiv.org/pdf/1808.02377v6}{arXiv:1808.02377v6},
+Theorems~1.2 and 1.8 and Note~1.10.
+
 \bibitem{OpenMS}
-J. W. Milnor and J. D. Stasheff,
-\href{https://doi.org/10.1515/9781400881826}{\emph{Characteristic Classes}},
-Annals of Mathematics Studies, vol.~76, Princeton University Press, 1974.
+J.~W.~Milnor and J.~D.~Stasheff, \href{https://doi.org/10.1515/9781400881826}{\emph{Characteristic classes}},
+Ann. of Math. Stud., vol.~76, Princeton Univ. Press, Princeton, NJ, 1974.
+
+\bibitem{Ndisk}
+S.~Nariman, \href{https://msp.org/gt/2017/21-5/gt-v21-n5-p11-p.pdf\#page=12}{\emph{Stable homology of surface diffeomorphism groups made discrete}},
+\href{https://doi.org/10.2140/gt.2017.21.3047}{Geom. Topol. \textbf{21} (2017), no.~5, 3047--3092}.
+
+\bibitem{Nar}
+S.~Nariman, \href{https://arxiv.org/pdf/2011.04156\#page=2}{\emph{Thurston's fragmentation and $c$-principles}},
+\href{https://doi.org/10.1017/fms.2023.29}{Forum Math. Sigma \textbf{11} (2023), Paper No.~e34}.
+
+\bibitem{Nsurvey}
+S.~Nariman, \href{https://doi.org/10.1090/noti3080}{\emph{Foliations and diffeomorphism groups}},
+Notices Amer. Math. Soc. \textbf{71} (2024), no.~11, 1471--1483.
+Numbering follows \href{https://arxiv.org/html/2401.04047v2\#S2}{arXiv:2401.04047v2}, \S\S2--4.
+
+\bibitem{NY}
+S.~Nariman and M.~Yazdi, \href{https://arxiv.org/abs/2503.18274}{\emph{Problem list on foliations and diffeomorphism groups}},
+preprint, \href{https://arxiv.org/pdf/2503.18274v2\#page=31}{arXiv:2503.18274v2} (2025).
+See \S9.1 by G.~Meigniez, Question~9.1.
+
 \bibitem{SW}
-A. A. Suslin and M. Wodzicki,
-\href{https://math.berkeley.edu/~wodzicki/prace/Ann-2.pdf\#page=34}{\emph{Excision
-in algebraic $K$-theory}}, Ann. of Math. \textbf{136} (1992),
-51--122, Theorem~5.11.
+A.~A.~Suslin and M.~Wodzicki, \href{https://math.berkeley.edu/~wodzicki/prace/Ann-2.pdf\#page=34}{\emph{Excision in algebraic $K$-theory}},
+\href{https://doi.org/10.2307/2946546}{Ann. of Math. (2) \textbf{136} (1992), no.~1, 51--122}.
+
 \bibitem{Thu72}
-W. Thurston, \href{https://doi.org/10.1090/S0002-9904-1972-12975-6}{\emph{Noncobordant foliations of $S^3$}},
-Bull. Amer. Math. Soc. \textbf{78} (1972), 511--514.
+W.~P.~Thurston, \href{https://doi.org/10.1090/S0002-9904-1972-12975-6}{\emph{Noncobordant foliations of $S^3$}},
+Bull. Amer. Math. Soc. \textbf{78} (1972), no.~4, 511--514.
 
 \bibitem{Thu}
-W. Thurston, \href{https://ncatlab.org/nlab/files/Thurston-FoliationsAndDiffeos.pdf}{\emph{Foliations and groups of diffeomorphisms}},
-Bull. Amer. Math. Soc. \textbf{80} (1974), 304--307.
+W.~P.~Thurston, \href{https://doi.org/10.1090/S0002-9904-1974-13475-0}{\emph{Foliations and groups of diffeomorphisms}},
+\href{https://doi.org/10.1090/S0002-9904-1974-13475-0}{Bull. Amer. Math. Soc. \textbf{80} (1974), no.~2, 304--307}.
+
 \bibitem{Thu76}
-W. Thurston, \href{https://doi.org/10.2307/1971047}{\emph{Existence of codimension-one foliations}},
-Ann. of Math. \textbf{104} (1976), 249--268.
+W.~P.~Thurston, \href{https://doi.org/10.2307/1971047}{\emph{Existence of codimension-one foliations}},
+Ann. of Math. (2) \textbf{104} (1976), no.~2, 249--268.
 \end{thebibliography}
 
 \end{document}

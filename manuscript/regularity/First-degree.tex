@@ -1,75 +1,82 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.03in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage{xcolor}
-\definecolor{link}{HTML}{035F60}
-\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+% AMS-LaTeX. Standalone source. Run Tectonic or XeLaTeX until the references stabilize.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{53pc}
+\calclayout
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{0pt plus .5pt}
-\widowpenalty=6000
-\clubpenalty=6000
-\displaywidowpenalty=6000
-\newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.92\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.28\linespacing}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.57\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% A short name for a declaration in the formal development.
+\ExplSyntaxOn
+\tl_new:N \l_ht_identifier_tl
+\NewDocumentCommand{\code}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_ht_identifier_tl { #1 }
+    \tl_replace_all:Nnn \l_ht_identifier_tl {.}{.\allowbreak}
+    \tl_replace_all:Nnn \l_ht_identifier_tl {/}{/\allowbreak}
+    \textnormal{\small\ttfamily \tl_use:N \l_ht_identifier_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+% Mathematical notation.
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\Diff}{\mathrm{Diff}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\GL}{\mathrm{GL}}
 \newcommand{\supp}{\operatorname{supp}}
-\newcommand{\suppc}{\operatorname{supp}}
 \newcommand{\vol}{\operatorname{vol}}
-\definecolor{headgray}{HTML}{576372}
-\definecolor{headrule}{HTML}{8CB5B1}
-\makeatletter
-\def\ps@research{%
- \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot
- \def\@oddhead{\vbox{\hbox to\textwidth{%
-   \normalfont\sffamily\fontsize{8}{10}\selectfont
-   \color{link}\bfseries GEOMETRIC TOPOLOGY\quad/\quad FINITE DIFFERENTIABILITY\hfil
-   \color{headgray}\mdseries RESEARCH DRAFT\quad/\quad UNREVIEWED}%
-   \vskip7pt{\color{headrule}\hrule height .45pt}}}
- \let\@evenhead\@oddhead}
-\makeatother
-\setlength{\headheight}{16pt}
-\setlength{\headsep}{20pt}
-\pagestyle{research}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\Dg}{\mathcal D}
-\newcommand{\cH}{\mathcal H}
-\newcommand{\cG}{\mathcal G}
-\newcommand{\cU}{\mathcal U}
-\newcommand{\Lip}{\operatorname{Lip}}
 \newcommand{\EE}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\hfib}{\operatorname{hofib}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\im}{\operatorname{im}}
-\newcommand{\T}{\mathbb T}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-\newcommand{\cstatus}{\noindent\textsf{\bfseries\color{link}Status.}\enspace
-This is an unreviewed, AI-assisted research manuscript.
-The mathematical argument is given below, with external theorems identified where used.
-Independent scrutiny is needed.}
-\setlength{\parindent}{1.25em}
-
-\newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{plain}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\fq}{F_n^r}
 \newcommand{\obs}{k(n,r)}
 \newcommand{\bdegree}{b(n,r)}
-\newcommand{\caplabel}[1]{{\sffamily\bfseries\small\color{link}#1}}
-\title{The first nonzero homotopy group\\of the framed Haefliger space}
-\author{A calculation at finite differentiability}
+
+\title[The first nonzero homotopy group]{\large The first nonzero homotopy group\\[2pt] of the framed Haefliger space}
+% An author, address and electronic address may be specified here.
 \date{December 2026}
+\subjclass[2020]{Primary 57R32. Secondary 57R30, 57R50}
+\keywords{Haefliger structures, local homology, differentiability, group cocycles}
+\thanks{The proofs, exposition and Lean~4 formalization were developed with AI assistance.}
 \hypersetup{pdftitle={The first nonzero homotopy group of the framed Haefliger space},
-pdfsubject={An exact connectivity range at finite differentiability}}
+  pdfsubject={The exact connectivity range at finite differentiability},
+  pdfkeywords={Haefliger structures, local homology, differentiability, group cocycles}}
+
 \begin{document}
-\maketitle\thispagestyle{research}
 \begin{abstract}
 For integers \(n\ge1\) and \(r\ge2\) the framed classifying space of local
 \(C^r\) diffeomorphism germs in codimension \(n\) has its first
@@ -84,12 +91,8 @@ We keep the frequency as a covector, choose an approximate
 projection on the resulting measured orbits, and average a column
 of that projection before passing to the limit.
 \end{abstract}
-
-\noindent\caplabel{Status.}\enspace
-This is an AI-assisted, unreviewed research manuscript.
-The companion Lean development proves the exact first degree,
-the ranks and the sphere statements in Theorem~\ref{exact:main}.
-Section~\ref{sec:formal-full} describes the scope of those checks.
+\maketitle
+\markboth{THE FIRST NONZERO HOMOTOPY GROUP}{THE FIRST NONZERO HOMOTOPY GROUP}
 
 \section{The exact range}\label{sec:exact}
 Let \(\Gamma_n^r\) be the topological groupoid of germs of local
@@ -104,7 +107,7 @@ over the vertex, where \(D\) differentiates at the source.
 Both classifying spaces use the fat realization of the topological
 nerve. For the linear group use its usual topology. This is the
 framed space in \cite[Conjecture~1.1]{NPL} and
-\cite[Conjecture~2.1]{N}. The proposed range includes degree \(2n\).
+\cite[Conjecture~2.1]{Nsurvey}. The proposed range includes degree \(2n\).
 
 \begin{theorem}\label{exact:main}
 Let \(n\ge1\) and \(r\ge2\) be finite integers. Put
@@ -151,13 +154,13 @@ space \(F_n^r\) is \(2n\)-connected if and only if
 \begin{proof}
 Theorem~\ref{exact:main} excludes every pair of finite integers
 \(n,r\ge2\), since \(\obs\le2n\). For \(n=1\) at any
-positive finite order use \cite[Corollary~3]{Critical}. At
+positive finite order use \cite[Corollary~11.1]{Critical}. At
 \(r=1\) use the theorem of Tsuboi \cite{Tsu} or the
-proof of \cite[Section~12 onward]{Finite}. The smooth endpoint
+proof of \cite[Sections~12--18]{Finite}. The smooth endpoint
 is the separate result of \cite{Smooth}.
 \end{proof}
 
-\paragraph{What is left to prove.}
+\stephead{What is left to prove.}
 Fix \(d=r-1>0\). When \(n\ge2d\), the lower bound is the
 strict vanishing theorem and the first nonzero group is computed
 in \cite{Sharp}. The result on freely distinct spheres follows
@@ -194,7 +197,7 @@ arbitrarily close to the identity in \(C^r\), including their
 inverses.
 \end{theorem}
 
-\paragraph{Proof strategy.}
+\subsection{The two constructions}
 A proposed filling has finitely many entries. Varying the
 commuting tuple produces sequences of fillings. After fixing
 the way equal faces cancel, we need only work with the countable
@@ -209,8 +212,8 @@ a space of covectors replaces the determinant. The implication
 for ordinary bar homology and for \(\fq\) is completed in
 Section~\ref{sec:actualclasses}.
 
-The \(n\)-color argument by itself would suffice to disprove
-the proposed connectivity via the compact-support comparison.
+For \(n\ge2\) the \(n\)-color argument suffices to disprove
+the proposed connectivity by the compact-support comparison.
 The two-color construction locates the \emph{first} failure.
 It will be important throughout that the functions used to
 test the relation may depend on its countable group. We require
@@ -246,49 +249,49 @@ following functions and relations.
 There are measurable matrices \(A_g(y)\in\GL_n(\R)\) with
 \(J_g(y)=\det A_g(y)>0\). For each \(g\) the functions
 \(\|A_g\|,J_g,J_g^{-1}\) are bounded. We require \(A_1=I\) and
-\begin{equation*}\label{mark:jac}\tag{M1}
+\begin{equation}\label{mark:jac}
 \begin{aligned}
  A_{gh}(y)&=A_g(T_h y)A_h(y),\\
  \int_Y J_g(y) H(T_g y)\,d\nu(y)&=\int_Y H(y)\,d\nu(y)
 \end{aligned}
-\end{equation*}
+\end{equation}
 for every nonnegative measurable \(H\).
 
 For each \(y\) there is an equivalence relation \(\sim_y\) on
 \(\Gamma\), measurable in \(y\) for each pair, satisfying
-\begin{equation*}\label{mark:ties}\tag{M2}
+\begin{equation}\label{mark:ties}
 \begin{aligned}
  ga\sim_y gb &\ \Longleftrightarrow\ a\sim_y b,\\
  a\sim_{T_g y} b &\ \Longleftrightarrow\ ag\sim_y bg,\\
  a\sim_y b &\ \Longrightarrow\
         T_a y=T_b y\quad\text{and}\quad A_a(y)=A_b(y).
 \end{aligned}
-\end{equation*}
+\end{equation}
 
 For \(g,a\in\Gamma\) and \(1\le i\le n\) there are measurable
 \(V_{g,i}(y,a)\in\mathcal V\), constant on each class of \(a\) at
 \(y\), vanishing for \(g\in\mathcal F\), with
-\begin{equation*}\label{mark:rule}\tag{M3}
- V_{gh,i}(y,a)=V_{h,i}(y,a)
+\begin{equation}\label{mark:rule}
+V_{gh,i}(y,a)=V_{h,i}(y,a)
        +(A_h(y)^*)^{\otimes d}V_{g,i}(T_h y,ah^{-1}).
-\end{equation*}
+\end{equation}
 For each \(g,i\) and tensor coordinate \(l\) there is an integrable
 \(w_{g,i,l}\) with
-\begin{equation*}\label{mark:energy}\tag{M4}
- \sum_{a\in D}|V_{g,i}(y,a)_l|^2\le w_{g,i,l}(y)
-\end{equation*}
+\begin{equation}\label{mark:energy}
+\sum_{a\in D}|V_{g,i}(y,a)_l|^2\le w_{g,i,l}(y)
+\end{equation}
 for every \(y\) and every finite \(D\subset\Gamma\) consisting of
 elements in distinct classes at \(y\).
 
 Finally, there is a bounded measurable \(b\) with
 \(\nu\{b\ge c_0\}>0\) for some \(c_0>0\), such that
-\begin{equation*}\label{mark:hit}\tag{M5}
- V_{F_j,i}(y,a)=
+\begin{equation}\label{mark:hit}
+V_{F_j,i}(y,a)=
  \begin{cases}
  b(y)(e_i^*)^{\otimes d} &\text{if }i=j\text{ and }a\sim_y1,\\
  0 &\text{otherwise}.
  \end{cases}
-\end{equation*}
+\end{equation}
 \end{definition}
 
 For \(g\in\Diff_c^r(\R^n)\), use
@@ -356,33 +359,35 @@ Draw independently in each cell a color \(i_Q\) uniform on
 \(\{0,\pi/2,\pi,3\pi/2\}\), and a vector \(q_Q\) uniform on the
 grid \(\{0,1/R,\ldots,(R-1)/R\}^n\) with \(R=M^{12}\).
 The four choices in a cell are independent. Set
-\begin{equation*}\label{mark:frequencies}\tag{M6}
+\begin{equation}\label{mark:frequencies}
 \begin{aligned}
  L_k&=M^{10}2^k, \qquad \eta_s=(4n\sqrt{s})^{-1},\\
  \xi_Q&=L_{k_Q}\big(\tfrac32 e_{i_Q}+\eta_s q_Q\big),\qquad
  \lambda_Q=|\xi_Q|,\qquad \theta_Q=\xi_Q/\lambda_Q .
 \end{aligned}
-\end{equation*}
+\end{equation}
 Then \(L_{k_Q}\le\lambda_Q\le 2L_{k_Q}\le M^{11}\) and
 \(\|\theta_Q-e_{i_Q}\|=O_n(\eta_s)\).
 
 Choose a small constant \(\alpha>0\) independent of \(s\). For
 \(p_Q(z)=\xi_Q\cdot z+\phi_Q\) set
-\begin{equation*}\label{mark:maps}\tag{M7}
+\begin{equation}\label{mark:maps}
 \begin{aligned}
  Z_{i,s}(z)&=\alpha\sum_{i_Q=i}\chi_Q(z)\cos p_Q(z),\\
  f_{i,s}(z)&=z+\alpha\sum_{i_Q=i}\lambda_Q^{-r}\theta_Q
           \chi_Q(z)\cos\big(p_Q(z)-r\pi/2\big).
 \end{aligned}
-\end{equation*}
+\end{equation}
 The maps for different colors have disjoint supports. Writing
 \(v=f_{i,s}-\id\), differentiation gives
 \[
- \|D^k v\|_\infty\le C\alpha M^{-10(r-k)}
- \quad(0\le k\le r),\qquad
- D^r v=\alpha\sum_{i_Q=i}\chi_Q\cos p_Q\,
+\begin{aligned}
+ \|D^k v\|_\infty &\le C\alpha M^{-10(r-k)}
+                 \qquad (0\le k\le r),\\
+ D^r v&=\alpha\sum_{i_Q=i}\chi_Q\cos p_Q\,
     \theta_Q\otimes(\theta_Q^*)^{\otimes r}
        +O(\alpha M^{-2}).
+\end{aligned}
 \]
 Here \(\theta_Q^*\) is the Euclidean dual. In the last formula
 a term with \(j\ge1\) derivatives on a cutoff carries a factor
@@ -401,10 +406,10 @@ trace, and all terms using only lower derivatives of \(v\) tend
 uniformly to zero. The trace pairs \(\theta_Q\) with
 \(\theta_Q^*\), and the remaining \(d\) copies of \(\theta_Q^*\)
 converge uniformly to \(e_i^*\) on cells of color \(i\). We obtain
-\begin{equation*}\label{mark:axis}\tag{M8}
-         c(f_{i,s})=Z_{i,s}(e_i^*)^{\otimes d}+o(1)
+\begin{equation}\label{mark:axis}
+c(f_{i,s})=Z_{i,s}(e_i^*)^{\otimes d}+o(1)
                   \quad\text{in the uniform norm}.
-\end{equation*}
+\end{equation}
 
 \subsection{Choosing the samples uniformly}\label{mark:sampling}
 
@@ -417,10 +422,10 @@ continuous functions
 The stage \(s\) is suppressed in this notation.
 For a diffeomorphism \(a\), a color \(i\), and a bounded function
 \(W(k,x)\), define the scalar probe
-\begin{equation*}\label{mark:probe}\tag{M9}
- U_s(a,i,W)(x)=\alpha\sum_{i_Q=i}
+\begin{equation}\label{mark:probe}
+U_s(a,i,W)(x)=\alpha\sum_{i_Q=i}
           \chi_Q(a x)\cos p_Q(a x)\,W(k_Q,x).
-\end{equation*}
+\end{equation}
 In particular \(U_s(\id,i,1)=Z_{i,s}\). The weight in each summand
 uses the source \(x\) and the band of the cell at \(a x\).
 
@@ -447,11 +452,11 @@ estimates are uniform over all allowed lists, labels \(a,b\) on them,
 colors \(i,j\), and test weights \(W,Z\).
 For each fixed bound on the size and Lipschitz constant of
 \(q_0:K\to\R\) we have, uniformly also over \(q_0\),
-\begin{equation*}\label{mark:weak}\tag{M10}
-         \int_K q_0(x) U_s(a,i,W)(x)\,dx=o(1).
-\end{equation*}
+\begin{equation}\label{mark:weak}
+\int_K q_0(x) U_s(a,i,W)(x)\,dx=o(1).
+\end{equation}
 The products satisfy
-\begin{equation*}\label{mark:gram}\tag{M11}
+\begin{equation}\label{mark:gram}
 \begin{split}
   &\int_K U_s(a,i,W)(x)U_s(b,j,Z)(x)\,dx\\
   &\qquad =
@@ -459,7 +464,7 @@ The products satisfy
        \sum_{k=0}^{s-1}\int_K
        \kappa_s(a x)^2 H_k(a x,b x)W(k,x)Z(k,x)\,dx+o(1).
 \end{split}
-\end{equation*}
+\end{equation}
 \end{lemma}
 
 \begin{proof}
@@ -483,9 +488,10 @@ same band on this cell.
 For the comparison write \(t_k=L_k|v|\). On the bands \(t_k\le1\)
 we have
 \[
- |P_{i,k}(v)-1|\le 2t_k,\qquad
- |1-H_k(z,z')|\le t_k,\qquad
+\begin{gathered}
+ |P_{i,k}(v)-1|\le 2t_k,\qquad |1-H_k(z,z')|\le t_k,\\
  |S_s(z,z')-\kappa_s(z)^2|\le C M^8 |v|\le C M^{-2}t_k .
+\end{gathered}
 \]
 The last estimate uses the single cutoff possibly nonzero at \(z\).
 Since the \(t_k\) double, the sum of \(t_k\) over these bands is
@@ -583,13 +589,13 @@ Theorem~\ref{mark:construction}. Enlarge \(K\) to contain all
 supports in its interior. Below \(s=s_m\), and \(M,L_k,H_k\)
 always refer to this stage. For \(x\in K\) and \(0\le k<s\)
 record a point \(\Phi_m(x,k)\) with coordinates
-\begin{equation*}\label{mark:sample}\tag{M12}
+\begin{equation}\label{mark:sample}
 \begin{aligned}
  B_a&=\kappa_s(a_m x),\\
  A_{g,a}&=Dg_m(a_m x),\\
  E_{a,b}&=H_k(a_m x,b_m x),\qquad g,a,b\in\Gamma .
 \end{aligned}
-\end{equation*}
+\end{equation}
 Take the product \(\widehat Y\) of copies of \([0,1]\) for the
 \(B,E\) coordinates and closed matrix balls for the \(A\)
 coordinates, using a radius depending only on \(g\) that bounds
@@ -610,12 +616,12 @@ Thus \(T_gT_h=T_{gh}\), and exactly
 Fix a free ultrafilter \(\mathcal U\) on the positive integers. All
 limits denoted \(\lim_{\mathcal U}\) use this one choice. The positive
 functional
-\begin{equation*}\label{mark:law}\tag{M13}
-   \int_{\widehat Y} W\,d\nu
+\begin{equation}\label{mark:law}
+\int_{\widehat Y} W\,d\nu
      =\lim_{\mathcal U}\frac1{s_m}
        \sum_{k=0}^{s_m-1}\int_K W(\Phi_m(x,k))\,dx
        \qquad (W\in C(\widehat Y,\R))
-\end{equation*}
+\end{equation}
 defines a finite Borel measure by the representation theorem for
 positive functionals on compact spaces. Its mass is \(\vol(K)\).
 Any closed constraint satisfied by all the samples holds almost
@@ -635,7 +641,7 @@ Averaging in \(k\) and using \eqref{mark:law} proves the measure
 identity in \eqref{mark:jac} by equality on continuous functions.
 In particular all \(T_g\) preserve the measure class.
 
-\paragraph{Ties.}
+\stephead{Ties.}
 Write \(a\sim_y b\) when \(E_{a,b}(y)=1\).
 The coordinates \(E_{a,b}\) take only the values zero and one
 almost everywhere. Indeed for fixed \(z,z'\) we have
@@ -670,7 +676,7 @@ Together with the equalities for \(B_{ha},B_{hb}\) and \(A_{g,ha},A_{g,hb}\), th
 proves \(T_a y=T_b y\). Distinct classes may still reach the same
 point, so we keep the classes themselves as labels.
 
-\paragraph{Differentials on a tied set.}
+\stephead{Differentials on a tied set.}
 The equality \(A_a(y)=A_b(y)\) requires a further estimate.
 For a scalar component \(v\) of \(a_m-b_m\), let
 \(\psi_\tau(t)=\tau\arctan(t/\tau)\) for \(\tau>0\).
@@ -705,9 +711,9 @@ The finitely many maps involved have bounds independent of \(m\).
 Since \(\|U_{m,a,i}(W)\|_\infty\le\alpha\|W\|_\infty\), uniform
 approximation extends \eqref{mark:weak} to every continuous \(W\).
 It gives
-\begin{equation*}\label{mark:weaklimit}\tag{M14}
-               \lim_m\int_K q_m(x) U_{m,a,i}(W)(x)\,dx=0
-\end{equation*}
+\begin{equation}\label{mark:weaklimit}
+\lim_m\int_K q_m(x) U_{m,a,i}(W)(x)\,dx=0
+\end{equation}
 for every uniformly bounded and uniformly Lipschitz sequence \(q_m\).
 The same holds for \(q_m\) converging uniformly to a continuous
 function, by approximating that function uniformly on \(K\) by
@@ -715,11 +721,11 @@ Lipschitz functions.
 
 The same approximation in \eqref{mark:gram} and the continuous
 test \(B_a^2E_{a,b}WZ\) in \eqref{mark:law} give
-\begin{equation*}\label{mark:gramlimit}\tag{M15}
- \lim_{\mathcal U}\int_K U_{m,a,i}(W)\, U_{m,b,j}(Z)\,dx
+\begin{equation}\label{mark:gramlimit}
+\lim_{\mathcal U}\int_K U_{m,a,i}(W)\, U_{m,b,j}(Z)\,dx
       = \beta\mathbf 1_{\{i=j\}}\int_{\widehat Y}
               B_a^2 E_{a,b} W Z\,d\nu .
-\end{equation*}
+\end{equation}
 This identity includes all labels, even where the bump coordinates
 vanish. In particular, no inverse bump weight will be needed.
 
@@ -738,9 +744,9 @@ Thus this linear functional respects equality almost everywhere
 and extends from the dense continuous tests to \(L^2(\nu)\).
 By the Riesz representation theorem we can choose a measurable
 representative \(C_i(D)(y,a)\) in \(L^2(\nu)\) with
-\begin{equation*}\label{mark:riesz}\tag{M16}
-             \int_{\widehat Y} C_i(D)(y,a)\,W(y)\,d\nu(y)=L_a(W).
-\end{equation*}
+\begin{equation}\label{mark:riesz}
+\int_{\widehat Y} C_i(D)(y,a)\,W(y)\,d\nu(y)=L_a(W).
+\end{equation}
 Continuous tests determine even \(L^1\) functions up to null sets,
 by uniqueness of finite signed Borel measures on a compact metric
 space. In particular the coefficients are linear in \(D\) up to
@@ -779,10 +785,10 @@ Approximate \(P_a C_i(D)(\cdot,a)\) in \(L^2(\nu)\) by continuous
                    \le\beta Q(D).
 \]
 By monotone convergence,
-\begin{equation*}\label{mark:bessel}\tag{M17}
-        w(y)=\sum_{a\in\Gamma}|P_a(y) C_i(D)(y,a)|^2,
+\begin{equation}\label{mark:bessel}
+w(y)=\sum_{a\in\Gamma}|P_a(y) C_i(D)(y,a)|^2,
         \qquad \int_{\widehat Y}w\,d\nu\le\beta Q(D).
-\end{equation*}
+\end{equation}
 On one conull set this finite-valued function controls the squared
 sum over every finite choice of distinct classes. In fact we may
 replace the selected member of each class by any other member,
@@ -805,10 +811,10 @@ for \(g\in\mathcal F\).
 For \(g,h\in\Gamma\), differentiating
 \(\log\det D(g_m h_m)=(\log\det Dg_m)\circ h_m+\log\det Dh_m\)
 gives
-\begin{equation*}\label{mark:chain}\tag{M18}
-  c(g_m h_m)=c(h_m)
+\begin{equation}\label{mark:chain}
+c(g_m h_m)=c(h_m)
        +((Dh_m)^*)^{\otimes d}\big(c(g_m)\circ h_m\big)+L_m .
-\end{equation*}
+\end{equation}
 For \(d=1\) the remainder is zero. In general its terms use
 derivatives of \(\log\det Dg_m\) of orders at most \(d-1\)
 evaluated at \(h_m x\), and derivatives of \(h_m\) of orders at
@@ -828,9 +834,9 @@ Make the substitution \(z=h_m x\) in the pairing of the \(l\)-th
 coordinate of the middle term with \(U_{m,a,i}(W)\).
 For the contribution from coordinate \(q\) of \(c(g_m)\), the
 transformed integral is exactly
-\begin{equation*}\label{mark:shift}\tag{M19}
-        \int_K c(g_m)(z)_q\, U_{m,ah^{-1},i}(W_{lq})(z)\,dz .
-\end{equation*}
+\begin{equation}\label{mark:shift}
+\int_K c(g_m)(z)_q\, U_{m,ah^{-1},i}(W_{lq})(z)\,dz .
+\end{equation}
 Indeed the probed point is \(a_m h_m^{-1} z\). Its cell and band
 stay unchanged. For any band \(k\),
 \(T_{h^{-1}}\Phi_m(z,k)=\Phi_m(h_m^{-1}z,k)\).
@@ -931,12 +937,12 @@ by countability and \eqref{mark:jac}.
 Under these hypotheses there exists a real inhomogeneous group
 \(n\)-cocycle \(\omega\) on \(\Gamma\), with trivial coefficients,
 such that
-\begin{equation*}\label{col:detect-value}\tag{C1}
- \omega(F_{\sigma(1)},\ldots,F_{\sigma(n)})
+\begin{equation}\label{col:detect-value}
+\omega(F_{\sigma(1)},\ldots,F_{\sigma(n)})
     =\begin{cases}1&\text{if }\sigma=\id,\\
                     0&\text{otherwise}\end{cases}
  \qquad(\sigma\in S_n).
-\end{equation*}
+\end{equation}
 It vanishes on every tuple having an entry in \(\mathcal F\).
 In particular its evaluation on the alternating torus of the
 commuting tuple is one.
@@ -948,9 +954,9 @@ We first prove the selection statement used to construct the cocycle.
 
 Set \(X=Y\times(0,\infty)\), with
 \(d\mu(y,t)=d\nu(y)\,dt\). The maps
-\begin{equation*}\label{col:lift}\tag{C2}
-             H_h(y,t)=(T_h y,t/J_h(y))
-\end{equation*}
+\begin{equation}\label{col:lift}
+H_h(y,t)=(T_h y,t/J_h(y))
+\end{equation}
 form a measurable left action by \eqref{mark:jac}.
 For a nonnegative measurable test, substitution in \(t\) contributes
 the factor \(J_h(y)\), which is precisely the weight in
@@ -985,10 +991,10 @@ convergent sums, in particular products with finite rows or columns.
 
 Every nonnegative compatible matrix satisfies the mass transport
 identity below, with both integrals allowed to be infinite.
-\begin{equation*}\label{col:mass}\tag{C3}
- \int_X\sum_{a\in O_z}K_z(o_z,a)\,d\mu(z)
+\begin{equation}\label{col:mass}
+\int_X\sum_{a\in O_z}K_z(o_z,a)\,d\mu(z)
        =\int_X\sum_{a\in O_z}K_z(a,o_z)\,d\mu(z).
-\end{equation*}
+\end{equation}
 Indeed, write \(P_g\) for the set where \(g\) is first in its class.
 Split the left side into integrals over \(P_g\), then change
 variables by \(H_g\). The transformed integrand at \(z\) is
@@ -1024,10 +1030,10 @@ and every \(\gamma>0\) there is a measurable \(E\subset X\) with
 For any measurable \(S\subset X\) with \(0<\mu(S)<\infty\)
 and any \(0<\eta<1\), there exist \(z\in S\) and
 \(v\in\ell^2(O_z)\) such that
-\begin{equation*}\label{col:chosen}\tag{C4}
- \|v\|_2\le1,\qquad v(o_z)\ge1-\eta,\qquad
+\begin{equation}\label{col:chosen}
+\|v\|_2\le1,\qquad v(o_z)\ge1-\eta,\qquad
  v(a)\ne0\ \Longrightarrow\ z_a\in S,
-\end{equation*}
+\end{equation}
 and \(K_{j,z}v\in\ell^2(O_z)\) for every \(j\). The product here is
 defined one row at a time by an absolutely convergent sum.
 \end{lemma}
@@ -1043,7 +1049,7 @@ The difficulty is to annihilate the discarded rows while keeping
 the coordinate at \(o_z\) large. We use a polynomial in a finite
 truncation of the rows.
 
-\paragraph{Truncating the rows.}
+\stephead{Truncating the rows.}
 Choose increasing finite sets \(\Gamma_m,\mathcal J_m\) exhausting
 \(\Gamma,\mathcal J\), respectively, each of cardinality at most \(m\)
 for \(m\ge1\). Let \(D_z\) be diagonal multiplication on
@@ -1071,7 +1077,7 @@ and finite auxiliary indices. Duplicate indices are removed by
 measurable tie tests. These facts will justify applying
 \eqref{col:mass} to matrix coefficients below.
 
-\paragraph{Polynomial estimates.}
+\stephead{Polynomial estimates.}
 Suppress \(m,z\) temporarily. Set
 \[
        U=m^{-3}B,\qquad Q=I-U^*U,\qquad R=I-UU^*,\qquad
@@ -1080,18 +1086,18 @@ Suppress \(m,z\) temporarily. Set
 Then \(U\) is a contraction and \(Q,R,P\) are positive contractions.
 We have \(UD_z=U\), so \(Q\) commutes with \(D_z\).
 For any vector \(w\) in the column space,
-\begin{equation*}\label{col:tel}\tag{C5}
- \|Uw\|^2\le\|w\|^2-\|Qw\|^2
+\begin{equation}\label{col:tel}
+\|Uw\|^2\le\|w\|^2-\|Qw\|^2
        =2\|Uw\|^2-\|U^*Uw\|^2\le2\|Uw\|^2.
-\end{equation*}
+\end{equation}
 Also \(UQ=RU\), so \(\|UQ^\ell w\|\) decreases in \(\ell\).
 Sum \eqref{col:tel} over \(w,Qw,\ldots,Q^k w\) to obtain
-\begin{equation*}\label{col:decay}\tag{C6}
-              \|B_{m,z}P_{m,z}\|
+\begin{equation}\label{col:decay}
+\|B_{m,z}P_{m,z}\|
               \le \frac{m^3}{\sqrt{k+1}}\le m^{-1}.
-\end{equation*}
+\end{equation}
 
-\paragraph{The loss at the distinguished coordinate.}
+\stephead{The loss at the distinguished coordinate.}
 For \(z\in S\) let \(e=\delta_{o_z}\). Then \(D_z e=e\).
 We have \(Pe=Q^k e\). The inequality
 \(\|Pe\|^2\le\langle Pe,e\rangle\) follows from Cauchy--Schwarz
@@ -1117,12 +1123,12 @@ Here each operator is taken at \(m,z\). For each fixed \(j,z\)
 the sum over \(\ell<k\) in the last integral is at most one by
 \eqref{col:tel} applied to \(U^*\). It is zero if \(z\notin E_j\),
 since \(U^*\delta_{(j,o_z)}=0\) there. Consequently
-\begin{equation*}\label{col:loss}\tag{C7}
- \int_S \big(1-P_{m,z}(o_z,o_z)\big)\,d\mu(z)
+\begin{equation}\label{col:loss}
+\int_S \big(1-P_{m,z}(o_z,o_z)\big)\,d\mu(z)
       \le 2\sum_{j\in\mathcal J_m}\mu(E_j)<\eta\mu(S)/4 .
-\end{equation*}
+\end{equation}
 
-\paragraph{One anchor and one limit.}
+\stephead{One anchor and one limit.}
 Since the columns of \(P_{m,z}\) are finitely supported, the entries
 of \(R_{j,z}P_{m,z}\) are defined by finite sums. Moreover,
 each row has norm at most that of the corresponding row of \(R_{j,z}\).
@@ -1134,11 +1140,11 @@ By \eqref{col:mass},
 \]
 Choose \(\alpha_j>0\) with \(\sum_j\alpha_j\mathcal E_j<\eta\mu(S)/4\).
 By \eqref{col:loss}, the quantity
-\begin{equation*}\label{col:cost}\tag{C8}
- 1-P_{m,z}(o_z,o_z)+
+\begin{equation}\label{col:cost}
+1-P_{m,z}(o_z,o_z)+
       \sum_{j\in\mathcal J}\alpha_j
       \sum_{a\in O_z}|(R_{j,z}P_{m,z})(a,o_z)|^2
-\end{equation*}
+\end{equation}
 has integral over \(S\) less than \(\eta\mu(S)/2\), uniformly in \(m\).
 
 By Fatou's lemma, there is \(z\in S\) where the lower limit of
@@ -1174,9 +1180,9 @@ For \(z=(y,t)\) put
  \qquad \beta(z)=t^{-d/n}b(y).
 \]
 For \(a=[u]_y,\ b'=[w]_y\), write \(z_a=(y_a,t_a)\) and set
-\begin{equation*}\label{col:matrix}\tag{C9}
-       K_{g,i,z}(a,b')=t_a^{-d/n}V_{g,i}(y_a,wu^{-1}).
-\end{equation*}
+\begin{equation}\label{col:matrix}
+K_{g,i,z}(a,b')=t_a^{-d/n}V_{g,i}(y_a,wu^{-1}).
+\end{equation}
 
 These tensor matrices are compatible, entry by entry. For example,
 if \(u'\sim_y u\), then \(H_{u'}z=H_u z\) and
@@ -1192,10 +1198,10 @@ Therefore \eqref{mark:energy} gives square summability on that row.
 
 At the distinguished row the integral of the squared norm of
 coordinate \(l\), restricted to \(t\ge s>0\), is at most
-\begin{equation*}\label{col:integral}\tag{C10}
- \left(\int_s^\infty t^{-2d/n}\,dt\right)
+\begin{equation}\label{col:integral}
+\left(\int_s^\infty t^{-2d/n}\,dt\right)
                   \int_Y w_{g,i,l}\,d\nu <\infty .
-\end{equation*}
+\end{equation}
 This is where \(2d>n\) enters. The omitted set has measure
 \(s\nu(Y)\), arbitrarily small. Thus Lemma~\ref{col:selection}
 applies simultaneously to the scalar entries of \eqref{col:matrix}
@@ -1232,23 +1238,23 @@ is \(wu^{-1}h^{-1}\). The height in that row satisfies
 \]
 Hence \eqref{mark:rule} gives the following two identities, first
 entrywise and then after pairing with the fixed \(v\).
-\begin{equation*}\label{col:cocycle}\tag{C11}
+\begin{equation}\label{col:cocycle}
 \begin{aligned}
  K_{gh,i,z}(a,b')&=K_{h,i,z}(a,b')+
                           L_h(z_a)K_{g,i,z}(ha,b'),\\
  W_i(gh)&=W_i(h)+W_i(g)^h .
 \end{aligned}
-\end{equation*}
+\end{equation}
 In the first line the action changes only the row index. This is
 essential for the second line.
 
 We have \(W_i(g)=0\) for \(g\in\mathcal F\).
 Also \(wu^{-1}\sim_{T_u y}1\) if and only if \(w\sim_y u\).
 Thus \eqref{mark:hit} makes each witness matrix diagonal and gives
-\begin{equation*}\label{col:diagonal}\tag{C12}
- W_i(F_j)(a)={\bf1}_{i=j}\,q(a)(e_i^*)^{\otimes d},
+\begin{equation}\label{col:diagonal}
+W_i(F_j)(a)={\bf1}_{i=j}\,q(a)(e_i^*)^{\otimes d},
  \qquad q(a)=\beta(z_a)v(a).
-\end{equation*}
+\end{equation}
 The scalar sum
 \(
                    \mathcal M=\sum_{a\in O}q(a)^n
@@ -1293,11 +1299,11 @@ reindexing by the permutation \(a\mapsto ha\).
 
 For \(\mathbf g=(g_1,\ldots,g_n)\), put
 \(s_i=g_i\cdots g_n\), \(s_{n+1}=1\). Define
-\begin{equation*}\label{col:cup}\tag{C13}
- \omega(\mathbf g)
+\begin{equation}\label{col:cup}
+\omega(\mathbf g)
    =\mathcal M^{-1}\Lambda\big(
        W_1(s_1)-W_1(s_2),\ldots,W_n(s_n)-W_n(s_{n+1})\big).
-\end{equation*}
+\end{equation}
 The \(i\)-th difference is \(W_i(g_i)^{s_{i+1}}\) by
 \eqref{col:cocycle}. This proves the required vanishing on flat
 entries.
@@ -1334,7 +1340,7 @@ For any other permutation at least one factor vanishes.
 This proves \eqref{col:detect-value}.
 \end{proof}
 
-\paragraph{Application to a finite bar relation.}
+\stephead{Application to a finite bar relation.}
 It suffices to have the profile on the subgroup generated by the
 witnesses and the finite set of letters \(H\) in a proposed relation.
 This group is countable. In the application each generator is a
@@ -1378,21 +1384,21 @@ measure on \(\R^n\) divided by the volume of \(Q\).
 For each \(g,a\in\Gamma\) and \(i=1,2\), suppose we have measurable
 real coefficients \(m_{g,i}(y,a,q)\), \(q\in Q\), depending only on
 the class of \(a\), zero for \(g\in\mathcal F\), and satisfying
-\begin{equation*}\tag{F1}\label{fib:rule}
- m_{gh,i}(y,a,q)=m_{h,i}(y,a,q)
+\begin{equation}\label{fib:rule}
+m_{gh,i}(y,a,q)=m_{h,i}(y,a,q)
                     +m_{g,i}(T_h y,ah^{-1},q).
-\end{equation*}
+\end{equation}
 The required energy bound is
-\begin{equation*}\tag{F2}\label{fib:energy}
- \int_Y\sum_{[a]\in O_y}\int_Q
+\begin{equation}\label{fib:energy}
+\int_Y\sum_{[a]\in O_y}\int_Q
      |m_{g,i}(y,a,q)|^2 |A_a(y)^\top q|^{2d}\,d\lambda(q)\,d\nu(y)
  <\infty .
-\end{equation*}
+\end{equation}
 
 Suppose also
-\begin{equation*}\tag{F3}\label{fib:hit}
- m_{F_j,i}(y,a,q)={\bf1}_{i=j}{\bf1}_{a\sim_y 1}\,b(y,q),
-\end{equation*}
+\begin{equation}\label{fib:hit}
+m_{F_j,i}(y,a,q)={\bf1}_{i=j}{\bf1}_{a\sim_y 1}\,b(y,q),
+\end{equation}
 where \(b\) is common to both colors and is at least \(c>0\) on
 \(D\times Q\) for some measurable \(D\subset Y\) of positive
 measure. Equalities involving \(m\) may hold almost everywhere in
@@ -1417,23 +1423,23 @@ These maps give a measure-preserving left action. Indeed the
 substitution \(\xi=A_a(y)^\top q\) contributes the factor
 \(J_a(y)\), to which \eqref{mark:jac} applies.
 For \(x=(y,\xi)\), use the positive multiplier
-\begin{equation*}\tag{F4}\label{fib:lambda}
- L_a(x)=\frac{\varphi(\xi)}
+\begin{equation}\label{fib:lambda}
+L_a(x)=\frac{\varphi(\xi)}
                        {\sqrt{J_a(y)}\varphi(\xi_a)} .
-\end{equation*}
+\end{equation}
 It satisfies \(L_{ha}(x)=L_a(x)L_h(H_a x)\).
 
 For each \(y,a\), the same linear substitution gives
-\begin{equation*}\tag{F5}\label{fib:cost}
-  \int_Q L_a(y,\xi)^2\,d\lambda(\xi)
+\begin{equation}\label{fib:cost}
+\int_Q L_a(y,\xi)^2\,d\lambda(\xi)
   \le \sup_Q\varphi^2
       \int_{\R^n}\varphi(q)^{-2}\,d\lambda(q)=:C_*<\infty .
-\end{equation*}
+\end{equation}
 The integral over \(2^k\le |q|\le 2^{k+1}\) is
 \(O(2^{k(n-2d)})\) for \(k\ge0\). This proves finiteness and gives a
 constant independent of the derivative bounds of \(a\).
 
-\paragraph{Lifted matrices.}
+\stephead{Lifted matrices.}
 Extend the coefficients \(m_{g,i}\) by zero in \(q\) outside \(Q\).
 Use the same class index \(O_y\) at every \((y,\xi)\), and write
 \(o=[1]_y\). Set
@@ -1447,10 +1453,10 @@ distinguished row \(k_{g,i}\). By the tie laws \(A_a,T_a,H_a,L_a\)
 depend only on the class at the point in question.
 In expressions with representative letters as indices we omit
 the brackets. Formula \eqref{fib:rule} implies
-\begin{equation*}\tag{F6}\label{fib:law}
- K_{gh,i,x}(u,a)=K_{h,i,x}(u,a)
+\begin{equation}\label{fib:law}
+K_{gh,i,x}(u,a)=K_{h,i,x}(u,a)
                   +L_h(H_u x)K_{g,i,x}(hu,a).
-\end{equation*}
+\end{equation}
 
 Indeed the terminal covector is \(\xi_a\) in every term. At row
 \(o\) the equality follows by writing
@@ -1477,7 +1483,7 @@ square-summable almost everywhere by countability and
 measure preservation. Restrict to a common invariant conull set
 on which all these properties and identities hold.
 
-\paragraph{Averaging before choosing a limit.}
+\stephead{Averaging before choosing a limit.}
 Apply the polynomial construction in the proof of
 Lemma~\ref{col:selection}, with \(S=D\times Q\), \(\eta=1/2\),
 and \(j=(g,i)\) indexing all the scalar matrices. This construction
@@ -1493,22 +1499,22 @@ We first integrate \eqref{col:cost} over \(\xi\in Q\).
 The resulting functions on \(D\) have integrals at most
 \(\nu(D)/4\). By Fatou's lemma we can fix one \(y\in D\) and an
 increasing subsequence of \(m\) on which
-\begin{equation*}\tag{F7}\label{fib:good}
+\begin{equation}\label{fib:good}
 \begin{aligned}
  &\int_Q\big(1-P_{m,x}(o,o)\big)\,d\lambda(\xi)\\
  &\quad+\sum_j\alpha_j\int_Q\sum_{u\in O_y}
        |(R_{j,x}v_m(x))(u)|^2\,d\lambda(\xi)\le\tfrac12 ,
  \qquad x=(y,\xi).
 \end{aligned}
-\end{equation*}
+\end{equation}
 Here each \(\alpha_j\) is strictly positive. Crucially, the index
 set \(O_y\) and its left permutations are the same at every
 \(\xi\) over that \(y\).
 
 For each fixed \(j,u\) we may also require at this \(y\) that
-\begin{equation*}\tag{F8}\label{fib:conditional}
- \int_Q\sum_{a\in O_y}|K_{j,x}(u,a)|^2\,d\lambda(\xi)<\infty .
-\end{equation*}
+\begin{equation}\label{fib:conditional}
+\int_Q\sum_{a\in O_y}|K_{j,x}(u,a)|^2\,d\lambda(\xi)<\infty .
+\end{equation}
 Indeed for \(\xi\in Q\) the bound
 \(|\xi_u|\ge|\xi|/\|A_u(y)\|\) keeps \(\xi_u\) a fixed positive
 distance from zero, possibly depending on the group representative
@@ -1521,20 +1527,20 @@ The same choice ensures all the pointwise laws used below hold over
 \(y\) for almost every \(\xi\).
 
 For \(u\in O_y\) set
-\begin{equation*}\tag{F9}\label{fib:average}
- W^m_i(g)(u)=\int_Q L_u(y,\xi)\,(K_{g,i,x}v_m(x))(u)\,d\lambda(\xi).
-\end{equation*}
+\begin{equation}\label{fib:average}
+W^m_i(g)(u)=\int_Q L_u(y,\xi)\,(K_{g,i,x}v_m(x))(u)\,d\lambda(\xi).
+\end{equation}
 The integral exists by \eqref{fib:cost}, \eqref{fib:conditional} and
 \(\|v_m(x)\|_2\le1\). Using the same column throughout,
 \eqref{fib:law} gives
-\begin{equation*}\tag{F10}\label{fib:untwist}
- W^m_i(gh)(u)=W^m_i(h)(u)+W^m_i(g)(hu).
-\end{equation*}
+\begin{equation}\label{fib:untwist}
+W^m_i(gh)(u)=W^m_i(h)(u)+W^m_i(g)(hu).
+\end{equation}
 In fact \(L_u(x)L_h(H_u x)=L_{hu}(x)\) inside this very integral.
 The variable of integration remains the original covector at the
 anchor \(y\).
 
-\paragraph{Square summability in the limit.}
+\stephead{Square summability in the limit.}
 Split \eqref{fib:average} according to \(H_u x\notin E_j\) and
 \(H_u x\in E_j\) for \(j=(g,i)\). By Cauchy--Schwarz applied in
 the fiber separately for every \(u\),
@@ -1565,7 +1571,7 @@ limit on finite sets of rows gives
 one-cocycles for the unitary permutation action
 \(U^h(u)=U(hu)\).
 
-\paragraph{Detection.}
+\stephead{Detection.}
 Flat entries vanish. By \eqref{fib:hit} and the use of the same
 column, the wrong-color vectors vanish and
 \[
@@ -1601,8 +1607,7 @@ a fixed differentiability bound. In particular the argument
 does not supply a continuous equivariant operator on the full
 space of unprojected tensors.
 
-
-\paragraph{More colors.}
+\stephead{More colors.}
 The same construction detects commuting \(p\)-tuples for every
 fixed \(p\ge2\) when the common witness function \(b\) is bounded.
 Use \(p\) colors in \eqref{fib:rule}--\eqref{fib:hit}. In
@@ -1663,7 +1668,6 @@ in the observed point has the same bound \(O(M^{11})\) as before,
 uniformly in \(q_P\). The bounded-difference estimate for one change
 of sample uses exactly the same support-volume bound.
 
-
 In the same-cell expectation the two test functions use the same
 \(q\), and phase averaging gives the factor
 \(\tfrac12\cos(L_k q\cdot z)\) for a separation \(z\).
@@ -1714,14 +1718,14 @@ and summed over them, becomes
 \]
 Here and below use the Euclidean coordinate norm of a tensor.
 
-\paragraph{Longitudinality.}
+\stephead{Longitudinality.}
 Put \(w=A_a(y)^\top q\). If \(I=(i_1,\ldots,i_d)\) and
 \(I[l\leftarrow j]\) denotes replacement of its \(l\)-th index by
 \(j\), then, almost everywhere in \((y,q)\),
-\begin{equation*}\label{fib:curl}\tag{F11}
- w_j C_{g,i}(y,a,q)_I
+\begin{equation}\label{fib:curl}
+w_j C_{g,i}(y,a,q)_I
      = w_{i_l} C_{g,i}(y,a,q)_{I[l\leftarrow j]} .
-\end{equation*}
+\end{equation}
 We give a finite difference proof, which only needs a bound on the
 first differences of the test weight.
 
@@ -1818,7 +1822,7 @@ Since \(|q|\le 2\), summing the coordinate energy bounds proves
 \eqref{fib:energy}. Countability permits simultaneous use of the
 almost-everywhere identities for all labels.
 
-\paragraph{The line.}
+\stephead{The line.}
 When \(n=1\), both colors use the same frequency interval
 \(Q=[5/4,7/4]\). There is no choice of two coordinate axes.
 The full-window argument just given uses one fair choice
@@ -1860,7 +1864,7 @@ entry. For \(p=2\) the input construction gives the required
 positive function on a set of positive measure, and the last
 assertions are precisely the conclusion of Lemma~\ref{fib:detector}.
 
-\paragraph{A countable space of choices in each ball.}
+\stephead{A countable space of choices in each ball.}
 Choose disjoint closed balls \(B_\ell\), \(\ell\ge1\),
 inside a compact subset of the prescribed open ball,
 accumulating only at a point outside all of them. For example
@@ -1882,15 +1886,15 @@ the maps have the identity jets. The map from \(\mathcal P\)
 to these tuples is continuous in \(C^r\) with the discrete
 topology on each factor.
 
-\paragraph{Why a bounded filling is nowhere dense.}
+\stephead{Why a bounded filling is nowhere dense.}
 Fix an arity \(s\), a nonzero integer vector \(\lambda\in\Z^s\)
 and a positive integer \(N\). Consider the set of
 \((v_1,\ldots,v_s)\in\mathcal P^s\) on which the equality
-\begin{equation*}\tag{B1}\label{eq:bound}
- \sum_{j=1}^{s}\lambda_j z(f(v_j))
+\begin{equation}\label{eq:bound}
+\sum_{j=1}^{s}\lambda_j z(f(v_j))
       =\sum_{l=1}^{m}\varepsilon_l
                  \partial[g_{l,1}|\cdots|g_{l,p+1}]
-\end{equation*}
+\end{equation}
 holds in integral bar chains for some \(m\le N\) and signs
 \(\varepsilon_l\in\{-1,1\}\). Require every letter on the right
 to have support in the ball of radius \(N\) around zero, and
@@ -1923,7 +1927,7 @@ hypotheses of the detector in the ball \(B_{L+1}\). Every other
 tuple has flat entries. Evaluation of \eqref{eq:bound} therefore
 gives \(\lambda_{j_0}=0\), a contradiction.
 
-\paragraph{Choosing continuum many tuples.}
+\stephead{Choosing continuum many tuples.}
 There are countably many closed nowhere dense sets to avoid,
 obtained by taking the closures in the preceding argument for
 all \(s,\lambda,N\). Build a binary tree of nonempty cylinders
@@ -1988,7 +1992,7 @@ homology gives the same answer since the degenerate subcomplex
 is acyclic. Alternatively work with unnormalized chains throughout.
 
 \begin{proof}[Proof of Theorem~\ref{exact:main}]
-For \(n\ge2d\) apply \cite[Theorem~1 and Corollary~2]{Sharp}.
+For \(n\ge2d\) apply \cite[Theorem~1.1 and Corollary~1.2]{Sharp}.
 Suppose now \(1\le n<2d\). The compact-support
 Mather--Thurston theorem on \(\R^n\) gives
 \[
@@ -1996,11 +2000,11 @@ Mather--Thurston theorem on \(\R^n\) gives
 \]
 with the usual choice of component. See
 \cite[Main Theorem, p.~36]{Mather} and
-\cite[Theorem~1.8 and Note~1.10]{Mei}.
+\cite[Theorem~1.8 and Note~1.10]{Meig}.
 The common compact support and constant right action conventions
 are explained in \cite[Section~11]{Critical} and
 \cite[Section~10]{Finite}. By
-\cite[Corollary~3]{Critical} the target space \(\fq\) is
+\cite[Corollary~11.1]{Critical} the target space \(\fq\) is
 \((n+1)\)-connected, so \(\Omega^n\fq\) is simply connected.
 Ordinary Hurewicz now gives
 \[
@@ -2045,16 +2049,16 @@ Theorem~\ref{exact:main}. The remaining assertions follow from
 \cite{Tsu} and Theorem~\ref{exact:main} at order \(s\).
 \end{proof}
 
-\section{Formal proof and scope}\label{sec:formal-full}
+\appendix
+\section{Formalization of the first nonzero degree}\label{sec:formal-full}
 
-The accompanying source project is independent of the external
-geometric comparison used in Section~\ref{sec:shiftpair}. The
-proof uses the ordinary homotopy groups and singular homology of
-a topological space. The following map of the sources indicates
-where to inspect the steps of the calculation.
+The common model in \cite{Formal} uses ordinary homotopy groups
+and singular homology of an explicit path fiber. The formal
+proof does not assume the geometric comparison used in
+Section~\ref{sec:shiftpair}.
 
-\paragraph{Definitions.}
-In \texttt{FiniteDirect/PlainQuestion.lean} a chart is an open
+\stephead{Definitions.}
+In \code{FiniteDirect/PlainQuestion.lean} a chart is an open
 partial homeomorphism with the prescribed continuous derivatives
 in both directions. The disjoint union of chart domains, quotiented
 by agreement of germs, gives the arrow topology. A simplex is
@@ -2062,18 +2066,18 @@ recorded with its composites and inverses. On the linear side
 the identities force invertibility. The derivative is applied to
 each arrow. The underlying space in the homotopy group statements
 is the ordinary path fiber over the linear vertex.
-The parameter in \texttt{FiniteDirect/Order.lean} is the
+The parameter in \code{FiniteDirect/Order.lean} is the
 predecessor of the order. The public results in
-\texttt{Pair/Answer.lean} take the actual order \(r\).
+\code{Pair/Answer.lean} take the actual order \(r\).
 
-\paragraph{The two measured arguments.}
-The modules in \texttt{Orbit} establish the measured coefficients
+\stephead{The two measured arguments.}
+The modules in \code{Orbit} establish the measured coefficients
 and select one column. In the determinant argument they give the
-degree-\(n\) statement. In \texttt{Pair} the frequency variable is
+degree-\(n\) statement. In \code{Pair} the frequency variable is
 retained and there are two colors. The code first proves the
 integrated square estimates for the rows on the complement of
-a small ball. See \texttt{QAction}, \texttt{QCost} and
-\texttt{QEnergy}. The averaged construction in \texttt{VSelection}
+a small ball. See \code{QAction}, \code{QCost} and
+\code{QEnergy}. The averaged construction in \code{VSelection}
 restricts the integration at a chosen base point to a common
 subset of the frequency ball of sufficiently large measure on
 which the countably many row norms are each bounded by their
@@ -2082,104 +2086,110 @@ positive diagonal bound suffices. The argument in
 Section~\ref{sec:fiber} instead obtains the conditional integrals
 by Fubini on the entire frequency ball.
 
-The algebraic detector appears in \texttt{Pair/BResult.lean}.
-Its analytic inputs come from \texttt{WGenerator} via the
-coefficient construction in \texttt{RResult}. The bar cycles
-and the discrete group homology ranks are in \texttt{MTheorem}.
-The proof in \texttt{Pair} uses the common two-color witness on a
+The algebraic detector appears in \code{Pair/BResult.lean}.
+Its analytic inputs come from \code{WGenerator} via the
+coefficient construction in \code{RResult}. The bar cycles
+and the discrete group homology ranks are in \code{MTheorem}.
+The proof in \code{Pair} uses the common two-color witness on a
 fixed frequency window. The observation about more colors at
 the end of the detector argument is a written extension.
 
-\paragraph{Passage to homotopy.}
+\stephead{Passage to homotopy.}
 The lower bound in the range \(n<2d\) is supplied by
-\texttt{Gap/Answer.lean}. The theorem is quantitative enough
+\code{Gap/Answer.lean}. The theorem is quantitative enough
 to treat the path group in the critical regularity \(r=n+1\).
 In higher codimension the lower bound is
-\texttt{Range/Theorem.lean}. Starting from independent local
+\code{Range/Theorem.lean}. Starting from independent local
 cycles, successive spatial comparisons free one pair of end
 faces at a time. The vanishing below the first nonzero degree
 allows coherent choices of fillings on the lower faces. The
 recovery of finite integral relations among the resulting
 singular cycles is the essential reverse implication. See
-\texttt{FiniteDirect/RelationsFinal.lean} and the proof map in
-\cite[Section~11]{Finite}. A Hurewicz surjection then supplies
+\code{FiniteDirect/RelationsFinal.lean} and the construction in
+\cite[Appendix~A]{Finite}. A Hurewicz surjection then supplies
 the lower bound on homotopy rank. The upper bound uses charts and
 rational cuts in the fat realization. The germ space need not be
 Hausdorff, so a dense-set argument applied directly to that space
 would require additional justification.
 
-In the common source distribution, \texttt{Pair/GResult.lean}
-and \texttt{Pair/Answer.lean} combine the two degree ranges.
-The declarations \texttt{ExactFinite.line} and
-\texttt{ExactFinite.line\_spheres} isolate the line case.
-The public theorem \texttt{RegularityProfile.exact\_first} in
-\texttt{Result/Exact.lean} covers all \(n\ge1\) and finite
+In the common source distribution, \code{Pair/GResult.lean}
+and \code{Pair/Answer.lean} combine the two degree ranges.
+The declarations \code{ExactFinite.line} and
+\code{ExactFinite.line\_spheres} isolate the line case.
+Theorem \code{RegularityProfile.exact\_first} in
+\code{Result/Exact.lean} covers all \(n\ge1\) and finite
 \(r\ge2\). Exactness of the first degree
 is also stated as an equivalence for all extension tests up to
 a prescribed dimension. In the uniform-order development the
-files in \texttt{Result} treat finite and smooth orders on one
+files in \code{Result} treat finite and smooth orders on one
 model and the maps that forget regularity. These checks concern
 positive integer orders and the smooth endpoint. They do not
 treat fractional H\"older or real analytic categories. No
 continuous parametrization of the family of sphere maps by
 the Cantor set is claimed.
 
-\paragraph{Checking the quantifiers.}
+\stephead{Checking the quantifiers.}
 The formal statement at finite order takes a proof of \(1\le r\)
 to form the common fiber. This is automatic under its hypothesis
 \(2\le r\). The comparison of the germ model with ordinary
-composable strings is in \texttt{Audit/Comparison.lean}. The
+composable strings is in \code{Audit/Comparison.lean}. The
 equivalent extension test keeps the entire prescribed boundary
 map fixed, including in degree zero.
 
 \clearpage
-\begin{thebibliography}{12}
-\raggedright\setlength{\itemsep}{3pt}
-\bibitem{Critical}
-\emph{Perfectness in finite differentiability and the first
-Haefliger--Thurston obstruction}. Companion research manuscript,
-December 2026, \texttt{Critical-order.pdf}.
-\bibitem{Sharp}
-\emph{The first homotopy obstruction at finite differentiability}.
-Companion research manuscript, December 2026,
-\texttt{Sharp-range.pdf}.
-\bibitem{Finite}
-\emph{Haefliger--Thurston connectivity at finite differentiability}.
-Companion research manuscript, December 2026,
-\texttt{Finite-regularity.pdf}.
-\bibitem{Smooth}
-\emph{The smooth Haefliger--Thurston conjecture}.
-Companion research manuscript, December 2026, \texttt{Smooth-HT.pdf}.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.32\baselineskip}
+
 \bibitem{Mather}
-J. N. Mather,
+J.~N.~Mather,
 \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.2/ICM1974.2.ocr.pdf\#page=43}{\emph{Foliations and local homology of groups of diffeomorphisms}},
 Proceedings of the International Congress of Mathematicians,
 Vancouver 1974, vol.~II, 1975, pp.~35--37.
 See Theorem~2 and the Main Theorem.
 
-\bibitem{Mei}
-G. Meigniez,
-\href{https://arxiv.org/pdf/1808.02377\#page=8}{\emph{Quasi-complementary
-foliations and the Mather--Thurston theorem}},
-arXiv:1808.02377. See Theorem~1.8 and Note~1.10.
+\bibitem{Meig}
+G.~Meigniez, \href{https://doi.org/10.2140/gt.2021.25.643}{\emph{Quasicomplementary foliations and the Mather--Thurston theorem}},
+Geom. Topol. \textbf{25} (2021), no.~2, 643--710. See also
+\href{https://arxiv.org/pdf/1808.02377v6}{arXiv:1808.02377v6},
+Theorems~1.2 and 1.8 and Note~1.10.
 
 \bibitem{NPL}
-S. Nariman,
-\href{https://doi.org/10.1112/S0010437X24007498}{\emph{PL homeomorphisms
-of surfaces and codimension \(2\) PL foliations}},
-Compositio Mathematica \textbf{160} (2024). See Conjecture~1.1.
+S.~Nariman,
+\href{https://doi.org/10.1112/S0010437X24007498}{\emph{PL homeomorphisms of surfaces and codimension \(2\) PL foliations}},
+Compos. Math. \textbf{160} (2024), 2684--2703.
 
-\bibitem{N}
-S. Nariman,
-\href{https://arxiv.org/html/2401.04047v2\#S2}{\emph{Foliations and
-diffeomorphism groups}}, arXiv:2401.04047v2.
-See Conjecture~2.1, Theorem~3.1 and equation~(2).
+\bibitem{Nsurvey}
+S.~Nariman, \href{https://doi.org/10.1090/noti3080}{\emph{Foliations and diffeomorphism groups}},
+Notices Amer. Math. Soc. \textbf{71} (2024), no.~11, 1471--1483.
+Numbering follows \href{https://arxiv.org/html/2401.04047v2\#S2}{arXiv:2401.04047v2}, \S\S2--4.
 
 \bibitem{Tsu}
-T. Tsuboi,
+T.~Tsuboi,
 \href{https://annals.math.princeton.edu/1989/130-2/p01}{\emph{On the
 foliated products of class \(C^1\)}},
-Annals of Mathematics (2) \textbf{130} (1989), 227--271.
+Ann. of Math. (2) \textbf{130} (1989), no.~2, 227--271.
 
+\bibitem{Formal}
+\href{https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.2.0}{\emph{Haefliger--Thurston connectivity by differentiability order}},
+Lean~4 formalization and verification records, version~0.2.0 (2026).
+\href{https://github.com/Rshin2024/haefliger-thurston/tree/v0.2.0/regularity}{Sources and supplementary comparisons}.
+
+\bibitem{Sharp}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/Sharp-range.pdf}{\emph{The first homotopy obstruction at finite differentiability}},
+companion manuscript, December 2026.
+
+\bibitem{Critical}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/Critical-order.pdf}{\emph{Perfectness in finite differentiability and the first Haefliger--Thurston obstruction}},
+companion manuscript, December 2026.
+
+\bibitem{Finite}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/Finite-regularity.pdf}{\emph{Haefliger--Thurston connectivity at finite differentiability}},
+companion manuscript, December 2026.
+
+\bibitem{Smooth}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/Smooth-HT.pdf}{\emph{The smooth Haefliger--Thurston conjecture}},
+companion manuscript, December 2026.
 \end{thebibliography}
+
 \end{document}

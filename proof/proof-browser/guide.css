@@ -1,12 +1,12 @@
 :root{
- --paper:#faf9f6;--ink:#1d2d33;--hint:#51616b;--line:#d8dedc;--quiet:#edf1ee;--focus:#006a63;
- --selected:#d9ede8;--active:#eaf5f0;--panel:#fff;--rust:#88421d;--purple:#6351a7;--heading:#0b3c3b;
- --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
- --serif:Charter,"Iowan Old Style",Cambria,Georgia,serif;
+ --paper:#fff;--ink:#1d1d1c;--hint:#55534e;--line:#cac9c3;--quiet:#f5f4f1;--focus:#262522;
+ --selected:#e8e6de;--active:#f2f1ee;--panel:#fff;--rust:#4b4540;--purple:#1e1e1e;--heading:#191918;
+ --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --serif:"Latin Modern Roman","STIX Two Text",Charter,"Iowan Old Style",Cambria,Georgia,serif;
  --mono:"SFMono-Regular",Menlo,Monaco,Consolas,"Liberation Mono",monospace;
 }
 @media(prefers-color-scheme:dark){
- :root{--paper:#151b1e;--ink:#e9efed;--hint:#b2c2c6;--line:#354749;--quiet:#202d30;--focus:#88d4bf;--selected:#244541;--active:#163732;--panel:#192225;--rust:#ffba93;--purple:#c6b4f4;--heading:#c5f0e8}
+ :root{--paper:#171717;--ink:#f2f1ee;--hint:#c3c2bd;--line:#50504d;--quiet:#232323;--focus:#f1efe7;--selected:#393835;--active:#282827;--panel:#171717;--rust:#d1cdc3;--purple:#ebeae7;--heading:#faf9f5}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -26,7 +26,7 @@ header{min-height:90px;padding:18px clamp(20px,3vw,58px);display:flex;align-item
 .brand{text-decoration:none;display:flex;align-items:center;gap:12px;margin-right:auto;line-height:1.24;color:var(--heading)}
 .brand b{font-size:21px;font-family:var(--serif);font-weight:650;letter-spacing:-.015em}
 .brand small{font-size:13px;color:var(--hint);display:block}
-.brand svg{color:var(--focus)}
+
 .brand strong,.warning,#preview{font-weight:620;color:var(--rust)}
 #preview{background:var(--quiet);text-align:center;font-size:13px;padding:4px 10px}
 .search{display:flex;align-items:center;position:relative;width:clamp(240px,34vw,635px);background:var(--paper);border:1px solid var(--line);border-radius:9px}
@@ -60,7 +60,7 @@ main{min-width:0;padding:24px clamp(16px,2.3vw,44px) 36px}
 #intro{margin:12px 0 22px;color:var(--hint);line-height:1.55;max-width:82ch;overflow-wrap:anywhere}
 .toolbar{display:flex;align-items:center;gap:7px;padding:11px 12px;background:var(--quiet);border:1px solid var(--line);border-radius:10px 10px 0 0;flex-wrap:wrap}
 .titlebox{color:var(--heading);font:600 13px/1.45 var(--mono);display:flex;gap:9px;margin-right:auto;align-items:center;overflow-wrap:anywhere}
-.dot{width:7px;height:7px;display:block;background:var(--focus);border-radius:100%;flex:none}
+
 #code{font:13.2px/1.76 var(--mono);border:1px solid var(--line);border-top:none;background:var(--panel);border-radius:0 0 10px 10px;padding:14px 0;tab-size:2;font-variant-ligatures:none;overflow:auto;max-height:calc(100vh - 165px);overscroll-behavior:contain}
 .src{display:grid;grid-template-columns:5ch minmax(0,1fr);padding:0 16px 0 6px;color:var(--ink)}
 .ln{user-select:none;display:block;text-align:right;padding-right:12px;font:12px/1.91 var(--mono);color:var(--hint);text-decoration:none}
@@ -137,7 +137,7 @@ dialog .small{font:12px/1.55 var(--mono);overflow-wrap:anywhere}
  header{flex-wrap:wrap;gap:12px;padding:14px 16px;}
  .brand b{font-size:18px}
  .brand small{font-size:12px}
- .brand svg{display:none}
+
  .search{order:3;width:100%}
  .search input{font-size:16px}
  .layout{display:block}
@@ -199,3 +199,62 @@ dialog .small{font:12px/1.55 var(--mono);overflow-wrap:anywhere}
 #letters button{font-size:13px;padding-inline:9px;min-width:2.3em}
 #letters button[aria-pressed="true"]{background:var(--selected);border-color:var(--focus);color:var(--heading)}
 @media(max-width:740px){#letters button{min-width:38px;min-height:38px}}
+
+/* Article typography for the reader and its documentary apparatus. */
+body{font-family:var(--serif);font-size:16px;line-height:1.5;text-rendering:optimizeLegibility}
+header{border-bottom-color:var(--ink);min-height:86px}
+.brand{flex:1 1 auto;min-width:0;line-height:1.23}
+.brand>div{min-width:0}
+header .brand b{white-space:normal;display:block;overflow-wrap:anywhere;text-wrap:balance}
+.brand b{font-size:clamp(17px,1.55vw,23px);font-weight:600;font-variant:small-caps;letter-spacing:.018em}
+.brand small{font-size:14px;margin-top:3px}
+button,input,select,kbd,.titlebox{font-family:var(--sans);border-radius:2px}
+button{background:transparent;color:var(--ink)}
+.toolbar{border-radius:0;background:var(--paper)}
+#steps a,.search,.search kbd,#outline a,.details-list a,#jump,#code,dialog,.result,#letters button{border-radius:2px}
+h1,h2,h3{font-weight:600;letter-spacing:0;text-wrap:pretty}
+h1{font-size:clamp(22px,2.15vw,32px);line-height:1.2}
+.kicker,.navhead{font:small-caps 16px/1.2 var(--serif);letter-spacing:.045em;text-transform:none}
+.navhead{margin-top:20px;font-size:15px}
+#guide-info{font-size:14px;line-height:1.45}
+#outline a{font-size:15px;line-height:1.28;padding:7px}
+#outline a span{font:13px/1.2 var(--serif)}
+#outline a[aria-current=page]{box-shadow:inset 2px 0 var(--ink);border-radius:0;background:var(--quiet)}
+#intro{font:17px/1.48 var(--serif);color:var(--ink);margin:14px 0 20px}
+#shortcuts{font-size:15px;font-weight:400}
+#shortcuts a{border-color:var(--line);text-decoration:none}
+#name{margin-top:10px}
+#trace h2{font-size:21px}
+#trace p,.small{font:15px/1.45 var(--serif)}
+#trace .proof-name{font-size:12px}
+#trace summary,dialog h3{font-size:16px}
+.cm{font-style:italic}
+#code{border-radius:0}
+.hashline{font-family:var(--sans)}
+.titlebox{font:600 12.5px/1.4 var(--mono)}
+#feedback{font-family:var(--sans)}
+dialog{font-size:17px;box-shadow:none;border:1px solid var(--hint)}
+dialog::backdrop{background:#16161655}
+dialog h2{font-size:24px;margin-top:.5em}
+dialog a{color:inherit}
+#letters button[aria-pressed=true]{text-decoration:underline}
+@media(max-width:1080px){
+ .brand b{font-size:18px}
+ #trace h2{font-size:22px}
+}
+@media(max-width:740px){
+ .brand small{display:none}
+ header{align-items:center;min-height:0;column-gap:7px}
+ .brand{flex:1 1 56%}
+ .brand b{font-size:17px}
+ .brand small{font-size:13px}
+ #about{font:14px/1.2 var(--serif);padding:6px 8px;max-width:35%}
+ #intro{font-size:16px}#jump{font-family:var(--serif)}
+ #shortcuts{gap:4px 13px}
+}
+@media print{
+ header,aside,.outline,#guide-info,.search,#shortcuts,.toolbar button,#jump,#steps,.hashline{display:none!important}
+ .layout,main,#code,.src,.line{overflow:visible;height:auto;max-height:none}
+ .layout{display:block}
+ #code{font-size:9pt}
+}

@@ -1,153 +1,172 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.03in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage{xcolor}
-\definecolor{link}{HTML}{035F60}
-\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+% AMS-LaTeX. Standalone source. Run Tectonic or XeLaTeX until the references stabilize.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{53pc}
+\calclayout
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{0pt plus .5pt}
-\widowpenalty=6000
-\clubpenalty=6000
-\displaywidowpenalty=6000
-\newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.92\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.28\linespacing}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.57\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% A short name for a declaration in the formal development.
+\ExplSyntaxOn
+\tl_new:N \l_ht_identifier_tl
+\NewDocumentCommand{\code}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_ht_identifier_tl { #1 }
+    \tl_replace_all:Nnn \l_ht_identifier_tl {.}{.\allowbreak}
+    \tl_replace_all:Nnn \l_ht_identifier_tl {/}{/\allowbreak}
+    \textnormal{\small\ttfamily \tl_use:N \l_ht_identifier_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+% Mathematical notation.
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\Diff}{\mathrm{Diff}}
 \newcommand{\R}{\mathbb R}
-\newcommand{\GL}{\mathrm{GL}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\suppc}{\operatorname{supp}}
-\newcommand{\vol}{\operatorname{vol}}
-\definecolor{headgray}{HTML}{576372}
-\definecolor{headrule}{HTML}{8CB5B1}
-\makeatletter
-\def\ps@research{%
- \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot
- \def\@oddhead{\vbox{\hbox to\textwidth{%
-   \normalfont\sffamily\fontsize{8}{10}\selectfont
-   \color{link}\bfseries GEOMETRIC TOPOLOGY\quad/\quad THE REGULARITY QUESTION\hfil
-   \color{headgray}\mdseries RESEARCH DRAFT\quad/\quad UNREVIEWED}%
-   \vskip7pt{\color{headrule}\hrule height .45pt}}}
- \let\@evenhead\@oddhead}
-\makeatother
-\setlength{\headheight}{16pt}
-\setlength{\headsep}{20pt}
-\pagestyle{research}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\Dg}{\mathcal D}
 \newcommand{\cH}{\mathcal H}
-\newcommand{\cG}{\mathcal G}
-\newcommand{\cU}{\mathcal U}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\EE}{\mathbb E}
-\newcommand{\Prob}{\mathbb P}
-\newcommand{\hfib}{\operatorname{hofib}}
 \newcommand{\dd}{\mathrm d}
-\newcommand{\im}{\operatorname{im}}
-\newcommand{\T}{\mathbb T}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-\newcommand{\cstatus}{\noindent\textsf{\bfseries\color{link}Status.}\enspace
-This is an unreviewed, AI-assisted research manuscript.
-The mathematical argument is given below, with external theorems identified where used.
-Independent scrutiny is needed.}
-\setlength{\parindent}{1.25em}
-
-\usepackage{booktabs}
 \newcommand{\fspace}{F_n^r}
 \newcommand{\rr}{\{1,2,3,\ldots\}\cup\{\infty\}}
 \newcommand{\cont}{2^{\aleph_0}}
 \newcommand{\rk}{\operatorname{rank}}
-\newcommand{\alertline}[1]{\par\medskip\noindent\textsf{\bfseries\color{link}#1}\par\smallskip\noindent\ignorespaces}
-\newcommand{\verif}[1]{\par\medskip\noindent\textsf{\bfseries\small\color{link}Proof files}\quad{\small #1}\par}
-\newcommand{\breaksec}[1]{\clearpage\section{#1}}
 \newcommand{\base}{\mathrm{GL}_n(\R)}
 \newcommand{\X}{X_\bullet}
 \newcommand{\comm}[2]{[#1\mid #2]}
-\newcommand{\tagref}[1]{\textsf{\color{link}#1}}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{1.5pt plus .4pt}
-\raggedbottom
-\linespread{1.035}
-\hypersetup{pdftitle={Haefliger--Thurston connectivity at every differentiability order},
-pdfsubject={The finite counterexample, exact first obstruction and smooth endpoint}}
+
+\title[Connectivity and differentiability]{\large Haefliger--Thurston connectivity\\[2pt] and differentiability}
+% An author, address and electronic address may be specified here.
+\date{December 2026}
+\subjclass[2020]{Primary 57R32. Secondary 57R30, 57R50}
+\keywords{Haefliger structures, differentiability, homotopy groups, foliations}
+\thanks{The arguments, exposition and Lean~4 formalization were developed with AI assistance.}
+\hypersetup{pdftitle={Haefliger--Thurston connectivity and differentiability},
+  pdfsubject={The classification and its first homotopy obstruction},
+  pdfkeywords={Haefliger structures, differentiability, homotopy groups, foliations}}
+
 \begin{document}
+\begin{abstract}
+We describe the effect of transverse differentiability on the
+connectivity of the framed Haefliger space. For positive integer
+orders and the smooth order, the conjectured bound holds in
+codimension one and at orders one and infinity. In codimension
+two a pair of commuting \(C^2\) diffeomorphisms gives an obstruction
+in the fourth homotopy group. We explain how the construction
+extends to higher codimension, how the first nonzero degree is
+determined, and what becomes of the resulting classes under a
+change of differentiability.
+\end{abstract}
+\maketitle
+\markboth{CONNECTIVITY AND DIFFERENTIABILITY}{CONNECTIVITY AND DIFFERENTIABILITY}
 
-\thispagestyle{research}
-\vspace*{.45em}
-\noindent{\sffamily\color{link}\bfseries\small THEOREM AND PROOF GUIDE\hfill DECEMBER 2026}\par
-\vspace{.45em}
-\noindent{\LARGE\bfseries Haefliger--Thurston connectivity\\[3pt]at every differentiability order}\par
-\vspace{.6em}
-\noindent
-The assertion for arbitrary differentiability is false. For \(C^2\)
-germs of local diffeomorphisms of the plane the framed space is
-three-connected, but its fourth homotopy group has rational rank
-\(\cont\). The smooth connectivity assertion holds. This distinction
-persists in every codimension greater than two.
-
-\alertline{The classification}
+\section{The classification}
 Let \(F_n^r\) be the homotopy fiber of the derivative map
-\(B\Gamma_n^r\to B\base\). Use the ordinary topology on the linear
-group. For \(n\ge1\) and \(r\in\rr\), at \emph{every} basepoint \(x\),
-\[
-\boxed{\quad
- \pi_i(\fspace,x)=0\ \ (0\le i\le 2n)
- \quad\Longleftrightarrow\quad
- n=1\ \ \text{or}\ \ r=1\ \ \text{or}\ \ r=\infty .
- \quad}
-\]
-Here degree zero means path connectedness. At order one all homotopy
-groups vanish. At codimension zero the fiber is contractible for
-every allowed order.
+\(B\Gamma_n^r\to B\base\), where \(\Gamma_n^r\) is the groupoid
+of germs of local \(C^r\) diffeomorphisms of \(\R^n\). Give the
+linear group its ordinary topology. The smooth Haefliger--Thurston
+conjecture asks whether \(F_n^\infty\) is \(2n\)-connected.
+The answer depends on differentiability if one also allows
+finite orders.
 
-\alertline{Where the first failure occurs}
-For finite integers \(r\ge2\) and \(n\ge1\), set
+\begin{theorem}[Connectivity]\label{class}
+For \(n\ge1\) and \(r\in\rr\),
 \[
-        k(n,r)=n+\max\left\{2,\left\lceil\frac{n}{r-1}\right\rceil\right\}.
+ F_n^r\text{ is }2n\text{-connected}
+ \quad\Longleftrightarrow\quad
+ n=1\ \text{or}\ r=1\ \text{or}\ r=\infty .
 \]
-All groups below \(k=k(n,r)\) vanish, and
+At order one every homotopy group vanishes. In codimension zero
+the fiber is contractible at every allowed order.
+\end{theorem}
+
+\begin{theorem}[First nonzero degree]\label{first}
+Let \(n\ge1\) and let \(r\ge2\) be a finite integer. Put
+\begin{equation}\label{degree}
+ k=k(n,r)=n+\max\left\{2,\left\lceil\frac{n}{r-1}\right\rceil\right\}.
+\end{equation}
+The space \(F_n^r\) is \((k-1)\)-connected. For every basepoint \(x\),
 \[
  \#\pi_k(\fspace,x)=
  \dim_{\Q}\!\big(\pi_k(\fspace,x)\otimes_{\Z}\Q\big)
  = \rk_{\Z} H_k(\fspace;\Z)=\cont .
 \]
-The group \(\pi_k\) contains a free abelian subgroup of this rank.
-The statement leaves its full isomorphism type open.
+The group \(\pi_k(\fspace,x)\) contains a free abelian subgroup of
+this rank.
+\end{theorem}
 
-\begin{center}\small
-\renewcommand{\arraystretch}{1.13}
+The rank calculation leaves the full isomorphism type open.
+The first difference between smooth and finite differentiability
+occurs already for the plane. The smooth space is four-connected,
+whereas the fourth homotopy group at order two has rank continuum.
+Table~\ref{table:degrees} gives the first degree in several
+codimensions.
+
+\begin{table}[htbp]
+\caption{The first nonzero degree at three finite orders.}\label{table:degrees}
+\centering\small
+\setlength{\tabcolsep}{.72em}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Codimension \(n\)&1&2&3&4&5&6\\
 \midrule
-Proposed cutoff \(2n\)&2&4&6&8&10&12\\
-First nonzero degree at \(C^2\)&3&4&6&8&10&12\\
-First nonzero degree at \(C^3\)&3&4&5&6&8&9\\
-First nonzero degree at \(C^4\)&3&4&5&6&7&8\\
+\(k(n,2)\)&3&4&6&8&10&12\\
+\(k(n,3)\)&3&4&5&6&8&9\\
+\(k(n,4)\)&3&4&5&6&7&8\\
+\midrule
+\(2n\)&2&4&6&8&10&12\\
 \bottomrule
 \end{tabular}
-\end{center}
-\noindent{\small\textsf{\color{link}\bfseries Status.}\enspace
-This is an unreviewed, AI-assisted research result. This guide gives the
-deduction and the central constructions. It cites the accompanying
-proofs for the technical lemmas. The Lean sources include direct proofs
-of the displayed conclusions. They still call for mathematical review.}
+\end{table}
 
-\linespread{1.075}\fontsize{12}{14}\selectfont
-\breaksec{Which space and which conjecture?}
+We give the deduction of the two theorems, citing the companion
+papers for the sampling, placement and filling estimates.
+The first step is the planar construction of \cite{Plane}.
+For the sharp vanishing range we use \cite{Sharp}, and for the
+independent families in low codimension we use \cite{Exact}.
+The calculations are combined in Section~\ref{conclusion}.
+
+\section{The framed space and the normal map}\label{normal}
 
 The distinction between the smooth version and the version with a
 regularity parameter is essential. The latter appears in
-\cite[Conjecture~1.1]{NPL} and \cite[Conjecture~2.1]{N}. The smooth
+\cite[Conjecture~1.1]{NPL} and \cite[Conjecture~2.1]{Nsurvey}. The smooth
 question is stated in \cite[Question~9.1]{NY}. We use \(C^r\) in
 the sense of positive integral differentiability or smoothness.
 Real analytic and fractional orders are separate questions. In the
 topological category one cannot use the derivative map below.
 
-\paragraph{Objects and arrows.}
+\stephead{Objects and arrows.}
 The objects of \(\Gamma_n^r\) are the points of \(\R^n\). An arrow
 from \(x\) to \(y\) is the germ at \(x\) of a diffeomorphism of
 open sets \(f\) with \(f(x)=y\). Both \(f\) and \(f^{-1}\) have
@@ -160,7 +179,7 @@ The source is a homeomorphism on each sheet. Differentiation is
 continuous on it. The chain rule gives a functor to the one-object
 topological groupoid of \(\base\).
 
-\paragraph{Realization and framing.}
+\stephead{Realization and framing.}
 Use the fat realization. A zero-weight end vertex drops its
 incident arrow. Deleting an interior vertex of weight zero composes
 the adjacent arrows. A zero-simplex retains its object. The proof records all composites
@@ -184,23 +203,18 @@ this path and the underlying germ representatives. For \(1\le s\le r\), let
 by restriction of a product map since
 \(BD_s\circ B\iota_{r,s}=BD_r\).
 
-\paragraph{The endpoint \(n=0\).}
+\stephead{The endpoint \(n=0\).}
 Both nerves have one label in every dimension. The realization
 map \(D_0\) is a homeomorphism. A contraction of its path fiber at
 time \(s\) takes \((z,\gamma)\) to
 \((D_0^{-1}(\gamma(s)),t\mapsto\gamma(\max(s,t)))\).
 This also handles the extra simplices retained by fat realization.
 
-\verif{\texttt{Uniform/Question.lean}, \texttt{Uniform/Forget.lean},
-\texttt{Audit/Main.lean}, \texttt{Result/Models.lean}. The model comparison
-can be checked without importing any classification theorem.}
+\section{A counterexample in the plane}\label{sec:plane}
 
-\breaksec{A counterexample in the plane}\label{sec:plane}
-
-Here is the shortest route to a negative answer. It uses the
-uniform sampling estimate of \cite[Lemma~3]{Plane}. We explain
-why that estimate implies an obstruction to filling. The argument
-requires an extra step to get even one class in an ordinary group.
+The sampling estimate of \cite[Lemma~3.1]{Plane} supplies a
+uniform obstruction to filling. We recall the construction
+and then show how it gives a class in ordinary homology.
 
 Put \(G=\Diff_c^2(\R^2)\) and compose from right to left. For
 commuting maps \(f,g\), the bar chain
@@ -211,7 +225,7 @@ We use pairs with disjoint moved sets. Such maps commute, since a
 bijection preserves its own moved set. The closures of the moved
 sets are allowed to meet.
 
-\alertline{Two tests chosen before any proposed filling}
+\subsection{Two tests independent of the filling}
 In a square \(D\), divide each axis into \(H^8\) parts. In every
 cell \(Q\) independently choose a fair color \(j=1,2\), a uniform phase, a
 frequency \(H^{10}\le R_Q\le H^{11}\) with uniform logarithm,
@@ -252,12 +266,9 @@ this behavior. The witnesses with this fixed signal therefore
 have no uniform \(C^3\) bound. Higher orders require a
 different scaling.
 
-\verif{The full planar argument is in \cite[Sections~3--6]{Plane}.
-The separate plane source archive uses the entry point
-\texttt{Disproof/Theorem.lean}. In the common project see
-\texttt{Result/Obstruction.lean}.}
+The proof of the estimate is in \cite[Sections~3--6]{Plane}.
 
-\breaksec{The obstruction to a bounded filling}
+\section{The obstruction to a bounded filling}
 
 Work with sequences of maps in \(G\) that have one compact support
 and uniform bounds on the \(C^2\) displacements in both directions.
@@ -316,9 +327,9 @@ This calculation holds on every subsequence. It obstructs a
 bounded sequence of fillings. Section~\ref{sec:actual} explains the
 passage to actual diffeomorphisms.
 
-\breaksec{From a sequence to an actual fourth homotopy class}\label{sec:actual}
+\section{A class in the fourth homotopy group}\label{sec:actual}
 
-\paragraph{Avoiding all finite fillings.}
+\stephead{Avoiding all finite fillings.}
 Choose disjoint squares \(D_\ell\) tending to the origin inside a
 ball. In the \(\ell\)-th square use its own sequence of pairs,
 with fixed positive amplitude small enough for the \(C^2\)
@@ -359,7 +370,7 @@ prefix lengths to grow. Distinct branches eventually separate,
 so the resulting continuum of cycles is rationally independent
 after clearing denominators.
 
-\paragraph{The two triangles.}
+\stephead{The two triangles.}
 The affine interpolants of the lists \((fg,g,\id)\) and
 \((gf,f,\id)\) are \(C^2\) diffeomorphisms for sufficiently small
 \(\varepsilon\). Subtract the two triangles modulo constant right
@@ -372,12 +383,12 @@ For the boundary formula
    =(g,\id)-(f,\id)+(fg,g)-(gf,f),
 \]
 the terms involving \(fg=gf\) have already cancelled.
-The vertex-ratio chain map on the next page takes this cycle to
+The vertex-ratio chain map of Section~\ref{sec:shift} takes this cycle to
 \(z(f,g)\). Independence therefore survives in the local complex.
 For \(n=r=2\) the shift in Section~\ref{sec:shift} places these
 classes in \(\pi_4(F_2^2)\), which contradicts four-connectivity.
 
-\breaksec{The degree shift and the lower bound}\label{sec:shift}
+\section{The degree shift and the lower bound}\label{sec:shift}
 
 For \(G=\Diff_c^r(\R^n)\) let \(\X\) have as \(j\)-simplices
 \(C^r\)-continuous families \(u\colon\Delta^j\to G\) with common
@@ -392,7 +403,7 @@ multiplies adjacent ratios, so this is a chain map.
 
 The compact-support Mather--Thurston theorem gives
 \(H_*(\X;\Z)\cong H_*(\Omega^n F_n^r;\Z)\) for this model
-\cite{Mather,Mei}. See \cite[Section~11]{Critical} for conventions.
+\cite{Mather,Meig}. See \cite[Section~11]{Critical} for conventions.
 Haefliger's \(n\)-connectivity theorem gives a connected loop
 space here. Its fundamental group is abelian. Thus if the first
 positive local homology is in degree \(p\ge2\), degree-one
@@ -405,18 +416,18 @@ Hurewicz yields
 One more application of Hurewicz, now on \(\fspace\), identifies
 its first positive singular homology with that group.
 
-\alertline{Why the formula has a minimum of two}
+\subsection{The two lower bounds}
 Let \(d=r-1\ge1\) and \(p=\max(2,\lceil n/d\rceil)\).
 The two inputs for the lower bound have different ranges.
 \begin{enumerate}
 \item For \(j>0\) with \(jd<n\), the strict vanishing theorem
-\cite[Theorem~1]{Sharp} gives \(H_j(\X;\Z)=0\).
+\cite[Theorem~1.1]{Sharp} gives \(H_j(\X;\Z)=0\).
 The proof subdivides the parameter cubes, moves the marked
 charts coherently and places the spatial pieces with disjoint
 supports. The strict inequality leaves room for the placement.
 The mixed terms in the addition of pieces are filled inductively.
 \item Even when \(d\ge n\) the first group \(H_1(\X;\Z)\)
-vanishes \cite[Corollaries~2--3]{Critical}. This includes \(r=n+1\).
+vanishes \cite[Corollaries~10.1 and 11.1]{Critical}. This includes \(r=n+1\).
 For the unit ball and a fixed larger ball, every sufficiently
 small \(Y\) supported in the first factors as \(\prod [A_j,b_j]\)
 in the second, with fixed smooth \(A_j\) and
@@ -433,7 +444,7 @@ cycles in \(H_p(\X;\Z)\). The direct formal comparison works
 with finite chains and does not take the cited geometric
 isomorphism as an axiom.
 
-\breaksec{The first cycles when the codimension is large}
+\section{The first cycles in high codimension}
 
 Suppose \(2d\le n\), where \(d=r-1\ge1\), and take
 \(p=\lceil n/d\rceil\). We explain the two numerical inequalities
@@ -448,7 +459,7 @@ Adjacent transpositions cancel the interior faces. Moving a letter
 cyclically from the start to the end cancels the outer faces.
 
 Fix the face matching on a subsequence as on
-page~\pageref{sec:actual}. For the detector calculation \(f_j\)
+Section~\ref{sec:actual}. For the detector calculation \(f_j\)
 denote the active wave \emph{sequences} on the fresh cube, and
 the group is generated by bounded sequences of labels.
 Use the symmetric tensor \(c(g)=D^d\log\det Dg\). In
@@ -495,7 +506,7 @@ and successive vertex ratios give the alternating sum above.
 This gives \(\cont\) independent classes in local degree \(p\).
 The detector may depend on the proposed relation.
 
-\breaksec{Why two colors suffice when \texorpdfstring{\(n<2d\)}{n < 2d}}
+\section{Two colors in the range \texorpdfstring{\(n<2d\)}{n < 2d}}\label{two}
 
 The desired local degree is now \(p=2\), even if \(n\) is large.
 When \(n>2\), an obstruction in degree \(n\) alone leaves a gap
@@ -503,7 +514,7 @@ between vanishing and detection. Both colors instead sample the same covectors f
 ball \(Q\) away from zero in \(\R^n\). The precise input and
 selection estimates below are proved in \cite[Sections~2--4]{Exact}.
 
-\paragraph{Keeping the direction.}
+\stephead{Keeping the direction.}
 Work with the countable group generated by the letters of a proposed
 sequence of fillings. The limits of the tests record points \(y\),
 derivatives \(A_a(y)\), determinants \(J_a>0\) and a countable
@@ -516,7 +527,7 @@ against the wave. With \(w=A_a^{\mathsf T}q\) it reads
 Choosing a nonzero component of \(w\) in each slot gives the
 assertion. On the line it is automatic.
 
-\paragraph{The estimate that distinguishes the two ranges.}
+\stephead{The estimate that distinguishes the two ranges.}
 Extend the action to \((y,\xi)\mapsto(T_a y,A_a^{-\mathsf T}\xi)\).
 Lebesgue measure in the new variable cancels the spatial Jacobian.
 For \(\varphi(\xi)=1+|\xi|^d\), use the weight
@@ -534,7 +545,7 @@ that
 The \(j\)-th dyadic shell at infinity contributes \(O(2^{j(n-2d)})\).
 This is exactly where strict \(n<2d\) is useful.
 
-\paragraph{Pairing.}
+\stephead{Pairing.}
 Use the polynomial construction in the proof of the column
 selection lemma. Average the diagonal loss and the square costs
 over \(Q\) \emph{before} selecting a base point and a subsequence.
@@ -549,13 +560,13 @@ Thus \(\langle W_1(g)^h,W_2(h)\rangle/\|v\|^2\) is a
 two-cocycle with value one on the alternating pair. Indeed,
 \(W_1(f_1 f_2)=W_1(f_2 f_1)\) forces \(v^{f_2}=v\), and the
 opposite ordering has a zero factor. The
-construction on page~\pageref{sec:actual} supplies the
+construction on Section~\ref{sec:actual} supplies the
 independent local cycles, including when \(n=1\).
 
-\breaksec{Completing the calculation}
+\section{Proof of the classification}\label{conclusion}
 
-\paragraph{Size and degree.}
-In either range, Sections~4--7 give rationally independent integral
+\begin{proof}[Proof of Theorems~\ref{class} and~\ref{first}]
+In either range, Sections~\ref{sec:actual}--\ref{two} give rationally independent integral
 classes in \(H_p(\X;\Z)\) indexed by infinite binary strings.
 Each simplex in \(\X\) has a jointly continuous representative
 determined by its values on a countable dense set. Thus there are
@@ -571,7 +582,7 @@ give \(k\le2n\). Equality holds when \(n=2\) or \(d=1\).
 In every other case \(n\ge3\) and \(d\ge2\), so
 \(n\le(n-1)d\) and \(2\le n-1\), giving \(k<2n\).
 
-\paragraph{The two exceptional orders.}
+\stephead{The two exceptional orders.}
 For \(r=1\), Tsuboi's theorem \cite{Tsu} gives vanishing in all
 degrees. The accompanying proof in \cite[Sections~12, 13 and 18]{Finite}
 fills integral local cycles in every positive degree.
@@ -582,8 +593,9 @@ The spatial comparison proved there gives connectivity through
 calculation does not pass to the smooth endpoint by taking
 \(r\to\infty\). In fact the finite first degree is eventually
 \(n+2\) for each fixed \(n\).
+\end{proof}
 
-\paragraph{What happens to spheres.}
+\stephead{Sphere maps and lifts.}
 A free nullhomotopy gives an extension on the cone over the sphere,
 which is a disk with the specified boundary. An extension gives a
 free nullhomotopy by contraction. The spaces here are simply
@@ -602,33 +614,41 @@ at order four becomes zero at order three, whose first nonzero
 degree is eight. The formula alone does not determine the map
 between two adjacent orders with the same first degree.
 
-\verif{\texttt{Result/Main.lean}, \texttt{Result/Exact.lean},
-\texttt{HTSmooth.lean},\\
-\texttt{FirstOrder/Classification.lean}.}
+\appendix
+\section{Formal statements and comparisons}\label{formal}
+The model is defined in \code{Uniform/Question.lean} of
+\cite{Formal}. The maps changing the order are in
+\code{Uniform/Forget.lean}. The modules \code{Audit/Main.lean}
+and \code{Result/Models.lean} compare models independently of
+the classification. The separate plane project gives the
+counterexample in \code{Disproof/Theorem.lean}. In the common
+project the corresponding result is in \code{Result/Obstruction.lean}.
 
-\clearpage\linespread{1.01}\normalsize
-\section{Checking the result}
+In the common project the main conclusions in
+\code{Result/Main.lean} and \code{Result/Exact.lean} belong to
+the namespace \code{RegularityProfile}. Table~\ref{table:Lean}
+lists the declarations. The two endpoint results use
+\code{HTSmooth.lean} and \code{FirstOrder/Classification.lean}.
 
-Start with \texttt{Uniform/Question.lean} in the 5,481-module
-proof project. The main conclusions belong to the
-\texttt{RegularityProfile} namespace.
+\begin{table}[htbp]
+\caption{Declarations in the namespace \code{RegularityProfile}.}\label{table:Lean}
+\centering\small
 
-\begin{center}
-\small
 \begin{tabular}{@{}ll@{}}
 \toprule
-\texttt{pointwise}, \texttt{every\_pair} & Fixed and universal basepoints\\
-\texttt{sphere\_pair} & The criterion for prescribed boundaries\\
-\texttt{plane} at \(d=1\) & The smallest counterexample\\
-\texttt{exact\_first}, \texttt{exact\_rank} & First nonzero group, size and rank\\
-\texttt{exact\_homology} & Integral singular homology\\
-\texttt{exact\_extensions\_at} & All cutoffs for round spheres\\
-\texttt{change\_of\_order} & Forgetful maps and lifting\\
+\code{pointwise}, \code{every\_pair} & Fixed and universal basepoints\\
+\code{sphere\_pair} & The criterion for prescribed boundaries\\
+\code{plane} at \(d=1\) & The smallest counterexample\\
+\code{exact\_first}, \code{exact\_rank} & First nonzero group, size and rank\\
+\code{exact\_homology} & Integral singular homology\\
+\code{exact\_extensions\_at} & All cutoffs for round spheres\\
+\code{change\_of\_order} & Forgetful maps and lifting\\
 \bottomrule
-\end{tabular}
-\end{center}
 
-The file \texttt{verify.py} checks the frozen sources against the
+\end{tabular}
+\end{table}
+
+The file \code{verify.py} checks the frozen sources against the
 pinned mathematical library. The independent comparison script
 builds 38 proposed theorem types separately. It also requires
 rejection of altered versions of five statements. The portable
@@ -637,66 +657,71 @@ These checks are limited to the formal statements. In particular,
 they do not certify each line of the accompanying exposition or
 every further result discussed in those manuscripts.
 
-\begingroup\small
-\begin{thebibliography}{12}
-\raggedright\setlength{\itemsep}{3pt}
-\bibitem{Plane}
-\emph{A counterexample to the finite-regularity Haefliger--Thurston
-conjecture}. Companion manuscript, \texttt{Counterexample-C2.pdf}.
-\bibitem{Exact}
-\emph{The first nonzero homotopy group of the framed Haefliger space}.
-Companion manuscript, \texttt{First-degree.pdf}.
-\bibitem{Critical}
-\emph{Perfectness in finite differentiability and the first
-Haefliger--Thurston obstruction}. Companion manuscript, \texttt{Critical-order.pdf}.
-\bibitem{Sharp}
-\emph{The first homotopy obstruction at finite differentiability}.
-Companion manuscript,
-\texttt{Sharp-range.pdf}.
-\bibitem{Finite}
-\emph{Haefliger--Thurston connectivity at finite differentiability}.
-Companion manuscript,
-\texttt{Finite-regularity.pdf}.
-\bibitem{Smooth}
-\emph{The smooth Haefliger--Thurston conjecture}.
-Companion manuscript, \texttt{Smooth-HT.pdf}.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.32\baselineskip}
+
 \bibitem{Mather}
-J. N. Mather,
+J.~N.~Mather,
 \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.2/ICM1974.2.ocr.pdf\#page=43}{\emph{Foliations and local homology of groups of diffeomorphisms}},
 Proceedings of the International Congress of Mathematicians,
 Vancouver 1974, vol.~II, 1975, pp.~35--37.
 See Theorem~2 and the Main Theorem.
 
-\bibitem{Mei}
-G. Meigniez,
-\href{https://arxiv.org/pdf/1808.02377\#page=8}{\emph{Quasi-complementary
-foliations and the Mather--Thurston theorem}},
-arXiv:1808.02377. See Theorem~1.8 and Note~1.10.
+\bibitem{Meig}
+G.~Meigniez, \href{https://doi.org/10.2140/gt.2021.25.643}{\emph{Quasicomplementary foliations and the Mather--Thurston theorem}},
+Geom. Topol. \textbf{25} (2021), no.~2, 643--710. See also
+\href{https://arxiv.org/pdf/1808.02377v6}{arXiv:1808.02377v6},
+Theorems~1.2 and 1.8 and Note~1.10.
 
 \bibitem{NPL}
-S. Nariman,
-\href{https://doi.org/10.1112/S0010437X24007498}{\emph{PL homeomorphisms
-of surfaces and codimension \(2\) PL foliations}},
-Compositio Mathematica \textbf{160} (2024). See Conjecture~1.1.
+S.~Nariman,
+\href{https://doi.org/10.1112/S0010437X24007498}{\emph{PL homeomorphisms of surfaces and codimension \(2\) PL foliations}},
+Compos. Math. \textbf{160} (2024), 2684--2703.
 
-\bibitem{N}
-S. Nariman,
-\href{https://arxiv.org/html/2401.04047v2\#S2}{\emph{Foliations and
-diffeomorphism groups}}, arXiv:2401.04047v2.
-See Conjecture~2.1, Theorem~3.1 and equation~(2).
+\bibitem{Nsurvey}
+S.~Nariman, \href{https://doi.org/10.1090/noti3080}{\emph{Foliations and diffeomorphism groups}},
+Notices Amer. Math. Soc. \textbf{71} (2024), no.~11, 1471--1483.
+Numbering follows \href{https://arxiv.org/html/2401.04047v2\#S2}{arXiv:2401.04047v2}, \S\S2--4.
 
 \bibitem{NY}
-S. Nariman and M. Yazdi,
-\href{https://arxiv.org/pdf/2503.18274\#page=31}{\emph{Problem
-list on foliations and diffeomorphism groups}}, arXiv:2503.18274.
-See Section~9.1 by G. Meigniez.
+S.~Nariman and M.~Yazdi, \href{https://arxiv.org/abs/2503.18274}{\emph{Problem list on foliations and diffeomorphism groups}},
+preprint, \href{https://arxiv.org/pdf/2503.18274v2\#page=31}{arXiv:2503.18274v2} (2025).
+See \S9.1 by G.~Meigniez, Question~9.1.
 
 \bibitem{Tsu}
-T. Tsuboi,
+T.~Tsuboi,
 \href{https://annals.math.princeton.edu/1989/130-2/p01}{\emph{On the
 foliated products of class \(C^1\)}},
-Annals of Mathematics (2) \textbf{130} (1989), 227--271.
+Ann. of Math. (2) \textbf{130} (1989), no.~2, 227--271.
 
+\bibitem{Formal}
+\href{https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.2.0}{\emph{Haefliger--Thurston connectivity by differentiability order}},
+Lean~4 formalization and verification records, version~0.2.0 (2026).
+\href{https://github.com/Rshin2024/haefliger-thurston/tree/v0.2.0/regularity}{Sources and supplementary comparisons}.
+
+\bibitem{Plane}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/Counterexample-C2.pdf}{\emph{A counterexample to the finite-regularity Haefliger--Thurston conjecture}},
+companion manuscript, December 2026.
+
+\bibitem{Sharp}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/Sharp-range.pdf}{\emph{The first homotopy obstruction at finite differentiability}},
+companion manuscript, December 2026.
+
+\bibitem{Exact}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/First-degree.pdf}{\emph{The first nonzero homotopy group of the framed Haefliger space}},
+companion manuscript, December 2026.
+
+\bibitem{Critical}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/Critical-order.pdf}{\emph{Perfectness in finite differentiability and the first Haefliger--Thurston obstruction}},
+companion manuscript, December 2026.
+
+\bibitem{Finite}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/regularity/Finite-regularity.pdf}{\emph{Haefliger--Thurston connectivity at finite differentiability}},
+companion manuscript, December 2026.
+
+\bibitem{Smooth}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/Smooth-HT.pdf}{\emph{The smooth Haefliger--Thurston conjecture}},
+companion manuscript, December 2026.
 \end{thebibliography}
-\endgroup
+
 \end{document}

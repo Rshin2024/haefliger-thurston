@@ -1,50 +1,65 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.03in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage{xcolor}
-\definecolor{link}{HTML}{035F60}
-\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+% AMS-LaTeX. Standalone source. Run Tectonic or XeLaTeX until the references stabilize.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{53pc}
+\calclayout
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{0pt plus .5pt}
-\widowpenalty=6000
-\clubpenalty=6000
-\displaywidowpenalty=6000
-\newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.92\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.28\linespacing}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.57\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% A short name for a declaration in the formal development.
+\ExplSyntaxOn
+\tl_new:N \l_ht_identifier_tl
+\NewDocumentCommand{\code}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_ht_identifier_tl { #1 }
+    \tl_replace_all:Nnn \l_ht_identifier_tl {.}{.\allowbreak}
+    \tl_replace_all:Nnn \l_ht_identifier_tl {/}{/\allowbreak}
+    \textnormal{\small\ttfamily \tl_use:N \l_ht_identifier_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+% Mathematical notation.
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\Diff}{\mathrm{Diff}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\GL}{\mathrm{GL}}
-\newcommand{\supp}{\operatorname{supp}}
-\definecolor{headgray}{HTML}{576372}
-\definecolor{headrule}{HTML}{8CB5B1}
-\makeatletter
-\def\ps@research{%
- \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot
- \def\@oddhead{\vbox{\hbox to\textwidth{%
-   \normalfont\sffamily\fontsize{8}{10}\selectfont
-   \color{link}\bfseries GEOMETRIC TOPOLOGY\quad/\quad FINITE DIFFERENTIABILITY\hfil
-   \color{headgray}\mdseries RESEARCH DRAFT\quad/\quad UNREVIEWED}%
-   \vskip7pt{\color{headrule}\hrule height .45pt}}}
- \let\@evenhead\@oddhead}
-\makeatother
-\setlength{\headheight}{16pt}
-\setlength{\headsep}{20pt}
-\pagestyle{research}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\EE}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\hfib}{\operatorname{hofib}}
 \newcommand{\dd}{\mathrm d}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-\newcommand{\cstatus}{\noindent\textsf{\bfseries\color{link}Status.}\enspace
-This is an unreviewed, AI-assisted research manuscript.
-The mathematical argument is given below, with external theorems identified where used.
-Independent scrutiny is needed.}
-\setlength{\parindent}{1.25em}
 \newcommand{\Fr}{F_n^r}
 \newcommand{\GN}{G_n^r}
 \newcommand{\HH}{\mathcal H}
@@ -53,19 +68,22 @@ Independent scrutiny is needed.}
 \newcommand{\idc}{\mathbf 1}
 \newcommand{\sphere}{\mathbb S^{n-1}}
 \newcommand{\tensorp}{\mathbin{\otimes}}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{claim}[theorem]{Claim}
 \newcommand{\Xt}[1]{X(#1)}
 \newcommand{\Fone}{F^1_n}
 \newcommand{\red}{\widetilde C}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
-\title{Haefliger--Thurston connectivity\\ at finite differentiability}
-\author{Classification by positive integer order}
+
+\title[Connectivity at finite differentiability]{\large Haefliger--Thurston connectivity\\[2pt] at finite differentiability}
+% An author, address and electronic address may be specified here.
 \date{December 2026}
+\subjclass[2020]{Primary 57R32. Secondary 57R30, 57R50}
+\keywords{Haefliger structures, diffeomorphism groups, commuting cycles, homotopy groups}
+\thanks{The proofs, exposition and Lean~4 formalization were developed with AI assistance.}
 \hypersetup{pdftitle={Haefliger--Thurston connectivity at finite differentiability},
-pdfsubject={Counterexamples, order-one acyclicity and integral proof verification}}
+  pdfsubject={Commuting cycles and the case of differentiability one},
+  pdfkeywords={Haefliger structures, diffeomorphism groups, commuting cycles, homotopy groups}}
+
 \begin{document}
-\maketitle\thispagestyle{research}
 \begin{abstract}
 For a fixed positive finite integer \(r\), the framed classifying
 space of \(C^r\) Haefliger structures is \(2n\)-connected in every
@@ -79,8 +97,10 @@ Tsuboi's weak contractibility theorem. The accompanying Lean
 project proves the classification and the first nonvanishing
 result directly. We also give a written extension to higher degrees.
 \end{abstract}
-\cstatus
-\section{Results and scope}
+\maketitle
+\markboth{CONNECTIVITY AT FINITE DIFFERENTIABILITY}{CONNECTIVITY AT FINITE DIFFERENTIABILITY}
+
+\section{The connectivity bound at a fixed order}
 
 For a positive integer \(r\), take the topological groupoid of
 germs of local \(C^r\) diffeomorphisms of \(\R^n\). A fixed local
@@ -94,7 +114,7 @@ topological nerves, set
 The question asks for vanishing through degree \(2n\) once the
 normal bundle has been framed. We address the finite-order
 formulation of \cite[Conjecture~1.1]{NPL} and
-\cite[Conjecture~2.1]{N}. The smooth formulation
+\cite[Conjecture~2.1]{Nsurvey}. The smooth formulation
 in \cite[Question~9.1]{NY} has different hypotheses.
 
 \begin{theorem}\label{thm:main}
@@ -106,7 +126,6 @@ is \((n+1)\)-connected and
 \]
 In particular \(n+2=2r\le 2n\).
 \end{theorem}
-
 
 \begin{theorem}[Classification]\label{cor:all}
 Fix a positive finite integer \(r\). The following are equivalent.
@@ -125,12 +144,12 @@ Degree zero asks for paths between any two points. In positive
 degrees free nullhomotopy gives extension by coning, and an
 extension gives a free nullhomotopy. Changing basepoint along
 a homotopy carries a zero class to a zero class.
-At order one Tsuboi's theorem \cite{Tsu} gives (3), hence (1).
+At order one Tsuboi's theorem \cite{Tsu} gives the third assertion, hence the first.
 We give a proof in Sections~\ref{sec:first-start}--\ref{sec:first-end}.
-At every higher integer order Theorem~\ref{thm:main} contradicts (1).
+At every higher integer order Theorem~\ref{thm:main} contradicts the first assertion.
 \end{proof}
 
-\paragraph{The smallest counterexample.}
+\stephead{The smallest counterexample.}
 At \(r=n=2\), the fiber is \(3\)-connected but has
 \(\pi_4\otimes\Q\) of dimension \(2^{\aleph_0}\).
 Thus there is a map \(S^4\to F^2_2\) which does not extend
@@ -139,7 +158,7 @@ endpoint. At \(r=3,n=4\), it occurs in degree six, two degrees
 before the endpoint. This answers the question quantified over
 codimensions. It does not classify every individual pair \((r,n)\).
 
-\paragraph{Further degrees.}
+\stephead{Further degrees.}
 The following result uses an additional argument with a
 determinant and a sum over set partitions.
 \begin{theorem}\label{thm:more}
@@ -151,24 +170,19 @@ integer \(p\ge\lceil n/(r-1)\rceil\) we have
 \]
 \end{theorem}
 
-
 For \(r=2\), this gives nonvanishing at the endpoint \(2n\) in
 every codimension \(n\ge2\). We make no assertion here that the
 indicated range starts at the first nonzero group for \(n>2(r-1)\).
 
-\paragraph{Verification and reading order.}
-The Lean proofs of Theorems~\ref{thm:main} and~\ref{cor:all}
-use no comparison theorem as a premise. Start with the files
-\texttt{FirstOrder/Classification.lean} and \texttt{Family/Theorem.lean}.
-The conclusions include exact integral and rational rank, the
-cardinality of the first nonzero group and pairwise nonhomotopic
-nonextendible spheres. See Sections~\ref{sec:formal}
-and~\ref{sec:first-lean} for a guide to the files.
-The written proofs use the classical compact-support comparison
-to shorten the geometric deductions. The extension to \(p>2\)
-in Theorem~\ref{thm:more} is a paper argument outside the Lean proof.
+The first two theorems have formal proofs which take no
+comparison theorem as a premise. For the passage to homotopy groups
+below, we use the compact-support comparison. The argument for
+\(p>2\) in Theorem~\ref{thm:more} uses the additional primitive
+calculation of Section~\ref{sec:primitive}.
+Appendices~\ref{sec:formal} and~\ref{sec:first-lean} describe
+the formal proofs.
 
-\paragraph{The space being tested.}
+\subsection{The framed classifying space}
 A point in the fiber consists of a point of the germ realization
 and a path from its derivative image to the vertex of the linear
 realization. Our classifying space convention uses face identifications
@@ -181,11 +195,11 @@ comparison here that would require the degeneracies to be closed
 cofibrations. The path fiber uses the ordinary compact-open
 topology on paths.
 
-\paragraph{Outline of the counterexample.}
+\subsection{The two dimension inequalities}
 Write \(d=r-1\). The estimates require
-\[
-                       2d\le n\le pd.                             \tag{1}
-\]
+\begin{equation}\label{eq:1}
+2d\le n\le pd.
+\end{equation}
 The first inequality controls averages over directions. The second
 makes it possible to integrate a product of \(p\) coefficients.
 A finite sum over partitions produces primitive classes for the
@@ -238,15 +252,15 @@ identity entries. Its differential is
 \end{split}
 \]
 Thus commutation gives the cycle
-\[
-            z(f_1,\ldots,f_p)=
+\begin{equation}\label{eq:2}
+z(f_1,\ldots,f_p)=
      \sum_{\pi\in S_p}\operatorname{sgn}(\pi)
-          [f_{\pi(1)}|\cdots|f_{\pi(p)}].                       \tag{2}
-\]
+          [f_{\pi(1)}|\cdots|f_{\pi(p)}].
+\end{equation}
 
 \begin{theorem}\label{thm:tori}
 For integers \(r\ge2\) and \(2(r-1)\le n\le p(r-1)\),
-there are continuum many rationally independent classes of (2)
+there are continuum many rationally independent classes of~\eqref{eq:2}
 in \(H_p(G^\delta;\Q)\). The tuples can be taken arbitrarily
 small in \(C^r\), with a common support in any given open ball,
 and smooth off a common single point. One can require the entries
@@ -265,9 +279,9 @@ a group. A fixed bound on the norms and inverses ensures a uniform
 positive lower bound on \(J_a\). In particular \(c(a)\) is uniformly
 bounded for every bounded sequence. Differentiating
 \(\log J_{gh}=\log J_g\circ h+\log J_h\) gives
-\[
-          c(gh)=h^*c(g)+c(h)+L(g,h).                            \tag{3}
-\]
+\begin{equation}\label{eq:3}
+c(gh)=h^*c(g)+c(h)+L(g,h).
+\end{equation}
 Here \(L=0\) for \(d=1\). In general, every term of \(L\) contains
 derivatives of \(\log J_g\) of order at most \(d-1\) and derivatives
 of \(h\) of order at most \(d\). Its components are uniformly
@@ -305,21 +319,21 @@ is always taken before adding the disjoint pieces.
 
 Choose \(\epsilon>0\) small and fixed, independent of \(m\).
 For color \(i\) use the map \(f_{i,m}=\id+V_{i,m}\) with
-\[
- V_{i,m}(y)=\epsilon\sum_{i_Q=i}\lambda_Q^{-r}\theta_Q\,
-       \chi_Q(y)\cos\big(\rho_Q(y)-r\pi/2\big).                   \tag{4}
-\]
+\begin{equation}\label{eq:4}
+V_{i,m}(y)=\epsilon\sum_{i_Q=i}\lambda_Q^{-r}\theta_Q\,
+       \chi_Q(y)\cos\big(\rho_Q(y)-r\pi/2\big).
+\end{equation}
 By differentiation and disjoint supports, for fixed \(D\) we have
-\[
- \begin{aligned}
+\begin{equation}\label{eq:5}
+\begin{aligned}
    \lVert D^k V_{i,m}\rVert_\infty &\le C\epsilon m^{-10(r-k)}
                                      \qquad(0\le k\le r),\\
    \lVert D^{r+1} V_{i,m}\rVert_\infty &\le C\epsilon m^{11},\\
    D^r V_{i,m}
      &=\epsilon\sum_Q Z_{i,Q}\,\theta_Q\otimes\theta_Q^{\otimes r}
                                                 +o(1).
- \end{aligned}\tag{5}
-\]
+ \end{aligned}
+\end{equation}
 We use Euclidean duality in the covariant slots. A derivative put
 on the cutoff in place of the phase costs \(O_D(m^{-2})\) in the
 last line. All error estimates here are uniform in the draws and in
@@ -331,15 +345,15 @@ Successive differentiation of the inverse identity gives
 When computing \(c(f_{i,m})\), the term involving the top derivative
 of the displacement applies the differential of \(\log\det\) at
 \(I+DV_{i,m}\) to \(D^r V_{i,m}\), leaving \(d\) free slots. That
-differential converges to trace. All other terms tend to zero by (5).
-The trace pairs two unit vectors in (5), so
-\[
- c(f_{i,m})=\epsilon R_{i,m}+o(1),\qquad
- R_{i,m}(x)=\sum_Q Z_{i,Q}(x)\theta_Q^{\otimes d}.                 \tag{6}
-\]
+differential converges to trace. All other terms tend to zero by~\eqref{eq:5}.
+The trace pairs two unit vectors in~\eqref{eq:5}, so
+\begin{equation}\label{eq:6}
+c(f_{i,m})=\epsilon R_{i,m}+o(1),\qquad
+ R_{i,m}(x)=\sum_Q Z_{i,Q}(x)\theta_Q^{\otimes d}.
+\end{equation}
 
 We may instead use the time-one maps of the vector fields \(V_{i,m}\).
-Here are details to justify (6) at the top derivative. For
+Here are details to justify~\eqref{eq:6} at the top derivative. For
 \(|t|\le1\) let \(u_t\) be the time-\(t\) flow of one such field \(V\).
 The integral equation for \(u_t\) gives
 \(\|u_t-\id\|_\infty=O(m^{-10r})\).
@@ -347,16 +361,16 @@ The equations for the first \(r\) derivatives, in increasing order,
 give \(Du_t=I+o(1)\), \(D^j u_t=o(1)\) for \(2\le j<r\),
 and \(\|D^r u_t\|_\infty=O_D(\epsilon)\).
 Indeed the linear term in each equation is
-\(DV(u_t)D^j u_t\), and the remaining terms are bounded by (5)
+\(DV(u_t)D^j u_t\), and the remaining terms are bounded by~\eqref{eq:5}
 and the earlier estimates. Gronwall's inequality gives the claims.
 Consequently \(D^r(V\circ u_t)=D^r V+o(1)\). In the leading term,
 moving the argument of \(D^rV\) costs at most \(O(m^{11-10r})\),
 and every chain-rule term with fewer than \(r\) derivatives of
-\(V\) tends to zero. Integration for \(0\le t\le1\) now gives (5)
-at top order for \(u_1-\id\), and (6) follows. The fields on
+\(V\) tends to zero. Integration for \(0\le t\le1\) now gives~\eqref{eq:5}
+at top order for \(u_1-\id\), and~\eqref{eq:6} follows. The fields on
 distinct colors commute.
 
-\section{The space that records which tests coincide}\label{sec:marks}
+\section{Coincidence of tests}\label{sec:marks}
 
 This section describes the limiting coordinates for any sequence
 of draws. The sampling argument below will fix the draws once, with
@@ -374,7 +388,7 @@ are diffeomorphisms of class at least \(C^1\). Write
 \(A_a(x)=Da_\infty(x)\) and \(j_a(x)=\det A_a(x)>0\).
 The limit map respects composition.
 
-\paragraph{Recording the distances.}
+\stephead{Recording the distances.}
 For \(v\in\R^n\) put
 \[
   \tau_m(v)=\min\{11,\max\{10,-\log|v|/\log m\}\},
@@ -399,10 +413,10 @@ to \(h_\infty x\) and makes the coordinate substitutions
 these substitutions with base \(h_m x\), hence differs from
 \(T_h z_m(x)\) by a term tending uniformly to zero in product
 distance. Changing variables before taking the weak limit gives
-\[
-                 \int H(T_h z) j_h(x)\,\dd\nu(z)=
-                              \int H(z)\,\dd\nu(z) .              \tag{7}
-\]
+\begin{equation}\label{eq:7}
+\int H(T_h z) j_h(x)\,\dd\nu(z)=
+                              \int H(z)\,\dd\nu(z) .
+\end{equation}
 Use continuous functions first and then equality of measures.
 
 Adjoin \(s\in[10,11]\) with independent Lebesgue measure and keep
@@ -413,19 +427,19 @@ only the following coordinates
 Call this projection \(q(z,s)\), its compact image \(Y\), and the
 image measure \(\zeta=q_*(\nu\,\dd s)\). Write
 \(\Phi_m(x,s)=q(z_m(x),s)\).
-All the \(T_h\) descend to \(Y\) with \(s\) fixed, and (7) holds
+All the \(T_h\) descend to \(Y\) with \(s\) fixed, and~\eqref{eq:7} holds
 with \(y,\zeta\) in place of \(z,\nu\).
 
 \begin{lemma}\label{lem:tied}
 At almost every \(y\), define \(a\sim_y b\) by
 \(\min\{s,t_{a,b}\}=s\). This is an equivalence relation.
 For equivalent \(a,b\),
-\[
- \begin{gathered}
+\begin{equation}\label{eq:8}
+\begin{gathered}
  B_a=B_b,\qquad a_\infty x=b_\infty x,\qquad A_a(x)=A_b(x),\\
                        T_a y=T_b y .
- \end{gathered}\tag{8}
-\]
+ \end{gathered}
+\end{equation}
 The classes at \(y\) are in bijection with those at \(T_h y\)
 by \([a]\mapsto[ah^{-1}]\).
 \end{lemma}
@@ -459,7 +473,7 @@ The triangle inequality for the marks gives, for \(g,k\in\Gamma\),
 This proves \(T_a y=T_b y\), explaining the need for truncation at
 \(s\) in the definition of \(Y\). The bijection follows from the
 right substitutions. All exceptions can be removed on one invariant
-null set using countability and (7).
+null set using countability and~\eqref{eq:7}.
 \end{proof}
 
 Call a class \([a]\) active when \(B_a>0\). Choose its first member
@@ -477,15 +491,15 @@ Set \(\beta=d/n\). For a nonzero covector \(\xi\), let
 \]
 Thus \(\xi^{\otimes d}[P_d(\xi)]=1\). In particular, for an invertible
 matrix \(A\) of positive determinant and \(0<k\le n\),
-\[
- (\det A)^{k/n}\int_{\sphere}|A^{\mathsf T}\theta|^{-k}\,
-                                    \dd\sigma(\theta)\le1 .        \tag{9}
-\]
+\begin{equation}\label{eq:9}
+(\det A)^{k/n}\int_{\sphere}|A^{\mathsf T}\theta|^{-k}\,
+                                    \dd\sigma(\theta)\le1 .
+\end{equation}
 For \(k=n\) this is equality by computing the volume of the ellipsoid
 \(\{|A^{\mathsf T}x|\le1\}\) in polar coordinates and by a linear
 change of variables. The other exponents follow by H\"older.
 
-\paragraph{The coefficient space.}
+\stephead{The coefficient space.}
 Let \(\HH\) consist of measurable real arrays \(u(y,i,[a])\) on the active
 classes, with finite squared norm \(\int_Y\sum_{i,[a]}|u(y,i,[a])|^2\dd\zeta\).
 Identify arrays equal almost everywhere. The first-member convention
@@ -499,11 +513,10 @@ linear span. In fact a vector orthogonal to them has each
 cylinder functions and uniform approximation by Lipschitz ones.
 
 Associate to each symbol \(e(a,i,W)\) the contravariant test field
-\[
- U_m(a,i,W)(x)=J_{a_m}(x)^\beta\sum_Q
+\begin{equation}\label{eq:10}
+U_m(a,i,W)(x)=J_{a_m}(x)^\beta\sum_Q
     W(\Phi_m(x,s_Q))Z_{i,Q}(a_mx)P_d(Da_m(x)^{\mathsf T}\theta_Q).
-                                                                    \tag{10}
-\]
+\end{equation}
 Use \(\langle\, ,\,\rangle_2\) for integration of the Euclidean tensor
 inner product over \(K\), and \(V[U]\) for covariant contraction.
 
@@ -513,20 +526,20 @@ subsequence in Section~\ref{sec:marks} the following assertions
 hold after taking the indicated limits there.
 For any finite sum of test symbols with sum \(e\in\HH\), and
 corresponding sum \(U_m\), we have
-\[
-                \limsup_m\|U_m\|_2\le\|e\|_{\HH}.                 \tag{11}
-\]
+\begin{equation}\label{eq:11}
+\limsup_m\|U_m\|_2\le\|e\|_{\HH}.
+\end{equation}
 For each single test we have
-\[
- \limsup_m\int_K |U_m(a,i,W)|\,\dd x
-                     \le \frac1p\int_Y |W| B_a\,\dd\zeta.        \tag{12}
-\]
+\begin{equation}\label{eq:12}
+\limsup_m\int_K |U_m(a,i,W)|\,\dd x
+                     \le \frac1p\int_Y |W| B_a\,\dd\zeta.
+\end{equation}
 The fields \(U_m\) pair to zero in the limit with every fixed
-continuous covariant field. The fields in (6) satisfy
-\[
- \lim_m\int_K R_{j,m}[U_m]\,\dd x
-              =\langle e(\id,j,1), e\rangle_{\HH}.               \tag{13}
-\]
+continuous covariant field. The fields in~\eqref{eq:6} satisfy
+\begin{equation}\label{eq:13}
+\lim_m\int_K R_{j,m}[U_m]\,\dd x
+              =\langle e(\id,j,1), e\rangle_{\HH}.
+\end{equation}
 \end{proposition}
 
 \begin{proof}
@@ -534,7 +547,7 @@ We separate the uniform sampling step from the calculation of the
 mean, since some of the coordinate maps will be chosen after the
 draws have been fixed.
 
-\paragraph{Uniform sampling.}
+\stephead{Uniform sampling.}
 At this step use arbitrary finite lists of \(C^r\) diffeomorphisms
 satisfying fixed integer bounds for the support radii, displacement
 norms and inverse displacement norms. The maps include every word
@@ -542,11 +555,11 @@ appearing in the finitely many coordinates under test. They may be
 treated as separate inputs. For a fixed finite number of inputs,
 use the following scalar integrals as tests.
 \begin{itemize}
-\item Integrate a component of (10), with a fixed Lipschitz
+\item Integrate a component of~\eqref{eq:10}, with a fixed Lipschitz
 multiplier on \(K\) as needed, or the inner product of two fields
-of type (10).
+of type~\eqref{eq:10}.
 \item Integrate a contraction of \(R_{j,m}\) with a field of type
-(10).
+\eqref{eq:10}.
 \item Integrate the upper bound for \(|U_m(a,i,W)|\) obtained by
 replacing \(W\) by \(|W|\), the cosine by one and \(P_d\) by its
 norm, keeping the color indicator.
@@ -558,13 +571,13 @@ a bounded number of inverse images of that cell, of volume
 \(O(m^{-8n})\) by the inverse bounds. The integrands are uniformly
 bounded, since the arguments of \(P\) lie in a fixed compact annulus.
 The bounded differences inequality therefore gives
-\[
-   \Prob\{ |I_m-\EE I_m|>m^{-1}\}
-                       \le 2\exp(-c m^{8n-2})                     \tag{14}
-\]
+\begin{equation}\label{eq:14}
+\Prob\{ |I_m-\EE I_m|>m^{-1}\}
+                       \le 2\exp(-c m^{8n-2})
+\end{equation}
 for each scalar integral with fixed inputs. Indeed the sum of the
 squared bounds for the individual changes is \(O(m^{-8n})\). One
-can obtain (14) by revealing the draws successively and applying
+can obtain~\eqref{eq:14} by revealing the draws successively and applying
 the exponential moment bound for bounded, centered martingale
 increments.
 
@@ -590,7 +603,7 @@ cells. At fixed image point the dependence on the other marks is
 uniformly Lipschitz, as is the dependence on the derivative matrix
 on the given bounds. The same estimates apply to the means.
 
-Since \(8n-2>6n\) for \(n\ge2\), the union bound in (14) is
+Since \(8n-2>6n\) for \(n\ge2\), the union bound in~\eqref{eq:14} is
 summable over \(m\) for each such list of tests on the net.
 Index the coordinates by positions in the list of input maps.
 Absorb a fixed Lipschitz multiplier into the profile via the base
@@ -607,18 +620,18 @@ independently of \(\Gamma\). The mean here always denotes the
 function calculated with the inputs frozen, evaluated afterwards
 on the chosen inputs.
 
-\paragraph{A uniform estimate for phases.}
+\stephead{A uniform estimate for phases.}
 For measurable \(F(\theta,s)\) bounded by \(C\) and Lipschitz
 in \(s\) with constant at most \(C\), uniformly over \(\theta\),
 we have
-\[
+\begin{equation}\label{eq:15}
 \begin{split}
   &\int_{\sphere}\int_{10}^{11}
        F(\theta,s)\cos(m^s\theta\cdot v)\,\dd s\,\dd\sigma \\
   &\hspace{13mm}=\int_{\sphere}\int_{10}^{\tau_m(v)}
        F(\theta,s)\,\dd s\,\dd\sigma+O_n(C/\log m)
-\end{split}\tag{15}
-\]
+\end{split}
+\end{equation}
 uniformly in \(v\). To see this, let \(t=|\theta\cdot v|\).
 For \(t>0\) substitute \(u=m^s t\). Below one the error from
 replacing \(\cos u\) by one has bounded integral against
@@ -632,10 +645,10 @@ the interval length by at most
 \(|\log|\theta\cdot(v/|v|)||/\log m\) almost everywhere.
 The numerator has a finite spherical integral independent of
 the unit vector, as seen by slicing the sphere near the equator.
-This proves (15).
+This proves~\eqref{eq:15}.
 
-\paragraph{Mean of a product.}
-Pair (10) for \(a,i,W\) and \(b,j,W'\). For frozen inputs, phase
+\stephead{Mean of a product.}
+Pair~\eqref{eq:10} for \(a,i,W\) and \(b,j,W'\). For frozen inputs, phase
 averaging kills all contributions from different cells. In the
 same cell the colors must agree. Conditional on \(s,\theta\)
 there, averaging over phase and color gives the scalar factor
@@ -645,12 +658,12 @@ there, averaging over phase and color gives the scalar factor
 \]
 All the other factors, including the two profiles evaluated at
 \(\Phi_m(x,s)\), are bounded and uniformly Lipschitz in \(s\).
-Use (15). In the truncated integral the two images are at
+Use~\eqref{eq:15}. In the truncated integral the two images are at
 distance at most \(m^{-10}\). Thus in summing over cells we
 can use the product of the two bump marks in place of the
 same-cell sum with \(o(1)\) error. If the images lie in different
 cells, each nonzero cutoff is \(O_D(m^{-2})\) there by the
-Lipschitz bound and vanishing at the boundary. The error of (15)
+Lipschitz bound and vanishing at the boundary. The error of~\eqref{eq:15}
 itself is paid at most once at each \(x\).
 
 The derivative matrices converge uniformly. All remaining scalar
@@ -660,19 +673,20 @@ in the full marks. Equivalently the only possible discontinuity
 of the indicator has zero \(\nu\,\dd s\)-measure. On the surviving
 set \(a\sim_y b\), the two limiting derivative matrices agree by
 Lemma~\ref{lem:tied}. The limiting inner product is therefore
-\[
-  \int_Y\sum_{k,[u]} e(a,i,W)(y,k,[u])\,e(b,j,W')(y,k,[u])\,
-        L_{[u]}(y)\,\dd\zeta,\quad
-  L_{[u]}=j_u^{2\beta}\int_{\sphere}|A_u^{\mathsf T}\theta|^{-2d}\,
-                                               \dd\sigma .       \tag{16}
-\]
-The class weight is well defined, and is at most one by (9)
-applied with \(k=2d\). Expanding a finite square proves (11).
+\begin{equation}\label{eq:16}
+\begin{gathered}
+ \int_Y\sum_{k,[u]} e(a,i,W)(y,k,[u])\,e(b,j,W')(y,k,[u])\,
+        L_{[u]}(y)\,\dd\zeta,\\
+  L_{[u]}=j_u^{2\beta}\int_{\sphere}|A_u^{\mathsf T}\theta|^{-2d}\,\dd\sigma .
+\end{gathered}
+\end{equation}
+The class weight is well defined, and is at most one by~\eqref{eq:9}
+applied with \(k=2d\). Expanding a finite square proves~\eqref{eq:11}.
 For \(n=2d\) the weight equals one.
 
 At the identity the tensor \(P_d(\theta)\) is exactly the
 Euclidean dual of \(\theta^{\otimes d}\). Hence the contraction
-in (13) is the same product with one symbol \(e(\id,j,1)\),
+in~\eqref{eq:13} is the same product with one symbol \(e(\id,j,1)\),
 on whose class the weight is one. A single field has mean zero,
 even with a fixed continuous multiplier. Finally the majorant
 in the third sampling test has limiting integral
@@ -682,7 +696,7 @@ in the third sampling test has limiting integral
                            \dd\sigma\,\dd\zeta
          \le\frac1p\int_Y|W|B_a\,\dd\zeta
 \]
-by (9) with \(k=d\). This proves (12) and the proposition.
+by~\eqref{eq:9} with \(k=d\). This proves~\eqref{eq:12} and the proposition.
 \end{proof}
 
 \section{Extracting a cocycle from the top derivative}\label{sec:projection}
@@ -693,17 +707,17 @@ For a countable list of sequences \(V=(V_m)\) of continuous
 covariant \(d\)-tensors on \(K\), each bounded uniformly in \(m\),
 pass to one more subsequence
 so that all the limits
-\[
-       \langle C(V),e(a,i,W)\rangle_{\HH}
-          =\lim_m\int_K V_m[U_m(a,i,W)]\,\dd x                    \tag{17}
-\]
+\begin{equation}\label{eq:17}
+\langle C(V),e(a,i,W)\rangle_{\HH}
+          =\lim_m\int_K V_m[U_m(a,i,W)]\,\dd x
+\end{equation}
 exist on a countable uniformly dense list of Lipschitz cylinder profiles.
 The right side extends linearly to all finite sums of those symbols.
-By Cauchy--Schwarz and (11) it is bounded by
+By Cauchy--Schwarz and~\eqref{eq:11} it is bounded by
 \(\limsup_m\|V_m\|_2\) times the norm of the sum in \(\HH\).
 It thus respects every relation among the symbols. Density and
 the Riesz representation theorem give a unique \(C(V)\in\HH\).
-Approximating a profile uniformly shows that (17) holds for all
+Approximating a profile uniformly shows that~\eqref{eq:17} holds for all
 continuous cylinder profiles. We include the sequences
 \[
               c(g_m),\qquad h_m^*c(g_m),\qquad L(g_m,h_m)
@@ -711,12 +725,12 @@ continuous cylinder profiles. We include the sequences
 \]
 and use \(C_g=C((c(g_m))_m)\).
 
-Two consequences will be used repeatedly. First, (12) implies
-\[
-     |C(V)(y,i,[a])|\le
+Two consequences will be used repeatedly. First, \eqref{eq:12} implies
+\begin{equation}\label{eq:18}
+|C(V)(y,i,[a])|\le
            \frac{\sqrt{2p}}p\sup_m\|V_m\|_\infty
-                \quad\text{on every active class a.e.}           \tag{18}
-\]
+                \quad\text{on every active class a.e.}
+\end{equation}
 Indeed, against each \(W\) we obtain the corresponding integral
 inequality with density \(B_a\,\dd\zeta\). Continuous cylinder
 functions are dense among continuous functions on \(Y\), so the
@@ -725,24 +739,24 @@ set. The bound is independent of the class. Second, the map
 \(V\mapsto C(V)\) vanishes on sequences precompact in the
 uniform norm, by the single-field assertion of
 Proposition~\ref{prop:tests} and a finite approximation. In
-particular it kills the lower terms of (3). Also if all \(V_m\)
+particular it kills the lower terms of~\eqref{eq:3}. Also if all \(V_m\)
 are supported in a fixed closed set, \(C(V)\) vanishes outside
 that set in the base variable \(x\), by inserting the distance
-to the set into the profile in (17).
+to the set into the profile in~\eqref{eq:17}.
 
 \subsection{A chain-rule calculation}
 
 \begin{lemma}\label{lem:rule}
 For \(g,h\in\Gamma\) we have
-\[
- C((h_m^*c(g_m))_m)(y,i,[a])
-      = j_h(x)^\beta C_g(T_h y,i,[ah^{-1}]).                     \tag{19}
-\]
+\begin{equation}\label{eq:19}
+C((h_m^*c(g_m))_m)(y,i,[a])
+      = j_h(x)^\beta C_g(T_h y,i,[ah^{-1}]).
+\end{equation}
 In particular \(C_{gh}\) is the sum of the right side and \(C_h\).
 \end{lemma}
 
 \begin{proof}
-Fix \(a,i,W\) in (17), initially with \(W\) Lipschitz. Change
+Fix \(a,i,W\) in~\eqref{eq:17}, initially with \(W\) Lipschitz. Change
 variables from \(x\) to \(u=h_m x\). Write \(b=ah^{-1}\) and
 put, for the current cell,
 \[
@@ -751,27 +765,26 @@ put, for the current cell,
  T=H P(H^{\mathsf T}\xi),\qquad R=P(\xi).
 \]
 The pairing becomes the sum over cells of
-\[
- \int_K
+\begin{equation}\label{eq:20}
+\int_K
    V_m(u)[T^{\otimes d}]\, J_{b_m}(u)^\beta
         (\det H)^{\beta-1} W(\Phi_m(h_m^{-1}u,s_Q))
                  Z_{i,Q}(b_m u)\,\dd u,\qquad V_m=c(g_m).
-                                                                    \tag{20}
-\]
+\end{equation}
 Here the \(-1\) in \(\beta-1\) comes from the change of volume.
-We show that replacing \(T\) by \(R\) in (20)
+We show that replacing \(T\) by \(R\) in~\eqref{eq:20}
 costs \(o(1)\) after the sum.
 
-\paragraph{Controlling derivatives of the marks.}
+\stephead{Controlling derivatives of the marks.}
 The nonoscillatory coefficients may vary with \(m\).
 All matrix factors are bounded and uniformly Lipschitz for the
 fixed group elements, by the \(C^2\) and inverse bounds and the
 uniform positive lower bound on \(|\xi|\). Derivatives of cutoffs
 have size \(O(m^8)\). For each difference \(v=a'_m-b'_m\)
 of maps appearing in a distance mark, we claim
-\[
-       \int_K |\nabla(\tau_m(v))|\,\dd x = O(m^{11/2}).            \tag{21}
-\]
+\begin{equation}\label{eq:21}
+\int_K |\nabla(\tau_m(v))|\,\dd x = O(m^{11/2}).
+\end{equation}
 The maps may already include composition by \(h_m^{-1}\).
 For a real component \(v_j\) of \(v\), take a smooth bounded
 truncation \(\psi_t\) with \(\psi_t(0)=0\),
@@ -787,18 +800,18 @@ using Cauchy--Schwarz bounds
 The derivative of the clipped logarithm is bounded by this
 integrand divided by \(\log m\) on its varying range, and zero
 outside. At either clipping threshold its derivative vanishes
-almost everywhere on that level set. Summing dyadic shells down to \(m^{-11}\) proves (21).
+almost everywhere on that level set. Summing dyadic shells down to \(m^{-11}\) proves~\eqref{eq:21}.
 
 More precisely a nonnegative function of \(u\), independent of
 \(Q\) and of \(s_Q\), bounds the gradients of these nonoscillatory
 factors almost everywhere and has integral \(O(m^8+m^{11/2}+1)\).
 Use a constant times \(1+m^8\) plus the finite sum of the absolute
-gradients from (21). Truncation of a mark at any fixed \(s_Q\)
+gradients from~\eqref{eq:21}. Truncation of a mark at any fixed \(s_Q\)
 does not increase its absolute derivative. The Lipschitz chain rule
 gives the bound for the profile as well. This common bound will
 allow summation over the disjoint inverse images of the cells.
 
-\paragraph{Using exactness.}
+\stephead{Using exactness.}
 Both \(T\) and \(R\) pair to one with \(\xi\). Thus \(v=T-R\)
 is perpendicular to \(\xi\) and
 \[
@@ -812,7 +825,7 @@ for the remaining indices. Since \(V_m=D^d\log J_{g_m}\),
 we have
 \(\partial_k(V_m)_{jI}=\partial_j(V_m)_{kI}\) in distributions.
 For one term let \(A_Q\) be the product of the remaining components,
-the scalar coefficients in (20), the color indicator and cutoff,
+the scalar coefficients in~\eqref{eq:20}, the color indicator and cutoff,
 omitting the cosine. Put \(\rho=\rho_Q(b_m u)\). By skew symmetry,
 \[
    0=\sum_{j,k}\int_K (V_m)_{jI}
@@ -828,57 +841,57 @@ and disjointness of \(b_m^{-1}(Q^\circ)\), the total absolute
 error is \(O(m^{-10}(m^8+m^{11/2}+1))=o(1)\). No derivative of
 \(V_m\) in the classical sense was required.
 
-\paragraph{Finishing the change of variables.}
-After the replacement the integral is (17) against \(C_g\)
+\stephead{Finishing the change of variables.}
+After the replacement the integral is~\eqref{eq:17} against \(C_g\)
 with symbol \(e(b,i,W')\), up to \(o(1)\), where
 \[
        W'(y)=(j_h(h_\infty^{-1}x))^{\beta-1} W(T_{h^{-1}}y).
 \]
 Indeed the finite substitutions of indices are exact, and the
 base and Jacobian factors converge uniformly. This is a continuous
-cylinder profile. Using (7), \(B_b(T_h y)=B_a(y)\), and the
-class bijection of Lemma~\ref{lem:tied} gives (19) when tested
+cylinder profile. Using~\eqref{eq:7}, \(B_b(T_h y)=B_a(y)\), and the
+class bijection of Lemma~\ref{lem:tied} gives~\eqref{eq:19} when tested
 against \(e(a,i,W)\). Both sides are in \(\HH\) because \(j_h\)
 and its inverse are bounded for fixed \(h\). Density proves the
-identity. Apply (3) and the vanishing for precompact sequences to
+identity. Apply~\eqref{eq:3} and the vanishing for precompact sequences to
 get the last assertion.
 \end{proof}
 
 \section{An invariant determinant}\label{sec:det}
 
 For the remainder let \(2d\le n\le pd\). In the special case
-\(pd=n\), the product of \(p\) coefficients in (19) has exactly
+\(pd=n\), the product of \(p\) coefficients in~\eqref{eq:19} has exactly
 the weight \(j_h\) needed for change of variables. For \(pd>n\)
-we rescale individual coordinates, using (8).
+we rescale individual coordinates, using~\eqref{eq:8}.
 Define
 \[
      V_g(y,i,[a])=j_a(x)^{1/p-\beta} C_g(y,i,[a]),\qquad
      (V^h)(y,i,[a])=j_h(x)^{1/p}V(T_h y,i,[ah^{-1}]).
 \]
 The chain rule \(j_{ah^{-1}}(h_\infty x)=j_a(x)/j_h(x)\)
-and (19) give
-\[
-         (V^g)^h=V^{gh},\qquad V_{gh}=V_g^h+V_h .               \tag{22}
-\]
+and~\eqref{eq:19} give
+\begin{equation}\label{eq:22}
+(V^g)^h=V^{gh},\qquad V_{gh}=V_g^h+V_h .
+\end{equation}
 At this stage these are identities of measurable arrays.
 
 \begin{lemma}\label{lem:weight}
 There is a measurable \(w\) on \(Y\), \(0<w\le1\) almost everywhere,
 such that all \(V_g\) have finite norm for
-\[
-       \|V\|_{p,w}^p=\int_Y\sum_{i,[a]}
-                  w(T_a y)|V(y,i,[a])|^p\,\dd\zeta(y).           \tag{23}
-\]
-The right action in (22) preserves this norm.
+\begin{equation}\label{eq:23}
+\|V\|_{p,w}^p=\int_Y\sum_{i,[a]}
+                  w(T_a y)|V(y,i,[a])|^p\,\dd\zeta(y).
+\end{equation}
+The right action in~\eqref{eq:22} preserves this norm.
 \end{lemma}
 
 \begin{proof}
 When \(pd=n\), take \(w=1\). Square summability in \(\HH\) and
-the uniform coordinate bound (18) imply the assertion since \(p\ge2\).
+the uniform coordinate bound~\eqref{eq:18} imply the assertion since \(p\ge2\).
 For the general case write \(E_a\subset Y\) for the set on which
 \(a\) is first in its active class. For fixed \(g\), push each
 measure \(\idc_{E_a}|C_g(y,i,[a])|^2\,\dd\zeta(y)\)
-forward by \(T_a\). By (7) the density \(R_{i,a}\) at
+forward by \(T_a\). By~\eqref{eq:7} the density \(R_{i,a}\) at
 \(y'=T_a y\) is the displayed integrand divided by \(j_a(x)\).
 The sum of these densities is integrable, with integral
 \(\|C_g\|_{\HH}^2\).
@@ -906,13 +919,13 @@ first Borel--Cantelli lemma. Take
                   w=\left(1+\sum_j 2^{-j} D_{g_j}/M_j\right)^{-1}.
 \]
 We may omit all exceptional sets and their countably many
-translates, which are null by (7), choosing \(w=1\) there.
+translates, which are null by~\eqref{eq:7}, choosing \(w=1\) there.
 We obtain \(\int_Y wD_{g_j}\dd\zeta<\infty\) for every \(j\),
-which proves (23). This weight may depend on \(\Gamma\).
-It is attached to a class without ambiguity by (8).
-Under the action in (22) its argument is unchanged, since
+which proves~\eqref{eq:23}. This weight may depend on \(\Gamma\).
+It is attached to a class without ambiguity by~\eqref{eq:8}.
+Under the action in~\eqref{eq:22} its argument is unchanged, since
 \(T_{ah^{-1}}T_h y=T_a y\). The remaining factor \(j_h\) on the
-\(p\)-th power is exactly the change of measure in (7).
+\(p\)-th power is exactly the change of measure in~\eqref{eq:7}.
 \end{proof}
 
 For arrays of finite norm put
@@ -922,24 +935,23 @@ For arrays of finite norm put
                   \det\!\big(U_j(y,i,[a])\big)_{1\le i,j\le p}
                                                     \,\dd\zeta(y).
 \]
-Expansion and H\"older's inequality in (23) show absolute convergence.
+Expansion and H\"older's inequality in~\eqref{eq:23} show absolute convergence.
 This alternating \(p\)-linear form is invariant under simultaneous
 right action, by the last calculation in the proof of the lemma.
 
 \begin{proposition}\label{prop:cup}
 The real cochain on \(\Gamma\) given by
-\[
- \omega(g_1,\ldots,g_p)=
+\begin{equation}\label{eq:24}
+\omega(g_1,\ldots,g_p)=
  \coeff(V_{g_1}^{g_2\cdots g_p},V_{g_2}^{g_3\cdots g_p},\ldots,V_{g_p})
-                                                                    \tag{24}
-\]
+\end{equation}
 vanishes on bar boundaries. Suppose \(f_1,\ldots,f_p\) belong
 to \(\Gamma\) and have pairwise disjoint moved sets at every
 stage. Then
-\[
-                  \omega(z(f_1,\ldots,f_p))
-                         =p!\,\coeff(V_{f_1},\ldots,V_{f_p}).      \tag{25}
-\]
+\begin{equation}\label{eq:25}
+\omega(z(f_1,\ldots,f_p))
+                         =p!\,\coeff(V_{f_1},\ldots,V_{f_p}).
+\end{equation}
 The value is zero if two entries have supports contained in two
 fixed disjoint closed sets. For the sequences constructed in
 Section~\ref{sec:draws} the value is strictly positive.
@@ -947,33 +959,33 @@ Section~\ref{sec:draws} the value is strictly positive.
 
 \begin{proof}
 On a \((p+1)\)-tuple let \(U_i=V_{g_i}^{g_{i+1}\cdots g_{p+1}}\).
-Each internal face in (24) merges columns \(U_i,U_{i+1}\)
-by addition, by (22). The first face deletes \(U_1\), and
+Each internal face in~\eqref{eq:24} merges columns \(U_i,U_{i+1}\)
+by addition, by~\eqref{eq:22}. The first face deletes \(U_1\), and
 simultaneous action by \(g_{p+1}\) shows the last face deletes
 \(U_{p+1}\). Expanding the sums cancels every deletion in two
 consecutive faces with opposite signs. This is the cocycle identity.
 
-By (19) and the equality \(f_{j,m}^*c(f_{i,m})=c(f_{i,m})\)
+By~\eqref{eq:19} and the equality \(f_{j,m}^*c(f_{i,m})=c(f_{i,m})\)
 for distinct indices we have \(V_{f_i}^{f_j}=V_{f_i}\).
-Alternation gives (25). The vanishing with separated supports
-follows from the support property of (17), since at least one
+Alternation gives~\eqref{eq:25}. The vanishing with separated supports
+follows from the support property of~\eqref{eq:17}, since at least one
 column in the determinant is zero at each base point almost
 everywhere.
 
-For the constructed sequences, (6), (13) and (17) give exactly
+For the constructed sequences, \eqref{eq:6}, \eqref{eq:13} and~\eqref{eq:17} give exactly
 \(C_{f_i}=\epsilon e(\id,i,1)=V_{f_i}\). Only the identity class
-contributes to (25), and it is counted once. We obtain
-\[
-       p!\left(\frac{\epsilon}{\sqrt{2p}}\right)^p
-                     \int_Y w(y)B_{\id}^p\,\dd\zeta(y)>0.         \tag{26}
-\]
+contributes to~\eqref{eq:25}, and it is counted once. We obtain
+\begin{equation}\label{eq:26}
+p!\left(\frac{\epsilon}{\sqrt{2p}}\right)^p
+                     \int_Y w(y)B_{\id}^p\,\dd\zeta(y)>0.
+\end{equation}
 Indeed \(w>0\) almost everywhere and
 \(\int B_{\id}^p\,\dd\zeta=|D|\int_{(0,1)^n}\chi^p>0\).
-Within the same group of bounded sequences, (26) persists
+Within the same group of bounded sequences, \eqref{eq:26} persists
 if each \(c(f_{i,m})\) is changed by a
 fixed continuous tensor and a uniformly vanishing error, provided
 the new maps still have pairwise disjoint moved sets at every
-stage. This follows directly from (17) and (25).
+stage. This follows directly from~\eqref{eq:17} and~\eqref{eq:25}.
 \end{proof}
 
 \section{Passing to individual classes}\label{sec:actual}
@@ -984,7 +996,7 @@ homology. We shall do this for two choices of cycles at the
 same time. The second choice gives the primitive classes needed
 in the homotopy calculation.
 
-\paragraph{Separating blocks.}
+\stephead{Separating blocks.}
 Fix a closed ball \(B\subset\R^n\) with positive radius and fix
 \(p\) disjoint translated copies of it, the first of which is
 \(B\) itself. We may take their centers far apart on a line.
@@ -994,13 +1006,12 @@ For a tuple \(f=(f_1,\ldots,f_p)\) supported in the interior of
 \(B\) with pairwise disjoint moved sets, translate each entry by
 conjugating with the translation assigned to its block. The
 resulting maps are still in \(G\), have pairwise disjoint moved
-sets, and define a cycle \(z_\mathcal P(f)\) by (2). Put
-\[
- Z(f)=\sum_{\mathcal P}(-1)^{|\mathcal P|-1}(|\mathcal P|-1)!
+sets, and define a cycle \(z_\mathcal P(f)\) by~\eqref{eq:2}. Put
+\begin{equation}\label{eq:27}
+Z(f)=\sum_{\mathcal P}(-1)^{|\mathcal P|-1}(|\mathcal P|-1)!
                                                    z_\mathcal P(f).
-                                                                    \tag{27}
-\]
-The one-block term is \(z(f)\). By (25) every term with more
+\end{equation}
+The one-block term is \(z(f)\). By~\eqref{eq:25} every term with more
 than one block evaluates to zero in the sequence argument,
 since two of its entries have fixed disjoint support balls.
 
@@ -1022,7 +1033,7 @@ version with \(\epsilon_l>0\) so small that the field, map
 displacement and inverse displacement all have \(C^r\) norm
 at most \(\eta\,2^{-l^2-4}\), for a prescribed \(0<\eta<1/2\),
 after discarding a finite initial segment. This is possible
-by (5) and the flow estimates, including negative time.
+by~\eqref{eq:5} and the flow estimates, including negative time.
 Number the remaining options by \(k=1,2,\ldots\) in increasing
 order of their original \(m\), and add option zero with all fields
 zero and all maps the identity.
@@ -1040,16 +1051,16 @@ taking limits of the partial sums of the displacements, which
 agree with the maps of the finite unions after adding \(\id\).
 Write \(A(v)\) for either \(z(f(v))\) or \(Z(f(v))\).
 
-\paragraph{No open set has uniformly bounded fillings.}
+\stephead{No open set has uniformly bounded fillings.}
 Fix \(t\ge1\), integers \((a_1,\ldots,a_t)\ne0\), a choice of
 \(A\), and a positive integer \(N\). Consider those
 \((v_1,\ldots,v_t)\) for which
-\[
-     \sum_{j=1}^t a_j A(v_j)=
+\begin{equation}\label{eq:28}
+\sum_{j=1}^t a_j A(v_j)=
         \partial\sum_{\ell=1}^M \delta_\ell
              [g_{\ell,1}|\cdots|g_{\ell,p+1}],\qquad
-              M\le N,\quad\delta_\ell\in\{-1,1\},                \tag{28}
-\]
+              M\le N,\quad\delta_\ell\in\{-1,1\},
+\end{equation}
 where the entries on the right are supported in a ball of radius
 \(N\) about zero and their displacements and inverse displacements
 have \(C^r\) norm at most \(N\). We claim the closure of this
@@ -1063,7 +1074,7 @@ factor \(j_0\), option zero there in every other factor, and
 option zero on the next \(k\) cubes in every factor. These
 prescriptions give a nonempty open subset of the product of
 cylinders. Hence there are actual choices satisfying them and
-(28), with the same \(N\).
+\eqref{eq:28}, with the same \(N\).
 
 Select one such equation at each \(k\). Move everything to one
 side, expand the finite sums with multiplicities, and pair the
@@ -1078,7 +1089,7 @@ in the expressions for the cycles and their alleged fillings along
 this subsequence. Include the individual wave maps on \(D_l\).
 All generators and inverses have common support and norm bounds.
 Each word has a bound of its own, and the common support persists.
-The fixed pairings assert (28) as a genuine chain equality over
+The fixed pairings assert~\eqref{eq:28} as a genuine chain equality over
 this countable group. We can therefore carry out the construction
 for \(D_l\) on these indices, restricting to further subsequences
 as necessary. All equalities persist under this restriction.
@@ -1091,11 +1102,11 @@ are additive on the cubes because the maps are supported in
 disjoint regions with identity collars. At \(x_*\) the equalities
 follow by continuity. The only remaining contribution in the
 one-block terms is the wave tuple on \(D_l\) in factor \(j_0\).
-By Proposition~\ref{prop:cup}, (28) has value \(a_{j_0}\) times
-the positive number in (26) on its left and zero on its right,
+By Proposition~\ref{prop:cup}, \eqref{eq:28} has value \(a_{j_0}\) times
+the positive number in~\eqref{eq:26} on its left and zero on its right,
 a contradiction. This proves the claim for both choices of \(A\).
 
-\paragraph{Selecting a family.}
+\stephead{Selecting a family.}
 Enumerate the countably many closed sets just excluded, over
 all arities, nonzero coefficient lists, bounds and both choices
 of \(A\). Construct a binary tree of nonempty cylinders in
@@ -1111,14 +1122,14 @@ cylinders to that rectangle keeps all previous requirements.
 Each infinite binary sequence specifies a point of \(\cS\).
 Any finite set of distinct branches is separated at some level.
 A rational relation among either family of classes would give
-(28) on a list of these branches after clearing denominators
+\eqref{eq:28} on a list of these branches after clearing denominators
 also in the finite rational filling and taking \(N\) sufficiently
 large. This contradicts the construction at a later level.
 \end{proof}
 
 This proves Theorem~\ref{thm:tori} as well. The prescribed support
 and smoothness away from one point in that theorem refer to the
-original tuples. The translated terms of (27) can involve several
+original tuples. The translated terms of~\eqref{eq:27} can involve several
 such points.
 
 \section{Primitive cycles in local homology}\label{sec:primitive}
@@ -1132,26 +1143,25 @@ in the \(C^r\) topology on that support. Put
 for the quotient by constant right multiplication. It has one
 vertex. Evaluation at the vertices defines a simplicial map to
 the bar construction for the discrete group,
-\[
-     [u]\longmapsto
+\begin{equation}\label{eq:29}
+[u]\longmapsto
        [u(e_0)u(e_1)^{-1}\mid\cdots\mid u(e_{k-1})u(e_k)^{-1}].
-                                                                    \tag{29}
-\]
+\end{equation}
 The right multiplier cancels and deleting an internal vertex
 multiplies the corresponding successive quotients.
 
 For a small tuple \(f\) as in Section~\ref{sec:actual}, take
 the cube of maps
-\[
-     u(t)=\prod_{i=1}^p \big(\id+(1-t_i)(f_i-\id)\big),
-                     \qquad 0\le t_i\le1 .                        \tag{30}
-\]
+\begin{equation}\label{eq:30}
+u(t)=\prod_{i=1}^p \big(\id+(1-t_i)(f_i-\id)\big),
+                     \qquad 0\le t_i\le1 .
+\end{equation}
 All factors are diffeomorphisms by the \(C^1\) bound. Each
 preserves its own moved set, so those for distinct coordinates
 commute for all parameter choices. Opposite faces agree modulo
 constant right multiplication by \(f_i\).
 
-More precisely (30) defines a simplicial map
+More precisely~\eqref{eq:30} defines a simplicial map
 \((\Delta[1]/\partial\Delta[1])^p\to X_\bullet\).
 On each simplex, each coordinate is an ordered list of zeros
 and ones, with both constant lists identified. Extend the lists
@@ -1161,22 +1171,21 @@ Restriction to faces and degeneracies is compatible with the
 affine extensions. In the standard triangulation of the cube,
 the maximal simplex of type \(\pi\in S_p\) changes the coordinates
 from zero to one in order \(\pi(1),\ldots,\pi(p)\). Its image
-under (29) has entries \(f_{\pi(1)},\ldots,f_{\pi(p)}\).
+under~\eqref{eq:29} has entries \(f_{\pi(1)},\ldots,f_{\pi(p)}\).
 Thus the torus class \(t(f)\in H_p(X_\bullet;\Q)\), with product
 orientation, maps to \([z(f)]\).
 
-For each partition use the placements in (27) also for these
+For each partition use the placements in~\eqref{eq:27} also for these
 cubes. Write \(t_\mathcal P(f)\) for the resulting class. Define
-\[
-           T(f)=\sum_{\mathcal P}(-1)^{|\mathcal P|-1}
+\begin{equation}\label{eq:31}
+T(f)=\sum_{\mathcal P}(-1)^{|\mathcal P|-1}
                           (|\mathcal P|-1)!\,t_\mathcal P(f).
-                                                                    \tag{31}
-\]
+\end{equation}
 Its image is \([Z(f)]\), so Proposition~\ref{prop:classes} gives
 continuum many independent \(T(f)\).
 
 \begin{lemma}\label{lem:primitive}
-Every class (31) is primitive for the coproduct induced by the
+Every class~\eqref{eq:31} is primitive for the coproduct induced by the
 diagonal, over \(\Q\).
 \end{lemma}
 
@@ -1201,7 +1210,7 @@ right multiplication. Explicitly, on the simplicial product with
 as the time of the isotopy. At the endpoint left multiplication
 by \(h\) represents conjugation by \(h\), since a constant right
 factor \(h^{-1}\) is allowed. For the translations on the occupied
-balls this conjugation also carries their affine families (30)
+balls this conjugation also carries their affine families~\eqref{eq:30}
 to the translated families. This proves the claimed independence
 of placement.
 
@@ -1222,7 +1231,7 @@ Fix \(S\) and two partitions of its sides into \(a,b\ge1\) blocks.
 A partition with these restrictions matches some \(k\) blocks
 of the first side bijectively to \(k\) blocks of the second side,
 leaving the others unmatched. Hence the total coefficient in
-(31), up to the common sign, is
+\eqref{eq:31}, up to the common sign, is
 \[
 \begin{split}
    &\sum_{k=0}^{\min(a,b)}\binom ak\binom bk k!\,
@@ -1237,16 +1246,16 @@ All mixed terms therefore cancel.
 
 \section{From local homology to spheres}\label{sec:loops}
 
-\paragraph{The comparison and its diagonal.}
+\stephead{The comparison and its diagonal.}
 We use the compact-support Mather--Thurston theorem in the
 Euclidean case. In the notation of Section~\ref{sec:primitive}
 it identifies
-\[
-       H_*(X_\bullet;\Z)\ \simeq\ H_*(\Omega^n F_n^r;\Z)          \tag{32}
-\]
+\begin{equation}\label{eq:32}
+H_*(X_\bullet;\Z)\ \simeq\ H_*(\Omega^n F_n^r;\Z)
+\end{equation}
 by maps of spaces, allowing weak equivalences of models. See
 \cite[Main Theorem, p.~36]{Mather}, \cite[Theorem~3.1 and
-equation~(2)]{N}, and \cite[Theorem~1.8 and Note~1.10]{Mei}
+equation~(2)]{Nsurvey}, and \cite[Theorem~1.8 and Note~1.10]{Meig}
 for the finite regularity clause. We recall the model comparison
 since the diagonal is important here.
 
@@ -1283,7 +1292,7 @@ For the linear target the inclusion
 \(\mathrm O(n)\hookrightarrow\GL_n(\R)\) induces an equivalence
 on classifying spaces.
 
-After tensoring with \(\Q\), (32) respects the coproduct by
+After tensoring with \(\Q\), \eqref{eq:32} respects the coproduct by
 naturality of the diagonal and of the K\"unneth isomorphism.
 We do not need a comparison of multiplicative structures.
 
@@ -1292,17 +1301,17 @@ All the parameters in these theorems satisfy \(2\le r\le n\),
 hence \(r\ne n+1\). The standard connectivity theorem gives
 \((n+1)\)-connectivity of \(F_n^r\) \cite[Theorem~2]{Mather}.
 Thus \(\Omega^n F_n^r\) is simply connected. In the case \(n=2d\)
-the independent classes \(t(f)\) in degree two suffice by (29)
-and Theorem~\ref{thm:tori}. In that case (32) and ordinary integral
+the independent classes \(t(f)\) in degree two suffice by~\eqref{eq:29}
+and Theorem~\ref{thm:tori}. In that case~\eqref{eq:32} and ordinary integral
 Hurewicz give
 \[
              H_2(X_\bullet;\Z)\ \simeq\
              \pi_2(\Omega^n F_n^r)=\pi_{n+2}(F_n^r).
 \]
 This already proves the lower bound in Theorem~\ref{thm:main},
-without the correction (31).
+without the correction~\eqref{eq:31}.
 
-For general \(p\), Lemma~\ref{lem:primitive} and (32) give
+For general \(p\), Lemma~\ref{lem:primitive} and~\eqref{eq:32} give
 \(2^{\aleph_0}\) linearly independent primitives of degree \(p\)
 in \(H_*(\Omega^n F_n^r;\Q)\). The rational Hurewicz theorem
 for a path-connected homotopy associative \(H\)-space with unit
@@ -1320,7 +1329,7 @@ formulation. We obtain the required lower bound for
 For the matching upper bound, in each degree there are at most
 \(2^{\aleph_0}\) simplices of \(X_\bullet\). A representative
 is determined by its spatial evaluations on a countable dense
-subset of the product of a simplex and \(\R^n\). Thus (32)
+subset of the product of a simplex and \(\R^n\). Thus~\eqref{eq:32}
 bounds the dimension of loop homology by the continuum.
 Hurewicz injectivity gives the upper bound on rational homotopy
 in the stated degrees.
@@ -1333,119 +1342,8 @@ would give a free nullhomotopy by radial contraction, and the
 fiber is simply connected. Independent classes give distinct
 free homotopy classes.
 
-\section{How the counterexamples are formalized}\label{sec:formal}
+\section{Regularity at the exceptional point}\label{sec:rough}
 
-\paragraph{The statement.}
-The proof project treats \(n=2d,r=d+1\), for every positive
-integer \(d\). Two files specify the space independently of
-the argument. In \texttt{FiniteDirect/Order.lean} the regularity
-parameter is the predecessor \(d\), and differentiation uses
-\(d+1\). In \texttt{FiniteDirect/PlainQuestion.lean} local charts
-are open partial homeomorphisms with that differentiability in
-both directions. Samples are identified at equal sources when
-the chart functions agree on a neighborhood. The disjoint union
-of the domains has the sum topology and the space of germs
-the quotient topology. Each chart thus gives an open sheet.
-
-The nerve retains the full array of arrows between its ordered
-vertices, including composites and inverses. In degree zero
-we keep the object, giving \(\R^n\) for germs and a point for
-linear maps. In positive degrees projection to consecutive
-arrows is a homeomorphism onto the ordinary space
-of composable strings. Its inverse is continuous by composition
-and inversion on the open sheets. The same observation applies
-to linear strings with the usual topology on invertible matrices.
-Both classifying spaces use the fat realization, gluing zero
-weights along faces. This convention avoids assuming closed
-degeneracy inclusions for the germ space. The framed space is the
-subspace of the product of the germ realization with the compact-open
-path space of the linear realization given by the required endpoint
-equations. The chosen endpoint in the linear realization is its
-unique vertex.
-
-The file \texttt{Family/Theorem.lean} contains the results in
-the namespace \texttt{FiniteOrders}. The theorem
-\texttt{every\_order} uses the actual order \(r\). The rank and
-sphere statements use \(d=r-1\). In particular
-\texttt{rational\_rank} uses the rank over \(\Q\) of the tensor
-product with \(\Q\), and \texttt{independent} gives an injection
-of the direct sum of copies of \(\Z\) indexed by binary sequences.
-It does not assert that the whole homotopy group is free.
-The theorem \texttt{many\_spheres} gives pairwise freely
-nonhomotopic nonextendible maps with this index set, without a
-continuity condition on the index. Finally \texttt{refutation}
-negates the full assertion with quantifiers over positive finite
-integer orders, positive codimensions, all basepoints, and all
-degrees through twice the codimension.
-
-\paragraph{The two-color calculation.}
-The formal argument makes additional simplifications at
-\(n=2d,p=2\). It uses finite samples of phases, directions and
-frequencies. Its scalar reference tests are of the form
-\(w_m\sqrt{J_{a_m}}\,Z_m\circ a_m\), where \(Z_m\) is a scalar
-wave of one fixed color including its amplitude, and the \(w_m\)
-are bounded and uniformly Lipschitz. For each of two colors there
-is a tensor test. The differences of corresponding Gram entries
-tend to zero, so their ultralimits agree. In (10) this amounts
-to putting \(w_m\sqrt{J_{a_m}}\) in place of \(W\), allowing
-these varying weights, and including the same amplitude. The total determinant
-factor in the tensor test is then \(J_{a_m}\). Equality in (9)
-for \(k=2d\) is the crucial identity. Tests for distinct colors
-are asymptotically orthogonal. The proof uses a Hilbert space
-built with ultralimits of these inner products, so it need not
-introduce the full distance marks, truncated marks or weights
-of the higher-degree proof.
-
-The exact-derivative calculation in Section~\ref{sec:projection}
-is encoded in \texttt{Family/RRule.lean}. The integrated
-estimates and construction of witnesses are assembled in
-\texttt{Family/WGenerator.lean}. The invariant pairing and
-two-cocycle are combined in \texttt{Family/ADetect.lean}.
-For an independent statement of the resulting degree-two
-obstruction see \texttt{Family/MPlain.lean}. Its conclusion
-quantifies directly over all candidate finite integral bar
-fillings. The proof is in \texttt{Family/MAnswer.lean}.
-
-\paragraph{The direct geometric argument.}
-Instead of assuming (32), the formal proof lifts commuting
-pairs to small affine triangles of compactly supported transports.
-The two triangles of (30) have the vertex lists
-\((fg,g,\id)\) and \((gf,f,\id)\). The difference maps to the
-bar cycle under (29). Successively freeing the two end faces in
-each spatial direction carries the independent cycles to local
-germ cycles of degree \(2+n\). The lower connectivity calculation
-uses disjoint copies of subdivided paths. See
-\texttt{FiniteDirect/EvenDirect.lean} and the files
-\texttt{GReverse.lean}, \texttt{GManyIterate.lean} and
-\texttt{GCenter.lean} in \texttt{Family}.
-
-To pass from germs to spaces one has to recover arbitrary finite
-relations among the realized cycles. Nontriviality of each
-individual cycle would not prove independence.
-The theorem \texttt{classify\_relations} in
-\texttt{FiniteDirect/RelationsFinal.lean} gives this implication.
-The proof encodes the finite singular filling, including any
-repeated face labels, in a compact parameter space. It recovers
-transverse germs there and uses collars to enforce the prescribed
-cycles on the boundary. In the first possible degree a surjection
-from homotopy to singular homology, constructed in
-\texttt{Family/MHurewicz.lean}, lifts the independent family.
-For the cardinal upper bound \texttt{Family/GSpaceUpper.lean}
-uses charts and rational cuts of weighted simplices. One cannot
-simply assume that a map to the non-Hausdorff germ space is
-determined by its values on a dense subset.
-
-These steps are assembled in \texttt{Family/GRank.lean}.
-The formal result and the argument using (32) provide two ways to
-obtain Theorem~\ref{thm:main}. The use of the higher determinant
-and the primitive correction in Theorem~\ref{thm:more} for \(p>2\)
-is outside the formal proof.
-
-
-
-\subsection*{Why the examples need finite regularity}
-\phantomsection\label{sec:rough}
-We record a further consequence of the written argument.
 Write \(G^+\subset G\) for maps whose derivatives of order \(r\)
 are H\"older continuous with some positive exponent, with the same
 condition on the inverse. The exponent may depend on the element.
@@ -1469,7 +1367,7 @@ exceptional point for every \(0<\alpha\le1\).
 
 \begin{proof}
 Run the construction of Section~\ref{sec:actual} with one
-change to (28). Allow on the right an additional sum of at most
+change to~\eqref{eq:28}. Allow on the right an additional sum of at most
 \(N\) signed bar \(p\)-simplices in \(G\). Require the same
 support and \(C^r\) bounds on their entries and inverses.
 In each extra simplex designate \emph{one} entry in \(G^+\),
@@ -1486,9 +1384,9 @@ column \(a\), the fields \(c(a_m)\)
 are precompact in the uniform norm. Indeed the assumed bounds
 give uniform boundedness and equicontinuity of all derivatives
 through order \(r\) on the common ball, and the Jacobians are
-bounded below. By (17), \(C_a=0\) and hence \(V_a=0\).
-Thus (24) vanishes on every additional simplex. The nonzero
-evaluation in (26) is unchanged in sign, which gives the same
+bounded below. By~\eqref{eq:17}, \(C_a=0\) and hence \(V_a=0\).
+Thus~\eqref{eq:24} vanishes on every additional simplex. The nonzero
+evaluation in~\eqref{eq:26} is unchanged in sign, which gives the same
 contradiction. The cylinder construction now proves the stronger
 independence assertion.
 
@@ -1503,10 +1401,9 @@ and the inverse differentiation formula.
 
 This conclusion concerns the discrete bar images. No comparison
 between homotopy classes at different differentiability orders is
-needed here. The proposition is outside the formal proof.
+needed here. The proposition is a consequence of the preceding estimates.
 
-\clearpage
-\section{The positive case at differentiability one}\label{sec:first-start}
+\section{Acyclicity at differentiability one}\label{sec:first-start}
 We give a proof of the following known result to explain why
 the low-regularity end of the classification behaves differently.
 The freedom to shrink supports without increasing first spatial
@@ -1524,10 +1421,10 @@ compactly supported transports, then deduce the statement.
 Fix \(n\ge1\). A compact transport on the closed standard
 \(k\)-simplex \(\Delta^k\) is a family of \(C^1\) diffeomorphisms
 \(T(a,b)\) of \(\R^n\) such that
-\[
-       T(a,a)=\id,\qquad T(b,c)T(a,b)=T(a,c),
-       \qquad a,b,c\in\Delta^k .                              \tag{33}
-\]
+\begin{equation}\label{eq:33}
+T(a,a)=\id,\qquad T(b,c)T(a,b)=T(a,c),
+       \qquad a,b,c\in\Delta^k .
+\end{equation}
 There is a common compact support, and composition acts from right
 to left. Use either of the following conventions throughout.
 \begin{itemize}
@@ -1544,17 +1441,17 @@ requiring a smoothing comparison between them.
 
 For a countable set \(I\), including the empty set, a simplex of
 \(\Xt I\) is a family \(T=(T_i)_{i\in I}\) of such transports with
-\[
- D(T_i):=\sup_{a,b,x}\|D_x T_i(a,b)(x)-\mathrm{Id}\|
+\begin{equation}\label{eq:34}
+D(T_i):=\sup_{a,b,x}\|D_x T_i(a,b)(x)-\mathrm{Id}\|
                          \longrightarrow0
-                   \quad\text{off finite subsets of }I.          \tag{34}
-\]
+                   \quad\text{off finite subsets of }I.
+\end{equation}
 Here \(\mathrm{Id}\) is the identity matrix.
 Each row has a compact support, with its own radius. In the joint
 case there is no uniform bound on the parameter derivatives.
 Pull back both parameters along the same affine simplex map.
-This preserves every upper bound in (34) and gives in particular
-a simplicial set with a single vertex, by (33).
+This preserves every upper bound in~\eqref{eq:34} and gives in particular
+a simplicial set with a single vertex, by~\eqref{eq:33}.
 
 \begin{theorem}\label{thm:arrays}
 For every countable \(I\) and every \(p>0\), the integral group
@@ -1577,20 +1474,19 @@ reduced \(p\)-cycle \(z\) on \(\Xt I\) there are a countable
 two injections \(s_c,t_c:D_c\hookrightarrow A\), reduced \(p\)-cycles
 \(u_c\) on \(\Xt{I\times D_c}\), and a finite reduced chain
 \(W\) on \(\Xt{I\times A}\), satisfying
-\[
-     j_o z-\sum_c \big((t_c)_*u_c-(s_c)_*u_c\big)=\partial W .
-                                                                    \tag{35}
-\]
+\begin{equation}\label{eq:35}
+j_o z-\sum_c \big((t_c)_*u_c-(s_c)_*u_c\big)=\partial W .
+\end{equation}
 \end{proposition}
 
 The sets of columns can be infinite. The number of differences and
 the number of simplices in each chain are finite. The idea is to
 write subdivision at all scales in columns, then use the induction
-hypothesis to reduce it to (35). After this algebraic step we use
+hypothesis to reduce it to~\eqref{eq:35}. After this algebraic step we use
 small disjoint balls in \(\R^n\) for the columns of each row. We
 choose their sizes \emph{after} \(W\) is known. A geometric
 argument identifies the two placements of each \(u_c\) in homology,
-and the placement of \(j_o z\) reflects vanishing. Thus (35) gives
+and the placement of \(j_o z\) reflects vanishing. Thus~\eqref{eq:35} gives
 a genuine boundary, without passing to a limit in any homology group.
 
 \section{Projecting the chains}\label{sec:col}
@@ -1605,11 +1501,11 @@ basepoint. Write \(\red(I)\) for this reduced complex.
 
 Fix \(I\). For a countable set \(A\) let \(Q(A)\) be the image
 of the simultaneous complex under projection to individual columns,
-\[
-       \red(I\times A)\ \longrightarrow\
+\begin{equation}\label{eq:36}
+\red(I\times A)\ \longrightarrow\
                        \prod_{a\in A}\red(I),\qquad
-                         x\longmapsto (x_a)_a .                  \tag{36}
-\]
+                         x\longmapsto (x_a)_a .
+\end{equation}
 This is usually smaller than the product. A sufficient condition
 for membership in \(Q_k(A)\) is a presentation of every column as
 a sum of at most \(L\) signed simplices such that, for each
@@ -1621,7 +1517,7 @@ Conversely every simultaneous chain gives such bounds.
 
 \begin{lemma}\label{lem:product}
 Under the induction hypothesis in Proposition~\ref{prop:relation},
-the projection (36) induces isomorphisms in degrees \(0\le k\le p\).
+the projection~\eqref{eq:36} induces isomorphisms in degrees \(0\le k\le p\).
 In particular \(Q(A)\) is acyclic below \(p\), and every class in
 degree \(p\) has a simultaneous cycle representative.
 \end{lemma}
@@ -1660,9 +1556,9 @@ image in the product \(\Xt J\times\Xt J\) under the diagonal,
 and \(i_1u,i_2u\) its images under the two inclusions at the
 identity. The same K\"unneth argument gives a finite reduced
 \((p+1)\)-chain \(B_u\) with
-\[
-             \partial B_u=\Delta u-i_1u-i_2u.                   \tag{37}
-\]
+\begin{equation}\label{eq:37}
+\partial B_u=\Delta u-i_1u-i_2u.
+\end{equation}
 We will fix this chain before choosing any spatial radii.
 The product is itself the array space on two disjoint copies of
 \(J\).
@@ -1674,7 +1570,7 @@ We explain a version using the actual vertices of a subdivision
 tower. The order on vertices serves to specify the affine face
 maps. Orientation signs are recorded separately.
 
-\paragraph{A tower with bounded incidence.}
+\stephead{A tower with bounded incidence.}
 For \(z=0\) take \(A=\{o\}\), no edge colors and \(W=0\).
 Otherwise lift \(z\) by the chain section to an ordinary cycle. Write it as a
 finite signed list of \(p\)-simplices, with repetitions in place of
@@ -1742,10 +1638,10 @@ one entry in only a uniformly bounded number of ways, counting
 multiplicities. These facts allow pushing column families along the
 face maps. In detail, a map with fibers of size at most \(L\) sums
 at most \(L\) input columns at each image column. It preserves the
-width and finiteness conditions for membership in (36), with the
+width and finiteness conditions for membership in~\eqref{eq:36}, with the
 new width at most the old one times \(L\).
 
-\paragraph{The two differentials.}
+\stephead{The two differentials.}
 In horizontal degree \(j\) and vertical degree \(k\) take
 \(Q_k(A_j)\), using only the nondegenerate lists.
 The horizontal differential \(\partial_h\) is signed deletion
@@ -1762,10 +1658,10 @@ deleting one of a pair of equal adjacent entries cancel, as usual.
 For each ordered \(m\)-simplex of the prism chain, with position
 list \((a_0,\ldots,a_m)\) and transport \(U\), use its signed
 Alexander--Whitney expression
-\[
-             \sum_{j=0}^m
-        (a_0,\ldots,a_j)\otimes U|_{[j,\ldots,m]}.                \tag{38}
-\]
+\begin{equation}\label{eq:38}
+\sum_{j=0}^m
+        (a_0,\ldots,a_j)\otimes U|_{[j,\ldots,m]}.
+\end{equation}
 Here a symbol with a position list simply places the indicated
 chain in the column of that list. The identity
 \(d\,\mathrm{AW}=\mathrm{AW}\,\partial\) follows by expansion.
@@ -1774,36 +1670,36 @@ the first entry of the back list at the neighboring cut. The
 other deletions are the terms for the boundary. Projection to
 reduced chains in the vertical direction preserves this identity.
 
-Sum (38) over the prism simplices to give a total element \(Y\)
+Sum~\eqref{eq:38} over the prism simplices to give a total element \(Y\)
 of degree \(p+1\). This is a columnwise sum, with a uniform bound
 on the number of terms at any column. It belongs to the indicated
-\(Q\) groups. Indeed (34) for the original finite chain controls
+\(Q\) groups. Indeed~\eqref{eq:34} for the original finite chain controls
 all but finitely many rows at any fixed tolerance, regardless of
 the affine restriction. On each remaining row, uniform continuity
 of \(D_x T(a,b)(x)\) on the parameter product times the support
-ball, together with (33), shows that the errors go to zero when
+ball, together with~\eqref{eq:33}, shows that the errors go to zero when
 the parameter diameters go to zero. Outside a slightly larger
 ball all the transports are the identity. Only finitely many
 levels remain, with finitely many simplices in each.
-This proves the finiteness condition following (36).
+This proves the finiteness condition following~\eqref{eq:36}.
 
 The same bounds justify all the boundary cancellations column by
 column. For a fixed column the top of a sufficiently long finite
 truncation makes no contribution there, by bounded incidence.
 At the bottom the position list is constant. Hence the
-only surviving cut in (38) is \(j=0\). We have proved
-\[
-                        dY=[o]\otimes z .                        \tag{39}
-\]
+only surviving cut in~\eqref{eq:38} is \(j=0\). We have proved
+\begin{equation}\label{eq:39}
+dY=[o]\otimes z .
+\end{equation}
 No infinite sum in an ordinary chain group is being used.
 
-\paragraph{Keeping only edges.}
-If the greatest horizontal degree of \(Y\) is \(j\ge2\), (39)
+\stephead{Keeping only edges.}
+If the greatest horizontal degree of \(Y\) is \(j\ge2\), \eqref{eq:39}
 says that component is a vertical cycle, of degree
 \(p+1-j<p\). By Lemma~\ref{lem:product} it is a vertical
 boundary in \(Q(A_j)\). Subtract the total boundary of a
 primitive with sign \((-1)^j\). This lowers the greatest
-horizontal degree without changing (39). After finitely many
+horizontal degree without changing~\eqref{eq:39}. After finitely many
 steps we have
 \[
           [o]\otimes z=\partial_v v+\partial_h u,
@@ -1821,7 +1717,7 @@ Lemma~\ref{lem:product} gives a simultaneous \(p\)-cycle \(u_c\)
 whose projected class equals the class of the restriction. Push
 to the endpoints with signs. Any difference from the original
 edge contribution is a vertical boundary. Therefore the projection
-of the left side of (35) is a boundary in \(Q(A)\). Injectivity
+of the left side of~\eqref{eq:35} is a boundary in \(Q(A)\). Injectivity
 in Lemma~\ref{lem:product} shows that the left side itself bounds
 in \(\red(I\times A)\). This proves the proposition.
 \end{proof}
@@ -1833,7 +1729,7 @@ into the rows \(I\) by disjoint supports. The radii we need depend on
 the list. The arguments apply to any of its fixed finite refinements
 by faces, and to copies of this list used below.
 
-\paragraph{Extension in the parameters.}
+\stephead{Extension in the parameters.}
 In the joint version first change each simplex parameter by
 \[
  \rho_k(t)_j=\frac{t_j^2}{\sum_{l=0}^k t_l^2}.
@@ -1862,9 +1758,9 @@ where it restricts to \(\rho_k\). Choose a smooth cutoff \(\chi\)
 in the parameter pair \((a,b)\), equal to one on a neighborhood
 of the product of simplices and zero outside a compact set.
 For a joint input let
-\[
-          U(a,b,x)=T(R(\chi a),R(\chi b))(x)-x .                 \tag{40}
-\]
+\begin{equation}\label{eq:40}
+U(a,b,x)=T(R(\chi a),R(\chi b))(x)-x .
+\end{equation}
 Both occurrences of \(\chi\) mean \(\chi(a,b)\).
 The local extensions in the definition and the chain rule give
 a global \(C^1\) map. It vanishes outside a compact set in all
@@ -1875,11 +1771,11 @@ use the original displacement on the closed parameter domain.
 For each slot \(\alpha=(i,a)\in I\times A\) choose
 \(P_\alpha\ge1\) bounding the support radii and the sup norms
 of all displacements in the chosen list, and in the joint case
-the parameter derivatives of the extensions (40) as well. Include every iterated face with its
+the parameter derivatives of the extensions~\eqref{eq:40} as well. Include every iterated face with its
 own extension in the joint case. Only finitely many bounds are
 required per slot, with no uniformity across slots.
 
-\paragraph{The placement.}
+\stephead{The placement.}
 In row \(i\) use the similarities
 \[
                 x\longmapsto c_\alpha+\lambda_\alpha x,
@@ -1888,10 +1784,10 @@ In row \(i\) use the similarities
 Suppose in each row the closed balls of centers \(c_\alpha\)
 and radii \(\lambda_\alpha P_\alpha\) are disjoint, contained
 in the ball of radius two. Require also
-\[
-                  \lambda_\alpha P_\alpha\ \longrightarrow\ 0
-                             \quad\text{off finite sets.}         \tag{41}
-\]
+\begin{equation}\label{eq:41}
+\lambda_\alpha P_\alpha\ \longrightarrow\ 0
+                             \quad\text{off finite sets.}
+\end{equation}
 Conjugate the retimed transports in each slot by its similarity
 and combine them in their disjoint balls. Use the identity on
 the complement.
@@ -1910,7 +1806,7 @@ by the supremum of the tail bounds. This proves joint \(C^1\)
 regularity by uniform convergence with derivatives, including
 at accumulation points. In the continuous convention the same
 argument applies just to the spatial derivative and values.
-Each slot map preserves its ball, so (33) holds exactly and
+Each slot map preserves its ball, so~\eqref{eq:33} holds exactly and
 interchanging the two parameters gives the inverse. The spatial
 derivative condition off finite rows follows by projecting the
 finite exceptional set of slots to \(I\).
@@ -1929,7 +1825,7 @@ The derivative errors are unchanged and supports need only be
 compact separately in each row. The parameter change is homotopic
 to the identity as proved above.
 
-\paragraph{Transporting positions.}
+\stephead{Transporting positions.}
 Suppose \(H_i(v)\), \(0\le v\le1\), are compactly supported
 isotopies from identity, with one compact support per row common
 to all times. Assume joint \(C^1\) extensions of the maps and
@@ -1938,11 +1834,11 @@ derivative errors of the maps and inverses tend to zero off
 finite rows, uniformly in time. Conjugation by their endpoints
 acts trivially on homology. On a parameter prism the transition
 from \((a,v)\) to \((b,w)\) is
-\[
-                      H_i(w)T_i(a,b)H_i(v)^{-1}.                \tag{42}
-\]
+\begin{equation}\label{eq:42}
+H_i(w)T_i(a,b)H_i(v)^{-1}.
+\end{equation}
 Composition cancels adjacent inverse factors. The first
-spatial derivatives satisfy (34) by the chain rule, and restriction
+spatial derivatives satisfy~\eqref{eq:34} by the chain rule, and restriction
 to the ends gives the original and conjugated transports.
 Triangulating the prism gives the asserted homology identity.
 Although the interior of the prism on an identity simplex can
@@ -1954,9 +1850,9 @@ for both. Fix a smooth function \(\psi\) equal to one on the
 closed ball of radius \(1/2\) and supported inside the open unit
 ball. For a reserve of center \(c\), radius \(0<B\le4\), and
 vector \(\norm v\le B/4\), use the displacement
-\[
-  t(\alpha-1)\psi((x-c)/B)(x-c-v),\qquad 0\le t\le1 .            \tag{43}
-\]
+\begin{equation}\label{eq:43}
+t(\alpha-1)\psi((x-c)/B)(x-c-v),\qquad 0\le t\le1 .
+\end{equation}
 On the half ball the endpoint is homothety about \(c+v\) of
 ratio \(\alpha\).
 The value and time derivative have bound
@@ -1977,31 +1873,31 @@ zero. We may also take disjoint reserves in each row in a bounded
 region and different ratios with \(|\alpha-1|\le\gamma\)
 everywhere and \(|\alpha-1|\to0\) off finite
 slots. In the latter case the same uniform disjoint-sum argument
-used for (41) applies to (43), giving a single isotopy per row.
+used for~\eqref{eq:41} applies to~\eqref{eq:43}, giving a single isotopy per row.
 Thus a simultaneous move described on the occupied balls by
-these formulas is permitted by (42).
+these formulas is permitted by~\eqref{eq:42}.
 
-\section{Comparing many copies at once}\label{sec:paths}
+\section{Comparison of many copies}\label{sec:paths}
 
 Fix a \(p\)-cycle \(u\) of the array model on a countable set
-\(J=I\times D\), and a diagonal primitive \(B_u\) as in (37).
+\(J=I\times D\), and a diagonal primitive \(B_u\) as in~\eqref{eq:37}.
 For \(\alpha=(i,a)\in J\) let \(P_\alpha\) now bound both copies
 in this primitive as well as the cycle. Consider a finite sequence
 of locations and positive scales in row \(i\) for each \(\alpha\),
 with length allowed to depend on \(\alpha\).
-Number the locations \(0,\ldots,N_\alpha\). Require (41) and
+Number the locations \(0,\ldots,N_\alpha\). Require~\eqref{eq:41} and
 disjointness as above for the whole set of locations in a row,
 including different steps of the same sequence. Place one copy
 of the indicated slot of \(u\) at every step. Since each original
 slot has only finitely many copies, the derivative errors still
-satisfy (34). The same is true for any subcollection.
-We assume the bounds in (41) along each path are uniform over
+satisfy~\eqref{eq:34}. The same is true for any subcollection.
+We assume the bounds in~\eqref{eq:41} along each path are uniform over
 its steps, tending to zero off finite original slots.
 
 \begin{lemma}\label{lem:telescope}
 Suppose the steps from each location to its successor can be
 colored with finitely many colors, so that for each color a
-single family of isotopies as in (42) realizes all its steps.
+single family of isotopies as in~\eqref{eq:42} realizes all its steps.
 More precisely the endpoint, composed with the source similarity,
 must agree with the target similarity on the input ball of
 radius \(P_\alpha\). Then the placement on all first locations
@@ -2016,14 +1912,14 @@ Indeed for disjoint subsets \(S,U\), take the first factor of
 \(B_u\) on the copies in \(S\), its second factor on those in
 \(U\), and identities elsewhere. This copies whole simplices
 and respects faces. Every term fits by the bounds imposed on
-the two factors. Placing (37) therefore gives
+the two factors. Placing~\eqref{eq:37} therefore gives
 \[
                      m(S\cup U)=m(S)+m(U).
 \]
 There is no appeal to filling within the small balls.
 
 For each color the family of all sources of its steps and the
-family of all targets have the same value by (42). Add over
+family of all targets have the same value by~\eqref{eq:42}. Add over
 the finitely many colors. The sources partition all locations
 except the last ones, and the targets partition all locations
 except the first ones. Subtracting from the value on the entire
@@ -2048,9 +1944,9 @@ description of an individual slot we suppress the subscript.
 \begin{lemma}\label{lem:resize}
 At a fixed family of centers \(c\), any two scale families
 \(\lambda>0\) satisfying
-\[
-                       b=\lambda P\le\epsilon B/64              \tag{44}
-\]
+\begin{equation}\label{eq:44}
+b=\lambda P\le\epsilon B/64
+\end{equation}
 give the same placed class.
 \end{lemma}
 
@@ -2065,28 +1961,28 @@ and choose \(N\ge0\) such that
 In the coordinates based at \(c\), use two paths of \(N\) steps
 each. Their centers and support radii at index \(0\le j\le N\)
 are
-\[
+\begin{equation}\label{eq:45}
 \begin{array}{c|cc|c}
  &\text{center}&\text{radius}&\text{center of step homothety}\\ \hline
  1 &(1-t^j)w & b t^j & w \\
  2 &(t^j-t^N)w & b t^{N+j} & -t^N w .
-\end{array}                                                     \tag{45}
-\]
+\end{array}
+\end{equation}
 The second begins at the end of the first and ends at the original
 center. The ratio of each step homothety is \(t\).
 In either path the consecutive centers have distance
-\(\epsilon t^j B/4\), greater than the sum of their radii by (44).
+\(\epsilon t^j B/4\), greater than the sum of their radii by~\eqref{eq:44}.
 The distance to any later center is at least as large and its
 radius is no larger. All occupied balls lie in the half reserve.
 Within each path the hypotheses of Lemma~\ref{lem:telescope}
-hold, with a single step color, since (43) handles the indicated
+hold, with a single step color, since~\eqref{eq:43} handles the indicated
 homotheties simultaneously. The support radii tend to zero off
-finite slots by (44). We use the two paths separately, so overlap
+finite slots by~\eqref{eq:44}. We use the two paths separately, so overlap
 between one and the other is harmless.
 
 Finally take the centered homothety of ratio \(b'/(bt^{2N})\).
 It lies in \((t^2,1]\), so its difference from one has modulus
-at most \(2\epsilon\). A single motion (43) and (42) give the
+at most \(2\epsilon\). A single motion~\eqref{eq:43} and~\eqref{eq:42} give the
 last equality. This includes the case \(N=0\), and the ratio
 \(b'/b\) needed no uniform lower bound.
 \end{proof}
@@ -2101,32 +1997,31 @@ so that for \(|h|\le1\),
 \]
 The left side tends to zero uniformly in these \(h\).
 Write
-\[
-  R_i(q)=\exp(-\delta_i q),\qquad
+\begin{equation}\label{eq:46}
+R_i(q)=\exp(-\delta_i q),\qquad
   \phi_{i,q,\mu}(x)=R_i(q)(e+\mu x),\qquad q\ge0,\quad\mu>0.
-                                                                    \tag{46}
-\]
+\end{equation}
 An increment \(h\) in the real label \(q\) multiplies the entire
-similarity by \(\exp(-\delta_i h)\). A row motion (43) with
+similarity by \(\exp(-\delta_i h)\). A row motion~\eqref{eq:43} with
 \(c=v=0\) and \(B=4\) implements this on the ball of radius two.
 
 For \(q<q'\) with \(q'-q\ge a\), \(0<a\le1\), we have
-\[
- R_i(q)-R_i(q')\ge R_i(q)(1-e^{-\delta_i a})
-                          \ge R_i(q)\delta_i a/2,                \tag{47}
-\]
+\begin{equation}\label{eq:47}
+R_i(q)-R_i(q')\ge R_i(q)(1-e^{-\delta_i a})
+                          \ge R_i(q)\delta_i a/2,
+\end{equation}
 using \(e^x\ge1+x\). In particular when the \(q\)'s are distinct
 nonnegative integers, the closed balls of centers \(R_i(q)e\)
 and radii \(B_{i,q}=\delta_i R_i(q)/16\) are disjoint reserves
 in the ball of radius two. At each such position choose
-\(\mu\) so the physical radius \(R_i(q)\mu P\) satisfies (44).
+\(\mu\) so the physical radius \(R_i(q)\mu P\) satisfies~\eqref{eq:44}.
 
 \begin{lemma}\label{lem:reposition}
 Suppose two placements of a \(p\)-cycle on \(\Xt{I\times D}\)
-use (46) with respective nonnegative integer labels \(q_a,q'_a\) for
+use~\eqref{eq:46} with respective nonnegative integer labels \(q_a,q'_a\) for
 \(a\in D\), separated within each list by at least ten. Use a
 common bound \(P_\alpha\) for the cycle and both factors of a
-single chosen primitive (37). Require (44) at both ends, allowing
+single chosen primitive~\eqref{eq:37}. Require~\eqref{eq:44} at both ends, allowing
 different reserves and small parameters. Then the two
 placed classes agree.
 \end{lemma}
@@ -2177,11 +2072,11 @@ choices and satisfying
 Decrease it further so \(\mu P\to0\) off finite slots. The
 two endpoint changes preserve the classes by
 Lemma~\ref{lem:resize}. Use this common \(\mu\) throughout
-the three phases for this slot. Equation (47), applied with each
+the three phases for this slot. Equation~\eqref{eq:47}, applied with each
 slot's own lower bound for separation, gives disjointness of all
-occupied balls within a phase. They satisfy (41) because \(R_i\le1\)
+occupied balls within a phase. They satisfy~\eqref{eq:41} because \(R_i\le1\)
 and there are only finitely many copies of each slot. Color by
-the increments \(\xi,1,-1\). Formula (46) supplies precisely
+the increments \(\xi,1,-1\). Formula~\eqref{eq:46} supplies precisely
 the isotopies in Lemma~\ref{lem:telescope}. Applying that
 lemma to each phase proves the assertion.
 \end{proof}
@@ -2191,24 +2086,24 @@ lemma to each phase proves the assertion.
 \begin{proof}[Proof of Theorem~\ref{thm:arrays}]
 Assume all the asserted vanishings below the positive degree \(p\).
 The reduced degree-zero groups are already zero. For a reduced
-cycle \(z\) of degree \(p\) on \(\Xt I\), choose (35).
-For each \(c\) also choose the chain \(B_{u_c}\) in (37).
+cycle \(z\) of degree \(p\) on \(\Xt I\), choose~\eqref{eq:35}.
+For each \(c\) also choose the chain \(B_{u_c}\) in~\eqref{eq:37}.
 We now have only finitely many simultaneous chains.
 
 First give each slot of \(I\times D_c\) its own bound \(Q\)
 as in Section~\ref{sec:pack} for the cycle \(u_c\) and both
 factors of its diagonal primitive. Next give each slot of
 \(I\times A\) a bound \(P\) for \(W,j_o z\) and all terms of
-(35), taking it large enough to dominate every incoming \(Q\)
+\eqref{eq:35}, taking it large enough to dominate every incoming \(Q\)
 at either endpoint. This is possible because the number of
 colors is finite and each endpoint map is injective on its color.
 All bounds include the necessary faces.
 
 Choose integer labels in \(A\) separated by at least ten and
-the placement (46) on \(I\times A\). Choose \(\mu\) so small
-in each slot that (44) holds with its bound \(P\). Equation (41)
+the placement~\eqref{eq:46} on \(I\times A\). Choose \(\mu\) so small
+in each slot that~\eqref{eq:44} holds with its bound \(P\). Equation~\eqref{eq:41}
 then holds since the reserves have radii at most one and
-\(\epsilon_\alpha\to0\). Section~\ref{sec:pack} carries (35)
+\(\epsilon_\alpha\to0\). Section~\ref{sec:pack} carries~\eqref{eq:35}
 to an equation on \(I\) with the boundary of the placed \(W\)
 on the right. Padding by identities leaves the placed transport
 unchanged. Decreasing the bound from \(P\) to \(Q\) at unchanged
@@ -2236,7 +2131,7 @@ group taken discretely. A simplex in \(\Xt I\) is exactly a
 singular simplex \(g:\Delta^k\to G\) modulo constant right
 multiplication. It gives \(T(a,b)=g(b)g(a)^{-1}\), and conversely
 \(g(a)=T(a_0,a)\) for a fixed vertex \(a_0\) recovers a representative
-by (33). The compact-support convention matches singular simplices.
+by~\eqref{eq:33}. The compact-support convention matches singular simplices.
 If a compact set met arbitrarily large least integer support
 stages, a sequence of strictly increasing least stages and each
 of its subsets would be closed in the direct limit. This would
@@ -2261,9 +2156,9 @@ The inclusion of the orthogonal group induces an equivalence
 \(B\mathrm{O}(n)\to B\GL_n(\R)\), accounting for the two
 usual conventions for the linear target.
 See \cite[Main Theorem, p.~36]{Mather}, \cite[Theorem~3.1
-and equation~(2)]{N},
+and equation~(2)]{Nsurvey},
 and the positive finite differentiability clause of
-\cite[Note~1.10]{Mei}. The classical \(n\)-connectivity of
+\cite[Note~1.10]{Meig}. The classical \(n\)-connectivity of
 \(\Fone\) for \(C^1\) germs is enough here
 \cite[p.~36]{Mather}. In particular the iterated loop space
 is path connected.
@@ -2277,54 +2172,169 @@ of all higher homotopy groups. These are all the remaining
 groups of \(\Fone\).
 \end{proof}
 
-\section{How the positive case is formalized}\label{sec:first-lean}
+\appendix
+\section{Formalization of the commuting cycles}\label{sec:formal}
+
+The two statements in \code{FirstOrder/Classification.lean}
+and \code{Family/Theorem.lean} of \cite{Formal} give the
+classification by order and the critical family. The conclusions
+include integral and rational rank, the cardinality of the first
+nonzero group and pairwise nonhomotopic nonextendible spheres.
+
+\stephead{The statement.}
+The proof project treats \(n=2d,r=d+1\), for every positive
+integer \(d\). Two files specify the space independently of
+the argument. In \code{FiniteDirect/Order.lean} the regularity
+parameter is the predecessor \(d\), and differentiation uses
+\(d+1\). In \code{FiniteDirect/PlainQuestion.lean} local charts
+are open partial homeomorphisms with that differentiability in
+both directions. Samples are identified at equal sources when
+the chart functions agree on a neighborhood. The disjoint union
+of the domains has the sum topology and the space of germs
+the quotient topology. Each chart thus gives an open sheet.
+
+The nerve retains the full array of arrows between its ordered
+vertices, including composites and inverses. In degree zero
+we keep the object, giving \(\R^n\) for germs and a point for
+linear maps. In positive degrees projection to consecutive
+arrows is a homeomorphism onto the ordinary space
+of composable strings. Its inverse is continuous by composition
+and inversion on the open sheets. The same observation applies
+to linear strings with the usual topology on invertible matrices.
+Both classifying spaces use the fat realization, gluing zero
+weights along faces. This convention avoids assuming closed
+degeneracy inclusions for the germ space. The framed space is the
+subspace of the product of the germ realization with the compact-open
+path space of the linear realization given by the required endpoint
+equations. The chosen endpoint in the linear realization is its
+unique vertex.
+
+The file \code{Family/Theorem.lean} contains the results in
+the namespace \code{FiniteOrders}. The theorem
+\code{every\_order} uses the actual order \(r\). The rank and
+sphere statements use \(d=r-1\). In particular
+\code{rational\_rank} uses the rank over \(\Q\) of the tensor
+product with \(\Q\), and \code{independent} gives an injection
+of the direct sum of copies of \(\Z\) indexed by binary sequences.
+It does not assert that the whole homotopy group is free.
+The theorem \code{many\_spheres} gives pairwise freely
+nonhomotopic nonextendible maps with this index set, without a
+continuity condition on the index. Finally \code{refutation}
+negates the full assertion with quantifiers over positive finite
+integer orders, positive codimensions, all basepoints, and all
+degrees through twice the codimension.
+
+\stephead{The two-color calculation.}
+The formal argument makes additional simplifications at
+\(n=2d,p=2\). It uses finite samples of phases, directions and
+frequencies. Its scalar reference tests are of the form
+\(w_m\sqrt{J_{a_m}}\,Z_m\circ a_m\), where \(Z_m\) is a scalar
+wave of one fixed color including its amplitude, and the \(w_m\)
+are bounded and uniformly Lipschitz. For each of two colors there
+is a tensor test. The differences of corresponding Gram entries
+tend to zero, so their ultralimits agree. In~\eqref{eq:10} this amounts
+to putting \(w_m\sqrt{J_{a_m}}\) in place of \(W\), allowing
+these varying weights, and including the same amplitude. The total determinant
+factor in the tensor test is then \(J_{a_m}\). Equality in~\eqref{eq:9}
+for \(k=2d\) is the crucial identity. Tests for distinct colors
+are asymptotically orthogonal. The proof uses a Hilbert space
+built with ultralimits of these inner products, so it need not
+introduce the full distance marks, truncated marks or weights
+of the higher-degree proof.
+
+The exact-derivative calculation in Section~\ref{sec:projection}
+is encoded in \code{Family/RRule.lean}. The integrated
+estimates and construction of witnesses are assembled in
+\code{Family/WGenerator.lean}. The invariant pairing and
+two-cocycle are combined in \code{Family/ADetect.lean}.
+For an independent statement of the resulting degree-two
+obstruction see \code{Family/MPlain.lean}. Its conclusion
+quantifies directly over all candidate finite integral bar
+fillings. The proof is in \code{Family/MAnswer.lean}.
+
+\stephead{The direct geometric argument.}
+Instead of assuming~\eqref{eq:32}, the formal proof lifts commuting
+pairs to small affine triangles of compactly supported transports.
+The two triangles of~\eqref{eq:30} have the vertex lists
+\((fg,g,\id)\) and \((gf,f,\id)\). The difference maps to the
+bar cycle under~\eqref{eq:29}. Successively freeing the two end faces in
+each spatial direction carries the independent cycles to local
+germ cycles of degree \(2+n\). The lower connectivity calculation
+uses disjoint copies of subdivided paths. See
+\code{FiniteDirect/EvenDirect.lean} and the files
+\code{GReverse.lean}, \code{GManyIterate.lean} and
+\code{GCenter.lean} in \code{Family}.
+
+To pass from germs to spaces one has to recover arbitrary finite
+relations among the realized cycles. Nontriviality of each
+individual cycle would not prove independence.
+The theorem \code{classify\_relations} in
+\code{FiniteDirect/RelationsFinal.lean} gives this implication.
+The proof encodes the finite singular filling, including any
+repeated face labels, in a compact parameter space. It recovers
+transverse germs there and uses collars to enforce the prescribed
+cycles on the boundary. In the first possible degree a surjection
+from homotopy to singular homology, constructed in
+\code{Family/MHurewicz.lean}, lifts the independent family.
+For the cardinal upper bound \code{Family/GSpaceUpper.lean}
+uses charts and rational cuts of weighted simplices. One cannot
+simply assume that a map to the non-Hausdorff germ space is
+determined by its values on a dense subset.
+
+These steps are assembled in \code{Family/GRank.lean}.
+The formal result and the argument using~\eqref{eq:32} provide two ways to
+obtain Theorem~\ref{thm:main}. The use of the higher determinant
+and the primitive correction in Theorem~\ref{thm:more} for \(p>2\)
+is outside the formal proof.
+
+\section{Formalization at differentiability one}\label{sec:first-lean}
 
 In the Lean project, start with
-\texttt{FirstOrder/Classification.lean}. Its positive statement
-\texttt{first\_order} quantifies over every basepoint and all
+\code{FirstOrder/Classification.lean}. Its positive statement
+\code{first\_order} quantifies over every basepoint and all
 natural degrees, including zero. The theorem
-\texttt{first\_extension} prescribes every boundary value on a
-round sphere. Theorems \texttt{classification},
-\texttt{classification\_spheres} and
-\texttt{classification\_all\_degrees} give the three equivalences
+\code{first\_extension} prescribes every boundary value on a
+round sphere. Theorems \code{classification},
+\code{classification\_spheres} and
+\code{classification\_all\_degrees} give the three equivalences
 with \(r=1\) in Theorem~\ref{cor:all}. All use the independent
 definition of the derivative path fiber in
-\texttt{FiniteDirect/PlainQuestion.lean}. Its order parameter is
+\code{FiniteDirect/PlainQuestion.lean}. Its order parameter is
 the predecessor of the actual differentiability order.
 
-\paragraph{The chain proof.}
+\stephead{The chain proof.}
 The formal proof uses the joint convention in Section~\ref{sec:arrays}.
-The theorems \texttt{HTFirst.simultaneous} and
-\texttt{HTFirst.joint\_all} give the induction on arrays and
+The theorems \code{HTFirst.simultaneous} and
+\code{HTFirst.joint\_all} give the induction on arrays and
 its consequence for ordinary transports. The key steps are as
 follows. File names in this paragraph are relative to
-\texttt{FirstOrder}.
+\code{FirstOrder}.
 
 \begin{itemize}
-\item \texttt{MIndex.lean} and \texttt{MSlots.lean} implement
+\item \code{MIndex.lean} and \code{MSlots.lean} implement
 reindexing and projection. The proof uses explicit integral
 chain operations, including the diagonal primitive in
-\texttt{MDiagonal.lean}.
-\item \texttt{GPositioned.lean} and \texttt{RResult.lean}
-give the reduction to (35). The implementation uses successive
+\code{MDiagonal.lean}.
+\item \code{GPositioned.lean} and \code{RResult.lean}
+give the reduction to~\eqref{eq:35}. The implementation uses successive
 subdivisions to reach prescribed derivative bounds and a
 combinatorial assignment of positions to control incidences.
-The proof in Section~\ref{sec:reduce} obtains (35) using a
+The proof in Section~\ref{sec:reduce} obtains~\eqref{eq:35} using a
 geometric grid. The common output is the finite relation defined
-in \texttt{RInterface.lean}.
-\item \texttt{ARetime.lean}, \texttt{AGlue.lean} and
-\texttt{AChain.lean} handle the parameter change, gluing and
+in \code{RInterface.lean}.
+\item \code{ARetime.lean}, \code{AGlue.lean} and
+\code{AChain.lean} handle the parameter change, gluing and
 boundaries on fitted chains. The motion and comparison lemmas
-occur in \texttt{LActors.lean} and \texttt{LCompare.lean}.
-\item \texttt{SCompare.lean} proves the equality on changing
-the locations and scales. The proofs in \texttt{CCriterion.lean}
-and \texttt{CEvaluate.lean} choose the needed finite chains
+occur in \code{LActors.lean} and \code{LCompare.lean}.
+\item \code{SCompare.lean} proves the equality on changing
+the locations and scales. The proofs in \code{CCriterion.lean}
+and \code{CEvaluate.lean} choose the needed finite chains
 before making any placement. The strong induction is in
-\texttt{Induction.lean}.
+\code{Induction.lean}.
 \end{itemize}
 
-\paragraph{The geometric deduction.}
-The formal argument in \texttt{FirstOrder/GGeometry.lean}
+\stephead{The geometric deduction.}
+The formal argument in \code{FirstOrder/GGeometry.lean}
 uses no Mather--Thurston comparison hypothesis. It passes from
 joint transport fillings to fillings on marked spatial rectangles
 by a chart and a retraction, then frees the spatial coordinates.
@@ -2335,68 +2345,74 @@ degree and the lower homotopy vanishings give vanishing of
 This yields Theorem~\ref{thm:one} in the path fiber before the
 classification argument combines it with the counterexamples.
 
-\paragraph{Why the order matters.}
+\stephead{Why the order matters.}
 A displacement conjugated by \(x\mapsto c+\lambda x\) has its
 \(j\)-th spatial derivative multiplied, in rescaled coordinates,
 by \(\lambda^{1-j}\). The freedom to make the scales as small
-as necessary in (41) and (44) costs nothing at \(j=1\).
+as necessary in~\eqref{eq:41} and~\eqref{eq:44} costs nothing at \(j=1\).
 At higher orders those same choices can make the derivatives
 unbounded. This explains the limit of this positive argument.
 The actual failure for \(r\ge2\) follows from the separately
 constructed nonzero classes.
 
-\begin{thebibliography}{9}
-\raggedright
-\bibitem{Car}
-D. Carchedi,
-\href{https://arxiv.org/pdf/1504.02394\#page=10}{\emph{On the homotopy
-type of higher orbifolds and Haefliger classifying spaces}},
-arXiv:1504.02394.
-\bibitem{H}
-S. Hurder,
-\href{https://homepages.math.uic.edu/~hurder/papers/68manuscript.pdf\#page=11}{\emph{Classifying foliations}}.
-See Theorem~4.5.
-\bibitem{MM}
-J. W. Milnor and J. C. Moore,
-\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Milnor-Moore.pdf\#page=54}{\emph{On the structure of Hopf algebras}},
-Annals of Mathematics (2) \textbf{81} (1965), 211--264.
-See the appendix, pp.~262--263.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.32\baselineskip}
 
-\bibitem{NPL}
-S. Nariman,
-\href{https://doi.org/10.1112/S0010437X24007498}{\emph{PL homeomorphisms
-of surfaces and codimension \(2\) PL foliations}},
-Compositio Mathematica \textbf{160} (2024). See Conjecture~1.1.
+\bibitem{Car}
+D.~Carchedi, \href{https://doi.org/10.1016/j.aim.2016.03.007}{\emph{On the homotopy type of higher orbifolds and Haefliger classifying spaces}},
+Adv. Math. \textbf{294} (2016), 756--818.
+Numbering follows \href{https://arxiv.org/pdf/1504.02394\#page=9}{arXiv:1504.02394}, pp.~9--11, 19.
+
+\bibitem{H}
+S.~Hurder, \href{https://arxiv.org/pdf/0804.1240\#page=11}{\emph{Classifying foliations}},
+\href{https://doi.org/10.1090/conm/498/09741}{Foliations, Geometry, and Topology},
+Contemp. Math., vol.~498, Amer. Math. Soc., Providence, RI, 2009, pp.~1--65.
+Numbering follows arXiv:0804.1240.
+
 \bibitem{Mather}
-J. N. Mather,
+J.~N.~Mather,
 \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.2/ICM1974.2.ocr.pdf\#page=43}{\emph{Foliations and local homology of groups of diffeomorphisms}},
 Proceedings of the International Congress of Mathematicians,
 Vancouver 1974, vol.~II, 1975, pp.~35--37.
 See Theorem~2 and the Main Theorem.
 
-\bibitem{Mei}
-G. Meigniez,
-\href{https://arxiv.org/pdf/1808.02377\#page=8}{\emph{Quasi-complementary
-foliations and the Mather--Thurston theorem}},
-arXiv:1808.02377. See Theorem~1.8 and Note~1.10.
+\bibitem{Meig}
+G.~Meigniez, \href{https://doi.org/10.2140/gt.2021.25.643}{\emph{Quasicomplementary foliations and the Mather--Thurston theorem}},
+Geom. Topol. \textbf{25} (2021), no.~2, 643--710. See also
+\href{https://arxiv.org/pdf/1808.02377v6}{arXiv:1808.02377v6},
+Theorems~1.2 and 1.8 and Note~1.10.
 
-\bibitem{N}
-S. Nariman,
-\href{https://arxiv.org/html/2401.04047v2\#S2}{\emph{Foliations and
-diffeomorphism groups}}, arXiv:2401.04047v2.
-See Conjecture~2.1, Theorem~3.1 and equation~(2).
+\bibitem{MM}
+J.~W.~Milnor and J.~C.~Moore,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Milnor-Moore.pdf\#page=54}{\emph{On the structure of Hopf algebras}},
+Ann. of Math. (2) \textbf{81} (1965), 211--264.
+See the appendix, pp.~262--263.
+
+\bibitem{NPL}
+S.~Nariman,
+\href{https://doi.org/10.1112/S0010437X24007498}{\emph{PL homeomorphisms of surfaces and codimension \(2\) PL foliations}},
+Compos. Math. \textbf{160} (2024), 2684--2703.
+
+\bibitem{Nsurvey}
+S.~Nariman, \href{https://doi.org/10.1090/noti3080}{\emph{Foliations and diffeomorphism groups}},
+Notices Amer. Math. Soc. \textbf{71} (2024), no.~11, 1471--1483.
+Numbering follows \href{https://arxiv.org/html/2401.04047v2\#S2}{arXiv:2401.04047v2}, \S\S2--4.
 
 \bibitem{NY}
-S. Nariman and M. Yazdi,
-\href{https://arxiv.org/pdf/2503.18274\#page=31}{\emph{Problem
-list on foliations and diffeomorphism groups}}, arXiv:2503.18274.
-See Section~9.1 by G. Meigniez.
+S.~Nariman and M.~Yazdi, \href{https://arxiv.org/abs/2503.18274}{\emph{Problem list on foliations and diffeomorphism groups}},
+preprint, \href{https://arxiv.org/pdf/2503.18274v2\#page=31}{arXiv:2503.18274v2} (2025).
+See \S9.1 by G.~Meigniez, Question~9.1.
 
 \bibitem{Tsu}
-T. Tsuboi,
+T.~Tsuboi,
 \href{https://annals.math.princeton.edu/1989/130-2/p01}{\emph{On the
 foliated products of class \(C^1\)}},
-Annals of Mathematics (2) \textbf{130} (1989), 227--271.
+Ann. of Math. (2) \textbf{130} (1989), no.~2, 227--271.
 
+\bibitem{Formal}
+\href{https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.2.0}{\emph{Haefliger--Thurston connectivity by differentiability order}},
+Lean~4 formalization and verification records, version~0.2.0 (2026).
+\href{https://github.com/Rshin2024/haefliger-thurston/tree/v0.2.0/regularity}{Sources and supplementary comparisons}.
 \end{thebibliography}
+
 \end{document}

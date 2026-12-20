@@ -1,85 +1,84 @@
-\documentclass[12pt,letterpaper]{article}
-\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=16pt,headsep=19pt]{geometry}
+% AMS-LaTeX. Standalone source. Run Tectonic or XeLaTeX until the references stabilize.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,microtype}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
-\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,xcolor}
-\definecolor{brand}{HTML}{005D5A}
-\definecolor{dark}{HTML}{162D40}
-\definecolor{muted}{HTML}{3D5565}
-\definecolor{ruleclr}{HTML}{8DB5AF}
-\definecolor{accent}{HTML}{8B4227}
-\usepackage[colorlinks=true,linkcolor=brand,urlcolor=brand,citecolor=brand,
-pdftitle={From local leaves to global transport},
-pdfsubject={How a triangle identity turns transverse foliations into smooth families}]{hyperref}
-\pagestyle{myheadings}
-\makeatletter
-\def\@oddhead{\vbox{\hbox to\textwidth{\normalfont\sffamily\fontsize{8.5}{10}\selectfont
- \color{brand}\bfseries 18.916\quad/\quad GEOMETRIC METHODS IN ALGEBRAIC TOPOLOGY\hfil
- \color{muted}\mdseries EXPOSITORY NOTE\quad/\quad\thepage}
- \vskip6pt{\color{ruleclr}\hrule height .45pt}}}
-\def\@oddfoot{}
-\makeatother
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{.51em}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{53pc}
+\calclayout
 \setlength{\emergencystretch}{2em}
-\linespread{1.11}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
 \raggedbottom
-\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec.#1}%
- {\sffamily\bfseries\color{brand}#1\hspace{.9em}{\Large\color{dark}#2}\par}\smallskip}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{brand}#1}\par\nobreak}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.92\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.28\linespacing}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.57\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% Mathematical notation.
 \newcommand{\RR}{\mathbb R}
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\G}{\Gamma_n^\infty}
 \newcommand{\GL}{\operatorname{GL}}
 \newcommand{\Id}{\mathrm{id}}
-\newcommand{\Diff}{\operatorname{Diff}}
 \newcommand{\hofib}{\operatorname{hofib}}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\cF}{\mathcal F}
-\newcommand{\lean}[1]{{\small\texttt{\detokenize{#1}}}}
-\newcommand{\nref}[1]{{\sffamily\small\bfseries\color{brand}[#1]}}
-\newcommand{\link}[2]{\href{#1}{#2}}
-\newcommand{\nr}[1]{\par\hangindent=1.8em\hangafter=1\nref{#1}\enspace}
-\definecolor{wash}{HTML}{E1F2EF}
-\definecolor{pale}{HTML}{E8EDF4}
-\definecolor{ochre}{HTML}{B14E26}
 \newcommand{\D}{\Delta}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\rowlabel}[1]{{\sffamily\small\bfseries\color{brand}#1}\enspace}
-\newcommand{\figtext}[1]{\par{\small\sffamily\color{muted}#1\par}}
-\newcommand{\eqtag}[1]{\hfill{\small\sffamily\color{muted}#1}}
 \newcommand{\comp}{\mathbin{\circ}}
+
+\title[From local leaves to global transport]{\large From local leaves to global transport}
+% An author, address and electronic address may be specified here.
+\date{December 2026}
+\subjclass[2020]{Primary 57R32. Secondary 57R30, 57R50}
+\keywords{Transverse foliations, simplices, diffeomorphism groups, transport}
+\thanks{The exposition was developed with AI assistance.}
+\hypersetup{pdftitle={From local leaves to global transport},
+  pdfsubject={Transverse foliations on a simplex and compactly supported transports},
+  pdfkeywords={Transverse foliations, simplices, diffeomorphism groups, transport}}
+
 \begin{document}
-\phantomsection\pdfbookmark[1]{The question}{sec.1}
-{\LARGE\bfseries\color{dark}From local leaves to global transport\par}
-{\large\sffamily\color{brand}Why four small triangles are enough\par}
-\medskip
+\begin{abstract}
+A smooth foliation of \(\Delta\times\RR^n\) transverse to the fibers
+and horizontal outside a fixed ball determines a global transport
+between any two fibers of the simplex \(\Delta\). We prove this
+correspondence by successively doubling the radius on which the
+composition law holds. The construction respects affine
+restriction, including restriction to boundary faces. We apply the
+description to an integral two-cycle and exhibit the obstructions
+caused by holonomy and by the absence of a uniform support bound.
+\end{abstract}
+\maketitle
+\markboth{FROM LOCAL LEAVES TO GLOBAL TRANSPORT}{FROM LOCAL LEAVES TO GLOBAL TRANSPORT}
 
-A foliation tells us how to move a short distance along a leaf.
-Suppose a leaf meets a fiber over $a$. Does it meet the fiber over
-$b$? Can it meet that fiber twice? Both questions concern entire
-leaves, though the definition of a foliation uses only small boxes.
+\section{The transport theorem}\label{sec:1}
 
-\begin{center}
-\begin{tikzpicture}[x=1.02cm,y=.94cm,>=Stealth]
-\fill[pale] (0,0) rectangle (12,2.95);
-\foreach \offset in {0.24,0.59,0.94,1.29,1.64,1.99,2.34,2.69}{
-\draw[muted!67,line width=.62pt] (0,\offset) .. controls (3,{\offset+.44}) and (5,{\offset-.44}) .. (7,{\offset+.25}) .. controls (9,{\offset+.4}) and (10,{\offset+.11}) .. (12,\offset);}
-\draw[brand,line width=1.8pt] (0,1.29) .. controls (3,1.73) and (5,.85) .. (7,1.54) .. controls (9,1.69) and (10,1.4) .. (12,1.29);
-\draw[dark] (0,-.06)--(0,3.05) (7,-.06)--(7,3.05);
-\foreach \x/\n/\yy in {0/a/1.29,7/b/1.54}{
- \fill[ochre] (\x,\yy) circle (2.4pt);
- \node[below] at (\x,-.1){$\n$};}
-\node[left,ochre] at (-.05,1.29){$x$};
-\node[above right,ochre,fill=pale,inner sep=2pt] at (7.14,1.68){$T_{ab}(x)$};
-\end{tikzpicture}
-\end{center}
+Transversality makes each local plaque a graph over the base.
+It does not in general imply that an entire leaf meets every
+fiber exactly once. Over a simplex a common bound on the support
+suffices. Figure~\ref{fig:motion} shows the resulting map between
+two fibers over an interval.
 
-\figtext{Over an interval, transversality makes each local leaf a graph.
-We will work over a simplex of arbitrary dimension.}
-
-\sub{Theorem}
+\begin{theorem}[Global transport]\label{transport}
 Let $\D$ be a closed simplex and $E=\RR^n$, where $n\ge1$. A smooth foliation of
 $\D\times E$ transverse to the fibers $\{a\}\times E$, of codimension
 $n$ and equal to the horizontal foliation outside a common ball, determines a unique family
@@ -91,19 +90,38 @@ outside a common ball, and satisfy
 \]
 Every such family arises from exactly one such foliation. The
 correspondence commutes with affine maps of simplices.
+\end{theorem}
 
-We will prove the theorem without solving a differential equation.
-The key is that a rule valid on sufficiently small triangles extends
-to a rule on triangles twice as large. The last two pages discuss what
-can fail over a circle and why this calculation matters in the topology
-of Haefliger structures.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.94cm,>=Stealth]
+\fill[black!3] (0,0) rectangle (12,2.95);
+\foreach \offset in {0.24,0.59,0.94,1.29,1.64,1.99,2.34,2.69}{
+\draw[black!48,line width=.62pt] (0,\offset) .. controls (3,{\offset+.44}) and (5,{\offset-.44}) .. (7,{\offset+.25}) .. controls (9,{\offset+.4}) and (10,{\offset+.11}) .. (12,\offset);}
+\draw[black,line width=1.8pt] (0,1.29) .. controls (3,1.73) and (5,.85) .. (7,1.54) .. controls (9,1.69) and (10,1.4) .. (12,1.29);
+\draw[black] (0,-.06)--(0,3.05) (7,-.06)--(7,3.05);
+\foreach \x/\n/\yy in {0/a/1.29,7/b/1.54}{
+ \fill[black!75] (\x,\yy) circle (2.4pt);
+ \node[below] at (\x,-.1){$\n$};}
+\node[left,black!75] at (-.05,1.29){$x$};
+\node[above right,black!75,fill=black!3,inner sep=2pt] at (7.14,1.68){$T_{ab}(x)$};
+\end{tikzpicture}
+\caption{The point \(x\) in the fiber over \(a\) is carried to \(T_{ab}(x)\) in the fiber over \(b\) along the same leaf.}\label{fig:motion}
+\end{figure}
 
-\sub{Terminology}
+The proof uses the composition law on small triangles.
+If the law holds at one scale, subdivision into four triangles
+extends it to twice that scale. Sections~\ref{sec:6}
+and~\ref{sec:7} complete the argument. Section~\ref{sec:9}
+treats a circle and a noncompact example.
+
+\subsection{Terminology}
 A horizontal leaf has constant spatial coordinate $x$. We call
 $\{a\}\times E$ the fiber over $a$ and use $T_{ab}$ for the map
 from the first named fiber to the second. Both endpoints may lie
 on the boundary. Throughout, composition acts from the right.
-\topic{02}{Reading a leaf in a chart}
+
+\section{Local plaques}\label{sec:2}
 Take $\D=\{t\in\RR^{k+1}\mid t_i\ge0,\ \sum_i t_i=1\}$. We use
 relative neighborhoods in $\D$. A smooth map at a face or corner
 admits a smooth extension to an open neighborhood in the ambient
@@ -117,7 +135,7 @@ The connected slices of $\phi$ at constant value, called
 coordinates change locally by a diffeomorphism of open sets of $E$.
 A leaf is the connected continuation of these pieces.
 
-\sub{Why the local motion is unique}
+\subsection{Uniqueness of local motion}
 Transversality means that the tangent plane of the leaf and the
 vertical space $\{0\}\times E$ span the tangent space of the product.
 Their dimensions add to $k+n$, so their intersection is zero. The
@@ -151,19 +169,22 @@ $L_{st}(y)=y-s^2+t^2$. Replacing $\phi_t$ by $\exp\comp\phi_t$
 changes the plaque labels from numbers to their exponentials.
 Solving for the point labeled by the same value still gives
 $y-s^2+t^2$.
-\topic{03}{Choosing one local formula}
+
+\section{Gluing the local motions}\label{sec:3}
 One could try to use the chart centered at $(s,y)$ whenever a
 transport from $s$ to $t$ is requested. Its domain might be
 arbitrarily small. We need control of the domain as the center varies.
 
-\sub{A compact gluing lemma}
+\begin{lemma}[Gluing on a compact set]\label{gluing}
 Let $K$ be a compact subset of a metric space $Z$. At each point $p$
 of $K$, suppose we have a germ of a function to a nonempty set $Y$.
 Assume that some representative $f_p$ gives the prescribed germs at
 every point of $K$ in an open neighborhood $V_p$ of $p$.
 Then one function $f\colon Z\to Y$ has all the prescribed germs.
+\end{lemma}
 
-\rowlabel{Proof} Choose a closed ball $B_p$ about $p$ of positive
+\begin{proof}
+Choose a closed ball $B_p$ about $p$ of positive
 radius contained in $V_p$, small enough for $f_p$ to be defined on
 $B_p$. Take a finite list $B_1,\dots,B_m$ whose interiors cover $K$.
 At a point of their union use the formula attached to the first ball
@@ -173,9 +194,10 @@ Fix $p\in K$. A small neighborhood of $p$ misses every listed closed
 ball that does not contain $p$. It also lies inside one listed ball.
 For each remaining ball its formula agrees near $p$ with $f_p$.
 Intersect these finitely many neighborhoods. Throughout the
-intersection every choice gives $f_p$, as required. \hfill$\square$
+intersection every choice gives $f_p$, as required.
+\end{proof}
 
-\sub{Applying the lemma}
+\subsection{Applying the lemma}
 Horizontality outside a common ball means that for some $R>0$
 the local plaques through points with $\|x\|>R$ keep the spatial
 coordinate fixed. Put
@@ -183,33 +205,33 @@ coordinate fixed. Put
  Z=\D\times\D\times E,\qquad
  K=\{(a,a,x)\mid a\in\D,\ \|x\|\le R+1\}.
 \]
-The preceding page supplies the required representatives. Apply the
-lemma to obtain $L_{st}(y)$, then set $L_{st}(y)=y$ for $\|y\|>R+1$.
+Section~\ref{sec:2} supplies the required representatives. Apply
+Lemma~\ref{gluing} to obtain $L_{st}(y)$, then set $L_{st}(y)=y$ for $\|y\|>R+1$.
 At $\|y\|=R+1$ the prescribed germ was already the identity, so the
 modification preserves every required germ. The extra unit of radius
 makes this last assertion immediate.
 
 The values far from the diagonal may be arbitrary. We use only the
 part of $L$ determined by the local plaques.
-\topic{04}{One radius for every starting point}
+
+\section{A uniform radius}\label{sec:4}
 Use the maximum metric on $\D$ and product spaces. We seek the laws
-\[
+\begin{equation}\label{triangle}
  L_{ss}(y)=y,\qquad L_{tu}\bigl(L_{st}(y)\bigr)=L_{su}(y).
- \tag{1}
-\]
+\end{equation}
 Near $(a,a,a,x)$ the same chart computes all three motions. Indeed,
 $L_{st}(y)$ tends to $x$ as $(s,t,y)$ tends to $(a,a,x)$.
 After shrinking, the intermediate point is in the domain of the
 second formula. The composite becomes
 $\psi_u(\phi_t(\psi_t(\phi_s(y))))=\psi_u(\phi_s(y))$.
-This proves (1) locally.
+This proves \eqref{triangle} locally.
 
-\sub{Uniformity}
+\subsection{Uniformity}
 There exists a number $r>0$ with both properties below.
 \begin{enumerate}
 \setlength{\itemsep}{.18em}\setlength{\topsep}{0pt}
 \item Whenever the three side lengths of a triangle $(s,t,u)$ are
-less than $r$, (1) holds for every $y\in E$. Vertices may repeat.
+less than $r$, \eqref{triangle} holds for every $y\in E$. Vertices may repeat.
 \item At all $(s,t,y)$ with $d(s,t)<r$, the function $L$ is smooth
 in all variables, up to the faces of the simplex.
 \end{enumerate}
@@ -226,9 +248,9 @@ contradiction. The same argument with two endpoints proves the second
 assertion. Outside the closed ball the function is the identity in
 the spatial coordinate, hence smooth. Take the smaller radius.
 
-\sub{What the estimate buys}
+\subsection{Inverses on the spatial fiber}
 For $d(s,t)<r$ we may use the thin triangles $(s,t,s)$ and
-$(t,s,t)$. Equation (1) then gives inverse identities on all of $E$.
+$(t,s,t)$. Equation \eqref{triangle} then gives inverse identities on all of $E$.
 Every short motion is therefore a diffeomorphism. In particular
 we can start the next short motion at the endpoint of the first one,
 regardless of where that endpoint lies.
@@ -237,7 +259,8 @@ Write $P(r)$ for these two properties together with the identity on
 the diagonal and the common exterior bound. The goal is to replace
 $L$ by a family satisfying $P(2r)$ that leaves every motion of
 length less than $r$ unchanged.
-\topic{05}{The four-triangle identity}
+
+\section{The four-triangle identity}\label{sec:5}
 Let $m(a,b)=(a+b)/2$. Convexity keeps this point in $\D$. Define
 one new family on \emph{all} pairs of endpoints by the rule
 \[
@@ -246,7 +269,8 @@ one new family on \emph{all} pairs of endpoints by the rule
 Whenever $d(a,b)<2r$, both short motions are controlled by $P(r)$.
 If $d(a,b)<r$, the original triangle law already gives $L'_{ab}=L_{ab}$.
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[x=.93cm,y=.85cm,>=Stealth]
 \coordinate (a) at (0,0);
 \coordinate (b) at (4.2,4);
@@ -254,29 +278,28 @@ If $d(a,b)<r$, the original triangle law already gives $L'_{ab}=L_{ab}$.
 \coordinate (m) at ($(a)!.5!(b)$);
 \coordinate (u) at ($(b)!.5!(c)$);
 \coordinate (v) at ($(a)!.5!(c)$);
-\fill[wash] (a)--(b)--(c)--cycle;
-\fill[pale] (m)--(u)--(v)--cycle;
-\draw[brand,line width=1.55pt,->] (a)--(m);
-\draw[brand,line width=1.55pt,->] (m)--(b);
-\draw[brand,line width=1.55pt,->] (b)--(u);
-\draw[brand,line width=1.55pt,->] (u)--(c);
-\draw[ochre,line width=1.5pt,->] (a)--(v);
-\draw[ochre,line width=1.5pt,->] (v)--(c);
-\draw[dark,line width=.85pt] (m)--(u)--(v)--cycle;
+\fill[black!5] (a)--(b)--(c)--cycle;
+\fill[black!15] (m)--(u)--(v)--cycle;
+\draw[black,line width=1.55pt,->] (a)--(m);
+\draw[black,line width=1.55pt,->] (m)--(b);
+\draw[black,line width=1.55pt,->] (b)--(u);
+\draw[black,line width=1.55pt,->] (u)--(c);
+\draw[black,dashed,line width=1.1pt,->] (a)--(v);
+\draw[black,dashed,line width=1.1pt,->] (v)--(c);
+\draw[black,line width=.85pt] (m)--(u)--(v)--cycle;
 \foreach \q/\p in {a/below left,b/above,c/below right,m/left,u/right,v/below}{
- \fill[dark] (\q) circle (2.2pt);
+ \fill[black] (\q) circle (2.2pt);
  \node[\p] at (\q){$\q$};}
 \end{tikzpicture}
-\end{center}
-
-\figtext{The detour $a,m,b,u,c$ and the direct route $a,v,c$ have
-the same transport. Each change of route stays inside one small triangle.}
+\caption{The routes \(a,m,b,u,c\) and \(a,v,c\) have the same transport.
+Each change of route takes place within one of the four small triangles.}\label{fig:routes}
+\end{figure}
 
 Take a triangle with all sides shorter than $2r$. Denote the three
-midpoints by $m,u,v$ as drawn. Each side of each small triangle has
+midpoints by $m,u,v$ as in Figure~\ref{fig:routes}. Each side of each small triangle has
 half the length of an original side. For example
 $m-u=(a-c)/2$. Write composition by juxtaposition, acting from the
-right. Four applications of (1) give
+right. Four applications of \eqref{triangle} give
 \[
 \begin{aligned}
  L'_{bc}L'_{ab}
@@ -292,7 +315,8 @@ two steps $m,v,u$. This uses the middle triangle backwards.
 None of the factors
 was commuted. Thus the calculation works for diffeomorphisms,
 even in a nonabelian group.
-\topic{06}{Why the process stops}
+
+\section{Extension and uniqueness}\label{sec:6}
 It remains to check the other parts of $P(2r)$. Both maps in the
 definition of $L'_{ab}$ fix every $x$ with $\|x\|>R+1$ and
 $L'_{aa}=\Id$. For $d(a,b)<2r$, write the evaluation as
@@ -305,7 +329,7 @@ the inner evaluation stays inside the domain of the outer extension.
 Their composite is an ambient smooth extension of the displayed
 formula. This proves $P(2r)$.
 
-\sub{A finite construction}
+\subsection{A finite construction}
 Write $L^{(0)}=L$ and $L^{(j+1)}=(L^{(j)})'$. These superscripts
 count subdivisions. By induction $L^{(j)}$ satisfies $P(2^j r)$,
 and each step preserves all motions for pairs already within range.
@@ -317,10 +341,10 @@ integer $N$ with $2^N r>1$. Then
 is smooth for every pair of endpoints and satisfies the transport
 law on all triangles. The strict inequality includes the vertices.
 
-\sub{Uniqueness}
+\subsection{Uniqueness}
 Suppose $T$ and $\widetilde T$ are two global transports with the
 same prescribed plaque germs. Take a common bound for their supports.
-As on page~4, compactness gives a single $\epsilon>0$ for which they
+As in Section~\ref{sec:4}, compactness gives a single $\epsilon>0$ for which they
 agree whenever $d(a,b)<\epsilon$, for every spatial point.
 Divide the segment from $a$ to $b$ into $M$ equal parts of length
 less than $\epsilon$. For $a_j=a+j(b-a)/M$ the transport law gives
@@ -331,13 +355,14 @@ The two transports agree factor by factor. This proves that the
 choice of charts, auxiliary representatives, radius and number
 of subdivisions cannot affect the global answer.
 
-\sub{An endpoint check}
+\subsection{An endpoint check}
 If $r=1/8$, three doublings give a radius of exactly one.
 Two different vertices are distance one apart, so this misses
 their transport. A fourth doubling suffices. It computes the
 motion from $a$ to $b$ as a product on sixteen equal subsegments.
 All those subsegments have length at most $1/16$.
-\topic{07}{Recovering the leaves}
+
+\section{Recovery of the foliation}\label{sec:7}
 Fix a reference point $o\in\D$. Set $g_t=T_{ot}$.
 The identities applied to $(o,t,o)$ and $(t,o,t)$ give
 $g_t^{-1}=T_{to}$. Applying them to $(o,a,b)$ gives
@@ -354,8 +379,8 @@ map. The resulting leaves are graphs $t\mapsto g_t(x)$ for fixed $x$.
 Each graph meets each fiber exactly once, and the support estimate
 keeps this foliation horizontal outside the chosen ball.
 
-\sub{Checking the two directions}
-Start with a foliation. The construction on pages 2--6 produces a
+\begin{proof}[Conclusion of the proof of Theorem~\ref{transport}]
+Start with a foliation. The construction in Sections~\ref{sec:2}--\ref{sec:6} produces a
 transport agreeing with the local rule of the foliation. In a small
 box two nearby points $(s,y)$ and $(t,w)$ are then in the same plaque
 exactly when $w=T_{st}(y)$. This says
@@ -367,13 +392,13 @@ Conversely, start with a global transport. The graphs just constructed
 have the given motion between any two fibers. Applying the local
 construction recovers that same motion by uniqueness.
 
-\sub{Naturality}
+\stephead{Naturality.}
 Let $\alpha\colon\D'\to\D$ be affine. The pulled-back charts are
 obtained by replacing $t$ by $\alpha(t)$. Their vertical derivative
 is still invertible even if $\alpha$ has a kernel. The family
 $T_{\alpha(s),\alpha(t)}$ realizes these charts, so uniqueness on
 $\D'$ proves that restriction commutes with the correspondence.
-This completes the proof. \hfill$\square$
+\end{proof}
 
 Changing $o$ to $o'$ replaces $g_t$ by $g_tg_{o'}^{-1}$. It only
 relabels the leaves. We may therefore record a simplex by a smooth
@@ -381,8 +406,9 @@ family of diffeomorphisms. The evaluation is jointly smooth and
 all members share a compact support bound. We identify families
 that differ by right composition by a single compactly supported
 diffeomorphism, constant over the whole simplex.
-\topic{08}{An integral two-cycle}
-\begingroup\linespread{1.02}\selectfont
+
+\section{An integral two-cycle}\label{sec:8}
+
 For each $j$, take the free abelian group generated by transports
 on $\Delta^j=\{t\in\RR^{j+1}\mid t_i\ge0,\ \sum t_i=1\}$ with the
 support condition of the theorem. An element is a finite sum with
@@ -396,38 +422,38 @@ Deleting vertices $i<l$ in opposite orders gives the same restriction,
 with signs $(-1)^{i+l-1}$ and $(-1)^{l+i}$. Thus $\partial^2=0$.
 There is only one vertex, so every edge is a cycle.
 
-\sub{The square}
+\subsection{The square}
 Let $g_s,h_t$, $0\le s,t\le1$, be smooth families of diffeomorphisms
 starting at the identity and supported on two disjoint compact sets.
 They commute. On the square, label a point by $f_{s,t}=g_s h_t$
 and define transport from $a$ to $b$ by $f_b f_a^{-1}$. Triangulate
 the square along the diagonal and label its corners in cyclic order.
-\begin{center}
-\begin{minipage}[c]{.34\linewidth}\centering
-\begin{tikzpicture}[scale=.82,>=Stealth]
-\fill[pale] (0,0)--(3,0)--(3,3)--cycle;
-\fill[wash] (0,0)--(0,3)--(3,3)--cycle;
-\draw[dark,->] (0,0)--(3,3);
-\draw[brand,thick,->] (0,0)--(3,0);
-\draw[brand,thick,->] (0,3)--(3,3);
-\draw[ochre,thick,->] (0,0)--(0,3);
-\draw[ochre,thick,->] (3,0)--(3,3);
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.88,>=Stealth]
+\fill[black!15] (0,0)--(3,0)--(3,3)--cycle;
+\fill[black!5] (0,0)--(0,3)--(3,3)--cycle;
+\draw[black,->] (0,0)--(3,3);
+\draw[black,thick,->] (0,0)--(3,0);
+\draw[black,thick,->] (0,3)--(3,3);
+\draw[black!75,thick,->] (0,0)--(0,3);
+\draw[black!75,thick,->] (3,0)--(3,3);
 \node[below left] at (0,0){$A$};
 \node[below right] at (3,0){$B$};
 \node[above right] at (3,3){$C$};
 \node[above left] at (0,3){$D$};
 \end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{.63\linewidth}
-Take $A=(0,0)$ and $B=(1,0)$. With the displayed edge
-orientations, set
+\caption{Oriented triangles in the commuting square. The two copies of the diagonal occur with opposite signs in the chain \(z\).}\label{fig:square}
+\end{figure}
+
+Take $A=(0,0)$ and $B=(1,0)$. With the orientations in
+Figure~\ref{fig:square}, set
 \[
  z=[ABC]-[ADC].
 \]
 Brackets mean affine pullback, in the given vertex order.
 Thus the diagonal is the same face of both triangles and cancels.
-\end{minipage}
-\end{center}
 
 The remaining boundary is $[BC]+[AB]-[DC]-[AD]$. The
 horizontal transports agree because the fixed $h_t$ cancels.
@@ -437,7 +463,7 @@ Thus $[BC]=[AD]$ as whole transports and $\partial z=0$.
 If $g_1\ne h_1$, the two triangles differ at their first edge,
 so $z\ne0$ as a chain.
 
-\sub{A filling by three tetrahedra}
+\subsection{A filling by three tetrahedra}
 Take $g_s=q_{4s(1-s)}$ for a smooth isotopy $q$ starting at the
 identity, supported away from $h$, and take $h_1\ne\Id$.
 Label $(u,t)\in\Delta^2\times[0,1]$ by $q_{4u_0u_1}h_t$.
@@ -452,8 +478,8 @@ right composition by $h_1$. The sides over $02$ and $12$
 both have label $h_t$ and opposite signs. The side over $01$
 has label $g_s h_t$ and contributes $[ABC]-[ADC]$.
 This explicit integral filling works even for $n=1$.
-\par\endgroup
-\topic{09}{The obstruction on a circle}
+
+\section{Holonomy on the circle}\label{sec:9}
 The compactness argument still supplies a uniform radius if we
 replace the simplex by a circle. What fails is the use of midpoints
 and filled triangles to compare routes.
@@ -473,40 +499,43 @@ jointly smooth inverse by the inverse function theorem. Foliating the strip by t
 gives horizontal plaques near each end. We can identify the two ends
 by $(0,x)\sim(1,x)$ and obtain a smooth transverse foliation.
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[x=1.2cm,y=1cm,>=Stealth]
-\fill[pale] (0,0) rectangle (8,2.36);
+\fill[black!3] (0,0) rectangle (8,2.36);
 \foreach \y/\h in {.19/.20,.5/.71,.87/1.32,1.3/1.73,1.8/1.95,2.17/2.18}{
- \draw[muted,line width=.6pt] (0,\y)--(2,\y)..controls(4,\y)and(4,\h)..(6,\h)--(8,\h);}
-\draw[brand,line width=1.85pt,->] (0,.87)--(2,.87)..controls(4,.87)and(4,1.32)..(6,1.32)--(8,1.32);
-\draw[dark] (0,-.04)--(0,2.40) (8,-.04)--(8,2.40);
-\draw[ochre,densely dashed] (0,.87)--(8,.87);
-\fill[ochre] (0,.87) circle (2.1pt) (8,1.32) circle (2.1pt);
+ \draw[black!84,line width=.6pt] (0,\y)--(2,\y)..controls(4,\y)and(4,\h)..(6,\h)--(8,\h);}
+\draw[black,line width=1.85pt,->] (0,.87)--(2,.87)..controls(4,.87)and(4,1.32)..(6,1.32)--(8,1.32);
+\draw[black] (0,-.04)--(0,2.40) (8,-.04)--(8,2.40);
+\draw[black!75,densely dashed] (0,.87)--(8,.87);
+\fill[black!75] (0,.87) circle (2.1pt) (8,1.32) circle (2.1pt);
 \node[left] at (0,.87){$0$};
 \node[right] at (8,1.32){$\rho(0)$};
 \node[below] at (0,0){$t=0$};
 \node[below] at (8,0){$t=1$};
 \end{tikzpicture}
-\end{center}
-\figtext{Identify the vertical sides at equal heights. Following the
-highlighted plaque once around the circle changes the height.}
+\caption{The vertical edges are identified at equal heights. Following the
+heavy curve once around the circle changes the height.}\label{fig:circle}
+\end{figure}
 
-The return map is $g_1$. This is the \emph{holonomy of the flat
+The return map in Figure~\ref{fig:circle} is $g_1$. This is the \emph{holonomy of the flat
 connection} along a loop in the base. Its lift need not be closed. A
 global endpoint rule would give the identity around that same
 loop, by composing the transports along a fine subdivision and
 using $T_{aa}=\Id$. The point $0$ returns to $\rho(0)\ne0$.
 Thus no global endpoint rule can recover these plaques.
 
-\sub{Removing the support condition}
+\subsection{Removing the support condition}
 A different failure occurs even on $[0,1]\times\RR$. The nowhere
 zero vector field $\partial_t+x^2\partial_x$ defines a transverse
 foliation. The leaf starting at $(0,2)$ is given by
 $x(t)=2/(1-2t)$ up to $t=1/2$. It never reaches the last fiber.
-The common exterior condition ruled out this escape on page~4.
-\topic{10}{The question beyond the simplex}
-The proof on pages 1--7 was elementary. For this application we
-invoke classical results from foliation theory and algebraic topology.
+The common exterior condition ruled out this escape in Section~\ref{sec:4}.
+
+\section{Transport homology and framed structures}\label{sec:10}
+
+For the application to the connectivity problem we use the following
+classical comparison with the homology of diffeomorphism groups.
 
 Let $\G$ be the groupoid of germs of smooth local diffeomorphisms of
 $\RR^n$. Its classifying space packages the transverse coordinate
@@ -516,36 +545,62 @@ bundle. The homotopy fiber
                    F_n=\hofib(B\G\longrightarrow B\GL_n(\RR))
 \]
 classifies Haefliger structures with a framing of that bundle
-\nref{1}. A Haefliger structure allows the local foliation data to be
+\cite{Hae}. A Haefliger structure allows the local foliation data to be
 pulled back along maps that need not be transverse. This flexibility
 allows a classifying-space description.
 
-\sub{A reduction of the smooth connectivity question}
-The Haefliger--Thurston question \nref{4} asks whether $F_n$
+\clearpage
+
+\subsection{A reduction of the smooth connectivity question}
+The Haefliger--Thurston question~\cite[Question~9.1]{NY} asks whether $F_n$
 is $2n$-connected. In the disk case, Mather--Thurston identifies
 the integral homology of the transverse foliation complex with that
-of the $n$-fold based loop space $Y=\Omega^n F_n$ \nref{2}\nref{3}.
+of the $n$-fold based loop space $Y=\Omega^n F_n$~\cite{Thu,Ndisk,Nar}.
 To match the support conventions, use $x\mapsto x/\sqrt{1+\|x\|^2}$
 to identify $E$ with the interior of the disk. A common compact
 support on each simplex corresponds to horizontality on a collar.
 In the realization with face identifications alone, the cellular
 chains have one generator per simplex and the alternating boundary.
-Our theorem therefore gives exactly the complex on page~8.
+Our theorem therefore gives exactly the complex in Section~\ref{sec:8}.
 
-Thurston proved that $F_n$ is $(n+1)$-connected \nref{2}. Hence
+Thurston proved that $F_n$ is $(n+1)$-connected~\cite[Theorem~2]{Thu}. Hence
 $Y$ is simply connected. If every transport cycle in degrees $1$
 through $n$ bounds, $H_j(Y;\ZZ)=0$ for $1\le j\le n$.
 A least nonzero $\pi_j(Y)$ in this range would be isomorphic to
-$H_j(Y;\ZZ)$ by the Hurewicz theorem. Thus $\pi_{n+j}(F_n)=0$
+$H_j(Y;\ZZ)$ by the Hurewicz theorem~\cite[Theorem~4.32]{Hat}. Thus $\pi_{n+j}(F_n)=0$
 through $j=n$. Conversely, $2n$-connectivity makes $Y$ $n$-connected
 and gives the vanishing by the same theorem. For $n=2$ this asks if
 \emph{every} integral two-cycle bounds, beyond the special square
-on page~8. The general filling problem is a separate homological step.
+in Section~\ref{sec:8}. The general filling problem is a separate homological step.
 
-\sub{Further reading}
-{\small\linespread{1.0}\selectfont
-\nr{1} A. Haefliger, \link{https://doi.org/10.1007/BFb0068615}{\emph{Homotopy and integrability}}, LNM 197 (1971), 133--163.
-\nr{2} W. Thurston, \link{https://ncatlab.org/nlab/files/Thurston-FoliationsAndDiffeos.pdf}{\emph{Foliations and groups of diffeomorphisms}}, Bull. Amer. Math. Soc. 80 (1974), 304--307, Theorems 2 and 4.
-\nr{3} S. Nariman, \link{https://msp.org/gt/2017/21-5/gt-v21-n5-p11-p.pdf\#page=12}{\emph{Stable homology of surface diffeomorphism groups made discrete}}, Geom. Topol. 21 (2017), 3058--3059, and \link{https://arxiv.org/pdf/2011.04156\#page=12}{\emph{Thurston's fragmentation and $c$-principles}}, \S3.
-\nr{4} S. Nariman and M. Yazdi, \link{https://arxiv.org/pdf/2503.18274\#page=31}{\emph{Problem list on foliations and diffeomorphism groups}}, Question~9.1. For Hurewicz see \link{https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf\#page=188}{Hatcher, \emph{Algebraic Topology}, Theorem~4.32}.\par}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.32\baselineskip}
+
+\bibitem{Hae}
+A.~Haefliger, \href{https://doi.org/10.1007/BFb0068615}{\emph{Homotopy and integrability}},
+Manifolds---Amsterdam 1970 (Proc. Nuffic Summer School), Lecture Notes in Math.,
+vol.~197, Springer-Verlag, Berlin, 1971, pp.~133--163.
+
+\bibitem{Hat}
+A.~Hatcher, \href{https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf\#page=188}{\emph{Algebraic topology}},
+Cambridge Univ. Press, Cambridge, 2002.
+
+\bibitem{Ndisk}
+S.~Nariman, \href{https://msp.org/gt/2017/21-5/gt-v21-n5-p11-p.pdf\#page=12}{\emph{Stable homology of surface diffeomorphism groups made discrete}},
+\href{https://doi.org/10.2140/gt.2017.21.3047}{Geom. Topol. \textbf{21} (2017), no.~5, 3047--3092}.
+
+\bibitem{Nar}
+S.~Nariman, \href{https://arxiv.org/pdf/2011.04156\#page=2}{\emph{Thurston's fragmentation and $c$-principles}},
+\href{https://doi.org/10.1017/fms.2023.29}{Forum Math. Sigma \textbf{11} (2023), Paper No.~e34}.
+
+\bibitem{NY}
+S.~Nariman and M.~Yazdi, \href{https://arxiv.org/abs/2503.18274}{\emph{Problem list on foliations and diffeomorphism groups}},
+preprint, \href{https://arxiv.org/pdf/2503.18274v2\#page=31}{arXiv:2503.18274v2} (2025).
+See \S9.1 by G.~Meigniez, Question~9.1.
+
+\bibitem{Thu}
+W.~P.~Thurston, \href{https://doi.org/10.1090/S0002-9904-1974-13475-0}{\emph{Foliations and groups of diffeomorphisms}},
+\href{https://doi.org/10.1090/S0002-9904-1974-13475-0}{Bull. Amer. Math. Soc. \textbf{80} (1974), no.~2, 304--307}.
+\end{thebibliography}
+
 \end{document}

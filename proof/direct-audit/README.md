@@ -1,6 +1,6 @@
-# Offline kernel audit of the direct proof
+# Kernel replay of the smooth connectivity and extension theorems
 
-The two answers are closed theorems. The connectivity statement includes codimension zero. The extension statement starts at positive codimension. Both include degree zero and degree \(2n\). Neither theorem takes a geometric comparison theorem, an initial connectivity assertion or a disk theorem as a premise.
+The two closed theorems below give the connectivity and extension statements of [Theorem 1.1](../Smooth-HT.pdf). The connectivity statement includes codimension zero. The extension statement starts at positive codimension. Both include degree zero and degree $2n$. Neither theorem takes a geometric comparison theorem, an initial connectivity assertion or a disk theorem as a premise.
 
 | Node | Reach flag | Theorem and module | Named proposition and module |
 | ---: | --- | --- | --- |
@@ -9,7 +9,7 @@ The two answers are closed theorems. The connectivity statement includes codimen
 
 This tool walks the two proof terms in an existing build, reconstructs the statements and rechecks each entire closure in a separate empty Lean kernel environment. It also generates node and source tables for the guide.
 
-## Read the archived graph using only Python
+## The archived dependency graph
 
 From the extracted project root the following commands check the supplied tables against the sources and show a route through the proof. The first example follows body references from the connectivity theorem to the compactly supported filling theorem. The second looks at the extension proof. The last includes references through types.
 
@@ -46,15 +46,15 @@ A successful run publishes the report by same-filesystem rename only after all c
 
 For connectivity, the template reconstructs the chart domain as a disjoint union over smooth partial homeomorphisms with smooth inverses. It forms the quotient by local equality at the source, the germs and derivatives, both nerve levels with their composition laws, vertex deletion, the quotient realizations, the derivative on weighted strings, the path fiber and the constant normal path over the origin. The template uses the question's inductive zero-weight face relation and some proofs of subtype membership. The displayed data, basepoint and bound on homotopy groups are given independently.
 
-For extension, the template uses the project's germ and linear diagrams. It spells out their face quotients, the entrywise derivative on strings, the realization map, the path with its two required endpoints, the unit round sphere and closed ball in Euclidean dimension \(i+1\), and equality at **each** boundary point of the prescribed map. Both types use Mathlib's ordinary topologies and compact-open continuous maps.
+For extension, the template uses the project's germ and linear diagrams. It spells out their face quotients, the entrywise derivative on strings, the realization map, the path with its two required endpoints, the unit round sphere and closed ball in Euclidean dimension $i+1$, and equality at **each** boundary point of the prescribed map. Both types use Mathlib's ordinary topologies and compact-open continuous maps.
 
 The walker reads the template module as data. It inlines local definitions and compiler-generated proofs, checks for open terms, and rejects residual references to either answer or named question. It does not import template declarations into the proof environments. The kernel checks that each restatement and each negative control is a proposition before comparing it with the root type. It independently infers the stored proof's type and checks that type against the declared statement.
 
 Thirteen well-typed controls must fail the comparison in each phase.
 
 * For connectivity, require positive codimension, require positive degree, replace the closed upper bound by a strict one, omit the normal paths, or replace the derivative realization by the constant normal vertex.
-* For extension, admit codimension zero, require positive degree, omit degree \(2n\), use ambient dimension \(i\), replace the prescribed boundary equation by a tautology, or use the unframed realization as target.
-* For each root add a leading \(\mathrm{False}\) premise.
+* For extension, admit codimension zero, require positive degree, omit degree $2n$, use ambient dimension $i$, replace the prescribed boundary equation by a tautology, or use the unframed realization as target.
+* For each root add a leading $\mathrm{False}$ premise.
 
 For every control the kernel comparison must return an explicit negative result. A kernel exception aborts the audit. A failed definitional equality test does not assert that the modified proposition is mathematically false.
 
@@ -66,7 +66,7 @@ For every control the kernel comparison must return an explicit negative result.
 4. Python re-traverses the serialized graph from both roots, compares every reachability bit with Lean's results, checks exact module ownership and matching duplicate records, and checks the reported replay counts against the per-root graph sizes. Local modules must resolve to the supplied objects, with import lists matching the source files in order. The sources and objects are hashed again after replay.
 5. Another graph search uses only references occurring in stored proof or definition bodies. For each checkpoint the script requires the specified declaration, owning module, branch membership and a path via these body edges. Among the shared checkpoints are `step_direct` in `DirectCore`, `Front.through_lower`, `Front.thick_family`, `Above.kill`, `rank_one_loop`, `SmoothTransport.Box.cube`, `SmoothTransport.Box.fragment`, `SmoothTransport.vanishing` and both final filling induction steps. The connectivity-only checks include the pointed homeomorphism and the rank-zero argument. Extension-only checks include the simplex-to-round-ball transfer. See `BOTH` and `CHECKPOINTS` in `audit.py` for the exact fully qualified names.
 
-## Guide tables
+## Tables for the source browser
 
 The schema follows the two-endpoint audit, with flags `connectivity`, `extension` and `both` corresponding to masks 1, 2 and 3. The wider imported inventory may also contain `unused`, mask 0. Each of the two per-root count columns includes the shared declarations, so the union count is connectivity plus extension minus shared. Every file below has one header line and tab separators. The spaces below show the column boundaries.
 
@@ -89,4 +89,4 @@ The report also includes `summary.json`, `kernel.log`, the checkpoint paths in `
 
 ## Scope and trust
 
-The result is about the supplied declaration records and the two named mathematical statements. A source hash or timestamp does not prove who built a file. Use a trusted clean build from reviewed sources. Git checks the tracked Mathlib source state. It cannot independently authenticate library objects. The Lean kernel and runtime, the host, the toolchain and these audit scripts remain part of the trust boundary. Lexical source checks supplement kernel replay. Interpretation of the formal germ, realization and homotopy-fiber definitions as the intended mathematical objects warrants independent review.
+The result is about the supplied declaration records and the two named mathematical statements. A source hash or timestamp does not prove who built a file. Use a trusted clean build from reviewed sources. Git checks the tracked Mathlib source state. It cannot independently authenticate library objects. The Lean kernel and runtime, the host, the toolchain and these audit scripts remain part of the trust boundary. Lexical source checks supplement kernel replay. The definitions of germs, realization and the homotopy fiber occur in [PlainQuestion.lean](../PlainQuestion.lean).

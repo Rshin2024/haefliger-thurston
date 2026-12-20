@@ -1,13 +1,17 @@
-# Supplementary geometry and checks
+# Relative lifting, homotopy groups and frame orbits
 
-The primary proof is complete without any import from this directory. This extension uses the compiled primary project. Start at [HTApplications](HTApplications.lean) for the consequences and [HTAll](HTAll.lean) for the combined checks.
+These statements use the compiled [smooth proof](../README.md). The primary project imports no module from this supplement. [HTApplications](HTApplications.lean) gives the geometric consequences and [HTAll](HTAll.lean) collects the checks.
+
+The [lifting paper](../What-a-framing-remembers.pdf) explains the boundary condition on a relative CW pair. The [orbit paper](../Frame-orbits.pdf) separates the argument through rank five, which is formalized here, from the rank-six theorem.
+
+## Statements and modules
 
 | Module | Result |
-|---|---|
-| [DerivativeQuestion](DerivativeQuestion.lean), [DerivativeAnswer](DerivativeAnswer.lean) | Relative lifting of any normal-bundle classifying map up to homotopy through relative dimension 2n+1. Both the prescribed map and its comparison path are retained on the base of the pair. |
-| [DerivativeGroups](DerivativeGroups.lean) | The derivative induces an isomorphism on positive homotopy groups through 2n and a surjection in degree 2n+1, at every basepoint. This follows directly by lifting cubes and their homotopy prisms. |
-| [HTPairs](HTPairs.lean) | Pointed contraction in rank zero, sphere extension in all ranks, and extension over Hausdorff relative CW pairs through dimension 2n+1 with uniqueness relative to the base through dimension 2n. |
-| [DirectRange](DirectRange.lean) | If integral transport cycles fill through degree d in spatial dimension n, the fiber is (n+d)-connected. The last corollary takes external nonvanishing at 2n+1 as an explicit premise to obstruct transport filling one degree beyond the theorem. |
+| --- | --- |
+| [DerivativeQuestion](DerivativeQuestion.lean), [DerivativeAnswer](DerivativeAnswer.lean) | Relative lifting of any normal-bundle classifying map up to homotopy through relative dimension $2n+1$. Both the prescribed map and its comparison path are retained on the base of the pair. |
+| [DerivativeGroups](DerivativeGroups.lean) | The derivative induces an isomorphism on positive homotopy groups through $2n$ and a surjection in degree $2n+1$, at every basepoint. This follows directly by lifting cubes and their homotopy prisms. |
+| [HTPairs](HTPairs.lean) | Pointed contraction in rank zero, sphere extension in all ranks, and extension over Hausdorff relative CW pairs through dimension $2n+1$ with uniqueness relative to the base through dimension $2n$. |
+| [DirectRange](DirectRange.lean) | If integral transport cycles fill through degree d in spatial dimension n, the fiber is (n+d)-connected. The last corollary takes external nonvanishing at $2n+1$ as an explicit premise to obstruct transport filling one degree beyond the theorem. |
 | [OrthoBarAll](OrthoBarAll.lean), [OrthoBarAnswer](OrthoBarAnswer.lean) | Reduction to the actual orthogonal matrix bar space, including a deformation retraction, comparison of the pointed homotopy fibers, connectivity and round sphere extension. |
 | [GermStrings](GermStrings.lean) | Pointed comparison with the nerve using consecutive composable arrows only. |
 | [HTApplications](HTApplications.lean) | Vanishing in the consecutive-arrow model. A relative CW homotopy theorem. All maps from the special orthogonal matrix group through rank five, including the specific inverse-frame map in rank five. The rank-six proof in [the orbit note](../Frame-orbits.pdf) is outside the machine checks. |

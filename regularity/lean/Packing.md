@@ -1,16 +1,22 @@
 # Joint placement of order-one arrays
 
-The analytic part of the order-one proof lives in [FirstOrder](FirstOrder) under the namespace `HTFirst.A`. The main imports are `FirstOrder.AChain`, `FirstOrder.ACycle` and `FirstOrder.APut`. They work for arbitrary slot types, including the empty type.
+At order $r=1$, spatial rescaling leaves the bound on the first spatial derivative unchanged. This is the analytic point behind [the placement argument](../../manuscript/regularity/Finite-regularity.pdf), §§16–17. The definitions below are in [FirstOrder](FirstOrder), in the namespace `HTFirst.A`. The main imports are `FirstOrder.AChain`, `FirstOrder.ACycle` and `FirstOrder.APut`. They work for arbitrary slot types, including the empty type.
 
-## The finite cost of a row
+## A uniform bound for the faces of a row
 
-[ATime](FirstOrder/ATime.lean) defines the global map `R` into the simplex. On the closed simplex its restriction `rho` squares and renormalizes each barycentric coordinate. It commutes with insertion of a zero. [AJoint](FirstOrder/AJoint.lean) cuts off both ambient parameter variables **before** applying `R`. The resulting displacement agrees with the retimed row on the simplex, vanishes outside a compact set, and reads an actual spatial displacement at every ambient parameter pair. Every uniform spatial derivative bound therefore remains valid.
+[ATime](FirstOrder/ATime.lean) defines the global map `R` into the simplex. On the closed simplex its restriction `rho` squares and renormalizes each barycentric coordinate. It commutes with insertion of a zero. [AJoint](FirstOrder/AJoint.lean) cuts off both ambient parameter variables before applying `R`. The resulting displacement agrees with the retimed row on the simplex, vanishes outside a compact set, and reads an actual spatial displacement at every ambient parameter pair. Every uniform spatial derivative bound therefore remains valid.
 
 The predicate `Fit P x` in [APlace](FirstOrder/APlace.lean) covers all pullbacks of `x` by vertex lists of length at most the original length. These lists form a finite type, so `fit_exists` obtains one bound by taking a finite upper bound. A face may have a sharper spatial bound than the original simplex. Giving each restriction its own certificate preserves this sharper bound without needing to extend its parameters inside the corresponding face of a larger simplex. `Fit.face` uses composition of the vertex lists.
 
-## Actual transports
+## Assembly of the transports
 
-A placement `L` supplies the center, positive scale and activity predicate for each chart. Active balls have radius `L.l i t * L.P (i,t)`. They are pairwise disjoint in each row, bounded in that row, and their radii tend to zero off finite subsets of the slots. Only active charts enter these three requirements.
+A placement $L$ gives the center, positive scale and activity predicate for each chart. The radius of an active ball in slot $t$ of row $i$ is the product of the scale and the prescribed bound,
+
+$$
+\rho_{i,t}=\ell_{i,t}P_{i,t}.
+$$
+
+In Lean the product is `L.l i t * L.P (i,t)`. The active balls in each row are bounded and pairwise disjoint. Their radii tend to zero off finite subsets of the slots. Only active charts enter these three requirements.
 
 [AScale](FirstOrder/AScale.lean) bounds the full derivative by the sum of the chart radius and the spatial derivative error. The spatial derivative error alone keeps its original bound. [AGlue](FirstOrder/AGlue.lean) calls [LGlue](FirstOrder/LGlue.lean) on the active subtype of each row. The derivatives converge uniformly over finite partial sums because at most one omitted chart contributes at each point. [AValid](FirstOrder/AValid.lean) proves that each conjugated transition preserves its closed chart ball, using its inverse with the parameters reversed. Joint validity of the assembled row follows. [APacked](FirstOrder/APacked.lean) projects the finite exceptional set of slots to a finite exceptional set of rows, obtaining an actual output array.
 

@@ -1,9 +1,11 @@
-# Focused proof projects
+# Individual proof projects and certificates
 
-These are the separately checked projects and export packets developed for particular parts of the regularity argument. They are included for readers who want to inspect or reproduce an individual step. The current unified theorem, including the first nonzero degree on the line, is in the main release's `Regularity-Theorem-Lean.zip`. Earlier descriptions of the scope of verification apply to the project in which they appear.
+The [focused archive](https://github.com/Rshin2024/haefliger-thurston/releases/download/v0.2.0/Focused-projects.zip) contains the projects listed below. Each treats a specific step of the argument. For the classification and the first nonzero degree in every positive codimension, including the line, see [Result.Main](lean/Result/Main.lean) and [Result.Exact](lean/Result/Exact.lean) in the [common proof project](lean/README.md).
+
+## Contents of the archive
 
 | Topic | Projects in this archive |
-|---|---|
+| --- | --- |
 | Commutators at the critical order and the line | `Critical-order-Lean.zip`, `CriticalOrder-Lean-4.37.1.zip` |
 | Strict vanishing and the sharp range $n\ge 2(r-1)$ | `Strict-vanishing-Lean.zip`, `Sharp-range-Lean.zip`, `SharpRange-Lean-4.37.1.zip` |
 | A counterexample family for each finite order greater than one | `Finite-orders-Lean.zip`, `FiniteOrders-Lean-4.37.1.zip` |

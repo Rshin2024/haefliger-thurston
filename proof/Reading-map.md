@@ -1,12 +1,19 @@
-# A map of the smooth Haefliger–Thurston proof
+# Sections of the smooth proof and their Lean declarations
 
-Use this guide beside the [full manuscript](Smooth-HT.pdf). Section numbers refer to that version. The [browser](Proof-guide.html) offers an alternative way to inspect source lines and trace dependencies offline. The links below open source files. Line numbers refer to this archive.
+This guide follows the numbering of [The smooth Haefliger–Thurston conjecture](Smooth-HT.pdf). The [offline source browser](Proof-guide.html) follows dependencies between declarations. The links below refer to the Lean files in this directory.
 
-There are two useful starting points. For the geometric implication, read §1 and then §§20–29, taking the integral filling theorem as a lemma. The [shorter paper](Direct-geometric-proof.pdf) follows that route with its own numbering. For the heart of the integral calculation, see §§2–19 and the paths in the appendix below. The two routes meet at the free spatial cube.
+| Argument | Smooth paper | [Full article](../manuscript/regularity/Haefliger-Thurston.pdf) |
+| --- | --- | --- |
+| Framed germs and the integral statement | §1 | §45 |
+| Integral filling through degree $n$ | §§2–19 | §§46–63 |
+| Geometric passage to connectivity | §§20–29 | §§64–73 |
+| Foliations on open manifolds | §30 | §74 |
+
+The [shorter geometric paper](Direct-geometric-proof.pdf) assumes the integral filling theorem. For the calculation itself, the proof begins in §2 of the smooth paper. Both arguments use the free spatial cube.
 
 ## §1. The framed space and the two conclusions
 
-A point of $F_n$ records a point of $B\Gamma_n^\infty$, the classifying space of germs of smooth local diffeomorphisms of $\mathbb R^n$, **and a path** from its derivative image to the vertex of $B\mathrm{GL}_n(\mathbb R)$. The path records the framing. Through §§23–28, watch how each change of coordinates moves that path.
+A point of $F_n$ records a point of $B\Gamma_n^\infty$, the classifying space of germs of smooth local diffeomorphisms of $\mathbb R^n$, and a path from its derivative image to the vertex of $B\mathrm{GL}_n(\mathbb R)$. The path records the framing. Sections 23–28 describe how a change of coordinates moves that path.
 
 Start with [PlainHaefliger.Question](PlainQuestion.lean#L144) and [DirectQuestion.Extension](DirectQuestion.lean#L22). The first asks for $2n$-connectivity for $n\ge 0$. In Lean, `Subsingleton` says any two elements agree. Applied to $\pi_0$ here it says the pointed space has one path component. In positive degree it says the group is trivial. The second statement asks, for $n>0$ and $0\le i\le 2n$, for an extension of each $S^i\to F_n$ over the closed ball with the original boundary values.
 
@@ -24,14 +31,14 @@ The last argument, `fun t => t.transport`, supplies the third input for each thi
 
 ## The finite integral calculation
 
-**Start with Theorem 1.2.** A transport simplex assigns a diffeomorphism $T_{ab}$ of $\mathbb R^n$ to each pair of parameters $a,b$ in the standard simplex. The transport laws give $T_{ab}=g_b g_a^{-1}$ after choosing a reference vertex. Changing that vertex multiplies the whole family $g$ on the right by a constant. The goal is to fill each finite integral cycle of such families on $\mathbb R^n$ in degrees $1\le p\le n$, with a common compact support bound for each simplex.
+**Theorem 1.2 (Integral filling).** A transport simplex assigns a diffeomorphism $T_{ab}$ of $\mathbb R^n$ to each pair of parameters $a,b$ in the standard simplex. The transport laws give $T_{ab}=g_b g_a^{-1}$ after choosing a reference vertex. Changing that vertex multiplies the whole family $g$ on the right by a constant. The goal is to fill each finite integral cycle of such families on $\mathbb R^n$ in degrees $1\le p\le n$, with a common compact support bound for each simplex.
 
 The most direct statement is [`SmoothTransport.Statement`](TransportStatement.lean#L46). Read [`Valid`](TransportStatement.lean#L27) for support and smooth extension at the corners, then [`boundary`](TransportStatement.lean#L40) for the face signs. Here $p$ is Lean's `k+1`. [`SmoothTransport.exactness`](TransportExact.lean#L33) gives the finite-chain form. The connectivity proof uses the simplicial form [`SmoothTransport.vanishing`](TransportHomology.lean#L71), obtained from [`plot_vanishing`](SmoothPlotVanishing.lean#L30). Both draw on [`Finish.ordinary_all`](FinishInduction.lean#L25).
 
-## Three ways into the argument
+## Structure of the integral argument
 
-| Question | Where to start | What to follow |
-|---|---|---|
+| Question | Sections | Argument |
+| --- | --- | --- |
 | Where does the dimension bound enter? | §2, then §§7 and 15 | Count the remaining coordinate columns in the algebra. Later count the translation directions still available after marking a diagram. |
 | How does approximation give exact equations? | §4, then §§8, 12 and 13 | Follow a pair of nearby bar simplices into a new complex and track the sign of the chain relating successive stages. |
 | Why is the final filling finite? | §§18–19, then §§14–17 | Identify the class of the initial cycle. The cancellation uses finite additivity on families, even when the diagram has infinitely many levels. |
@@ -54,7 +61,7 @@ Read [`WeightedCE.Grading.Window`](WeightedCEWindowOps.lean#L19) beside Corollar
 
 ### §4. Integral bar identities to arbitrary finite order
 
-Truncating the positive powers of $T$ makes the Lie algebras nilpotent. Their Baker–Campbell–Hausdorff products are finite. For Lemma 4.1, compare [`WeightedCE.Kills`](WeightedCEBandComplex.lean#L113) with [`IntegralBar.Kills`](HigherRealBarComparison.lean#L63). Both ask whether every cycle becomes a boundary under a specified map. [`RationalCE.rational_fill`](HigherRealRatComparison.lean#L25) reduces a given cycle to finite-dimensional Lie algebras. In the target one must include the vectors occurring in CE fillings of the images of source cycles. After clearing denominators, [`IntegralBar.divide`](HigherRealBarDivision.lean#L17) uses the unique $m$th roots in the target group to pass from $\partial w=mz$ to an integral filling of $z$. The two arguments meet in [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63).
+Truncating the positive powers of $T$ makes the Lie algebras nilpotent. Their Baker–Campbell–Hausdorff products are finite. For Lemma 4.1, compare [`WeightedCE.Kills`](WeightedCEBandComplex.lean#L113) with [`IntegralBar.Kills`](HigherRealBarComparison.lean#L63). Both ask whether every cycle becomes a boundary under a specified map. [`RationalCE.rational_fill`](HigherRealRatComparison.lean#L25) reduces a given cycle to finite-dimensional Lie algebras. In the target one must include the vectors occurring in CE fillings of the images of source cycles. After clearing denominators, [`IntegralBar.divide`](HigherRealBarDivision.lean#L17) uses the uniqueness of roots of order $m$ in the target group to pass from $\partial w=mz$ to an integral filling of $z$. The two arguments meet in [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63).
 
 In Proposition 4.2, [`IntegralBar.Tower.templates`](HigherRealBarTower.lean#L94) chooses one filling of the universal obstruction in each degree. The obstruction $\sigma_k-\delta_kP_{k-1}$ is closed in the old group. It bounds after projection to the next group. This order lets one choose a single list before evaluating the inputs. For Lemma 4.4, check [`Evaluation.reverse_bch`](EvaluationBCH.lean#L101) against the convention $gh=g\circ h$. The flow is generated by $-X$, and pullback reverses multiplication. On actual diffeomorphisms, the formal identity gives pairs of opposite signs whose entries agree to the chosen finite order. Section 8 uses those pairs.
 
@@ -160,23 +167,23 @@ Read [`Finish.through`](FinishInduction.lean#L22) beside [`Array.induction`](Pat
 
 Concretely, let $c$ be the original finite cycle and $c_0$ its straightened representative. The finite changes of representative give $\partial r=c_0-c$. If $\partial u=c_0$, then $u-r$ fills $c$. The infinite diagram enters through the vanishing of the class of $c_0$. All three chains $r,u,u-r$ belong to the ordinary finite-chain complex.
 
-## §20. From local plaques to global transport
+## §20. From transverse plaques to global transport
 
 A local first integral $\phi_s$ gives the motion $\phi_t^{-1}\phi_s$ between nearby parameter fibers. [Plaque.Here](PlaqueField.lean#L12) compares two such formulas near $(a,a,x)$. Read `∀ᶠ` with `𝓝` as “throughout some neighborhood.” A [Plaque.Field](PlaqueField.lean#L18) records compatible local formulas with horizontal germs outside a common ball. [glue_on](PlaqueGluing.lean#L18) chooses one representative along a compact diagonal.
 
 The local transport law is $T_{tu}T_{st}=T_{su}$. The key quantifier in [local_uniform](PlaqueUniform.lean#L117) is the single radius that works for **every spatial input**. This permits substitution of a transported point into the next triangle identity. Replace a segment by its two halves. The four small triangles in [Triangle.double](PlaqueDyadic.lean#L36) double the radius of the law. Iteration covers the simplex. [global_transport](PlaqueGlobal.lean#L43) gives existence and uniqueness with the support and smoothness conditions of [SmoothTransport.Valid](TransportStatement.lean#L27). Uniqueness makes restriction commute with the construction.
 
-## §21. Giving each summand a place to cut
+## §21. Fragmentation at a spatial level
 
 On a rectangle $K$, [Box.Valid](BoxData.lean#L27) requires local charts along $K$ and horizontality at the marked sides. Spatial neighborhoods extend beyond the sides. A level is [Box.Blank](BoxData.lean#L69) when the germ is horizontal along the entire spatial slice. In [Box.fragment](Fold.lean#L34), the order of the quantifiers matters. After adding a boundary to a $p$-cycle, **each summand has some blank level**. The levels may differ.
 
-1. Pull back a first integral by $(s,x)\mapsto(P(s,x),x)$. The spatial derivative stays invertible for small $\|D_xP\|$ by [ready_radius](FoldOpen.lean#L60) and [Graph.exists_pull](FoldPull.lean#L85). Rapid variation in $s$ is allowed.
+1. Pull back a first integral by $(s,x)\mapsto(P(s,x),x)$. The spatial derivative stays invertible for small $\Vert D_xP\Vert$ by [ready_radius](FoldOpen.lean#L60) and [Graph.exists_pull](FoldPull.lean#L85). Rapid variation in $s$ is allowed.
 2. Apply different smooth staircases to partial sums of barycentric coordinates near disjoint spatial levels. Each staircase stays close to the identity, which keeps the spatial derivative of the interpolation small. Inserting a zero repeats a partial sum, so [Stair.twist_insert](FoldSimplex.lean#L101) gives matching faces. With more than $2(p+1)$ choices, [Stair.locally_constant](FoldSimplex.lean#L118) leaves at least one staircase constant near any given parameter.
 3. Use one family of choices on the finite chain in [exists_movie](FoldMovie.lean#L76). The signed prism [Movie.boundary](StripPrism.lean#L79) preserves the class, and [Affine.subdivide](StripMesh.lean#L53) makes every piece small enough for one choice to work throughout it.
 
 For a slab marked at just one end of the cutting direction, [Slab.end_acyclic](FoldEnd.lean#L70) compresses toward that end while fixing a neighborhood of every mark. The final pullback is horizontal. This gives filling in every positive degree.
 
-## §22. Why freeing a direction adds one degree
+## §22. From marked rectangles to the free cube
 
 [Strip.Acyclic](StripBasic.lean#L77) means every integral cycle in degrees $1$ through $N$ bounds. The index `p+1` excludes degree zero. Chains are finite sums, with degeneracies retained. For the fully marked case the proof uses [SmoothTransport.vanishing](TransportHomology.lean#L71) from the compact-support calculation in §§2–19, via [transports_fill](BoxCompact.lean#L30). A chart from $\mathbb R^n$ onto the open rectangle takes compact support to horizontality near all sides. [Window.retract](BoxCompact.lean#L73) recovers the original marked germ after the round trip, so [Window.acyclic](BoxCompact.lean#L83) transfers the bound $n$.
 
@@ -184,35 +191,35 @@ Fix one free direction. The subcomplex of germs blank at one chosen level is a p
 
 Why can the middle slabs have a bound one degree lower? For a $p$-cycle written $u+v$ in two subobjects, the obstruction to filling separately is $\partial u=-\partial v$ in their intersection. It has degree $p-1$. For $p=1$ it is already zero because there is only one vertex. [Part.mayer](StripMayer.lean#L48) proves the finite union argument, and [Slab.step](BoxSlabFill.lean#L81) applies it to the finitely many levels chosen in §21. With $j$ free directions, [walls_fill](BoxWalls.lean#L73) gives $n+j$. In dimension two the successive bounds are $2,3,4$.
 
-## §23. Recovering a finite framed atlas
+## §23. Finite framed atlases from cuts
 
 Think of a weighted string as a partition of $[0,1]$. A cut strictly inside an interval selects a vertex, even if some zero weights are deleted. [ReadCut.isOpen_live](ReadCutBasic.lean#L115) gives open domains for these choices. Compactness of the parameter space supplies a finite subcover.
 
 The path in $B\mathrm{GL}_n$ still matters. [lift_paths](LiftFrameLift.lean#L45) starts with the unit frame at its terminal vertex and transports frames back over the family. Appending the identity matrix gives a cone path for each framed string. The identity edge at the terminal vertex is a loop $e$ with $ee\simeq e$, hence null by [unitLoop_null](LiftFrameUnit.lean#L65). [can_frame_over](LiftFrame.lean#L57) replaces the paths by cones while keeping the germ map fixed. Interpolating the weights of the original and selected lists gives [Geometric.extract](ReadCut.lean#L14), a **free homotopy** to a finite atlas for any compact metric source.
 
-## §24. Moving the atlas through smooth coordinates
+## §24. Moving a framed atlas
 
 How can a continuous atlas give smooth local formulas? At a chosen anchor $a$, take fixed local representatives $g_i$ of the arrows from $a$ to $i$. Put $A_i^0=w_i M_i^{-1}$ for weights $w_i$ and frames $M_i$. Use the weighted coordinate $b=\sum_i A_i g_i(y)$, so the new parameter is $(A,b)$. The derivative in $y$ of $\sum_i A_i^0g_i(y)$ at the anchor equals $M_a^{-1}$ by the frame law and $\sum_i w_i=1$. Thus [Patch.neighborhood](FramePatchExist.lean#L37) inverts the weighted coordinate locally. [Fits.slope_eq](FramePatchInitial.lean#L82) recovers the original frame by differentiation.
 
 The coefficients $A_i$ must stay zero where their labels are unavailable. [Fits.agree](FramePatchOverlap.lean#L86) compares inverse formulas on those subspaces, and [Registry.radius](FrameTolerance.lean#L45) gives a uniform tolerance. [Motion.slides](FrameMotion.lean#L100) realizes an admissible motion as a homotopy. The next two constructions use this freedom in different ways.
 
-## §25. Thickening before taking faces
+## §25. Thickening a spherical family
 
 Write $\Sigma_p=\partial\Delta^{p+1}$ and $Q=[-1,1]^n$. Use [ambient_parameters](FrameApprox.lean#L17) to approximate the central parameter smoothly. Add $cz$ to the $b$ coordinate for $z\in Q$, with one small $c>0$ for the whole family. The resulting charts $h_i(x,z)$ recover the new atlas at $z=0$. They have invertible spatial derivative and satisfy $D_z h_i(x,0)B=M_i(x)$ for $B=c^{-1}I$. [Sheet.overlap](FrameSheetRead.lean#L68) compares these charts on open spatial neighborhoods, including at the cube boundary. This yields [Front.thick_family](FrameThick.lean#L56) in arbitrary sphere dimension.
 
 Solve $h_i(y,T(x,y,z))=h_i(x,z)$ near each diagonal point. [Thick.glue](FrameTrackGlue.lean#L18) gives one representative on the sphere before [Thick.transport](FrameTrackFaces.lean#L56) restricts it to the faces. Every double face now occurs twice with opposite signs in [Transport.label_cycle](AboveThick.lean#L88).
 
-## §26. Starting the induction below the codimension
+## §26. Contraction below the codimension
 
 For $p<n$, [SmoothLift.exists_lift](FastLift.lean#L102) encodes a partition of unity with $p+1$ colors in a proper $p$-plane. The extra spatial direction permits successive polar coordinate changes. [Fast.exists_map](Fast.lean#L74) produces a map $\Phi$ with small values on that plane and large derivative there in **every ambient direction**. Using $(D\Phi)^{-1}$ as a frame makes the derivative error small in [SmoothLift.adjust](FastAdjust.lean#L48). The new vertex can be joined to all the old ones and contracted by [EndData.contract](FrameTerminal.lean#L96), giving [Front.contract](FrameDirect.lean#L71) and then [Front.through_lower](FrameDirect.lean#L80). This covers path connectedness for $n>0$ and the fundamental group for $n\ge 2$.
 
-## §27. Loops in rank one
+## §27. Paths of germs in rank one
 
 An arrow can move continuously by sliding its source along a fixed local diffeomorphism. [LineArc.splice](LineArcStep.lean#L139) arranges agreement of germs where the formula changes. [rank_one_arrows](LineArrows.lean#L79) joins each arrow to the identity or to the reflection at zero.
 
 The two frame signs enter [RankOne.coherent](RankOneSolution.lean#L45). It assigns paths $P_v$ from one reference point to the framed vertices so that $P_v e\simeq P_w$ for each framed edge $e$ from $v$ to $w$. Choosing a positive-weight vertex locally gives compatible path classes for an entire atlas. Tracking them around a loop in [loops_of_guided](RankOneLoops.lean#L78) gives [rank_one_loop](RankOne.lean#L13).
 
-## §28. Turning a spatial filling into a homotopy statement
+## §28. From spatial fillings to homotopy
 
 Let $2\le p\le 2n$. A map $f:\Sigma_p\to F_n$ gives an ordinary singular cycle $c(f)$ by taking the alternating sum of its faces. Thickening also gives a spatial cycle $c_T$. The filling from §22 lives in the spatial complex. The central issue is how to read it back in $F_n$.
 
@@ -226,7 +233,7 @@ Keep the original transport representative throughout each subdivision. [read_ag
 
 **Detect a based class.** Assuming all lower groups vanish, [Prism.neat](HurStraight.lean#L67) straightens simplices compatibly on faces. In degree $p$, the resulting based class defines a cocycle with values in $\pi_p(F_n)$. The proof uses additivity in [value_sum](AboveValue.lean#L127) and the alternating signs in [zero_boundary](AboveSign.lean#L53). Put a chosen based simplex on face zero of $\Sigma_p$ and constants on the other faces. The cocycle of [reading_cocycle](AboveDetect.lean#L35) evaluates to the chosen class on this cycle by [reading_based](AboveDetect.lean#L30), so [Above.detect](AboveDetect.lean#L41) forces the class to vanish. This is where the proof uses $p\ge2$.
 
-## §29. Closing the induction and extending a prescribed map
+## §29. Conclusion of the connectivity proof
 
 [direct_from_one](DirectCore.lean#L25) applies the step in increasing degree. [HaefligerThurston.smooth](DirectAnswer.lean#L18) supplies the degree-one case according to the rank. For $n=0$, the derivative gives a homeomorphism of the two fat realizations, as shown by [normalHomeo](PlainCompareZero.lean#L44). Retaining the terminal part of a path joins each point of its fiber to the basepoint in [Zero.path](PlainCompareZero.lean#L65).
 
@@ -237,12 +244,12 @@ The two conclusions in §1 now follow along separate routes.
 
 The discussion of the first excluded degree at the end of §29 uses additional nonvanishing results. The connectivity and extension arguments above end before that discussion.
 
-## Beyond the two main proof terms
+## §30. Foliations on open manifolds and further results
 
 These results can be checked separately. The primary proof uses none of the optional modules.
 
 | Manuscript topic | What to inspect |
-|---|---|
+| --- | --- |
 | §1 and §23, variant conventions | [Consecutive arrows](supplement/GermStrings.lean), [orthogonal target](supplement/OrthoBarAnswer.lean), [positive determinant](orientation/PlusGerm.lean#L37) and [deformation relative to the positive subspace](orientation/PlusGermFinal.lean#L33) |
 | §29, relative CW pairs | [Existence of an extension](supplement/HTPairs.lean#L97) through dimension $2n+1$ and [uniqueness up to relative homotopy](supplement/HTPairs.lean#L109) through $2n$ |
 | §29, normal-bundle map | [Relative lifting](supplement/DerivativeAnswer.lean#L31), [ordinary lifting up to homotopy](supplement/DerivativeAnswer.lean#L36), and [the homotopy groups of the derivative](supplement/DerivativeGroups.lean) |
@@ -258,117 +265,73 @@ Read each arrow as “the body on the left refers directly to the declaration on
 <details>
 <summary>From connectivity to the two induction steps · §19</summary>
 
-- **The spatial cube**  
-  [`PlainHaefliger.solution`](HTSmooth.lean#L18) → [`smooth`](DirectAnswer.lean#L18) → [`direct_from_one`](DirectCore.lean#L25) → [`step_direct`](DirectCore.lean#L19) → [`Box.cube`](BoxCycle.lean#L47)
-- **Compact support**  
-  [`Box.cube`](BoxCycle.lean#L47) → [`Box.last`](BoxCycle.lean#L41) → [`Window.acyclic`](BoxCompact.lean#L83) → [`Box.transports_fill`](BoxCompact.lean#L30) → [`SmoothTransport.vanishing`](TransportHomology.lean#L71)
-- **Plots and the induction**  
-  [`SmoothTransport.vanishing`](TransportHomology.lean#L71) → [`plot_vanishing`](SmoothPlotVanishing.lean#L30) → [`smooth_plot_homology`](SmoothPlotVanishing.lean#L21) → [`Finish.ordinary_all`](FinishInduction.lean#L25) → [`Finish.through`](FinishInduction.lean#L22)
-- **The ordinary step**  
-  [`Finish.through`](FinishInduction.lean#L22) → [`Finish.ordinary_step`](FinishOrdinary.lean#L34) → [`Finish.euclidean`](FinishEuclidean.lean#L47)
-- **The simultaneous step**  
-  [`Finish.through`](FinishInduction.lean#L22) → [`Finish.tail_step`](FinishInduction.lean#L10) → [`Finish.thin`](FinishThin.lean#L26) → [`Finish.tail_zero`](FinishZero.lean#L46) → [`Array.initial_recover`](PathsThinValue.lean#L62)
+- **The spatial cube.** [`PlainHaefliger.solution`](HTSmooth.lean#L18) → [`smooth`](DirectAnswer.lean#L18) → [`direct_from_one`](DirectCore.lean#L25) → [`step_direct`](DirectCore.lean#L19) → [`Box.cube`](BoxCycle.lean#L47)
+- **Compact support.** [`Box.cube`](BoxCycle.lean#L47) → [`Box.last`](BoxCycle.lean#L41) → [`Window.acyclic`](BoxCompact.lean#L83) → [`Box.transports_fill`](BoxCompact.lean#L30) → [`SmoothTransport.vanishing`](TransportHomology.lean#L71)
+- **Plots and the induction.** [`SmoothTransport.vanishing`](TransportHomology.lean#L71) → [`plot_vanishing`](SmoothPlotVanishing.lean#L30) → [`smooth_plot_homology`](SmoothPlotVanishing.lean#L21) → [`Finish.ordinary_all`](FinishInduction.lean#L25) → [`Finish.through`](FinishInduction.lean#L22)
+- **The ordinary step.** [`Finish.through`](FinishInduction.lean#L22) → [`Finish.ordinary_step`](FinishOrdinary.lean#L34) → [`Finish.euclidean`](FinishEuclidean.lean#L47)
+- **The simultaneous step.** [`Finish.through`](FinishInduction.lean#L22) → [`Finish.tail_step`](FinishInduction.lean#L10) → [`Finish.thin`](FinishThin.lean#L26) → [`Finish.tail_zero`](FinishZero.lean#L46) → [`Array.initial_recover`](PathsThinValue.lean#L62)
 
 </details>
 
 <details>
 <summary>The base case and the start of the tower · §§5 and 12</summary>
 
-- **Degree one**  
-  [`Finish.through`](FinishInduction.lean#L22) → [`Array.both`](PathsThinInduction.lean#L49) → [`Array.induction`](PathsThinInduction.lean#L39) → [`Array.start`](PathsThinPrior.lean#L40) → [`Array.first`](PathsThinPrior.lean#L32) → [`AffinePlot.homology_one`](AffinePlotHomologyOne.lean#L13)
-- **The finite complement**  
-  [`Array.induction`](PathsThinInduction.lean#L39) → [`Prior.advance`](PathsThinInduction.lean#L35) → [`Prior.complete`](PathsThinInduction.lean#L29)
-- **The commutator estimate**  
-  [`AffinePlot.homology_one`](AffinePlotHomologyOne.lean#L13) → [`AffinePlot.degree_one`](AffinePlotOne.lean#L99) → [`AffinePlot.edge_zero`](AffinePlotOne.lean#L91) → [`AffinePlot.class₁_small`](AffinePlotLocalOne.lean#L45) → [`Concrete.splitting`](FactorRealTransport.lean#L119) → [`Concrete.factors`](FactorRealTransport.lean#L99) → [`Concrete.euclidean_estimate`](FactorRealConclusion.lean#L63)
-- **The initial cycle**  
-  [`Finish.euclidean`](FinishEuclidean.lean#L47) → [`Root.ordinary_reduction`](FourierRootOrdinary.lean#L47) → [`Root.ordinary_input`](FourierRootOrdinary.lean#L23) → [`Paths.ordinary`](PathsOfferStart.lean#L73) → [`Sheets.Adjust.ordinary`](AdjustOrdinary.lean#L50) → [`Light.universal`](FourierLightResult.lean#L48)
-- **The tower for one input**  
-  [`Light.universal`](FourierLightResult.lean#L48) → [`Seed.complete`](FourierSeedComplete.lean#L20)
+- **Degree one.** [`Finish.through`](FinishInduction.lean#L22) → [`Array.both`](PathsThinInduction.lean#L49) → [`Array.induction`](PathsThinInduction.lean#L39) → [`Array.start`](PathsThinPrior.lean#L40) → [`Array.first`](PathsThinPrior.lean#L32) → [`AffinePlot.homology_one`](AffinePlotHomologyOne.lean#L13)
+- **The finite complement.** [`Array.induction`](PathsThinInduction.lean#L39) → [`Prior.advance`](PathsThinInduction.lean#L35) → [`Prior.complete`](PathsThinInduction.lean#L29)
+- **The commutator estimate.** [`AffinePlot.homology_one`](AffinePlotHomologyOne.lean#L13) → [`AffinePlot.degree_one`](AffinePlotOne.lean#L99) → [`AffinePlot.edge_zero`](AffinePlotOne.lean#L91) → [`AffinePlot.class₁_small`](AffinePlotLocalOne.lean#L45) → [`Concrete.splitting`](FactorRealTransport.lean#L119) → [`Concrete.factors`](FactorRealTransport.lean#L99) → [`Concrete.euclidean_estimate`](FactorRealConclusion.lean#L63)
+- **The initial cycle.** [`Finish.euclidean`](FinishEuclidean.lean#L47) → [`Root.ordinary_reduction`](FourierRootOrdinary.lean#L47) → [`Root.ordinary_input`](FourierRootOrdinary.lean#L23) → [`Paths.ordinary`](PathsOfferStart.lean#L73) → [`Sheets.Adjust.ordinary`](AdjustOrdinary.lean#L50) → [`Light.universal`](FourierLightResult.lean#L48)
+- **The tower for one input.** [`Light.universal`](FourierLightResult.lean#L48) → [`Seed.complete`](FourierSeedComplete.lean#L20)
 
 </details>
 
 <details>
 <summary>From the torus to the polynomial calculation · §§2–4 and 6</summary>
 
-- **Actual face estimates**  
-  [`Seed.complete`](FourierSeedComplete.lean#L20) → [`TorusCalc.readout`](HigherRealTorusOffer.lean#L55) → [`TorusCalc.offer`](HigherRealTorusOffer.lean#L41) → [`TorusCalc.verified`](HigherRealTorusOffer.lean#L23) → [`TorusCalc.test_earlier`](HigherRealTorusTests.lean#L65) → [`Covered.earlier`](HigherRealTorusReadMatch.lean#L76)
-- **The universal list**  
-  [`Seed.complete`](FourierSeedComplete.lean#L20) → [`Seed.automatic`](FourierSeedTower.lean#L43) → [`TorusJets.universal_templates`](HigherRealTorusTemplates.lean#L101)
-- **Integral comparison**  
-  [`TorusJets.universal_templates`](HigherRealTorusTemplates.lean#L101) → [`Schedule.templates`](HigherRealTorusTemplates.lean#L87) → [`Schedule.kills`](HigherRealTorusTemplates.lean#L77) → [`Later.kills`](HigherRealTorusStage.lean#L92) → [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63)
-- **The rational filling**  
-  [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63) → [`RationalCE.stage_zero`](HigherRealRatComparison.lean#L62) → [`RationalCE.stage_fill`](HigherRealRatComparison.lean#L43) → [`RationalCE.rational_fill`](HigherRealRatComparison.lean#L25)
-- **Removing the denominator**  
-  [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63) → [`Model.primitive`](HigherRealBarTorsion.lean#L36) → [`IntegralBar.primitive`](HigherRealBarDivision.lean#L78) → [`IntegralBar.homology_torsion_free`](HigherRealBarDivision.lean#L43) → [`IntegralBar.divide`](HigherRealBarDivision.lean#L17)
-- **The obstruction cycle**  
-  [`Schedule.templates`](HigherRealTorusTemplates.lean#L87) → [`Tower.filled`](HigherRealRatTemplates.lean#L23) → [`Tower.templates`](HigherRealBarTower.lean#L94) → [`Tower.closed`](HigherRealBarTower.lean#L85)
-- **Reduction to a Euclidean chart**  
-  [`TorusJets.universal_templates`](HigherRealTorusTemplates.lean#L101) → [`TorusJets.all_used`](HigherRealTorusCap.lean#L67) → [`TorusJets.cap`](HigherRealTorusCap.lean#L39) → [`TorusJets.weighted`](HigherRealTorusAtlas.lean#L104) → [`TorusJets.chart`](HigherRealTorusAtlas.lean#L76) → [`TorusJets.in_chart`](HigherRealTorusLocal.lean#L47) → [`TorusJets.euclidean`](HigherRealTorusLocal.lean#L37)
-- **Support control**  
-  [`TorusJets.euclidean`](HigherRealTorusLocal.lean#L37) → [`WeightedJets.contract`](HigherRealJetChart.lean#L79) → [`WeightedCE.scalar_contraction`](HigherRealWeighted.lean#L131) → [`WeightedCE.weighted_support_induction`](WeightedCEWindowLadder.lean#L108)
-- **The horizontal contraction**  
-  [`WeightedCE.scalar_contraction`](HigherRealWeighted.lean#L131) → [`Calculus.rough`](HigherRealWeighted.lean#L100) → [`PolynomialRow.rough`](HigherRealRough.lean#L88) → [`PolynomialRow.uniform_raw`](HigherRealRough.lean#L66) → [`PolynomialRow.horizontal_step`](HigherRealRough.lean#L45) → [`PolynomialRow.works`](HigherRealRough.lean#L21) → [`Universal.horizontal_exists`](HigherRealFreeRows.lean#L88)
-- **The universal complex**  
-  [`Universal.horizontal_exists`](HigherRealFreeRows.lean#L88) → [`Pinned.Universal.exact`](HigherRealUniversal.lean#L55) → [`Pinned.unpinned_exact`](HigherRealUnpinned.lean#L36) → [`Pinned.pinned_exact`](HigherRealPinned.lean#L61) → [`CE.Laws.exact`](HigherRealCETransfer.lean#L68)
-- **The rank obstruction**  
-  [`CE.Laws.exact`](HigherRealCETransfer.lean#L68) → [`Basic.Conditions.exact`](HigherRealDescent.lean#L111) → [`Conditions.exact_general`](HigherRealGeneral.lean#L88) → [`Weyl.exact_of_polynomials`](HigherRealRank.lean#L112)
-- **The character forced by a nonzero class**  
-  [`Weyl.exact_of_polynomials`](HigherRealRank.lean#L112) → [`Weyl.force`](RankTrace.lean#L80)
-- **Polynomial interpolation**  
-  [`Weyl.exact_of_polynomials`](HigherRealRank.lean#L112) → [`Polynomials.separate`](HigherRealRank.lean#L100) → [`Polynomials.kill`](HigherRealRank.lean#L92) → [`Profile.separate_currents`](HigherRealBasis.lean#L146) → [`Interpolation.currents_of_vectors`](InterpBlocks.lean#L53)
+- **Actual face estimates.** [`Seed.complete`](FourierSeedComplete.lean#L20) → [`TorusCalc.readout`](HigherRealTorusOffer.lean#L55) → [`TorusCalc.offer`](HigherRealTorusOffer.lean#L41) → [`TorusCalc.verified`](HigherRealTorusOffer.lean#L23) → [`TorusCalc.test_earlier`](HigherRealTorusTests.lean#L65) → [`Covered.earlier`](HigherRealTorusReadMatch.lean#L76)
+- **The universal list.** [`Seed.complete`](FourierSeedComplete.lean#L20) → [`Seed.automatic`](FourierSeedTower.lean#L43) → [`TorusJets.universal_templates`](HigherRealTorusTemplates.lean#L101)
+- **Integral comparison.** [`TorusJets.universal_templates`](HigherRealTorusTemplates.lean#L101) → [`Schedule.templates`](HigherRealTorusTemplates.lean#L87) → [`Schedule.kills`](HigherRealTorusTemplates.lean#L77) → [`Later.kills`](HigherRealTorusStage.lean#L92) → [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63)
+- **The rational filling.** [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63) → [`RationalCE.stage_zero`](HigherRealRatComparison.lean#L62) → [`RationalCE.stage_fill`](HigherRealRatComparison.lean#L43) → [`RationalCE.rational_fill`](HigherRealRatComparison.lean#L25)
+- **Removing the denominator.** [`RationalCE.integral_kills`](HigherRealRatIntegral.lean#L63) → [`Model.primitive`](HigherRealBarTorsion.lean#L36) → [`IntegralBar.primitive`](HigherRealBarDivision.lean#L78) → [`IntegralBar.homology_torsion_free`](HigherRealBarDivision.lean#L43) → [`IntegralBar.divide`](HigherRealBarDivision.lean#L17)
+- **The obstruction cycle.** [`Schedule.templates`](HigherRealTorusTemplates.lean#L87) → [`Tower.filled`](HigherRealRatTemplates.lean#L23) → [`Tower.templates`](HigherRealBarTower.lean#L94) → [`Tower.closed`](HigherRealBarTower.lean#L85)
+- **Reduction to a Euclidean chart.** [`TorusJets.universal_templates`](HigherRealTorusTemplates.lean#L101) → [`TorusJets.all_used`](HigherRealTorusCap.lean#L67) → [`TorusJets.cap`](HigherRealTorusCap.lean#L39) → [`TorusJets.weighted`](HigherRealTorusAtlas.lean#L104) → [`TorusJets.chart`](HigherRealTorusAtlas.lean#L76) → [`TorusJets.in_chart`](HigherRealTorusLocal.lean#L47) → [`TorusJets.euclidean`](HigherRealTorusLocal.lean#L37)
+- **Support control.** [`TorusJets.euclidean`](HigherRealTorusLocal.lean#L37) → [`WeightedJets.contract`](HigherRealJetChart.lean#L79) → [`WeightedCE.scalar_contraction`](HigherRealWeighted.lean#L131) → [`WeightedCE.weighted_support_induction`](WeightedCEWindowLadder.lean#L108)
+- **The horizontal contraction.** [`WeightedCE.scalar_contraction`](HigherRealWeighted.lean#L131) → [`Calculus.rough`](HigherRealWeighted.lean#L100) → [`PolynomialRow.rough`](HigherRealRough.lean#L88) → [`PolynomialRow.uniform_raw`](HigherRealRough.lean#L66) → [`PolynomialRow.horizontal_step`](HigherRealRough.lean#L45) → [`PolynomialRow.works`](HigherRealRough.lean#L21) → [`Universal.horizontal_exists`](HigherRealFreeRows.lean#L88)
+- **The universal complex.** [`Universal.horizontal_exists`](HigherRealFreeRows.lean#L88) → [`Pinned.Universal.exact`](HigherRealUniversal.lean#L55) → [`Pinned.unpinned_exact`](HigherRealUnpinned.lean#L36) → [`Pinned.pinned_exact`](HigherRealPinned.lean#L61) → [`CE.Laws.exact`](HigherRealCETransfer.lean#L68)
+- **The rank obstruction.** [`CE.Laws.exact`](HigherRealCETransfer.lean#L68) → [`Basic.Conditions.exact`](HigherRealDescent.lean#L111) → [`Conditions.exact_general`](HigherRealGeneral.lean#L88) → [`Weyl.exact_of_polynomials`](HigherRealRank.lean#L112)
+- **The character forced by a nonzero class.** [`Weyl.exact_of_polynomials`](HigherRealRank.lean#L112) → [`Weyl.force`](RankTrace.lean#L80)
+- **Polynomial interpolation.** [`Weyl.exact_of_polynomials`](HigherRealRank.lean#L112) → [`Polynomials.separate`](HigherRealRank.lean#L100) → [`Polynomials.kill`](HigherRealRank.lean#L92) → [`Profile.separate_currents`](HigherRealBasis.lean#L146) → [`Interpolation.currents_of_vectors`](InterpBlocks.lean#L53)
 
 </details>
 
 <details>
 <summary>One refinement and its estimates · §§7–13</summary>
 
-- **The simultaneous construction**  
-  [`Finish.thin`](FinishThin.lean#L26) → [`Root.placed`](FourierRootPlaced.lean#L47) → [`Adjust.placed`](AdjustPlaced.lean#L28) → [`Adjust.to_case`](AdjustPlaced.lean#L18) → [`Case.build`](AdjustConstruct.lean#L55)
-- **The transition between stages**  
-  [`Case.build`](AdjustConstruct.lean#L55) → [`Diagram.BoundsInLimit`](TelescopeActual.lean#L23) → [`Diagram.ladder`](TelescopeRun.lean#L16) → [`Diagram.next`](DiagramRun.lean#L51) → [`Step.link`](DiagramRun.lean#L37)
-- **The augmented contraction**  
-  [`Step.link`](DiagramRun.lean#L37) → [`Plan.rows`](FourierRoundProduct.lean#L38) → [`Round.upgrade`](FourierRoundChange.lean#L42) → [`Mix.contraction`](FourierMixRows.lean#L22) → [`StageData.actualCon`](WallFullInvariant.lean#L18) → [`Mark.contract`](WallFullContraction.lean#L41) → [`Mark.assemble_equation`](WallFullContraction.lean#L33)
-- **A single refinement**  
-  [`Light.universal`](FourierLightResult.lean#L48) → [`Light.activate`](FourierLightResult.lean#L36) → [`Light.attempt`](FourierLightStart.lean#L68) → [`Light.ready`](FourierLightStart.lean#L28) → [`Pass.ready`](FourierPassSeed.lean#L58) → [`Pass.run`](FourierPassComplete.lean#L48)
-- **Paired lifting**  
-  [`Pass.run`](FourierPassComplete.lean#L48) → [`Plan.build`](FourierRoundBuild.lean#L54) → [`Plan.local_step`](FourierRoundBuild.lean#L40) → [`Plan.perform`](FourierRoundProduct.lean#L61) → [`Round.finish`](FourierRoundFinish.lean#L46) → [`Round.paired`](FourierRoundPaired.lean#L46) → [`Net.lift_cycle`](PairedCycle.lean#L66)
-- **Higher orders**  
-  [`Plan.build`](FourierRoundBuild.lean#L54) → [`Seed.build`](BootstrapConstruction.lean#L159) → [`Tower.adaptive_bootstrap`](BootstrapLimit.lean#L138)
-- **A diameter estimate**  
-  [`Pass.run`](FourierPassComplete.lean#L48) → [`Pass.presentation`](FourierPassComplete.lean#L24) → [`live.enter`](FourierRoundPlan.lean#L83) → [`Design.consume`](FourierMixDesign.lean#L34) → [`Mix.complete`](FourierMixResult.lean#L60) → [`Guard.diameter`](FourierMixDiameter.lean#L82)
-- **Representing a conjugate**  
-  [`Guard.diameter`](FourierMixDiameter.lean#L82) → [`Word.first`](FourierMixDouble.lean#L70) → [`Word.double`](FourierMixDouble.lean#L46) → [`Word.witness`](FourierMixPoint.lean#L39) → [`Moved.witness`](FourierMixWitness.lean#L55) → [`Passage.represents`](PrefixConjugationResult.lean#L48)
-- **The Fourier tail**  
-  [`Passage.represents`](PrefixConjugationResult.lean#L48) → [`Passage.total_error`](PrefixConjugation.lean#L103) → [`Passage.layer_error`](PrefixConjugation.lean#L89) → [`Torus.transport`](PrefixCubeTransport.lean#L63) → [`Lift.transport`](PrefixTransport.lean#L72)
-- **The telescope**  
-  [`Light.activate`](FourierLightResult.lean#L36) → [`Attempt.all`](FourierLightAttempts.lean#L73) → [`Diagram.telescope`](TelescopeActual.lean#L31)
-- **Older transformations**  
-  [`Attempt.all`](FourierLightAttempts.lean#L73) → [`Light.prepare`](FourierLightDisplay.lean#L66) → [`Light.rates`](FourierLightDisplay.lean#L24) → [`Light.start`](FourierLightSetup.lean#L28) → [`Light.peak`](FourierLightSetup.lean#L20) → [`Light.bounded`](FourierLightFamily.lean#L55) → [`Motion.high_actor`](FourierTowerActors.lean#L64)
+- **The simultaneous construction.** [`Finish.thin`](FinishThin.lean#L26) → [`Root.placed`](FourierRootPlaced.lean#L47) → [`Adjust.placed`](AdjustPlaced.lean#L28) → [`Adjust.to_case`](AdjustPlaced.lean#L18) → [`Case.build`](AdjustConstruct.lean#L55)
+- **The transition between stages.** [`Case.build`](AdjustConstruct.lean#L55) → [`Diagram.BoundsInLimit`](TelescopeActual.lean#L23) → [`Diagram.ladder`](TelescopeRun.lean#L16) → [`Diagram.next`](DiagramRun.lean#L51) → [`Step.link`](DiagramRun.lean#L37)
+- **The augmented contraction.** [`Step.link`](DiagramRun.lean#L37) → [`Plan.rows`](FourierRoundProduct.lean#L38) → [`Round.upgrade`](FourierRoundChange.lean#L42) → [`Mix.contraction`](FourierMixRows.lean#L22) → [`StageData.actualCon`](WallFullInvariant.lean#L18) → [`Mark.contract`](WallFullContraction.lean#L41) → [`Mark.assemble_equation`](WallFullContraction.lean#L33)
+- **A single refinement.** [`Light.universal`](FourierLightResult.lean#L48) → [`Light.activate`](FourierLightResult.lean#L36) → [`Light.attempt`](FourierLightStart.lean#L68) → [`Light.ready`](FourierLightStart.lean#L28) → [`Pass.ready`](FourierPassSeed.lean#L58) → [`Pass.run`](FourierPassComplete.lean#L48)
+- **Paired lifting.** [`Pass.run`](FourierPassComplete.lean#L48) → [`Plan.build`](FourierRoundBuild.lean#L54) → [`Plan.local_step`](FourierRoundBuild.lean#L40) → [`Plan.perform`](FourierRoundProduct.lean#L61) → [`Round.finish`](FourierRoundFinish.lean#L46) → [`Round.paired`](FourierRoundPaired.lean#L46) → [`Net.lift_cycle`](PairedCycle.lean#L66)
+- **Higher orders.** [`Plan.build`](FourierRoundBuild.lean#L54) → [`Seed.build`](BootstrapConstruction.lean#L159) → [`Tower.adaptive_bootstrap`](BootstrapLimit.lean#L138)
+- **A diameter estimate.** [`Pass.run`](FourierPassComplete.lean#L48) → [`Pass.presentation`](FourierPassComplete.lean#L24) → [`live.enter`](FourierRoundPlan.lean#L83) → [`Design.consume`](FourierMixDesign.lean#L34) → [`Mix.complete`](FourierMixResult.lean#L60) → [`Guard.diameter`](FourierMixDiameter.lean#L82)
+- **Representing a conjugate.** [`Guard.diameter`](FourierMixDiameter.lean#L82) → [`Word.first`](FourierMixDouble.lean#L70) → [`Word.double`](FourierMixDouble.lean#L46) → [`Word.witness`](FourierMixPoint.lean#L39) → [`Moved.witness`](FourierMixWitness.lean#L55) → [`Passage.represents`](PrefixConjugationResult.lean#L48)
+- **The Fourier tail.** [`Passage.represents`](PrefixConjugationResult.lean#L48) → [`Passage.total_error`](PrefixConjugation.lean#L103) → [`Passage.layer_error`](PrefixConjugation.lean#L89) → [`Torus.transport`](PrefixCubeTransport.lean#L63) → [`Lift.transport`](PrefixTransport.lean#L72)
+- **The telescope.** [`Light.activate`](FourierLightResult.lean#L36) → [`Attempt.all`](FourierLightAttempts.lean#L73) → [`Diagram.telescope`](TelescopeActual.lean#L31)
+- **Older transformations.** [`Attempt.all`](FourierLightAttempts.lean#L73) → [`Light.prepare`](FourierLightDisplay.lean#L66) → [`Light.rates`](FourierLightDisplay.lean#L24) → [`Light.start`](FourierLightSetup.lean#L28) → [`Light.peak`](FourierLightSetup.lean#L20) → [`Light.bounded`](FourierLightFamily.lean#L55) → [`Motion.high_actor`](FourierTowerActors.lean#L64)
 
 </details>
 
 <details>
 <summary>Placement and cancellation · §§14–18</summary>
 
-- **Placement**  
-  [`Finish.euclidean`](FinishEuclidean.lean#L47) → [`Finish.bound`](FinishEuclidean.lean#L36) → [`Rows.ordinaryValue`](PlaceRelabelCanonical.lean#L20) → [`Assembly.Packing.value`](AssemblyPacking.lean#L130)
-- **Sheet labels**  
-  [`Case.build`](AdjustConstruct.lean#L55) → [`Sheets.built`](SheetScreen.lean#L29) → [`Sheets.resolve`](SheetResolve.lean#L60)
-- **Positions**  
-  [`Root.placed`](FourierRootPlaced.lean#L47) → [`Paths.tail_batch`](PathsOfferPlaced.lean#L25) → [`Output.positioned`](AdjustProduce.lean#L41) → [`Launch.positioned`](PathsLaunchResult.lean#L54) → [`Guide.positioned`](PathsGuideResult.lean#L92)
-- **The space of directions**  
-  [`Launch.positioned`](PathsLaunchResult.lean#L54) → [`Launch.frame_data`](PathsLaunchStage.lean#L73)
-- **Expansion into paths**  
-  [`Guide.positioned`](PathsGuideResult.lean#L92) → [`Alphabet.lift_filling`](PathsLift.lean#L39) → [`Levels.filling`](PathsFlag.lean#L96) → [`Alphabet.resolved_root_filling`](PathsPropagation.lean#L95) → [`Alphabet.resolved_filling`](PathsPropagation.lean#L77) → [`Alphabet.resolve_boundary`](PathsResolved.lean#L29) → [`Alphabet.chain_map`](PathsComparison.lean#L123)
-- **The initial class**  
-  [`Finish.bound`](FinishEuclidean.lean#L36) → [`Scale.root_zero`](ValueRoot.lean#L52) → [`Scale.identified_root`](ValueRoot.lean#L38) → [`Scale.identify_part`](ValueRoot.lean#L24)
-- **The relative group**  
-  [`Scale.identify_part`](ValueRoot.lean#L24) → [`Scale.insert_value`](ValueExtension.lean#L31) → [`Reindex.natural_signed`](ReindexValue.lean#L57) → [`Reindex.natural_value`](ReindexValue.lean#L44) → [`Stage.projected_comparison`](FullSlotStageNormalized.lean#L25) → [`Stage.compare_relative`](FullSlotStage.lean#L49)
-- **Two directions**  
-  [`Scale.identify_part`](ValueRoot.lean#L24) → [`Scale.initial_piece`](ValuePortion.lean#L30) → [`Root.fixed_value`](ValueIdentify.lean#L43) → [`Receipt.signed_eval`](ReceiptTop.lean#L26) → [`Receipt.evaluate`](ReceiptValue.lean#L75) → [`Receipt.independent`](ReceiptValue.lean#L57) → [`Stage.common_projected`](FullSlotIntersection.lean#L57)
-- **The enlarged differential**  
-  [`Scale.root_zero`](ValueRoot.lean#L52) → [`Scale.initialCycle`](PathsCollapsed.lean#L45) → [`Scale.initial_cycle`](PathsCollapsed.lean#L30) → [`Scale.total_square`](DevelopmentSquare.lean#L33)
-- **The final two rows**  
-  [`Scale.root_zero`](ValueRoot.lean#L52) → [`Scale.initial_zero`](ValuePlacement.lean#L44) → [`Scale.collapse_after`](PathsCollapsed.lean#L77) → [`Scale.kill_initial`](PathsCollapsed.lean#L51) → [`Layout.kill`](PathsCollapseResult.lean#L43) → [`Layout.two_rows`](PathsCollapseResult.lean#L24)
+- **Placement.** [`Finish.euclidean`](FinishEuclidean.lean#L47) → [`Finish.bound`](FinishEuclidean.lean#L36) → [`Rows.ordinaryValue`](PlaceRelabelCanonical.lean#L20) → [`Assembly.Packing.value`](AssemblyPacking.lean#L130)
+- **Sheet labels.** [`Case.build`](AdjustConstruct.lean#L55) → [`Sheets.built`](SheetScreen.lean#L29) → [`Sheets.resolve`](SheetResolve.lean#L60)
+- **Positions.** [`Root.placed`](FourierRootPlaced.lean#L47) → [`Paths.tail_batch`](PathsOfferPlaced.lean#L25) → [`Output.positioned`](AdjustProduce.lean#L41) → [`Launch.positioned`](PathsLaunchResult.lean#L54) → [`Guide.positioned`](PathsGuideResult.lean#L92)
+- **The space of directions.** [`Launch.positioned`](PathsLaunchResult.lean#L54) → [`Launch.frame_data`](PathsLaunchStage.lean#L73)
+- **Expansion into paths.** [`Guide.positioned`](PathsGuideResult.lean#L92) → [`Alphabet.lift_filling`](PathsLift.lean#L39) → [`Levels.filling`](PathsFlag.lean#L96) → [`Alphabet.resolved_root_filling`](PathsPropagation.lean#L95) → [`Alphabet.resolved_filling`](PathsPropagation.lean#L77) → [`Alphabet.resolve_boundary`](PathsResolved.lean#L29) → [`Alphabet.chain_map`](PathsComparison.lean#L123)
+- **The initial class.** [`Finish.bound`](FinishEuclidean.lean#L36) → [`Scale.root_zero`](ValueRoot.lean#L52) → [`Scale.identified_root`](ValueRoot.lean#L38) → [`Scale.identify_part`](ValueRoot.lean#L24)
+- **The relative group.** [`Scale.identify_part`](ValueRoot.lean#L24) → [`Scale.insert_value`](ValueExtension.lean#L31) → [`Reindex.natural_signed`](ReindexValue.lean#L57) → [`Reindex.natural_value`](ReindexValue.lean#L44) → [`Stage.projected_comparison`](FullSlotStageNormalized.lean#L25) → [`Stage.compare_relative`](FullSlotStage.lean#L49)
+- **Two directions.** [`Scale.identify_part`](ValueRoot.lean#L24) → [`Scale.initial_piece`](ValuePortion.lean#L30) → [`Root.fixed_value`](ValueIdentify.lean#L43) → [`Receipt.signed_eval`](ReceiptTop.lean#L26) → [`Receipt.evaluate`](ReceiptValue.lean#L75) → [`Receipt.independent`](ReceiptValue.lean#L57) → [`Stage.common_projected`](FullSlotIntersection.lean#L57)
+- **The enlarged differential.** [`Scale.root_zero`](ValueRoot.lean#L52) → [`Scale.initialCycle`](PathsCollapsed.lean#L45) → [`Scale.initial_cycle`](PathsCollapsed.lean#L30) → [`Scale.total_square`](DevelopmentSquare.lean#L33)
+- **The final two rows.** [`Scale.root_zero`](ValueRoot.lean#L52) → [`Scale.initial_zero`](ValuePlacement.lean#L44) → [`Scale.collapse_after`](PathsCollapsed.lean#L77) → [`Scale.kill_initial`](PathsCollapsed.lean#L51) → [`Layout.kill`](PathsCollapseResult.lean#L43) → [`Layout.two_rows`](PathsCollapseResult.lean#L24)
 
 </details>

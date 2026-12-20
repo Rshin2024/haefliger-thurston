@@ -1,25 +1,33 @@
-# The orthogonal normal classifier at every differentiability order
+# The orthogonal normal classifier
 
-This supplement to the primary project (called t1 below, distributed as Regularity-Theorem-Lean.zip) proves the same connectivity and first-obstruction results using the homotopy fiber of the normal map to the **fat bar of the full real orthogonal matrix group**. The source remains the germ classifier in `Uniform.Question`. Its order ranges over positive integers and smooth differentiability, excluding topological, fractional and analytic regularity. The comparison between its two path fibers is a pointed homotopy equivalence. The statements about homotopy groups hold at every basepoint.
+Replace the linear classifying space in [the common model](../../lean/Uniform/Question.lean) by the fat realization of the bar construction of the full real orthogonal group. The comparison of the two path fibers is a pointed homotopy equivalence. The connectivity and first-degree statements below hold at every basepoint.
 
-For $n>0$ and $r\in\{1,2,\ldots,\infty\}$, write $F_{O,n}^r$ for this fiber. Then
+Throughout this directory `t1` denotes the primary project, distributed as `Regularity-Theorem-Lean.zip`. The order ranges over positive integers and the smooth case. Fractional, real analytic and topological regularity are excluded.
+
+## Connectivity and first nonzero degree
+
+For $n>0$ and $r\in\lbrace 1,2,\ldots,\infty\rbrace$, write $F_{O,n}^r$ for this fiber. Then
+
 $$
- F_{O,n}^r\text{ is }2n\text{-connected}
+F_{O,n}^r\text{ is }2n\text{-connected}
  \quad\Longleftrightarrow\quad
  n=1\quad\text{or}\quad r=1\quad\text{or}\quad r=\infty.
 $$
-At order one every homotopy group vanishes. At codimension zero the fiber is contractible at every allowed order. For every **finite** integer $r\ge2$ and $n\ge1$, the first nonzero homotopy group occurs in degree
-$$
- k=n+\max\!\left(2,\left\lceil\frac{n}{r-1}\right\rceil\right).
-$$
-It has cardinality, integral rank and rational dimension $2^{\aleph_0}$, and contains a free abelian subgroup of that rank. Positive integral singular homology vanishes below $k$ and has rank $2^{\aleph_0}$ at $k$. A continuum of pairwise freely nonhomotopic maps $S^k\to F_{O,n}^r$ fail to extend to the disk. The cutoff for extending **every** map in **every** dimension through $N$ is exactly $N<k$. These are the finite-order conclusions of t1. At smooth order this supplement transfers the $2n$-connectivity bound. The first nonzero smooth group is outside its scope.
 
-## Reading the statements
+At order one every homotopy group vanishes. At codimension zero the fiber is contractible at every allowed order. For every finite integer $r\ge2$ and $n\ge1$, the first nonzero homotopy group occurs in degree
+
+$$
+k=n+\max\left(2,\left\lceil\frac{n}{r-1}\right\rceil\right).
+$$
+
+It has cardinality, integral rank and rational dimension $2^{\aleph_0}$, and contains a free abelian subgroup of that rank. Positive integral singular homology vanishes below $k$ and has rank $2^{\aleph_0}$ at $k$. A continuum of pairwise freely nonhomotopic maps $S^k\to F_{O,n}^r$ fail to extend to the disk. The cutoff for extending every map in every dimension through $N$ is exactly $N<k$. These are the finite-order conclusions of t1. At smooth order this supplement transfers the $2n$-connectivity bound. The first nonzero smooth group is outside its scope.
+
+## Statements in Lean
 
 All public declarations in the table are in `RegularityProfile.Ortho`. Start with [Ortho.Main](Ortho/Main.lean). The order is a positive extended natural number. Its top element means smooth.
 
 | Source | Declarations | What they verify |
-|---|---|---|
+| --- | --- | --- |
 | [Reduction](Ortho/Reduction.lean), [Nerve](Ortho/Nerve.lean), [Coordinates](Ortho/Coordinates.lean) | `BO`, `edgeHomeo`, `edgeFace_formula`, `stringsHomeo`, `asLinear_coordinates`, `inclusion_cell` | The group is Mathlib's real orthogonal matrix group with the entry topology. Strings, faces and the inclusion into the linear bar are explicit. |
 | [Fiber](Ortho/Fiber.lean), [Equiv](Ortho/Equiv.lean), [Boundary](Ortho/Boundary.lean) | `BOFiber`, `classifier_recovers`, `fiberEquiv`, `atOrder`, `lower_square` | The normal classifier, the equivalence at arbitrary order and its compatibility with lowering regularity. |
 | [Decision](Ortho/Decision.lean) | `pointwise`, `every_pair`, `sphere_pair`, `classification`, `sphere_classification` | Pointwise and universal tests, with a literal round-sphere and closed-ball statement. |
@@ -34,15 +42,19 @@ All public declarations in the table are in `RegularityProfile.Ortho`. Start wit
 Write $A_{ij}$ for the invertible arrow from $i$ to $j$, so $A_{il}=A_{jl}A_{ij}$. Consecutive arrows determine all these entries by prefix products and inversion. [Nerve](Ortho/Nerve.lean) checks the homeomorphism in every degree for the orthogonal group. Deleting an interior vertex replaces two consecutive arrows by their product with the later arrow on the left. The quotient identifies zero-weight deletions. The same argument works with the redundant arrays from t1. No comparison with a realization that collapses degeneracies is required.
 
 On a weighted simplex define an inner product at vertex $i$ by
+
 $$
- b_i(x,y)=\sum_j t_j\langle A_{ij}x,A_{ij}y\rangle.
+b_i(x,y)=\sum_j t_j\langle A_{ij}x,A_{ij}y\rangle.
 $$
+
 The array laws give $b_j(A_{ij}x,A_{ij}y)=b_i(x,y)$. The terms of weight zero vanish, so restricting along a face gives the same metrics at surviving vertices.
 
 The [normalization](Ortho/BarNormalize.lean) constructs a continuous family $F_b(s)$ of invertible linear maps for each positive form $b$. It starts at the identity, ends with $\langle F_b(1)x,F_b(1)y\rangle=b(x,y)$, and stays the identity for the Euclidean form. To normalize one basis vector $e$, put $L=\sqrt{b(e,e)}$ and use
+
 $$
- R_s x=x+s\big(b(e,x)/L-\langle e,x\rangle\big)e .
+R_s x=x+s\big(b(e,x)/L-\langle e,x\rangle\big)e .
 $$
+
 The map is the identity modulo the line generated by $e$ and multiplies that line by $1-s+sL>0$. Changing coordinates by $R_1$ normalizes the row of $e$ while preserving the rows already normalized. Use the completed previous steps to compute each next factor, then vary all factors together.
 
 [BarTurn](Ortho/BarTurn.lean) changes each arrow to $F_{b_j}(s)A_{ij}F_{b_i}(s)^{-1}$. The result respects every face, ends in the orthogonal group and fixes orthogonal strings throughout. [BarMatrix](Ortho/BarMatrix.lean) checks the multiplicative homeomorphism with ordinary orthogonal matrices. Write $j:BO(n)\to BGL_n(\mathbb R)$ for the inclusion and $p$ for the reduction. Thus $pj=1$, and there is a homotopy $H_s:1\simeq jp$ fixing the image of $j$. The map $p$ uses the whole weighted simplex. In particular this construction does not require an orthogonalization homomorphism on individual matrices.
@@ -61,7 +73,7 @@ To deform the identity to $UT$, follow the starting-point motion up to time $s$ 
 
 For sphere maps the t1 lemma `Bounds.homotopic` transfers exact extension across a free homotopy, by incorporating that homotopy along the disk boundary. Apply it after composing with the homotopy inverse. The resulting disk map equals the prescribed map pointwise on the boundary. Lowering differentiability keeps the orthogonal path unchanged, so the change-of-order statements are about the actual forgetful maps.
 
-## Verification on top of t1
+## Verification using the primary project
 
 The entry module is `Ortho.Main`. The 27 supplement modules import t1 and the pinned Mathlib. All required supplementary Lean source is included in [Ortho](Ortho/). No import path to the earlier smooth supplement is needed. The files named `Bar*` and the path constructions adapt the earlier `PlainPreview/supplement/OrthoBar*` comparison. The reduction uses the common linear realization via `Uniform.Compare`. The germ parameter in [Fiber](Ortho/Fiber.lean) is arbitrary throughout.
 

@@ -1,10 +1,14 @@
-# Offline Lean source browser
+# The smooth proof in Lean
 
-Open `Proof-guide.html` in a recent browser with JavaScript enabled. The file contains all 2,986 project sources, the reading guide and the project part of the reference graph. It works locally without a server, installation or network access.
+[Download the offline reader](https://github.com/Rshin2024/haefliger-thurston/raw/refs/heads/main/proof/Proof-guide.html) and open it in a browser with JavaScript enabled. The file contains 2,986 project sources, a reading order and the project portion of the audited reference graph. It needs no server or network connection.
 
-Start with `PlainQuestion.lean`, which imports only mathlib. **See solution** opens `PlainHaefliger.solution`. The second endpoint, `DirectQuestion.extend`, extends maps from spheres with their exact boundary values in the internal fiber model. Neither endpoint assumes a geometric comparison theorem. The mathematical interpretation remains **unreviewed**.
+## The two statements
 
-Choose **All files** for an alphabetical index. Press `/` to search and `Esc` to return. Select an underlined line number to inspect a declaration. On small screens use **Proof data**. **Source only** marks a compiler location outside both dependency closures. Paths follow Lean references, while imports describe entire files. Generated names can share a position or lack one.
+[PlainQuestion.lean](../PlainQuestion.lean) defines the framed space with only Mathlib imports. Select **See solution** for `PlainHaefliger.solution`. The other theorem, `DirectQuestion.extend`, extends sphere maps with their prescribed boundary values. The homeomorphism `PlainHaefliger.fiberHomeo` identifies the two fiber models. The [correspondence with the paper](../Reading-map.md) gives section numbers and direct links to declarations.
+
+## Navigation
+
+Choose **All files** for the alphabetical index. Press `/` to search and `Esc` to return. Select an underlined line number to inspect the corresponding declaration. On small screens, **Proof data** opens the dependency panel. **Source only** marks positions outside both dependency closures. Paths follow references between declarations, while imports relate whole files.
 
 ## Regeneration
 

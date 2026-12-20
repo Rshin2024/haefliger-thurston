@@ -1,6 +1,6 @@
-# Haefliger–Thurston connectivity at every differentiability order
+# The common formalization of the Haefliger–Thurston problem
 
-Let $F_n^r$ be the homotopy fiber of the normal derivative map $B\Gamma_n^r\longrightarrow B\mathrm{GL}_n(\mathbb R)$. Use positive integers $r$ and the smooth order $\infty$. For $n>0$ the answer is
+Let $F_n^r$ be the homotopy fiber of the normal derivative $B\Gamma_n^r\to B\mathrm{GL}_n(\mathbb R)$. The order is a positive integer or $\infty$. For $n>0$, [Theorem A](../../manuscript/regularity/Haefliger-Thurston.pdf) states that
 
 $$
 F_n^r\text{ is }2n\text{-connected}
@@ -8,13 +8,13 @@ F_n^r\text{ is }2n\text{-connected}
 n=1\quad\text{or}\quad r=1\quad\text{or}\quad r=\infty .
 $$
 
-In particular **the assertion with every differentiability order is false**. In codimension two, at order two, the fourth homotopy group has rational rank $2^{\aleph_0}$ at every basepoint. Degrees zero through three vanish. The smooth statement holds in all codimensions. At order one all homotopy groups vanish.
+In codimension two, the $C^2$ fiber is three-connected and the fourth homotopy group has rational rank $2^{\aleph_0}$ at every basepoint. The smooth fiber is four-connected. At order one all homotopy groups vanish in every codimension.
 
 The paper [Nariman, Conjecture 1.1](https://doi.org/10.1112/S0010437X24007498) and the [survey, Conjecture 2.1](https://arxiv.org/html/2401.04047v2#S2) give the question. [Meigniez, Question 9.1](https://arxiv.org/pdf/2503.18274#page=31) asks for the smooth case. These references identify the problem. The proofs in this project do not assume the conjecture or results about foliations.
 
-**Research status.** This is an AI-assisted formal development. The mathematical interpretation and the human exposition have not undergone external peer review. Please check the statement and the choice of model as well as the proof terms. The constructions are noncomputable. In particular, the sphere existence theorem gives no numerical parametrization.
+The formalization was developed with AI assistance. The proof of sphere nonextension is noncomputable and supplies no numerical parametrization.
 
-## Start with the statement
+## The framed space and the connectivity criterion
 
 * [Uniform.Question](Uniform/Question.lean) defines the object with imports from Mathlib alone. A chart is a partial homeomorphism on open sets with both directions of the specified differentiability. Germs carry the quotient topology of the disjoint union of the chart domains. The normal map applies the derivative in the usual matrix topology. Both realizations are fat, and the path space has the compact-open topology.
 * [Result.Main](Result/Main.lean) proves the individual-basepoint test, the all-basepoint test and the equivalent round-sphere test with boundary values fixed exactly. Degree zero tests path components. The final declaration `refutation` negates the claim with both universal quantifiers.
@@ -25,7 +25,9 @@ Throughout, $r=\infty$ means smooth. Analytic regularity, fractional Hölder ord
 
 ## Exact first degree
 
-For $n\ge 1$ and **finite** $r\ge2$, put
+Theorem B fixes both the first nonzero degree and the rank there. The [finite-order paper](../../manuscript/regularity/First-degree.pdf) gives the construction of independent classes.
+
+For $n\ge 1$ and finite integers $r\ge2$, put
 
 $$
 k=n+\max\left(2,\left\lceil\frac{n}{r-1}\right\rceil\right).
@@ -34,7 +36,7 @@ $$
 [Result.Exact](Result/Exact.lean) gives the following statements in the common model. The term `(n-1)/(r-1)+1` uses natural number division.
 
 | Declaration | Content |
-|---|---|
+| --- | --- |
 | `exact_first` | Every group below $k$ vanishes and $\pi_k$ is nonzero of cardinality continuum |
 | `exact_rank` | Integral rank and rational dimension are continuum. There is an injection of a free abelian group of that rank |
 | `exact_homology` | Positive integral singular homology vanishes below $k$, with rank continuum at $k$ |
@@ -48,6 +50,8 @@ For $n=1$ the first degree is three, beyond the conjecture's cutoff. For $n\ge2$
 [Result.Models](Result/Models.lean) handles codimension zero by proving contractibility. It also gives the test on ordinary composable strings. [The model comparison](Model.md) explains the independent proof that the two presentations are homeomorphic.
 
 ## Proof map
+
+The [critical-order factorization](../../manuscript/regularity/Critical-order.pdf) underlies the degree-one step. The [smooth paper](../../manuscript/Smooth-HT.pdf) derives connectivity from integral transport fillings.
 
 1. The [smooth proof](HTSmooth.lean) uses integral vanishing through bar degree $n$, including the endpoint. See [SmoothPlotVanishing](SmoothPlotVanishing.lean) and [DirectAnswer](DirectAnswer.lean). The [order-one proof](FirstOrder/Classification.lean) has vanishing in every degree.
 2. Write $d=r-1>0$. [Range](Range/Theorem.lean) proves the strict lower range for $pd<n$. [Gap](Gap/Main.lean) supplies the additional universal degree, including the critical case $r=n+1$. The deduction in [Result.Critical](Result/Critical.lean) is valid even when the strict estimate gives no positive bar degree.

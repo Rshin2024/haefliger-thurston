@@ -1,28 +1,34 @@
 # The smooth Haefliger–Thurston conjecture
 
-**Unreviewed computer-assisted research draft.** This proof was developed with AI assistance. It concerns the smooth groupoid in [Question 9.1 of the Nariman–Yazdi list](https://arxiv.org/pdf/2503.18274#page=31). No claim of outside peer review, publication or priority is made.
+[Complete proof, 191 pages](Smooth-HT.pdf) · [Geometric argument, 39 pages](Direct-geometric-proof.pdf) · [Section guide](Reading-map.md) · [Lean source browser](https://github.com/Rshin2024/haefliger-thurston/raw/refs/heads/main/proof/Proof-guide.html)
 
-**Result.** For every n, the homotopy fiber of the map induced by the derivative of smooth local diffeomorphisms of real n-space is 2n-connected. The result includes all basepoints and the path component set in degree zero. For n positive, any continuous map from a sphere of dimension at most 2n extends over the round ball with its prescribed boundary values. In particular this covers the four-sphere in codimension two.
+**Theorem 1.1.** Let $F_n$ be the homotopy fiber of the derivative map for germs of smooth local diffeomorphisms of $\mathbb R^n$. For every $n\ge0$, the space $F_n$ is $2n$-connected. For $n\ge1$ and $0\le i\le 2n$, every continuous map $S^i\to F_n$ extends over the ball with its prescribed boundary values.
 
-The final proof is direct. It takes no geometric comparison or classification result as a hypothesis. The ordinary interpretation of the classifying space, the geometric consequences and the known sharpness beyond the endpoint should be reviewed separately. This is a result in smooth regularity.
+In codimension two this gives extension from $S^4$ to $D^5$, the first case beyond the classical bound in [Question 9.1 of the Nariman–Yazdi list](https://arxiv.org/pdf/2503.18274#page=31). The proof uses integral chains of smooth transports. It assumes no geometric comparison or classification theorem. The project was developed with AI assistance.
 
 ## Where to begin
 
-1. Read [PlainQuestion.lean](PlainQuestion.lean). It contains the entire model and question in one file with only five imports from mathlib. Check the topology on the germs, both realizations, the derivative, the two path endpoints, and the final quantifiers.
-2. Open [HTSmooth.lean](HTSmooth.lean). The theorem `PlainHaefliger.solution` of type `PlainHaefliger.Question` is the target in the independently checkable proof certificate. The same file includes the arbitrary-point and sphere-extension theorems.
-3. Open [Proof-guide.html](Proof-guide.html) locally. It has the complete primary Lean sources, an index and paths from the two audited proof terms to what they use. The guide performs no network requests.
-4. See [the full paper](Smooth-HT.pdf), [the shorter geometric argument](Direct-geometric-proof.pdf), and [a ten-page study note on the cutting theorem](Free-faces.pdf). The shorter paper takes the integral calculation as a lemma. The proof in this project includes that calculation.
-5. The [section guide](Reading-map.md) links the mathematics to the source, including selected direct proof references through the integral calculation.
-6. [A second ten-page note](What-a-framing-remembers.pdf) explains why connectivity through 2n is equivalent to relative lifting through 2n+1. Its separate small project proves that equivalence without importing the answer.
+The [full paper](Smooth-HT.tex) proves the integral calculation in §§2–19. The [geometric argument](Direct-geometric-proof.tex) begins from that calculation. Its §§2–11 correspond to §§20–29 in the full paper. The [section guide](Reading-map.md) identifies the relevant Lean declarations.
 
-## Why the dimension doubles
+| Supplement | Mathematical content | Source |
+| --- | --- | --- |
+| [From local leaves to global transport](From-plaques-to-transport.pdf) | Transport on a simplex and the law of composition | [LaTeX](From-plaques-to-transport.tex) |
+| [Spatial cutting and free faces](Free-faces.pdf) | The gain of one degree for each pair of free faces | [LaTeX](Free-faces.tex) |
+| [Normal framings and relative lifting](What-a-framing-remembers.pdf) | Relative lifting through dimension $2n+1$ | [LaTeX](What-a-framing-remembers.tex) |
+| [Rotating a normal frame](Frame-orbits.pdf) | The rank-six orbit theorem and its conditional geometric consequences | [LaTeX](Frame-orbits.tex) |
 
-The compactly supported calculation fills every positive-degree integral transport cycle through the spatial dimension. On a spatial rectangle, marking all its faces gives that calculation. Freeing a coordinate lets one cut cycles at intermediate slices. Every individual cut has two free ends. Multiple cuts also produce internal strips, which need the preceding range. An integral chain argument gains one degree each time a pair of opposite sides is freed. The cube with no marked sides fills through degree 2n.
+The file [PlainQuestion.lean](PlainQuestion.lean) specifies the germ topology, realizations, normal derivative, framing path and quantifiers using only five Mathlib imports. The proof in [HTSmooth.lean](HTSmooth.lean) has type `PlainHaefliger.Question`. Its name is `PlainHaefliger.solution`. The same file gives the arbitrary-basepoint and sphere-extension statements.
 
-A finite set of germ charts and their compatible linear frames represent any spherical test map up to homotopy. A smooth spatial thickening gives a cycle in that cube. A finite filling, read on a sufficiently fine subdivision, detects the first possible nonzero homotopy class and forces it to vanish. Connectivity in the initial range and the fundamental group in codimension one are proved separately.
+The [offline browser](Proof-guide.html) indexes 2,986 source files and the paths from the two audited theorems to their dependencies. Download the file and open it locally. It makes no network requests.
+
+## The passage from degree $n$ to degree $2n$
+
+The compact-support calculation fills integral transport cycles in positive degrees through $n$. On an $n$-rectangle this is the condition with all faces marked. Removing the prescription on one pair of opposite faces permits cuts at intermediate levels. A single cut produces two free ends. Multiple cuts also produce internal strips governed by the preceding vanishing bound. The integral union argument gains one degree for each free direction, giving the range through $2n$ on the unmarked cube.
+
+A finite collection of germ charts and linear frames represents a spherical test map up to free homotopy. A smooth thickening gives a cycle in the free cube. A finite filling on a sufficiently fine subdivision forces the first possible nonzero homotopy class to vanish. The initial range and the fundamental group in codimension one are treated separately.
 
 | Proof component | Source |
-|---|---|
+| --- | --- |
 | Independent space and equivalence | [PlainQuestion](PlainQuestion.lean), [PlainCompare](PlainCompare.lean) |
 | Final assembly and all-point statement | [DirectAnswer](DirectAnswer.lean), [DirectCore](DirectCore.lean) |
 | Exact sphere extension | [DirectQuestion](DirectQuestion.lean), [DirectSpheres](DirectSpheres.lean) |
@@ -37,7 +43,7 @@ A finite set of germ charts and their compatible linear frames represent any sph
 
 ## Reproduce the source check
 
-Use Git, Python 3.9 or newer, and elan. The primary source version is Lean 4.34.0-rc1 on [the public mathlib commit 274ed6d6](https://github.com/leanprover-community/mathlib4/commit/274ed6d67d9b226c557813b9ce437574cccdce11). Start in the extracted directory. The first command checks source integrity, including all modules imported from the root and the recorded summary. Installing the toolchain and fetching the dependencies may require network access. The Python verification itself works offline.
+Use Git, Python 3.9 or newer, and elan. The primary source version is Lean 4.34.0-rc1 on [the public mathlib commit 274ed6d6](https://github.com/leanprover-community/mathlib4/commit/274ed6d67d9b226c557813b9ce437574cccdce11). Run the commands in the `proof` directory of this repository or at the root of the extracted smooth project. The first command checks source integrity, including all modules imported from the root and the recorded summary. Installing the toolchain and fetching the dependencies may require network access. The Python verification itself works offline.
 
 ```sh
 python3 -X utf8 -B check_sources.py
@@ -66,11 +72,11 @@ python3 -B direct-audit/audit.py --source . --objects build \
   --expect-sources 47186a975d1bbc02576a94bc504eab83513b15cf03159b29e20d1d50fbb0a268
 ```
 
-The [audit procedure](direct-audit/README.md) walks the proof bodies and their dependencies, checks alternate proposition templates and performs two replays using separate empty kernel environments with the same kernel implementation. Wrong variants include omitting degree 2n, changing the derivative to a constant map, ignoring the boundary values, and adding an extra hypothesis. The [report](direct-audit/verified/summary.json) records 106,987 declarations for connectivity, 106,863 for sphere extension and 107,009 in their union. Most declarations occur in both. The proof dependencies use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+The [audit procedure](direct-audit/README.md) walks the proof bodies and their dependencies, checks alternate proposition templates and performs two replays using separate empty kernel environments with the same kernel implementation. Wrong variants include omitting degree $2n$, changing the derivative to a constant map, ignoring the boundary values, and adding an extra hypothesis. The [report](direct-audit/verified/summary.json) records 106,987 declarations for connectivity, 106,863 for sphere extension and 107,009 in their union. Most declarations occur in both. The proof dependencies use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Compare the question with the proof
 
-The [independent verification instructions](independent/README.md) explain how to export the solution and compile the question in a separate directory with only mathlib on its dependency path. The separate checker toolchain uses Lean 4.37.1. The export comparison in this folder concerns `PlainHaefliger.solution`. The preceding two-root kernel audit also covers `DirectQuestion.extend`. The comparison tools must accept the original and reject a challenge with bound 2n+1. The check records and tool hashes are in [the independent report](independent/verified/results.json). The verification was run on Apple Silicon macOS. Linux execution was not tested here. The optional certificate carries the complete portable proof export so that readers can run the comparison without constructing the source project.
+The [independent verification instructions](independent/README.md) explain how to export the solution and compile the question in a separate directory with only mathlib on its dependency path. The separate checker toolchain uses Lean 4.37.1. The export comparison in this folder concerns `PlainHaefliger.solution`. The preceding two-root kernel audit also covers `DirectQuestion.extend`. The comparison tools must accept the original and reject a challenge with bound $2n+1$. The check records and tool hashes are in [the independent report](independent/verified/results.json). The verification was run on Apple Silicon macOS. Linux execution was not tested here. The optional certificate carries the complete portable proof export so that readers can run the comparison without constructing the source project.
 
 ### Check additional consequences
 
@@ -80,4 +86,6 @@ The [orientation supplement](orientation/README.md) gives a strong deformation r
 
 ## Integrity
 
-Check the SHA-256 of the ZIP against the independently supplied digest. Within this folder `shasum -a 256 -c SHA256SUMS`, or `sha256sum -c SHA256SUMS` on Linux, then checks the extracted files. Internal checksums detect accidental changes. They do not establish authorship. The ZIP contains source and evidence, with compiled modules and dependency caches excluded.
+The [current manifest](SHA256SUMS) covers the files in this directory, including the journal editions. The [original release digests](../releases/v0.1.0.sha256) identify the archived downloads.
+
+Run `shasum -a 256 -c SHA256SUMS` here, or `sha256sum -c SHA256SUMS` on Linux. For an older ZIP, verify its release digest and use the manifest inside that ZIP. These checks detect changes to the distributed bytes. The proof checks above operate on statements and proof terms.

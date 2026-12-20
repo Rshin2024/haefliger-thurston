@@ -1,10 +1,12 @@
-# A separate statement with only Mathlib imports
+# Consecutive arrows and the fourth homotopy group of the plane
 
-**Read [Question.lean](Bare/Question.lean) and [Answer.lean](Bare/Answer.lean) first.** The theorem `StandardGerms.counterexample` literally takes twice continuously differentiable germs of the plane. It produces a continuous sphere map on the unit sphere in five-dimensional Euclidean space. There is no extension with those boundary values to the closed ball. This disproves [the conjecture with arbitrary positive order](https://arxiv.org/html/2401.04047v2#S2), including its endpoint.
+The presentation in [Question.lean](Bare/Question.lean) records the consecutive arrows of a simplex. It imports only Mathlib. The result in [Answer.lean](Bare/Answer.lean) includes the following counterexample to [the conjecture with arbitrary positive order](https://arxiv.org/html/2401.04047v2#S2).
+
+**Counterexample.** For twice continuously differentiable germs in codimension two there is a continuous map from the unit sphere in $\mathbb R^5$ to the framed classifying space with no extension to the closed unit ball. This is the declaration `StandardGerms.counterexample`. See also the [plane paper](../../../manuscript/regularity/Counterexample-C2.pdf), §§6–7.
 
 The orders in the question are extended natural numbers. The quantifier starts at one. The extra top of Mathlib's differentiability type, used for analytic regularity, is outside this range. No predecessor indexing is used here. Every instance of `BGerms 2 2` has ordinary order two and dimension two.
 
-## Why this is the same space
+## Comparison with the common model
 
 [Question](Bare/Question.lean) defines the charts, the open-sheet quotient topology on germs, and a composable string by its consecutive arrows and vertices. The linear space in degree $k$ consists of exactly $k$ invertible continuous endomorphisms with the usual group topology. The displayed rules for each face delete an end arrow or compose adjacent arrows in source-to-target order. Only faces are glued. Both quotient topologies are the actual quotient of the disjoint union of simplex products.
 
@@ -15,7 +17,7 @@ There are no project imports in the question. In particular it specifies the nor
 * [Answer](Bare/Answer.lean) proves that the fiber is inhabited. The counterexample theorem includes existence of the normal map, and the homotopy group statement holds at every basepoint. The criterion with codimension zero included is $n\le1$ or $r=1$ or $r=\infty$.
 * [Exact](Bare/Exact.lean) proves the first degree, cardinality, integral and rational ranks, and the sharp round-sphere extension test. In finite integer order $r\ge2$ and positive codimension $n$, the first degree is $n+\max(2,\lceil n/(r-1)\rceil)$.
 
-This supplement reuses the main mathematical proof. It independently specifies and compares the spaces. The existence proof is noncomputable and the development has not been externally peer reviewed.
+This supplement reuses the main mathematical proof. It independently specifies and compares the spaces. The existence proof is noncomputable.
 
 ## Reproduce the checks
 

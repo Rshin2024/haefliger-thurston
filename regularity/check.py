@@ -11,7 +11,6 @@ REPO = HERE.parent
 PROOF = HERE / "lean"
 MODELS = HERE / "models"
 EVIDENCE = HERE / "evidence"
-PAPERS = REPO / "manuscript/regularity"
 
 
 def require(condition, message):
@@ -67,29 +66,61 @@ def models():
     print("Verified the two supplemental models and their recorded checks.")
 
 
-def papers():
+def release_papers():
+    """Match the 306-page comparison to its original releases, not to later typesetting."""
     volume = read(EVIDENCE / "volume-integrity.json")
     require(volume["pages"] == len(volume["rendered_at_1480"]) == 306,
             "Incomplete volume comparison report")
     parts = {"Guide": "All-orders", "Plane": "Counterexample-C2", "Exact": "First-degree",
              "Sharp": "Sharp-range", "Critical": "Critical-order", "Finite": "Finite-regularity"}
-    require(digest(REPO / "proof/Smooth-HT.pdf") == volume["parts"]["Smooth"],
+
+    def release_digests(path):
+        return {file: sha for sha, file in
+                (line.split("  ", 1) for line in path.read_text(encoding="utf-8").splitlines())}
+
+    early = release_digests(REPO / "releases/v0.1.0.sha256")
+    original = release_digests(REPO / "release-assets.sha256")
+    require(early["Smooth-HT.pdf"] == volume["parts"]["Smooth"],
             "Original smooth manuscript differs from the collected edition")
     for key, name in parts.items():
-        require(digest(PAPERS / (name + ".pdf")) == volume["parts"][key], f"Paper changed: {name}")
-    require(digest(PAPERS / "Haefliger-Thurston.pdf") == volume["volume"], "Volume changed")
-    print("Verified all seven manuscripts and the combined volume.")
+        require(original[name + ".pdf"] == volume["parts"][key],
+                f"Original paper differs from the collected edition: {name}")
+    require(original["Haefliger-Thurston.pdf"] == volume["volume"], "Original volume changed")
+    print("Matched the archived 306-page comparison to the original release digests.")
+
+
+def journal_papers(files):
+    """The repository manifest has already checked the bytes of every edition and copy."""
+    editions = read(EVIDENCE / "journal-editions.json")["papers"]
+    expected = {
+        "manuscript/regularity/" + name for name in
+        ("Haefliger-Thurston", "All-orders", "Counterexample-C2", "Critical-order",
+         "Finite-regularity", "Sharp-range", "First-degree")
+    }
+    expected.update({"manuscript/Smooth-HT", "manuscript/Direct-geometric-proof",
+                     "proof/Frame-orbits", "proof/Free-faces",
+                     "proof/From-plaques-to-transport", "proof/What-a-framing-remembers"})
+    require(set(editions) == expected, "Incomplete journal edition index")
+    for stem, item in editions.items():
+        for ext in ("pdf", "tex"):
+            file = f"{stem}.{ext}"
+            require(files[file] == item[ext + "_sha256"], f"Edition mismatch: {file}")
+            if stem in {"manuscript/Smooth-HT", "manuscript/Direct-geometric-proof"}:
+                other = "proof/" + Path(file).name
+                require(files[other] == files[file], f"Manuscript copies differ: {file}")
+    print(f"Verified {len(expected)} journal editions, their LaTeX sources and the smooth copies.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--downloads", type=Path, help="Directory containing the release assets")
     args = parser.parse_args()
-    manifest(EVIDENCE / "repository-files.sha256", REPO)
+    files = manifest(EVIDENCE / "repository-files.sha256", REPO)
     subprocess.run([sys.executable, "-X", "utf8", "-B", str(PROOF / "audit_files.py")],
                    cwd=PROOF, check=True)
     models()
-    papers()
+    release_papers()
+    journal_papers(files)
     if args.downloads:
         checked = manifest(REPO / "release-assets.sha256", args.downloads)
         print(f"Verified {len(checked)} release downloads.")

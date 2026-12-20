@@ -1,6 +1,10 @@
-# The orientation-preserving convention
+# Oriented germs and the framed homotopy fiber
 
-The main result deals with all smooth germ arrows. Here we restrict the germ arrows and the linear arrows simultaneously to positive determinant and take the corresponding homotopy fiber. The forgetful map realizes the oriented fiber as a closed subspace of the original one. It is a strong deformation retract in every rank.
+**Proposition.** Restrict the smooth germ arrows and the linear arrows simultaneously to positive determinant. The forgetful map identifies the resulting oriented homotopy fiber with a closed strong deformation retract of the full framed fiber in every rank.
+
+The [smooth paper](../Smooth-HT.pdf), §23.2, describes the oriented convention. The proof below records how the two path endpoints are preserved.
+
+## Retraction and homotopy
 
 - [The oriented spaces](PlusGermData.lean) use the positive subspaces in each degree with their own fat realizations. [The linear model](PlusGermGL.lean) identifies the positive linear realization with the bar of the positive determinant subgroup.
 - [Path signs](PlusGermPath.lean) propagate the positive terminal orientation along a path using live cuts. The [continuity argument](PlusGermContinuity.lean) uses the signs, even though the auxiliary matrix lifts were chosen one path at a time.
@@ -8,7 +12,7 @@ The main result deals with all smooth germ arrows. Here we restrict the germ arr
 - [Interleaving](PlusGermBlend.lean) transfers a negative vertex's weight to a corrected copy. On a positive vertex the copy always has weight zero. This keeps all positive configurations fixed under face-only realization, including strings of identity arrows.
 - [The homotopy](PlusGermFinal.lean#L33) acts on both coordinates, matches the two initial linear endpoints and fixes the terminal vertex. [The answer](PlusGerm.lean#L37) includes all basepoints and all ranks, with [exact sphere extensions](PlusGerm.lean#L46) for positive ranks.
 
-## Check
+## Verification
 
 Use the retained primary objects and the same Lean and mathlib versions as in the [project instructions](../README.md). From the extracted project root, run
 

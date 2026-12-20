@@ -1,8 +1,8 @@
-# Two model comparisons for Haefliger–Thurston connectivity
+# Equivalent models of the framed classifying space
 
-These supplements check the mathematical interpretation of the main result on the same Euclidean germs. The full theorem is an AI-assisted, unreviewed research development.
+The [main statement](../lean/Uniform/Question.lean) records composites as well as consecutive arrows and uses the full linear group. The two comparisons below change these choices separately. They preserve the resulting statements on homotopy groups, including the first nonzero degree at finite orders.
 
-**For the quickest look at the mathematical statement**, open [the standalone question](Consecutive-arrows/Bare/Question.lean) and [its answer](Consecutive-arrows/Bare/Answer.lean). The first file imports only Mathlib. The second file contains the existence of a map from the ordinary four-sphere without a disk extension at exactly order two and codimension two.
+The [standalone question](Consecutive-arrows/Bare/Question.lean) imports only Mathlib. Its [answer](Consecutive-arrows/Bare/Answer.lean) includes a map of the ordinary four-sphere into the $C^2$ fiber in codimension two with no extension over the closed unit ball.
 
 ## Consecutive arrows
 

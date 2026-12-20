@@ -1,75 +1,95 @@
-\documentclass[12pt,letterpaper]{article}
-\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=16pt,headsep=19pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,xcolor,tikz}
-\definecolor{brand}{HTML}{005D5A}
-\definecolor{dark}{HTML}{162D40}
-\definecolor{muted}{HTML}{3D5565}
-\definecolor{ruleclr}{HTML}{8DB5AF}
-\definecolor{accent}{HTML}{8B4227}
-\usepackage[colorlinks=true,linkcolor=brand,urlcolor=brand,citecolor=brand,
-pdftitle={What a framing remembers},
-pdfsubject={A lifting criterion for the smooth Haefliger--Thurston conjecture}]{hyperref}
-\pagestyle{myheadings}
-\makeatletter
-\def\@oddhead{\vbox{\hbox to\textwidth{\normalfont\sffamily\fontsize{8.5}{10}\selectfont
- \color{brand}\bfseries GEOMETRIC TOPOLOGY\quad/\quad SMOOTH FOLIATIONS\hfil
- \color{muted}\mdseries STUDY NOTE\quad/\quad\thepage}
- \vskip6pt{\color{ruleclr}\hrule height .45pt}}}
-\def\@oddfoot{}
-\makeatother
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{.51em}
-\setlength{\emergencystretch}{2em}
-\linespread{1.10}
-\raggedbottom
-\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec.#1}%
- {\sffamily\bfseries\color{brand}#1\hspace{.9em}{\Large\color{dark}#2}\par}\smallskip}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{brand}#1}\par\nobreak}
-\newcommand{\RR}{\mathbb R}
-\newcommand{\ZZ}{\mathbb Z}
-\newcommand{\G}{\Gamma_n^\infty}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\Id}{\mathrm{id}}
-\newcommand{\Diff}{\operatorname{Diff}}
-\newcommand{\hofib}{\operatorname{hofib}}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\cF}{\mathcal F}
-\newcommand{\lean}[1]{{\small\texttt{\detokenize{#1}}}}
-\newcommand{\nref}[1]{{\sffamily\small\bfseries\color{brand}[#1]}}
-\newcommand{\link}[2]{\href{#1}{#2}}
-\newcommand{\nr}[1]{\par\hangindent=1.8em\hangafter=1\nref{#1}\enspace}
+% AMS-LaTeX. Standalone source. Run Tectonic or XeLaTeX until the references stabilize.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage{array,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
 
-\newcommand{\D}{\Delta}
-\newcommand{\Cl}{\mathcal F}
-\newcommand{\Fam}{\Cl(K,B)}
-\newcommand{\cut}{\mathcal D}
-\newcommand{\fr}[1]{\textsf{\bfseries\small\color{brand}#1}}
-\newcommand{\ds}{\mathrm d}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{53pc}
+\calclayout
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.92\linespacing\@plus.3\linespacing\@minus.2\linespacing}%
+  {.28\linespacing}{\normalfont\bfseries}}
+\makeatother
+\newcommand{\stephead}[1]{%
+  \par\addvspace{.57\baselineskip}\noindent\emph{#1}\enspace\ignorespaces}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% A short name for a declaration in the formal development.
+\ExplSyntaxOn
+\tl_new:N \l_ht_identifier_tl
+\NewDocumentCommand{\code}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_ht_identifier_tl { #1 }
+    \tl_replace_all:Nnn \l_ht_identifier_tl {.}{.\allowbreak}
+    \tl_replace_all:Nnn \l_ht_identifier_tl {/}{/\allowbreak}
+    \textnormal{\small\ttfamily \tl_use:N \l_ht_identifier_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+% Mathematical notation.
+\newcommand{\RR}{\mathbb R}
+\newcommand{\GL}{\operatorname{GL}}
 \newcommand{\BG}{B\Gamma_n^\infty}
 \newcommand{\LG}{B\GL_n(\RR)}
 \newcommand{\Lin}{\GL_n(\RR)}
-\newcommand{\lift}{\mathcal L}
-\newcommand{\interval}{[0,1]}
-\newcommand{\DD}{D}
-\newcommand{\pa}{\partial}
-\newcommand{\camp}[1]{{\sffamily\bfseries\small\color{brand}#1}}
-\usetikzlibrary{arrows.meta}
-\begin{document}
-\phantomsection\pdfbookmark[1]{The question}{sec.01}
-{\LARGE\bfseries\color{dark}What a framing remembers\par}
-\smallskip
-{\sffamily\color{muted}A lifting criterion for the smooth Haefliger--Thurston conjecture\par}
-{\sffamily\small\color{accent}AI-assisted study note\quad 19 December 2026\par}
-\medskip
 
-Suppose a normal plane bundle has been specified over a space $X$.
-On a subspace $A$ we already have the classifying data for transverse
-charts, with a specified homotopy identifying their normal bundle.
-What is the first dimension in which an obstruction to extending
-these data can occur? The answer involves the homotopy type of
-the space of \emph{framed} structures, even if the original bundle
-over $X$ has no frame.
+\title[Normal framings and relative lifting]{\large Normal framings and the relative lifting problem}
+% An author, address and electronic address may be specified here.
+\date{December 2026}
+\subjclass[2020]{Primary 57R32. Secondary 55R05, 57R30}
+\keywords{Haefliger structures, normal bundles, homotopy fibers, lifting problems}
+\thanks{The proofs, exposition and Lean~4 formalization were developed with AI assistance.}
+\hypersetup{pdftitle={Normal framings and the relative lifting problem},
+  pdfsubject={A lifting criterion for the smooth Haefliger--Thurston conjecture},
+  pdfkeywords={Haefliger structures, normal bundles, homotopy fibers, lifting problems}}
+
+\begin{document}
+\begin{abstract}
+We give a relative lifting criterion for the connectivity of
+the homotopy fiber of a map to a based space. For the derivative
+on the classifying space of smooth germs, the criterion relates
+\(2n\)-connectivity to extending normal data over relative CW
+pairs with cells of dimension at most \(2n+1\). A construction
+in the space of paths recovers the prescribed comparison homotopy
+pointwise on the old subcomplex. In codimension two we identify
+the corresponding five-dimensional lifting problem.
+\end{abstract}
+\maketitle
+\markboth{NORMAL FRAMINGS AND RELATIVE LIFTING}{NORMAL FRAMINGS AND RELATIVE LIFTING}
+
+\section{The normal map and relative lifts}\label{sec:1}
+
+Let \(X\) carry a real vector bundle of rank \(n\).
+Suppose that on a subspace \(A\) we have a system of transverse
+charts and a specified comparison of its normal bundle with the
+restriction of the given bundle. The obstruction to extending
+these data can be studied in the space of framed structures,
+even if the original bundle on \(X\) has no frame.
 
 For smooth germs the relevant map is the derivative
 \[
@@ -78,37 +98,42 @@ For smooth germs the relevant map is the derivative
 The left side records transverse charts and changes of charts.
 The right side records their linear parts. Write $F_n$ for the
 homotopy fiber. The smooth Haefliger--Thurston question asks
-whether $F_n$ is $2n$-connected \nref{1}.
+whether $F_n$ is $2n$-connected~\cite[Question~9.1]{NY}.
 
-\sub{The result proved in this note}
-The question has an equivalent formulation. Given a relative CW
-pair $(X,A)$, a map $b:X\to\LG$ and a lift on $A$ up to a
-\emph{specified} homotopy, can we extend the lift and the homotopy
-when all new cells have dimension at most $2n+1$?
+\begin{theorem}\label{equiv}
+The space \(F_n\) is \(2n\)-connected if and only if the following
+extension property holds. For every relative CW pair \((X,A)\)
+with new cells of dimension at most \(2n+1\), and every map
+\(b\colon X\to\LG\), any lift of \(b|_A\) along \(\nu\) up to a
+specified homotopy extends to a lift on \(X\) together with an
+extension of that homotopy.
+\end{theorem}
 
-\begin{center}
+The shift by one in Figure~\ref{fig:dimension} comes from the
+boundary of a cell. The key is to preserve the prescribed homotopy
+at every time on that boundary. Sections~\ref{sec:5}--\ref{sec:7}
+prove the general criterion independently of the connectivity
+conjecture. The first dimension beyond the asserted extension
+range is \(2n+2\).
+
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
-\node[anchor=east,text=muted] at (2.65,.68) {\small Fiber test};
-\node[anchor=east,text=muted] at (2.65,-.15) {\small Lifting test};
-\draw[very thick,brand] (3,.68)--(8.8,.68);
-\draw[very thick,brand] (3,-.15)--(10.2,-.15);
+\node[anchor=east,text=black!84] at (2.65,.68) {\small Fiber test};
+\node[anchor=east,text=black!84] at (2.65,-.15) {\small Lifting test};
+\draw[very thick,black] (3,.68)--(8.8,.68);
+\draw[very thick,black] (3,-.15)--(10.2,-.15);
 \foreach \u/\l in {3/0,7.1/{2n-1},8.8/{2n},10.2/{2n+1}} {
- \draw[ruleclr,densely dashed] (\u,.94)--(\u,-.45);
- \node[below,text=dark] at (\u,-.39){\small $\l$};}
-\foreach \u in {3,7.1,8.8}{\fill[brand] (\u,.68) circle (2pt);}
-\foreach \u in {3,7.1,8.8,10.2}{\fill[brand] (\u,-.15) circle (2pt);}
-\draw[->,accent,thick] (8.96,.65) to[bend left=21] (10.17,.01);
+ \draw[black!52,densely dashed] (\u,.94)--(\u,-.45);
+ \node[below,text=black] at (\u,-.39){\small $\l$};}
+\foreach \u in {3,7.1,8.8}{\fill[black] (\u,.68) circle (2pt);}
+\foreach \u in {3,7.1,8.8,10.2}{\fill[black] (\u,-.15) circle (2pt);}
+\draw[->,black!73,thick] (8.96,.65) to[bend left=21] (10.17,.01);
 \end{tikzpicture}
-\end{center}
-The diagram shows the ranges for $n\ge2$. The shift comes from
-the boundary of a cell. The subtle step is
-keeping the prescribed homotopy on that boundary. Pages 5--7
-give the proof. An affirmative answer would leave dimension
-$2n+2$ as the first one beyond the guarantee. The equivalence
-proved here uses no answer to the conjecture. A separate research
-manuscript addresses that answer.
+\caption{The disk criterion and the corresponding range of new cells, for \(n\ge2\).}\label{fig:dimension}
+\end{figure}
 
-\topic{02}{How a foliation gives a derivative}
+\section{Germs of transverse changes of charts}\label{sec:2}
 A codimension-$n$ foliation is locally given by submersions
 $h_i:U_i\to\RR^n$ whose level sets are the plaques. Near each
 point of an overlap the two transverse readings are related by a
@@ -123,7 +148,7 @@ common kernel, both readings induce linear isomorphisms. Thus the
 derivatives $Dg_{ij}$ give the transition matrices for the normal
 bundle.
 
-\sub{The germ topology}
+\subsection{The germ topology}
 The groupoid $\Gamma_n^\infty$ has objects the points of $\RR^n$.
 An arrow $[g]_x:x\to g(x)$ is represented by a smooth diffeomorphism
 between open sets, defined at $x$. Two representatives agree when
@@ -138,7 +163,7 @@ therefore be read locally using a single fixed diffeomorphism and
 a continuously moving source. On a sheet, differentiating is
 continuous into $\Lin$ with its ordinary topology.
 
-\sub{Why one keeps germs}
+\subsection{Germs and Taylor coefficients}
 On the line put $g(x)=x$ for $x\le0$ and
 $g(x)=x+\exp(-1/x^2)$ for $x>0$. This is smooth with positive
 derivative. At zero it has the same derivatives of every order as
@@ -148,11 +173,10 @@ negative points. The argument below allows this failure of
 Hausdorff separation.
 
 The same example shows why one cannot replace a germ by all
-the Taylor coefficients at its source. The derivative map on the
-next page forgets enough information that its fiber is a genuine
-topological question.
+the Taylor coefficients at its source. In particular, the derivative used in
+Section~\ref{sec:3} retains only part of the germ data.
 
-\topic{03}{Two realizations and a path}
+\section{The derivative on classifying spaces}\label{sec:3}
 Let $\Delta^k$ be the set of lists $(t_0,\ldots,t_k)$ of
 nonnegative real numbers of sum one. A point of $\BG$ can be
 represented by such weights and a string of composable arrows.
@@ -166,20 +190,20 @@ inversion. These operations are continuous by the sheet description.
 The string space has the subspace topology from the finite products
 of the object and arrow spaces.
 
-\sub{Gluing only faces}
+\subsection{Gluing only faces}
 Take the disjoint union over $k\ge0$ of $\Delta^k$ times the string
 space. Delete a vertex of weight zero and all its incident arrows,
 identifying the result with the original representative. Give the
-quotient the quotient topology. This is the fat realization \nref{2}.
+quotient the quotient topology. This is the fat realization~\cite[Definitions~2.6 and 3.1]{Car}.
 An edge labelled by an identity is still an edge.
 
 For $\LG$ use the same rule for a group with a single object. A
 string has matrices $A_{ij}$, with $A_{ii}=1$ and
 $A_{jl}A_{ij}=A_{il}$. Differentiating the germ arrows and retaining
 the weights respects these laws by the chain rule. It also commutes
-with deleting a vertex and gives the continuous map $\nu$ on page 1.
+with deleting a vertex and gives the continuous map $\nu$ in Section~\ref{sec:1}.
 
-\sub{Reaching the vertex}
+\subsection{Reaching the vertex}
 Write $v$ for the object vertex of $\LG$. For any representing
 string choose $M_i=A_{0i}M$ for any fixed frame $M\in\Lin$.
 Then $A_{ij}=M_jM_i^{-1}$.
@@ -191,13 +215,13 @@ This proves path connectedness. We made a choice for one point
 at a time. Nothing asserts a continuous choice of these paths over
 the entire classifying space.
 
-\sub{An identity that stays visible}
+\subsection{An identity that stays visible}
 With a single frame $M$, the cone just described is the edge
 marked $M^{-1}$, since the last frame is $1$. Even when $M=1$,
 the two weights $(1-s,s)$ are distinct from the vertex for
 $0<s<1$. We do not need to collapse that edge.
 
-\topic{04}{The framed fiber and the disk test}
+\section{The path fiber and the disk criterion}\label{sec:4}
 From now on let $f:E\to B$ be any continuous map with $B$ path
 connected and fix $v\in B$. Set $I=[0,1]$ and
 \[
@@ -217,7 +241,7 @@ since paths give change-of-basepoint isomorphisms. We use the
 following equivalent test. For $0\le i\le d$, \emph{every} map
 $S^i\to F$ extends over $D^{i+1}$ with its exact boundary values.
 
-\sub{From vanishing to extensions}
+\subsection{From vanishing to extensions}
 In degree zero this just joins two points by a path. Otherwise
 choose a point on the sphere and use its image as basepoint.
 Vanishing gives a homotopy from the map to a constant. Regard the
@@ -226,14 +250,14 @@ $(x,t)\mapsto(1-t)x$ on $S^i\times I$ is a continuous surjection
 from a compact space to a Hausdorff space, hence a quotient.
 The homotopy descends and has the given value at every $x$.
 
-\sub{From extensions to based vanishing}
+\subsection{From extensions to based vanishing}
 Let $g$ be the extension and $p\in S^i$ the chosen point. The
 formula $g((1-t)x+tp)$ contracts the boundary map to $g(p)$
 and fixes $p$ throughout. This proves based vanishing. It works
 also for cubes, because a closed cube and its boundary are
 homeomorphic as a pair to a ball and its boundary, by radial scaling.
 
-\sub{Agreement with cubical loops}
+\subsection{Agreement with cubical loops}
 For $i>0$, collapsing the boundary of $I^i$ gives $S^i$ with one
 distinguished point. Indeed the interior is homeomorphic to
 $\RR^i$, and the quotient adds its point at infinity. Sending the
@@ -241,8 +265,8 @@ boundary to $y$ is exactly the condition for factoring through this
 quotient as a based map. Homotopies factor too, since product with
 the compact interval preserves this quotient.
 
-\topic{05}{A precise relative lifting question}
-Fix $f:E\to B$ as on page 4, with $F$ nonempty. A lift of a map
+\section{A relative lifting criterion}\label{sec:5}
+Fix $f:E\to B$ as in Section~\ref{sec:4}, with $F$ nonempty. A lift of a map
 $b:X\to B$ in this note consists of $u:X\to E$ and a continuous
 family of paths from $f(u(x))$ to $b(x)$. The target for the pair is
 \[
@@ -250,21 +274,23 @@ family of paths from $f(u(x))$ to $b(x)$. The target for the pair is
       \qquad p(u,\gamma)=\gamma(1).
 \]
 Thus a lift is literally a map to $T_f$ with composite $b$ under
-$p$, and $p^{-1}(v)=F$. This is the mapping path construction.
+$p$, and $p^{-1}(v)=F$. This gives the lifting square in Figure~\ref{fig:square}.
 
-\begin{center}
-\begin{tikzpicture}[>=Stealth,thick,brand]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,thick,black]
 \node (a) at (0,1.25) {$A$};
 \node (x) at (0,-.42) {$X$};
 \node (t) at (4,1.25) {$T_f$};
 \node (b) at (4,-.42) {$B$};
-\draw[->] (a) -- node[above,text=dark]{\small given lift} (t);
-\draw[->] (x) -- node[below,text=dark]{$b$} (b);
-\draw[->] (t) -- node[right,text=dark]{$p$} (b);
-\draw[->] (a) -- node[left,text=dark]{\small inclusion} (x);
-\draw[->,accent,dashed] (x) -- node[above,sloped]{\small sought} (t);
+\draw[->] (a) -- node[above,text=black]{\small given lift} (t);
+\draw[->] (x) -- node[below,text=black]{$b$} (b);
+\draw[->] (t) -- node[right,text=black]{$p$} (b);
+\draw[->] (a) -- node[left,text=black]{\small inclusion} (x);
+\draw[->,black!73,dashed] (x) -- node[above,sloped]{\small extension} (t);
 \end{tikzpicture}
-\end{center}
+\caption{The lift on \(A\) fixes the entire map to the mapping path space \(T_f\).}\label{fig:square}
+\end{figure}
 
 A relative CW pair $(X,A)$ is built from a closed base $A$ by
 attaching closed disks along their boundary spheres in order of
@@ -272,21 +298,25 @@ dimension. We use the usual Hausdorff convention and weak topology.
 A map out of $X$ is continuous if it is continuous on $A$ and on
 each characteristic disk.
 
-\sub{Lifting criterion}
+\begin{theorem}[Relative lifting]\label{lifting}
 The fiber $F$ is $d$-connected if and only if for every relative CW
 pair with all new cells of dimension at most $d+1$, every $b$ and
 every prescribed lift over $A$ admit a lift over $X$ extending
 the prescribed one. The dimension of $A$ is unrestricted.
+\end{theorem}
+
 In particular the value of a boundary path is prescribed for
 every time parameter. Specifying only its two endpoints would
 give a different problem.
 
-The easy direction uses $(D^{i+1},S^i)$ and the constant map $b=v$.
+\begin{proof}[Necessity of connectivity]
+Take $(D^{i+1},S^i)$ and the constant map $b=v$.
 Its lifts on the sphere are exactly the maps to $F$. Each extends
-by the assumed property, so page 4 proves $d$-connectivity.
+by the assumed property, so Section~\ref{sec:4} proves $d$-connectivity.
+\end{proof}
 
-\topic{06}{Moving the center of a disk}
-For the other direction suppose $F$ is $d$-connected. On one new
+\section{Extension over one cell}\label{sec:6}
+Suppose now that $F$ is $d$-connected. On one new
 $j$-cell write $D=D^j$ and $S=\partial D$. The data consist of a
 continuous $b:D\to B$ and the prescribed pair on $S$,
 \[
@@ -295,27 +325,29 @@ continuous $b:D\to B$ and the prescribed pair on $S$,
 Here $\leadsto$ denotes a path with the indicated endpoints.
 To use the disk test in $F$, we first need a common endpoint.
 
-\sub{Choose one path}
+\subsection{Choose one path}
 Join $b(0)$ to $v$ by any path $w$. For every $t\in D$, first
 follow $b((1-s)t)$ as $s$ increases from zero to one, then follow
 $w$. Write $q_t:b(t)\leadsto v$ for their concatenation. It is
 continuous as a family by pasting on the two closed halves of $I$.
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[>=Stealth,thick]
 \node (a) at (0,0) {$f(a_z)$};
 \node (b) at (2.9,0) {$b(z)$};
 \node (c) at (5.7,0) {$b(0)$};
 \node (d) at (8.2,0) {$v$};
-\draw[->,accent] (a) -- node[above]{$\gamma_z$} (b);
-\draw[->,brand] (b) -- node[above]{\small radial} (c);
-\draw[->,brand] (c) -- node[above]{$w$} (d);
-\draw[brand] (2.9,-.4) -- (2.9,-.52) -- (8.2,-.52) -- (8.2,-.4);
-\node[text=brand,below] at (5.55,-.52) {$q_z$};
+\draw[->,black!73] (a) -- node[above]{$\gamma_z$} (b);
+\draw[->,black] (b) -- node[above]{\small radial} (c);
+\draw[->,black] (c) -- node[above]{$w$} (d);
+\draw[black] (2.9,-.4) -- (2.9,-.52) -- (8.2,-.52) -- (8.2,-.4);
+\node[text=black,below] at (5.55,-.52) {$q_z$};
 \end{tikzpicture}
-\end{center}
+\caption{The path \(\gamma_z\) followed by the radial comparison and the path \(w\) to the vertex.}\label{fig:path}
+\end{figure}
 
-Use $\star$ for concatenation with half the time allotted to each
+In Figure~\ref{fig:path} we use $\star$ for concatenation with half the time allotted to each
 path. The pairs $(a_z,\gamma_z\star q_z)$ lie in $F$. For $j\ge1$ we have
 $j-1\le d$, so the disk test gives an extension
 \[
@@ -324,7 +356,7 @@ $j-1\le d$, so the disk test gives an extension
 When $j=0$ the attaching boundary is empty and we simply choose
 one point of $F$.
 
-\sub{What remains to be recovered}
+\subsection{Recovery of the comparison path}
 We have the right first coordinate $u_z=a_z$ on the boundary.
 We still need paths from $f(u_t)$ to $b(t)$. Joining $\lambda_t$
 to the reverse of $q_t$ would leave an excursion out to the vertex
@@ -334,14 +366,15 @@ an extra variable for the time inside a path. Thus at a boundary
 point we can vary a path ending at $v$ and also evaluate it at a
 chosen instant.
 
-\topic{07}{A prism of paths}
+\section{Recovery of the boundary homotopy}\label{sec:7}
+\begin{proof}[Completion of the proof of Theorem~\ref{lifting}]
 The space $P_v=\{\alpha\in C(I,B)\mid\alpha(1)=v\}$ is
 contractible. Its contraction sends $\alpha$ at time $s$ to
 $r\mapsto \alpha(s+(1-s)r)$. This is continuous by evaluation
 and adjunction, and fixes the constant path.
 
 Prescribe a map $R$ from the boundary of $D\times I$ to $P_v$.
-Use the two families $\lambda_t$ and $q_t$ from page 6 on the
+Use the two families $\lambda_t$ and $q_t$ from Section~\ref{sec:6} on the
 bottom and top. On a side, delete an initial piece of the joined
 path. More precisely, let
 \[
@@ -352,22 +385,24 @@ original speed. The formulas therefore agree on the seams. The side is continuou
 by adjunction and the three pieces are closed, so the prescriptions
 glue to one continuous boundary map.
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[>=Stealth,thick]
-\fill[brand!4] (0,0) rectangle (5.9,1.95);
-\draw[brand] (0,0) -- (5.9,0) node[midway,below] {$R(t,0)=\lambda_t$};
-\draw[brand] (0,1.95) -- (5.9,1.95) node[midway,above] {$R(t,1)=q_t$};
-\draw[accent] (0,0)--(0,1.95) (5.9,0)--(5.9,1.95);
-\node[text=muted] at (2.95,1) {\small extend into $P_v$};
-\draw[->,accent] (6.25,.08)--(6.25,1.88);
-\node[text=accent,right] at (6.36,1) {$s$};
-\node[anchor=west,text=muted,align=left] at (7.14,1) {\small Read each path\\\small at $r=0$.};
+\fill[black!3] (0,0) rectangle (5.9,1.95);
+\draw[black] (0,0) -- (5.9,0) node[midway,below] {$R(t,0)=\lambda_t$};
+\draw[black] (0,1.95) -- (5.9,1.95) node[midway,above] {$R(t,1)=q_t$};
+\draw[black!73] (0,0)--(0,1.95) (5.9,0)--(5.9,1.95);
+\node[text=black!84] at (2.95,1) {\small extend into $P_v$};
+\draw[->,black!73] (6.25,.08)--(6.25,1.88);
+\node[text=black!73,right] at (6.36,1) {$s$};
+\node[anchor=west,text=black!84,align=left] at (7.14,1) {\small Evaluation\\\small at $r=0$};
 \end{tikzpicture}
-\end{center}
+\caption{The path-valued boundary data on the prism. Evaluating the extension at \(r=0\) recovers the comparison homotopy.}\label{fig:prism}
+\end{figure}
 
-The prism is a ball as a pair with its boundary, for instance by
+The prism in Figure~\ref{fig:prism} is a ball as a pair with its boundary, for instance by
 using cubes as the disks. Since $P_v$ contracts, the same cone
-construction as on page 4 extends $R$ across the prism. This
+construction as in Section~\ref{sec:4} extends $R$ across the prism. This
 $(j+1)$-dimensional filling takes place in $P_v$ and uses no
 additional connectivity of $F$. Set
 $\mu_t(s)=R(t,s)(0)$. Its endpoints are $f(u_t)$ and $b(t)$.
@@ -377,8 +412,12 @@ Thus $(u_t,\mu_t)$ is a lift with the prescribed boundary. Apply
 this in increasing dimension on each new cell, pulling back the
 data by the characteristic map. All boundary identifications hold, so the lifts glue. The
 weak topology gives a continuous map to $T_f$, finishing the proof.
+\end{proof}
 
-\topic{08}{What the lifting test detects}
+Applying Theorem~\ref{lifting} to \(f=\nu\) and \(d=2n\) proves
+Theorem~\ref{equiv}.
+
+\section{The induced maps on homotopy groups}\label{sec:8}
 Assume the lifting property holds through dimension $d+1$.
 Consider the induced map $f_*:\pi_i(E,x)\to\pi_i(B,f(x))$
 for any $x\in E$. We use the cubical definition. A representative
@@ -386,14 +425,14 @@ is a map of $I^i$ taking the boundary to the basepoint. Two
 representatives agree in the homotopy set if they are homotopic
 fixing every point of the boundary. At $i=0$ we get path components.
 
-\sub{Surjectivity through degree $d+1$}
+\subsection{Surjectivity through degree \texorpdfstring{$d+1$}{d + 1}}
 Represent a class by a cube $b:I^i\to B$. On its boundary prescribe
 the constant value $x$ and the constant comparison path at $f(x)$.
 The lift gives a cube $u$ with boundary value $x$. Its family of
 paths is a homotopy from $fu$ to $b$ fixing the boundary, exactly
 the equality of classes we need.
 
-\sub{Injectivity through degree $d$}
+\subsection{Injectivity through degree \texorpdfstring{$d$}{d}}
 Suppose two based cubes $u_0,u_1$ have based-homotopic images.
 View the homotopy as a map $b:I^i\times I\to B$. Put $u_0,u_1$
 on the bottom and top and $x$ on the sides. At each point of this
@@ -405,7 +444,7 @@ homotopy between $u_0$ and $u_1$. This proves injectivity.
 Composition with $f$ respects concatenation in a cube coordinate,
 so in positive degrees the bijections are group isomorphisms.
 
-\sub{A useful distinction}
+\subsection{A useful distinction}
 A surjection on $\pi_{d+1}$ can have a kernel. For instance take
 $E=S^1$, $B$ a point and $d=0$. The fiber is path connected.
 Every pair of specified endpoints can be joined, yet all winding
@@ -418,36 +457,36 @@ lifts a point up to a path. To prove injectivity, start with an
 actual path between two images and lift the interval with its
 two endpoints prescribed.
 
-\topic{09}{The first smooth case beyond the classical range}
-Apply the criterion to the derivative on page 3. The classical
-connectivity bound for $F_n$ is $n+1$ \nref{3}. For $n=1$ this already
+\section{The five-dimensional lifting problem}\label{sec:9}
+Apply the criterion to the derivative in Section~\ref{sec:3}. The classical
+connectivity bound for $F_n$ is $n+1$~\cite[Theorem~2]{Thu}. For $n=1$ this already
 equals $2n$. For $n=2$ it leaves one homotopy group to determine,
 namely $\pi_4(F_2)$.
 
-\sub{What a five-dimensional lift means}
+\subsection{The five-dimensional lift}
 Suppose the base map on $D^5$ is constant at $v$. A prescribed
 lift on the boundary is a map $S^4\to F_2$. Its extension over
 $D^5$ is exactly the missing disk test. If this test always
-succeeds, the classical bound gives all lower tests. Pages 5--7
+succeeds, the classical bound gives all lower tests. Sections~\ref{sec:5}--\ref{sec:7}
 then give relative lifting through dimension five for every base
-map, including one that varies throughout the complex. Here is what
-the five-dimensional lifting test would guarantee.
+map, including one that varies throughout the complex. Table~\ref{tab:plane} records the consequences.
 
-\begin{center}
-{\small\renewcommand{\arraystretch}{1.18}
+\begin{table}[htbp]
+\caption{Consequences of the relative lifting criterion in codimension two.}\label{tab:plane}
+\centering\small
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Geometric object}&\textbf{Consequence}&\textbf{Dimension}\\
+Geometric object&Consequence&Dimension\\
 \midrule
 Framed fiber $F_2$&vanishing&$4$\\
 Normal classifier $\nu$&bijections on $\pi_i$&$0$--$4$\\
 Map on a relative cell&extension of its lift&$5$\\
 Based four-cubes&lift a relative homotopy&$4+1$\\
 \bottomrule
-\end{tabular}}
-\end{center}
+\end{tabular}
+\end{table}
 
-\sub{Connection with plane fields}
+\subsection{Connection with plane fields}
 A smooth three-plane field $P$ on a closed five-manifold $M$ has
 a rank-two quotient $TM/P$. The classifier of that bundle lands
 in $\LG$ with $n=2$. The manifold admits a five-dimensional
@@ -456,7 +495,7 @@ a smooth Haefliger structure whose normal bundle is isomorphic to
 $TM/P$ by the comparison homotopy. Compose the quotient map
 $TM\to TM/P$ with this isomorphism. Thurston's regularization
 theorem applied to that epimorphism makes $P$ homotopic to the
-tangent field of a smooth foliation \nref{4}.
+tangent field of a smooth foliation~\cite[Theorem~1.2]{Meig}. See also~\cite[Theorem~0.12]{Gab}.
 
 For the $S^4$ question we have only discussed continuous
 classifying maps. Agreement with an original smooth foliation germ
@@ -467,48 +506,62 @@ This last application uses classical geometry. The lifting criterion
 itself needed only paths, disks, the weak topology and the meaning
 of a homotopy group.
 
-\topic{10}{How to check the equivalence}
-The small Lean project gives a way to separate the equivalence
-proved here from the much longer question about vanishing.
-Start with the two statements. In \lean{PlainQuestion.lean} the
-homotopy groups are based at the origin with its constant path.
-In \lean{DerivativeQuestion.lean} the final equation keeps the
-full family of comparison paths on the subspace.
+\appendix
+\section{Formalization of the lifting criterion}
+The argument for the equivalence is independent of the vanishing
+calculation. The module \code{PlainQuestion.lean} uses the
+origin with its constant path as the basepoint of the homotopy
+groups. The statement in \code{DerivativeQuestion.lean} retains
+the entire family of comparison paths on the subspace.
 
-\sub{A reading order}
+\subsection{The cell argument}
+
 \begin{enumerate}
-\item \lean{CriterionCells.lean} translates between the disk test
+\item \code{CriterionCells.lean} translates between the disk test
 and cubical homotopy groups. Its degree-zero argument uses the
 two endpoints of a one-cell.
-\item \lean{DerivativeSlide.lean} and \lean{DerivativeMoving.lean}
-give the prism of page 7. Compare the two equations at $s=0,1$
+\item \code{DerivativeSlide.lean} and \code{DerivativeMoving.lean}
+give the prism of Section~\ref{sec:7}. Compare the two equations at $s=0,1$
 with the evaluation at $r=0$.
-\item \lean{OneRelativeCell.lean} gives the relative CW structure on
-one disk with its boundary already present. In \lean{LiftingCriterion.lean},
-the two implications give \lean{PlainHaefliger.Criterion.equivalence}.
+\item \code{OneRelativeCell.lean} gives the relative CW structure on
+one disk with its boundary already present. In \code{LiftingCriterion.lean},
+the two implications give \code{PlainHaefliger.Criterion.equivalence}.
 \end{enumerate}
 
-The companion proof of the smooth conjecture is an unreviewed
-computer-assisted research manuscript. Its assertion would make
-both sides of the equivalence true. This note proves the
-equivalence independently.
+The connectivity statement in~\cite{Smooth} gives both sides of
+Theorem~\ref{equiv}. The equivalence proved here needs only the
+general criterion.
 
-\sub{Sources and context}
-{\small
-\nr{1} G. Meigniez in S. Nariman and M. Yazdi,
-\link{https://arxiv.org/pdf/2503.18274\#page=31}
-{\emph{Problem list on foliations and diffeomorphism groups}},
-\S9.1, especially Question~9.1 and the $S^4$ test.
-\nr{2} D. Carchedi, \link{https://arxiv.org/pdf/1504.02394\#page=9}
-{\emph{On the homotopy type of higher orbifolds and Haefliger
-classifying spaces}}, pp.~9--11 and 19, on the germ groupoid,
-fat realization and derivative.
-\nr{3} W. Thurston, \link{https://ncatlab.org/nlab/files/Thurston-FoliationsAndDiffeos.pdf}
-{\emph{Foliations and groups of diffeomorphisms}}, 1974, Theorem~2.
-\nr{4} G. Meigniez, \link{https://arxiv.org/pdf/1808.02377\#page=3}
-{\emph{Quasi-complementary foliations and the Mather--Thurston theorem}},
-Theorem~1.2. See also
-\link{https://web.math.princeton.edu/facultypapers/Gabai/Commentary-Thurston-Foliations.pdf\#page=3}
-{D. Gabai's account, Theorem~0.12}.
-}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.32\baselineskip}
+
+\bibitem{Car}
+D.~Carchedi, \href{https://doi.org/10.1016/j.aim.2016.03.007}{\emph{On the homotopy type of higher orbifolds and Haefliger classifying spaces}},
+Adv. Math. \textbf{294} (2016), 756--818.
+Numbering follows \href{https://arxiv.org/pdf/1504.02394\#page=9}{arXiv:1504.02394}, pp.~9--11, 19.
+
+\bibitem{Gab}
+D.~Gabai, \href{https://web.math.princeton.edu/facultypapers/Gabai/Commentary-Thurston-Foliations.pdf\#page=3}{\emph{Commentary on foliations}},
+author's manuscript, version~0.32, 20~December 2020, p.~3, Theorem~0.12.
+
+\bibitem{Meig}
+G.~Meigniez, \href{https://doi.org/10.2140/gt.2021.25.643}{\emph{Quasicomplementary foliations and the Mather--Thurston theorem}},
+Geom. Topol. \textbf{25} (2021), no.~2, 643--710. See also
+\href{https://arxiv.org/pdf/1808.02377v6}{arXiv:1808.02377v6},
+Theorems~1.2 and 1.8 and Note~1.10.
+
+\bibitem{NY}
+S.~Nariman and M.~Yazdi, \href{https://arxiv.org/abs/2503.18274}{\emph{Problem list on foliations and diffeomorphism groups}},
+preprint, \href{https://arxiv.org/pdf/2503.18274v2\#page=31}{arXiv:2503.18274v2} (2025).
+See \S9.1 by G.~Meigniez, Question~9.1.
+
+\bibitem{Thu}
+W.~P.~Thurston, \href{https://doi.org/10.1090/S0002-9904-1974-13475-0}{\emph{Foliations and groups of diffeomorphisms}},
+\href{https://doi.org/10.1090/S0002-9904-1974-13475-0}{Bull. Amer. Math. Soc. \textbf{80} (1974), no.~2, 304--307}.
+
+\bibitem{Smooth}
+\href{https://github.com/Rshin2024/haefliger-thurston/blob/main/manuscript/Smooth-HT.pdf}{\emph{The smooth Haefliger--Thurston conjecture}},
+companion manuscript, December 2026.
+\end{thebibliography}
+
 \end{document}
