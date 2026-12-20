@@ -2,7 +2,7 @@
 
 **AI-assisted research draft · Lean 4**
 
-[10-page overview](manuscript/regularity/All-orders.pdf) · [Plane counterexample](manuscript/regularity/Counterexample-C2.pdf) · [Collected proofs](manuscript/regularity/Haefliger-Thurston.pdf) · [Offline proof reader](https://github.com/Rshin2024/haefliger-thurston/releases/download/v0.2.0/Haefliger-Thurston-Guide.html) · [All downloads](https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.2.0)
+[Novelty and open problems](#novelty-and-open-problems) · [10-page overview](manuscript/regularity/All-orders.pdf) · [Plane counterexample](manuscript/regularity/Counterexample-C2.pdf) · [Collected proofs](manuscript/regularity/Haefliger-Thurston.pdf) · [Offline proof reader](https://github.com/Rshin2024/haefliger-thurston/releases/download/v0.2.0/Haefliger-Thurston-Guide.html) · [All downloads](https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.2.0)
 
 **The conjectured bound holds for smooth germs. The assertion for all differentiability orders fails already for twice continuously differentiable germs of the plane.** In codimension two, every map from the four-sphere to the smooth framed space extends over the five-ball. At order two there are continuum many pairwise freely nonhomotopic maps with no such extension.
 
@@ -32,7 +32,7 @@ The bound **includes degree $2n$**. It holds at every basepoint precisely in the
 | $n=1$, finite $r\ge 2$ | The first nonzero group occurs in degree three, beyond the cutoff of two. |
 | $n\ge 2$, finite $r\ge 2$ | The first nonzero group occurs at or before $2n$. |
 
-The [regularity-dependent formulation](https://doi.org/10.1112/S0010437X24007498) and [Nariman’s survey, Conjecture 2.1](https://arxiv.org/html/2401.04047v2#S2) give the broader question. [Question 9.1 in the Nariman–Yazdi problem list](https://arxiv.org/pdf/2503.18274#page=31) asks about smooth germs. Here $\infty$ means smooth differentiability. Fractional Hölder orders, real analytic germs and the topological category at order zero are outside the stated classification.
+Here $\infty$ means smooth differentiability. Fractional Hölder orders, real analytic germs and the topological category at order zero are outside the stated classification.
 
 [Pointwise criterion](regularity/lean/Result/Main.lean#L14) · [All basepoints](regularity/lean/Result/Main.lean#L38) · [Sphere extensions](regularity/lean/Result/Main.lean#L47) · [Codimension zero](regularity/lean/Result/Models.lean#L13)
 
@@ -71,6 +71,29 @@ Every homotopy group below $k=k(n,r)$ vanishes. At degree $k$ the homotopy group
 For $n\ge2$, equality $k=2n$ holds precisely when $n=2$ or $r=2$. The first obstructed spheres cannot be lifted from the smooth fiber even up to free homotopy. They extend after forgetting to $C^1$, and at every lower integer order whose first nonzero degree is strictly larger.
 
 [Proof of the formula](manuscript/regularity/First-degree.pdf) · [First degree](regularity/lean/Result/Exact.lean#L16) · [Ranks and free subgroup](regularity/lean/Result/Exact.lean#L31) · [Singular homology](regularity/lean/Result/Exact.lean#L53) · [Change of order](regularity/lean/Result/Exact.lean#L111)
+
+## Novelty and open problems
+
+For both smooth and $C^2$ germs of the plane, [Mather’s Theorem 2](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.2/ICM1974.2.ocr.pdf#page=43) guaranteed vanishing through degree three. Does every map $S^4\to F_2^r$ extend over $D^5$? The answer depends on $r$.
+
+### Two formulations of Haefliger–Thurston
+
+**At smooth order, every such map extends.** [Thurston (1974), p. 306](https://doi.org/10.1090/S0002-9904-1974-13475-0) formulated the smooth conjecture in terms of the first nonzero local homology group. [Haefliger’s Varenna lectures](https://doi.org/10.1007/978-3-642-11102-0_3) give the cohomological background. [Meigniez, Question 9.1 in the Nariman–Yazdi problem list](https://arxiv.org/pdf/2503.18274v2#page=31) traces the question to 1972 and singles out the extension from $S^4$ to $D^5$. The [smooth theorem](proof/HTSmooth.lean#L18-L30) establishes vanishing through $2n$ in every codimension and [gives that extension](proof/HTSmooth.lean#L44-L48).
+
+**At every finite integer order $r\ge2$, some maps fail to extend.** [Hurder’s Conjecture 4.4](https://arxiv.org/pdf/0804.1240#page=11) and [Nariman’s Conjecture 2.1](https://arxiv.org/html/2401.04047v2#S2) state the broader prediction. The [plane counterexample](regularity/models/Consecutive-arrows/Bare/Answer.lean#L28-L61) gives a fourth homotopy group of rational rank continuum at $C^2$, exactly at the proposed cutoff. The [classification](regularity/lean/Result/Main.lean#L38-L45) shows that the bound fails for **every** $n\ge2$ and every finite integer $r\ge2$. In [Nariman (2024)](https://doi.org/10.1112/S0010437X24007498), Conjecture 1.1 is the differentiable question. Theorem 1.2 proves four-connectivity in the separate piecewise-linear category.
+
+### A separate question about commutators
+
+[Chang, Kim and Koberda, Question 6.15](https://arxiv.org/pdf/1904.08793#page=46) ask whether the group of compactly supported $C^2$ diffeomorphisms of the line is perfect. **The answer is yes.** The [factorization theorem](regularity/lean/Gap/Main.lean#L31-L48) writes every such diffeomorphism as a finite product of commutators in the same group.
+
+In *Commutators of diffeomorphisms* [I (1974)](https://doi.org/10.1007/BF02566746) and [II (1975)](https://doi.org/10.1007/BF02565731), Mather treated the noncritical orders. The line at order two is the first instance of the missing case $r=n+1$. The [critical-order theorem](regularity/lean/Gap/Perfect.lean#L35-L49) proves perfectness and simplicity in every positive dimension for the group of $C^{n+1}$ diffeomorphisms of $\mathbb R^n$ joined to the identity by an isotopy with a common compact support.
+
+### Further results and known cases
+
+- **First degree and rank.** Mather’s theorem gave $(n+1)$-connectivity for $r\ne n+1$. The project [covers the missing order](regularity/lean/Result/Critical.lean#L12-L22), including the line at order two. For $n\ge1$ and finite $r\ge2$, the [exact calculation](regularity/lean/Result/Exact.lean#L16-L68) gives the first nonzero degree and proves that both the homotopy group and the integral homology group there have rank continuum.
+- **Where the new classes occur.** [McMillan, Corollary 6.3](https://arxiv.org/pdf/2511.09053v2#page=22) constructs smooth Godbillon–Vey examples in degree $2n+1$, beyond the proposed range. Here cycles of commuting diffeomorphisms detect classes *inside* the range for $n\ge2$ and finite $r\ge2$. The [strict vanishing theorem](regularity/lean/Range/Theorem.lean#L23-L40) and the [degree-one argument](regularity/lean/Gap/Perfect.lean#L25-L33) rule out earlier obstructions.
+- **Change of regularity.** The [lifting result](regularity/lean/Result/Exact.lean#L111-L130) distinguishes classes even between adjacent finite orders. In codimension five, for example, there are continuum many distinct homotopy classes of maps $S^7\to F_5^4$ that become nullhomotopic in $F_5^3$. None lifts from the smooth fiber, even up to free homotopy.
+- **The known order-one case.** [Tsuboi (1989)](https://annals.math.princeton.edu/1989/130-2/p01) established weak contractibility at $C^1$. The [order-one proof](regularity/lean/FirstOrder/Classification.lean#L33-L45) formalizes that theorem within the common framework.
 
 ## Reading the proofs
 
