@@ -1,6 +1,6 @@
 # Haefliger–Thurston connectivity by differentiability order
 
-**AI-assisted research draft · Lean 4 · Awaiting independent peer review**
+**AI-assisted research draft · Lean 4**
 
 [10-page overview](manuscript/regularity/All-orders.pdf) · [Plane counterexample](manuscript/regularity/Counterexample-C2.pdf) · [Collected proofs](manuscript/regularity/Haefliger-Thurston.pdf) · [Offline proof reader](https://github.com/Rshin2024/haefliger-thurston/releases/download/v0.2.0/Haefliger-Thurston-Guide.html) · [All downloads](https://github.com/Rshin2024/haefliger-thurston/releases/tag/v0.2.0)
 
@@ -102,7 +102,7 @@ CHECKERS="$(elan run leanprover/lean4:v4.37.1 lean --print-prefix)"
 python3 -X utf8 -B check.py --sysroot "$CHECKERS" --jobs 3 --full
 ```
 
-See the [verification guide](regularity/README.md), [recorded comparisons](regularity/lean/evidence/independent/results.json) and [review notes](regularity/REVIEW.md). Machine checks establish the formal statements in the specified models. Independent expert review is still needed for the mathematical interpretation and the written arguments.
+See the [verification guide](regularity/README.md), [recorded comparisons](regularity/lean/evidence/independent/results.json) and [review notes](regularity/REVIEW.md). Machine checks establish the formal statements in the specified models.
 
 ## Releases
 

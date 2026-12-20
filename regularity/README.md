@@ -1,6 +1,6 @@
 # Formal proofs and verification
 
-Start with the [classification and counterexample](../README.md) or the [collected papers](../manuscript/regularity/Haefliger-Thurston.pdf). The proofs use the usual Euclidean germ topology, the fat realization of each nerve and the compact-open path fiber. This is an AI-assisted research draft awaiting independent peer review.
+Start with the [classification and counterexample](../README.md) or the [collected papers](../manuscript/regularity/Haefliger-Thurston.pdf). The proofs use the usual Euclidean germ topology, the fat realization of each nerve and the compact-open path fiber. This is an AI-assisted research draft.
 
 ## Proof map
 

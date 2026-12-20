@@ -1,6 +1,6 @@
 # Classification and counterexample
 
-These AI-assisted manuscripts are research drafts awaiting external review. For a short introduction, read the overview. For the negative answer alone, the plane manuscript gives the shortest argument.
+These manuscripts are AI-assisted research drafts. For a short introduction, read the overview. For the negative answer alone, the plane manuscript gives the shortest argument.
 
 The [306-page volume](Haefliger-Thurston.pdf) has a clickable contents page, section bookmarks and links between papers. Its running headers return to the contents. Each paper retains its local page numbers.
 

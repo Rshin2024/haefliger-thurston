@@ -2,7 +2,7 @@
 
 The [regularity classification and counterexample](regularity/README.md) are in a separate collection.
 
-These anonymous research manuscripts present a proposed proof in the smooth category. Both retain the disclosure of AI assistance and await independent mathematical review.
+These two anonymous, AI-assisted manuscripts present a proposed proof in the smooth category.
 
 | Manuscript | PDF | LaTeX |
 | --- | --- | --- |
