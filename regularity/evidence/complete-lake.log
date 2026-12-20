@@ -1,0 +1,54 @@
+✔ [2522/2551] Built Uniform.Question (11s)
+✔ [2523/2551] Built Audit.Zero (4.2s)
+✔ [2524/2551] Built Audit.Linear (4.3s)
+✔ [2525/2551] Built Audit.Realization (3.9s)
+✔ [2526/2551] Built Audit.Normal (4.2s)
+✔ [2527/2551] Built Uniform.ForgetGerms (3.9s)
+✔ [2528/2551] Built Audit.EtaleCore (3.6s)
+✔ [2529/2551] Built Audit.RealizationWeights (3.9s)
+✔ [2530/2551] Built Audit.Matrix (4.5s)
+✔ [2531/2551] Built Audit.LinearFace (3.5s)
+✔ [2532/2551] Built Uniform.ForgetSpace (4.2s)
+✔ [2533/2551] Built Audit.StringsData (3.7s)
+✔ [2534/2551] Built Audit.Germ (3.9s)
+✔ [2535/2551] Built Audit.Etale (3.2s)
+✔ [2536/2551] Built Uniform.ForgetWitness (3.7s)
+✔ [2537/2551] Built Audit.GermCancel (2.6s)
+✔ [2538/2551] Built Audit.Operations (3.8s)
+✔ [2539/2551] Built Audit.EtaleBasis (3.4s)
+✔ [2540/2551] Built Uniform.Forget (3.9s)
+✔ [2541/2551] Built Audit.StringsCore (3.7s)
+✔ [2542/2551] Built Audit.Inclusion (3.4s)
+✔ [2543/2551] Built Audit.Paths (4.1s)
+✔ [2544/2551] Built Audit.StringsFace (3.0s)
+✔ [2545/2551] Built Audit.Strings (3.2s)
+✔ [2546/2551] Built Audit.StringsRealization (3.7s)
+✔ [2547/2551] Built Audit.StringsFunctor (3.7s)
+✔ [2548/2551] Built Audit.Comparison (3.3s)
+✔ [2549/2551] Built Audit.Transport (3.4s)
+✔ [2550/2551] Built Audit.Lowering (3.6s)
+ℹ [2551/2551] Built Audit.Main (2.8s)
+info: Audit/Main.lean:45:0: 'RegularityProfile.Audit.degree_lt_analytic' depends on axioms: [propext, Quot.sound]
+info: Audit/Main.lean:46:0: 'RegularityProfile.Audit.smooth_chart_iff_all_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:47:0: 'RegularityProfile.Audit.germ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:48:0: 'RegularityProfile.Audit.sheet_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:49:0: 'RegularityProfile.Audit.source_localHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:50:0: 'RegularityProfile.Audit.target_localHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:51:0: 'RegularityProfile.Audit.local_chart_iff_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:52:0: 'RegularityProfile.Audit.continuous_compG_on_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:53:0: 'RegularityProfile.Audit.germArrowsHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:54:0: 'RegularityProfile.Audit.stringFace_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:55:0: 'RegularityProfile.Audit.linearEntriesHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:56:0: 'RegularityProfile.Audit.linearStringFace_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:57:0: 'RegularityProfile.Audit.normalDerivativeGL_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:58:0: 'RegularityProfile.Audit.fat_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:59:0: 'RegularityProfile.Audit.normal_germUnitEdge_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:60:0: 'RegularityProfile.Audit.stringFiberHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:61:0: 'RegularityProfile.Audit.framedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:62:0: 'RegularityProfile.Audit.forget_nerve_openEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:63:0: 'RegularityProfile.Audit.forget_strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:64:0: 'RegularityProfile.Audit.pi_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:65:0: 'RegularityProfile.Audit.framed_zero_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:66:0: 'RegularityProfile.Audit.connectivity_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit/Main.lean:67:0: 'RegularityProfile.Audit.extension_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2551 jobs).

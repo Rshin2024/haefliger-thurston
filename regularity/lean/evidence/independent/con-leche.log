@@ -1,0 +1,43 @@
+con-leche: stats: phases: parse 2.8s (index 0.0s), check 38.9s
+con-leche: stats: check pool: 38.914s wall, 3 workers, 127161 records, busy 116.663s (99.9%); tail 0.009s after the last start, 3 busy then, 0.002s worker-time in it (9.1%)
+con-leche: stats: phases: parse 42.3s (index 0.0s), check 3.1s
+con-leche: stats: check pool: 3.132s wall, 3 workers, 31497 records, busy 9.360s (99.6%); tail 0.025s after the last start, 3 busy then, 0.052s worker-time in it (67.7%)
+con-leche: accepted 31497 declarations, 38 axioms justified by the solution Solution.ndjson (127161 declarations accepted) (--verified)
+con-leche: axiom RegularityProfile.classification justified by the solution
+con-leche: axiom RegularityProfile.sphere_classification justified by the solution
+con-leche: axiom RegularityProfile.first_failure justified by the solution
+con-leche: axiom RegularityProfile.rank_at_finite justified by the solution
+con-leche: axiom RegularityProfile.at_one justified by the solution
+con-leche: axiom RegularityProfile.smooth_result justified by the solution
+con-leche: axiom RegularityProfile.smooth_extensions justified by the solution
+con-leche: axiom RegularityProfile.no_smoothing justified by the solution
+con-leche: axiom RegularityProfile.pointwise justified by the solution
+con-leche: axiom RegularityProfile.every_pair justified by the solution
+con-leche: axiom RegularityProfile.sphere_pair justified by the solution
+con-leche: axiom RegularityProfile.refutation justified by the solution
+con-leche: axiom RegularityProfile.through_succ justified by the solution
+con-leche: axiom RegularityProfile.by_dimension justified by the solution
+con-leche: axiom RegularityProfile.by_dimension_extensions justified by the solution
+con-leche: axiom RegularityProfile.first_obstruction justified by the solution
+con-leche: axiom RegularityProfile.obstruction_map justified by the solution
+con-leche: axiom RegularityProfile.plane justified by the solution
+con-leche: axiom RegularityProfile.plane_spheres justified by the solution
+con-leche: axiom RegularityProfile.finite_lower justified by the solution
+con-leche: axiom RegularityProfile.sharp justified by the solution
+con-leche: axiom RegularityProfile.sharp_rank justified by the solution
+con-leche: axiom RegularityProfile.exact_extensions justified by the solution
+con-leche: axiom RegularityProfile.sharp_family justified by the solution
+con-leche: axiom RegularityProfile.change_regularities justified by the solution
+con-leche: axiom RegularityProfile.zero_contractible justified by the solution
+con-leche: axiom RegularityProfile.zero_extends justified by the solution
+con-leche: axiom RegularityProfile.with_zero justified by the solution
+con-leche: axiom RegularityProfile.exact_first justified by the solution
+con-leche: axiom RegularityProfile.exact_rank justified by the solution
+con-leche: axiom RegularityProfile.exact_homology justified by the solution
+con-leche: axiom RegularityProfile.first_possible justified by the solution
+con-leche: axiom RegularityProfile.exact_through justified by the solution
+con-leche: axiom RegularityProfile.exact_extensions_at justified by the solution
+con-leche: axiom RegularityProfile.exact_spheres justified by the solution
+con-leche: axiom RegularityProfile.change_of_order justified by the solution
+con-leche: axiom FinitePerfect.literal justified by the solution
+con-leche: axiom FinitePerfect.factor_line justified by the solution

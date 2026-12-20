@@ -1,0 +1,40 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Unpacking Solution.ndjson
+Unpacking Challenge.ndjson
+Unpacking WrongDegree.ndjson
+Unpacking WrongOrder.ndjson
+Unpacking WrongThreshold.ndjson
+Unpacking WrongDimension.ndjson
+Unpacking WrongWord.ndjson
+PASS all seven exact export digests
+Checking con-leche
+PASS con-leche 
+Checking con-leche-WrongDegree
+PASS con-leche-WrongDegree  (rejected incorrect statement)
+Checking con-leche-WrongOrder
+PASS con-leche-WrongOrder  (rejected incorrect statement)
+Checking con-leche-WrongThreshold
+PASS con-leche-WrongThreshold  (rejected incorrect statement)
+Checking con-leche-WrongDimension
+PASS con-leche-WrongDimension  (rejected incorrect statement)
+Checking con-leche-WrongWord
+PASS con-leche-WrongWord  (rejected incorrect statement)
+Checking con-ron
+PASS con-ron 
+Checking con-ron-WrongDegree
+PASS con-ron-WrongDegree  (rejected incorrect statement)
+Checking con-ron-WrongOrder
+PASS con-ron-WrongOrder  (rejected incorrect statement)
+Checking con-ron-WrongThreshold
+PASS con-ron-WrongThreshold  (rejected incorrect statement)
+Checking con-ron-WrongDimension
+PASS con-ron-WrongDimension  (rejected incorrect statement)
+Checking con-ron-WrongWord
+PASS con-ron-WrongWord  (rejected incorrect statement)
+Checking nanoda
+PASS nanoda 
+Checking leanchecker
+PASS leanchecker 
+Checking leanchecker-paranoid
+PASS leanchecker-paranoid 
+PASS for all 38 original statements and all five negative controls.

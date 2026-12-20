@@ -1,0 +1,5 @@
+con-leche: stats: phases: parse 2.5s (index 0.0s), check 37.2s
+con-leche: stats: check pool: 37.205s wall, 3 workers, 125943 records, busy 111.541s (99.9%); tail 0.014s after the last start, 3 busy then, 0.023s worker-time in it (53.3%)
+con-leche: stats: phases: parse 40.1s (index 0.0s), check 1.9s
+con-leche: stats: check pool: 1.939s wall, 3 workers, 26142 records, busy 5.805s (99.7%); tail 0.001s after the last start, 3 busy then, 0.000s worker-time in it (19.4%)
+con-leche: invalid: axiom StandardGerms.plane is not justified by the solution: the solution's StandardGerms.plane has another type [at axiom StandardGerms.plane, fold position 26141] (--verified) t=42.0s

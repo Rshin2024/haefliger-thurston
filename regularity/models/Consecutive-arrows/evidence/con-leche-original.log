@@ -1,0 +1,14 @@
+con-leche: stats: phases: parse 2.9s (index 0.1s), check 35.0s
+con-leche: stats: check pool: 35.003s wall, 3 workers, 125943 records, busy 104.926s (99.9%); tail 0.016s after the last start, 3 busy then, 0.022s worker-time in it (44.8%)
+con-leche: stats: phases: parse 38.3s (index 0.0s), check 2.1s
+con-leche: stats: check pool: 2.196s wall, 3 workers, 26151 records, busy 6.565s (99.6%); tail 0.039s after the last start, 3 busy then, 0.104s worker-time in it (89.2%)
+con-leche: accepted 26151 declarations, 9 axioms justified by the solution Solution.ndjson (125943 declarations accepted) (--verified)
+con-leche: axiom StandardGerms.unique justified by the solution
+con-leche: axiom StandardGerms.inhabited justified by the solution
+con-leche: axiom StandardGerms.criterion justified by the solution
+con-leche: axiom StandardGerms.plane justified by the solution
+con-leche: axiom StandardGerms.counterexample justified by the solution
+con-leche: axiom StandardGerms.refutation justified by the solution
+con-leche: axiom StandardGerms.exact_first justified by the solution
+con-leche: axiom StandardGerms.exact_rank justified by the solution
+con-leche: axiom StandardGerms.round justified by the solution

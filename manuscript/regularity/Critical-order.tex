@@ -1,0 +1,1343 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{035F60}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0pt plus .5pt}
+\widowpenalty=6000
+\clubpenalty=6000
+\displaywidowpenalty=6000
+\newcommand{\fint}{\mathop{\mathchoice{\vcenter{\hbox{$\displaystyle\int\!\!\!\!\!\!-\,$}}}{\vcenter{\hbox{$\textstyle\int\!\!\!\!-\,$}}}{\vcenter{\hbox{$\scriptstyle\int\!\!\!\!-\,$}}}{\vcenter{\hbox{$\scriptscriptstyle\int\!\!\!\!-\,$}}}}\nolimits}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Diff}{\mathrm{Diff}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\suppc}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\title{Perfectness in finite differentiability and the first Haefliger--Thurston obstruction}
+\author{Including the critical order \(r=n+1\)}
+\date{December 2026}
+\hypersetup{pdftitle={Perfectness in finite differentiability and the first Haefliger-Thurston obstruction},pdfsubject={Critical differentiability and the homotopy fiber of the normal map}}
+\definecolor{headgray}{HTML}{576372}
+\definecolor{headrule}{HTML}{8CB5B1}
+\makeatletter
+\def\ps@research{%
+ \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\vbox{\hbox to\textwidth{%
+   \normalfont\sffamily\fontsize{8}{10}\selectfont
+   \color{link}\bfseries GEOMETRIC TOPOLOGY\quad/\quad FINITE DIFFERENTIABILITY\hfil
+   \color{headgray}\mdseries RESEARCH DRAFT\quad/\quad UNREVIEWED}%
+   \vskip7pt{\color{headrule}\hrule height .45pt}}}
+ \let\@evenhead\@oddhead}
+\makeatother
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{20pt}
+\pagestyle{research}
+\begin{document}
+\maketitle\thispagestyle{research}
+\begin{abstract}
+In every dimension \(n\ge1\) and positive integer order \(r\),
+the compactly supported identity component on Euclidean space is
+perfect and simple. We include the critical order \(r=n+1\).
+A finite average first reduces an integral norm. The same type of
+average expands small sets, allowing us to distribute the largest
+derivatives among maps with small overlap. A geometric sequence of
+corrections gives an exact finite word of commutators. We derive
+the necessary averaging estimate in an appendix and obtain
+\((n+1)\)-connectivity of the framed Haefliger space. In codimension
+one this proves the full proposed bound, including at order two.
+\end{abstract}
+
+\noindent\textsf{\bfseries\color{link}Scope and status.}
+This argument is AI-assisted and has not been independently reviewed.
+The companion Lean development proves the Euclidean quantitative
+theorem, perfectness and simplicity of the identity component,
+perfectness of the path group, and the connectivity conclusion.
+It derives the local averaging estimate directly and uses a
+compact-support comparison for the connectivity step. We give
+the classical route to this comparison in Section~11.
+The extension to manifolds in Section~9 is a separate deduction.
+
+\begin{theorem}[Fixed smooth first entries]\label{thm:main}
+Fix \(n\ge1\) and an integer \(r\ge1\), in particular \(r=n+1\). Write \(B_a\) for the closed Euclidean ball of radius \(a\) centered at zero, \(G=\mathrm{Diff}^r_c(\mathbb R^n)_0\), \(d(Y)=\|Y-\mathrm{id}\|_{C^r}\). Composition is \(XY=X\circ Y\) and \([X,Y]=XYX^{-1}Y^{-1}\). For each prescribed \(R>1\) there are an integer \(J\), smooth
+\(A_1,\ldots,A_J\in G\), and constants \(c,C>0\) such that for
+every \(Y\in G\) supported in \(B_1\) with \(d(Y)\le c\) there exist
+\(b_1,\ldots,b_J\in G\) satisfying
+\[
+   Y=\prod_{j=1}^J[A_j,b_j],\qquad d(b_j)\le C d(Y).
+\]
+All entries are supported in \(B_R\). No continuity of the choices
+\(b_j\) in \(Y\) is asserted. Here the component consists of maps
+joined to the identity by a path continuous in the \(C^r\) topology
+with one compact support.
+\end{theorem}
+
+First reduce an integral norm by averaging actual products. The high derivatives that are still large can be confined to a set of small volume. A finite set of changes of coordinates spreads the corresponding pieces with small weighted overlap, despite arbitrarily different scales. An arrangement of disjoint balls turns the successive corrections into a finite product.
+
+\section{An iterative reduction by group identities}
+
+Use the maximum of the suprema of the operator norms through \(r\). Every small displacement is taken small enough in \(C^1\) for the inverse derivative to be bounded.
+We use \(\supp Y=\overline{\{x:Yx\ne x\}}\).
+For the mean-square calculation we use the Hilbert norm
+\[
+  \|u\|_{W^{r,2}}^2
+     =\sum_{|\alpha|\le r}\sum_{j=1}^n\|\partial^\alpha u_j\|_2^2.
+\]
+All constants comparing norms of derivative tensors depend only
+on \(n,r\).
+We use repeatedly
+\[
+ d(UV)\le d(V)+d(U)(1+C d(V)),\qquad d(V^{-1})\le C d(V)
+ \quad(d(V)\text{ small}).                                      \tag{1}
+\]
+The first estimate follows by separating the term where all derivatives fall on \(U-\mathrm{id}\). The second follows by differentiating the inverse identity. Conjugation by any fixed smooth map has cost bounded by a constant times the displacement norm, using the integral formula for its difference at two nearby arguments. The constant is uniform given fixed bounds on derivatives through \(r+1\) of the map and inverse. A product of bounded length with all factors \(O(\epsilon)\) has displacement \(O(\epsilon)\). These estimates require no continuity of substitution in operator norm.
+
+Call a finite product admissible at size \(\epsilon\) if it consists of boundedly many commutators in a common fixed compact ball, each with both entries \(O(\epsilon)\) in displacement, or with one such entry and the other taken from a fixed finite smooth list. All length and cost bounds must be independent of the input. Varying choices from a finite list are put into fixed slots by inserting identity moving entries.
+
+In (2) take \(m\) bounded independently of the input, with the
+\(f_i\) supported in a common fixed ball.
+If \(H=f_1\cdots f_m\), \(F_i=g_i f_i g_i^{-1}\), \(g_i\) from a finite smooth list and \(d(f_i)=O(\epsilon)\), then
+\[
+ H=W(F_1\cdots F_m),\qquad W\text{ admissible}.                    \tag{2}
+\]
+Indeed \(b_i=f_iF_i^{-1}=[g_i^{-1},F_i]\) and \(P_i=F_1\cdots F_i\) give
+\[
+    W=\prod_{i=1}^m P_{i-1}b_iP_{i-1}^{-1}
+      =\prod_{i=1}^m [P_{i-1},b_i]\,b_i .
+\]
+Take \(P_0=1\). This works in either enumeration provided both products are taken in the same order.
+
+We prove that for every sufficiently small \(\epsilon\), an input \(Y\) supported in \(B_1\) with \(d(Y)\le\epsilon\) has the form
+\[
+      Y=WY',\qquad W\text{ admissible at size }\epsilon,\qquad
+      \operatorname{supp}Y'\subset B_1,\qquad d(Y')\le\epsilon/2.     \tag{3}
+\]
+Begin by a fixed smooth conjugation equal to the dilation \(x\mapsto x/4\) on \(B_1\), using (2). The new displacement \(h\) is supported in \(B_{1/4}\) with \(\|h\|_{C^r}\le C\epsilon\). All subsequent residual supports fit in \(B_1\) by choosing the changes of coordinates with small enough displacements.
+
+\section{Two uses of a finite family of smooth changes of coordinates}
+
+For any \(b>0\) arbitrarily small there is a finite probability distribution on smooth compactly supported diffeomorphisms \(g\) with
+\[
+  \|g-\mathrm{id}\|_{C^{r+1}}+\|g^{-1}-\mathrm{id}\|_{C^{r+1}}<b
+\]
+and a decomposition on functions supported in \(B_2\)
+\[
+  P u(x)=\mathbb E_g\left[|\det Dg^{-1}(x)|^{1/2} u(g^{-1}x)\right]
+       =R u+K u,\qquad
+  \|R\|_{L^2\to L^2}\le b,\quad K\ \text{finite rank}.             \tag{4}
+\]
+All \(g\) fix the complement of \(B_4\). Expectations here and below are finite sums.
+
+A direct proof of (4) is in Appendix~\ref{sec:elementary}.
+It gives both the approximation by finite rank operators and the
+bounds on the actual smooth changes of coordinates. For another
+way to obtain such estimates by projective actions, see
+\cite[Corollary~C]{BISG}.
+
+A second consequence is the following expansion statement. For every \(L_0>1\) there are a finite set \(F\) of these diffeomorphisms and \(v_0>0\) such that
+\[
+   \left|\bigcup_{g\in F}gS\right|\ge L_0 |S|
+   \quad(S\subset B_2\ \text{measurable},\ |S|\le v_0).  \tag{5}
+\]
+We can always impose \(b\le1/32\). For (5), \(\|K1_S\|_2=o(|S|^{1/2})\) uniformly as \(|S|\to0\), by absolute continuity on sets of small volume of the integrals of the squares of the finitely many dual tests. Thus \(\|P1_S\|_2\le 2b |S|^{1/2}\) there. Positivity and the uniform Jacobian bounds imply \(\|P1_S\|_1\ge c_n |S|\). Cauchy–Schwarz proves (5) by first choosing \(b\) sufficiently small and then \(v_0\). We may adjoin the identity to \(F\).
+
+\section{Removing the low derivatives}
+
+For each \(\eta>0\) choose an admissible word \(W\) and \(H=\mathrm{id}+h_0\) with
+\[
+ \mathrm{id}+h=W H,\quad
+ \operatorname{supp}h_0\subset B_{3/8},\quad
+ \|h_0\|_{C^r}\le C_0\epsilon,\quad
+ \|h_0\|_{C^{r-1}}\le\eta\epsilon .                                \tag{6}
+\]
+Here \(C_0\) is independent of \(\eta\). Let \(p\) be convolution of \(h\) with a smooth probability bump scaled to radius \(w<1/32\). Then \(\|p\|_{C^r}\le C\epsilon\), \(\|h-p\|_{C^{r-1}}\le Cw\epsilon\), and \(\|p\|_{C^{r+2}}\le C_w\epsilon\). Use the \(n+1\) pairs
+\[
+  (P_i,V_i)=(-e_i,x_i p/(n+1))\quad(i\le n),\qquad
+  (P_{n+1},V_{n+1})=(x,p/(n+1)),
+\]
+cutting off each first field outside \(B_1\) with no change on \(B_{1/2}\). Then
+\(\sum_i(DP_i V_i-DV_iP_i)=p\).
+For a small fixed \(\tau>0\) put
+\[
+  W=\prod_i[\mathrm{id}+\tau P_i,\mathrm{id}+\tau^{-1}V_i].
+\]
+Write \(f=\id+\tau P_i\) and \(l=\id+\tau^{-1}V_i\).
+The support of \(V_i\) lies in \(B_{9/32}\). Choose
+\(K_w\ge1\) so that \(\|P_i\|_{C^{r+2}}\le K_w\) and
+\(\|V_i\|_{C^{r+2}}\le K_w\epsilon\). Impose
+\(K_w\tau\le1/32\) and \(\epsilon\le\tau^2\).
+Then both maps are diffeomorphisms, \(l\) preserves \(B_{9/32}\)
+and \(f(B_{9/32})\subset B_{10/32}\). Thus
+\(\supp[f,l]\subset\supp l\cup f(\supp l)\subset B_{3/8}\).
+The first entries are fixed and the second entries have displacement
+\(O_\tau(\epsilon)\).
+
+We verify \(\|W-\mathrm{id}-p\|_{C^r}\le C_w\tau\epsilon\) for \(\epsilon\le\tau^2\). Write \(a=\tau P_i,\ d_i=\tau^{-1}V_i\). The displacement of the bracket is
+\[
+  (Da\,d_i-Dd_i\,a+E_i)\circ(l f)^{-1},\quad
+  E_i=-\int_0^1(1-t)D^2d_i(\mathrm{id}+t a)[a,a]\,dt.
+\]
+Indeed \([f,l]-\id=(f\circ l-l\circ f)\circ(lf)^{-1}\).
+For \(x\in B_{9/32}\) the segment from \(x\) to \(l(x)\)
+lies where \(a\) is affine. Off that ball \(d_i(x)=0\).
+Hence \(a(x+d_i(x))-a(x)=Da(x)d_i(x)\) everywhere.
+Taylor expansion of \(d_i(x+a(x))\) gives the displayed error.
+The product and chain rules give
+\[
+  \|E_i\|_{C^r}
+   \le C\|d_i\|_{C^{r+2}}\|a\|_{C^r}^2
+          (1+\|a\|_{C^r})^r
+   \le C_w\tau\epsilon.
+\]
+The leading term has \(C^{r+1}\) norm \(O_w(\epsilon)\). Every substitution by the inverse and subsequent brackets costs a displacement \(O(\tau)\) in \(C^r\) by (1). Substitution into the leading term thus changes it by \(O_w(\tau\epsilon)\) by integrating along the displacement. Sum the displacements with the suffix substitutions to obtain the bound.
+
+Fix \(B\ge1\) with \(\|h\|_{C^r}\le B\epsilon\).
+Choose \(w\) so that \(\|h-p\|_{C^{r-1}}\le\eta\epsilon/4\),
+then \(\tau\) so that \(C_w\tau\le\min(1,\eta/4)\) in the
+preceding error estimate for the word. Thus
+\(d(W)\le(B+1)\epsilon\), independently of \(\eta\), and
+\(\|h-(W-\id)\|_{C^{r-1}}\le\eta\epsilon/2\).
+For \(H=W^{-1}(\id+h)\), (1) now gives the top estimate.
+From
+\[
+ h_0=h-(W-\mathrm{id})-\big((W-\mathrm{id})\circ H-(W-\mathrm{id})\big)
+\]
+the last difference is \(O(\epsilon^2)\) in \(C^{r-1}\), giving (6).
+
+\section{Reducing the integral norm}
+
+For any \(\delta>0\) we can now achieve a residual \(D=\mathrm{id}+f\) supported in \(B_{1/2}\), again after removing an admissible word, such that
+\[
+       \|f\|_{C^r}\le C_1\epsilon,\qquad
+       \|f\|_{W^{r,2}}\le\delta\epsilon,                             \tag{7}
+\]
+where \(C_1\) is independent of \(\delta\). Use (4) with \(b\le1/32\) small. For every \(u\) supported in \(B_{3/8}\) with \(\|u\|_{C^r}\le1/4\) put
+\[
+       V(g,u)=g(\mathrm{id}+u)g^{-1}-\mathrm{id}.
+\]
+For \(0\le a\le r\), the chain rule gives
+\[
+ \left\|D^a V(g,u)-|\det Dg^{-1}|^{1/2}(D^a u)\circ g^{-1}\right\|_\infty
+       \le C b\|u\|_{C^r}.                                        \tag{8}
+\]
+Indeed, before precomposition by \(g^{-1}\) the difference from \(u\) is the integral of \(D(g-\mathrm{id})(x+t u(x))u(x)\). All derivatives through \(r\) cost \(O(b\|u\|_{C^r})\). After substitution the derivative matrices differ from the identity by \(O(b)\), every higher derivative of the substitution is \(O(b)\), and the half-Jacobian differs from one by \(O(b)\). This argument never differentiates \(u\) beyond order \(r\).
+
+For the finite-rank operator in (4), for every \(\gamma>0\) there is \(C_{K,\gamma}\) such that componentwise
+\[
+     \|K D^a u\|_2\le \gamma\|u\|_{C^r}
+                             + C_{K,\gamma}\|u\|_{C^{r-1}}.           \tag{9}
+\]
+For \(a=r\), approximate the finitely many \(L^2\) dual tests by smooth compactly supported functions, estimating the approximation error by Cauchy–Schwarz. Integrate one derivative onto the approximating tests. For \(a<r\) the lower norm suffices directly.
+
+Choose (6) with \(\eta\) to be specified. Set \(Q_i=\mathrm{id}+i h_0/m\), \(0\le i\le m\), and \(U_i=Q_iQ_{i-1}^{-1}=\mathrm{id}+u_i\). The displacements \(u_i=(h_0/m)\circ Q_{i-1}^{-1}\) are supported in \(B_{3/8}\) with
+\[
+     \|u_i\|_{C^r}\le C\epsilon/m,\qquad
+     \|u_i\|_{C^{r-1}}\le C\eta\epsilon/m .
+\]
+Both terms inside the norm in (8) vanish off
+\(gB_{3/8}\subset B_{1/2}\), so the same estimate holds in
+\(L^2\) up to a fixed volume factor. Take \(\gamma=b\)
+in (9) and then \(0<\eta\le\min(1,b/(1+C_{K,b}))\).
+Summing over the finitely many coordinates in (4), (8) and (9)
+gives
+\(\|\mathbb E_g V(g,u_i)\|_{W^{r,2}}\le Cb\epsilon/m\).
+
+Choose \(g_i\) independently from (4) and put
+\[
+ D_0=1,\quad D_i=(g_i U_i g_i^{-1})D_{i-1},\quad
+ Z_i=D_i-D_{i-1}=V(g_i,u_i)\circ D_{i-1}.
+\]
+Since each conjugated displacement is \(O(\epsilon/m)\) in \(C^r\), (1) gives \(d(D_i)\le C_1\epsilon\) uniformly in \(i,m\), by iterating \(1+C d(D_i)\le(1+C d(D_{i-1}))(1+C'\epsilon/m)\).
+As long as (1) applies,
+\(1+C d(D_i)\le(1+C'\epsilon/m)^i\le\exp(C'\epsilon)\).
+Taking \(\epsilon\) small closes the induction. In particular,
+\(\inf_x|\det D(D_i)(x)|^{1/2}\ge1/2\) for every prefix,
+uniformly in the choices of the \(g_i\).
+Each \(D_i\) has support in \(B_{1/2}\). Composition on the right by \(D_{i-1}\) costs a bounded factor on \(W^{r,2}\), by the chain rule and change of variables. Conditional on the past, \(D_{i-1}\) is fixed. Thus the conditional mean of \(Z_i\) has \(W^{r,2}\) norm at most \(Cb\epsilon/m\) and \(Z_i\) itself at most \(C\epsilon/m\). After subtracting these means, the differences are orthogonal in mean square, since the earlier difference is measurable with respect to the past of the later one. Consequently some choice gives
+\[
+         \|D_m-\mathrm{id}\|_{W^{r,2}}\le C(b+m^{-1/2})\epsilon.
+\]
+Choose \(b\) small and \(m\) large in terms of \(\delta\). Equation (2), applied to \(H=U_m\cdots U_1\), proves (7) with \(D=D_m\). All choices of the actual \(g_i\) come from the same fixed finite list.
+
+\section{Concentrating the large derivatives}
+
+For a bounded open set \(O\), write \(d_O(x)=\operatorname{dist}(x,O^c)\). Take maximal dyadic cubes \(Q\) with \(8Q\subset O\), using closed cubes and concentric dilations. They cover \(O\) with disjoint interiors. At every point of \(2Q\), \(d_O\) is comparable to the side \(l_Q\), by the containment and the failure of the condition for the parent. Thus the \(2Q\) have bounded overlap, by comparing volumes of nearby disjoint interiors. A nonnegative smooth bump equal to one on the unit cube and supported in its concentric \(5/4\) enlargement, rescaled on each cube and divided by the sum of these bumps, gives a partition \(\rho_Q\) on \(O\) satisfying
+\[
+      \operatorname{supp}\rho_Q\subset(5/4)Q,\qquad
+      \|D^a\rho_Q\|_\infty\le C_a l_Q^{-a}.                         \tag{10}
+\]
+The derivative bounds follow by the quotient rule and local comparability.
+
+For a finite positive measure \(\nu\), let \(M\nu(x)=\sup_{B\ni x}\nu(B)/|B|\) with open balls. For \(t>0\) we have \(|\{M\nu>t\}|\le C_n\nu(\mathbb R^n)/t\). Cover any compact subset of the level set by finitely many witnessing balls. Greedily retain disjoint balls in order of decreasing radius. Triple enlargements cover the original balls. Sum the mass bounds and exhaust the open level set.
+
+Fix \(a>0\) small. We claim that \(f\) in (7) can be written \(f=v+h_1\) with
+\[
+ \|v\|_{C^r}\le Ca\epsilon,\quad \|h_1\|_{C^r}\le C_2\epsilon,\quad
+ D^j h_1|_{E^c}=0\quad(0\le j\le r)                               \tag{11}
+\]
+for an open \(E\subset B_{5/8}\) of arbitrarily small volume once \(\delta\) is chosen sufficiently small. Put \(E=\{M(|D^r f|\,dx)>a\epsilon\}\). Cauchy–Schwarz and the maximal inequality give \(|E|\le C\delta/a\). Outside \(B_{5/8}\) every contributing ball has radius at least \(1/16\), so its average is at most \(C\delta\epsilon\). Both fields will be supported in \(B_{5/8}\).
+
+Let \(S_s\) be convolution at radius \(s\) with a smooth signed kernel of mass one reproducing polynomials through degree \(r\). One may combine \(r+1\) distinct dilates with scaling factors in \((0,1]\) of a bump of mass one, weighting the dilates by the Lagrange coefficients for evaluation at zero. Set \(v=f\) off \(E\), and on \(E\) use the partition (10) there to put
+\[
+                   v=\sum_Q \rho_Q S_{l_Q} f .
+\]
+Fix \(x\in E\) and set \(d=d_E(x)\). The active scales are
+comparable to \(d\). A single open ball \(J=B(x,Cd)\), with
+\(C>1\) fixed, contains all active kernel supports and meets
+\(E^c\). Applying the maximal bound at a point of \(J\cap E^c\)
+gives \(\fint_J|D^r f|\le a\epsilon\).
+Here \(\fint\) denotes an average.
+Write \(P=\fint_J T_y^{r-1} f\,dy\) for the average Taylor polynomial of degree \(r-1\). Taylor's integral remainder gives
+\[
+ \fint_J|f-P|
+   \le C d^r\int_0^1\fint_J\fint_J |D^r f((1-t)y+t z)|\,dy\,dz\,dt
+   \le C d^r a\epsilon .
+\]
+In the second inequality change the variable \(y\) for \(t\le1/2\), \(z\) otherwise. The inverse Jacobian is at most \(2^n\). Subtract the same polynomial from the partition formula before differentiating. A derivative of order \(k\) on any kernel at \(x\) costs at most \(C d^{-k}\fint_J|f-P|\) on the remainder. With (10), bounded overlap and \(D^rP=0\) this gives \(|D^r v|\le Ca\epsilon\) on \(E\).
+
+To check extension use the degree-\(r\) Taylor polynomial of \(f\) at \(x\), held fixed when evaluating derivatives. On \(J\) its error is at most \(C d^r\omega(Cd)\), where \(\omega\) is the modulus of continuity of \(D^r f\). The same argument yields
+\[
+         |D^j(f-v)(x)|\le C d^{r-j}\omega(Cd)
+                              \quad(0\le j\le r).
+\]
+The derivatives extend by zero on \(E^c\), and for \(j<r\) they are \(o(|x-x_0|)\) at every \(x_0\in E^c\), proving inductively that these are the actual derivatives there. On \(E^c\) the top derivative of \(f\) is bounded by \(a\epsilon\) by shrinking balls. For \(x\in B_{5/8}\) choose a point \(y\) on the unit sphere
+with \(|x-y|\le1\). All jets of \(v\) vanish at \(y\).
+Integrating successively along \([y,x]\) gives
+\(\|D^jv\|_\infty\le\|D^rv\|_\infty\) for \(j<r\).
+
+Taylor at a nearest point of \(E^c\) gives
+\[
+ |D^j h_1(x)|\le C\epsilon\, d_E(x)^{r-j}
+ \quad(x\in E,\ 0\le j\le r).                                     \tag{12}
+\]
+This improves to \(o(d_E(x)^{r-j})\) for the individual field as the distance tends to zero. With \(H_1=\mathrm{id}+h_1\) we have the exact product
+\[
+        D=G_0 H_1,\qquad G_0=\mathrm{id}+v\circ H_1^{-1},
+             \qquad d(G_0)\le Ca\epsilon .                          \tag{13}
+\]
+Both factors are diffeomorphisms by smallness.
+For \(a\le1\) take \(C_2=C_1+C\), independently of \(\delta\).
+The map \(H_1\) fixes \(E^c\) pointwise. Hence both \(H_1\)
+and \(G_0\) fix the complement of \(B_{5/8}\).
+By (1), \(d(H_1^{-1})\le CC_2\epsilon\), so precomposition
+of \(v\) by \(H_1^{-1}\) costs a bounded factor in \(C^r\).
+
+\section{An assignment lemma at all spatial scales}
+
+Given \(0<\theta\le1\), choose \(F\) as in (5) with sufficiently large \(L_0\) depending only on \(n,\theta\), including the identity. There exists \(v_1>0\) such that for any open \(O\subset B_1\) of measure at most \(v_1\) and the cubes \(Q\) of (10), there are weights
+\[
+ p_{Qg}\ge0,\qquad \sum_{g\in F}p_{Qg}=1,\qquad
+ \sum_{Q,g}p_{Qg}\,1_{g(2Q)}(x)\le\theta\quad\hbox{for every }x.     \tag{14}
+\]
+The indicator bound includes boundaries. The assignments may depend on \(O\).
+
+For any finite subfamily and a probability measure \(\mu\), put
+\[
+ \lambda_Q=\min_{g\in F}\mu(g(2Q)),\qquad
+ L(B)=\sum_{Q:2Q\subset B}\lambda_Q,\qquad
+ H(x)=\sup_{B\ni x} L(B)/|B|.
+\]
+Let \(D\ge1\) bound the overlap of the closed \(2Q\), and put
+\(\omega_n=|B_1|\). For an open ball \(B=B(z,s)\) we have
+\[
+   L(B)\le D\mu(gB)\le D\mu(B(gz,2s))
+\]
+for every \(g\), by injectivity and the uniform Lipschitz bound
+two. For \(S_t=\{H>t\}\), this gives
+\(\bigcup_g gS_t\subset\{M\mu>t/(2^nD)\}\).
+Take \(t\ge\max\{2^nD/\omega_n,6^nD/v_0\}\).
+Since \(\sum_Q\lambda_Q\le D\), every witnessing ball has
+radius below \(1/2\) and meets \(B_1\). Thus \(S_t\subset B_2\).
+Since the identity is among the actors, the maximal estimate
+gives \(|S_t|\le6^nD/t\le v_0\). Applying (5) now yields
+\[
+                      |S_t|\le C/(L_0t).                           \tag{15}
+\]
+The constants here are independent of \(F,L_0,t\).
+
+Discard cubes with \(\lambda_Q\le C_n t|Q|\), at total cost \(C_n t|O|\). Choose \(C_n\) larger than the volume ratio of the ball of radius \(2\sqrt n\, l_Q\) to \(Q\). For every remaining cube this ball about its center is a witness. Enlarge concentrically to a witnessing ball of radius at least the starting radius and greater than half the supremum of witnessing radii there. The supremum is finite. Greedily retain disjoint balls in order of decreasing radius. Every remaining \(2Q\) is contained in the fourfold enlargement of a retained ball \(B\) of at least that cube's chosen radius. By the supremum condition \(L(4B)\le t|4B|\). Since the retained balls are disjoint subsets of \(S_t\),
+\[
+       \sum_Q\lambda_Q\le C_n t |O|+\sum_{B\ {\rm retained}}L(4B)
+                          \le C_n t|O|+C/L_0.
+\]
+Choose \(L_0\) first to make the last term at most \(\theta/2\), then \(F,v_0,t\) as above, then \(v_1\) small enough for the other term.
+
+For finitely many cubes there are finitely many incidence patterns of the sets \(g(2Q)\). Select one point of each pattern. As the weights vary over the product of row simplices, their overlap values at these points form a compact convex set. If it misses the lower orthant of vectors with every coordinate \(\le\theta\), a strictly separating functional has nonnegative coefficients by unboundedness of the orthant downwards. Normalize them to form a probability measure at the selected points. The minimum of the resulting functional on the overlap values is \(\sum_Q\lambda_Q\), contradicting the bound. Here strict separation follows directly by joining closest points of the compact convex set and the closed orthant. For countably many cubes take a diagonal subsequence of the solutions on finite initial segments. All finite partial overlap bounds pass to the limit, proving (14) by nonnegativity.
+
+\section{Controlling the actual arguments of the fragments}
+
+Choose \(F\) by (14) and write \(F=\{g_1,\ldots,g_N\}\), including the identity. Enlarge the open set of (11) before choosing the cubes, by setting
+\[
+                    O=\bigcup_{g,k\in F}g^{-1}k E .
+\]
+We have \(E\subset O\subset B_1\) by the small displacements of the maps and their inverses, and \(|O|\le C N^2 |E|\). Thus \(|O|\le v_1\) once (7) is sufficiently strong. The displacement \(h_1\) and all its derivatives through order
+\(r\) vanish on \(E^c\). Its closed support lies in
+\(\overline E\). We use \(O\) for the partition and \(E\) for
+the pointwise displacement estimates.
+If \(E\) is empty no transport is needed.
+
+Use the partition (10) on \(O\) and the weights (14). Put
+\[
+   h_i^*=\sum_Q p_{Qg_i}\rho_Q h_1,\qquad
+   Q_i^*=\mathrm{id}+\sum_{j\le i}h_j^*,\qquad Q_0^*=\mathrm{id}.
+\]
+Extend by zero for the fields, hence by the identity for the maps, off \(O\). On \((5/4)Q\), \(d_E\le d_O\le C l_Q\). From (10) and (12),
+\[
+ |D^k(\rho_Q h_1)|\le C\epsilon l_Q^{r-k}\quad(0\le k\le r).        \tag{16}
+\]
+In fact the coefficient is \(o(1)\) as \(l_Q\to0\) for each fixed field, by the last observation in (12). For each \(s>0\) only finitely many cubes have \(l_Q\ge s\),
+by disjointness of their interiors. Every finite sum over smaller
+cubes with coefficients in \([0,1]\) has \(C^r\) norm at most the
+overlap bound times
+\(\sup_{l_Q<s}\|\rho_Qh_1\|_{C^r}=o(1)\).
+Thus the series converges in \(C^r\), and every jet of each
+\(h_i^*\) through order \(r\) vanishes on \(E^c\).
+Every partial sum of the \(h_j^*\) is bounded by \(C\epsilon\) in \(C^r\) since the sum of its weights on any cube is at most one. It also has pointwise size at most \(C\epsilon d_E^r\), since it is a scalar multiple in \([0,1]\) of \(h_1\). Thus \(Q_i^*\) are diffeomorphisms, \(Q_N^*=H_1\), and \(V_i=Q_i^*(Q_{i-1}^*)^{-1}\) has displacement \(h_i^*\circ(Q_{i-1}^*)^{-1}\) of \(C^r\) norm \(O(\epsilon)\).
+
+Define \(\Phi_0=\mathrm{id}\), \(\Phi_i=(g_iV_i g_i^{-1})\Phi_{i-1}\). By (1), after decreasing the allowed \(\epsilon\) depending on \(N\), we have \(d(\Phi_i)\le1\) for every \(i\). Each \(Q_i^*\) fixes \(E^c\) pointwise, hence so does \(V_i\).
+Thus \(\supp\Phi_i\subset\bigcup_{j\le i}g_j\overline E
+\subset B_{21/32}\).
+For the much better bound needed in (3), write
+\[
+ \begin{aligned}
+     W_i&=g_i^{-1}\Phi_{i-1},\qquad T_i=(Q_{i-1}^*)^{-1}W_i,\qquad
+     Z_i=h_i^*\circ T_i,\\
+     \Phi_i-\Phi_{i-1}
+        &=g_i(W_i+Z_i)-g_i(W_i)
+           =\int_0^1 Dg_i(W_i+tZ_i)Z_i\,dt .
+ \end{aligned}                                                       \tag{17}
+\]
+The positive-order derivatives of \(W_i,T_i\) through \(r\) and all derivatives of \(Z_i\) through \(r\) are uniformly bounded, independently of \(N\), by the preceding estimates. Consequently at each \(x\)
+\[
+ \max_{j\le r}|D^j(\Phi_i-\Phi_{i-1})(x)|
+        \le C \max_{j\le r}|D^j h_i^*(T_i x)|,                    \tag{18}
+\]
+with \(C\) independent of \(F,N\). In every term of the differentiated integral one factor comes from the final \(Z_i\).
+
+Fix \(x\) and let \(y_i=g_i^{-1}x\), \(R=\max_k d_E(y_k)\). If \(R=0\), all \(T_i x=y_i\) and the right side of (18) vanishes, by induction. Otherwise
+\[
+                  d_O(y_i)\ge c R\quad\text{for every }i,           \tag{19}
+\]
+since \(g_i^{-1}g_k E\subset O\) and all \(g_i^{-1}g_k\) are uniformly bi-Lipschitz. We have
+\[
+                     |T_i x-y_i|\le C_N\epsilon R^r.               \tag{20}
+\]
+Indeed if \(|\Phi_{i-1}x-x|\le B\epsilon R^r\), then \(|W_i x-y_i|\le C B\epsilon R^r\). Also \(|Q_{i-1}^* y_i-y_i|\le C\epsilon R^r\). The inverse Lipschitz bound proves \(|T_i x-y_i|\le C(1+B)\epsilon R^r\). Thus \(d_E(T_i x)\le 2R\) for small enough \(\epsilon\), since \(R\) is bounded. By (17) the current increment in value has size at most \(C\epsilon R^r\), closing the induction starting at \(B=0\) and increasing it by a fixed constant at each step.
+
+Whenever \(T_i x\in(5/4)Q\), (19)–(20) imply \(d_O(T_i x)\ge cR/2\), so \(l_Q\ge c' R\). A further decrease of \(\epsilon\) ensures \(|T_i x-y_i|<l_Q/4\), giving \(x\in g_i(2Q)\). Put \(\mathcal A_i(x)=\{Q:T_i x\in(5/4)Q\}\).
+By (16)--(18) and telescoping, for \(R>0\) we obtain
+\[
+\begin{aligned}
+ \max_{j\le r}|D^j(\Phi_N-\id)(x)|
+ &\le C\epsilon \sum_i\sum_{Q\in\mathcal A_i(x)}p_{Qg_i}\\
+ &\le C\epsilon\sum_Q\sum_i p_{Qg_i}1_{g_i(2Q)}(x)
+ \le C\epsilon\theta.
+\end{aligned}
+\]
+For \(R=0\) the left side vanishes. Taking the supremum gives
+\[
+            d(\Phi_N)\le C_3\theta\epsilon                         \tag{21}
+\]
+with \(C_3\) independent of \(N,\theta\). No movement estimate depends on a modulus of continuity of the highest jet.
+
+Apply (2) to the factorization \(D=G_0 V_N\cdots V_1\), with the identity acting on \(G_0\). The residual \(Y'=G_0\Phi_N\) fixes \(B_1^c\).
+With the choices below, (1), (13) and (21) give
+\(d(Y')\le\epsilon/4+O(\epsilon^2)\le\epsilon/2\).
+
+First fix the compression and the uniform derivative bounds on all changes of coordinates. The estimates (6), (7), (11), (18) have constants independent of the later choices of how small the integral norm must be. Choose \(a,\theta\) small enough for (13) and (21) to give \(d(G_0),d(\Phi_N)\le\epsilon/8\). Choose \(L_0,F,v_0,t,v_1\) for (14). Now require \(|E|\le v_1/(C N^2)\) using (7) with \(\delta\) sufficiently small. For (7), choose its own \(b,m\), then \(\eta\) from its finite-rank error, then \(w,\tau\) for (6). Finally take \(\epsilon\) small enough for all the finitely many required tests. In particular constants in (20) can depend on \(N\), and constants on moving entries in the low word can depend on \(\tau\). These constants have no effect on the factor \(1/2\) in (3).
+
+\section{An exact finite word}
+
+Apply (3) at successive sizes \(2^{-k}\epsilon\), \(k\ge0\), taking \(\epsilon=d(Y)>0\). We have
+\[
+            Y=W_0 W_1\cdots W_k Y_{k+1},\qquad d(Y_{k+1})\to0.
+\]
+In every row use fixed slots as in Section~1. The following argument keeps all final moving entries bounded linearly in \(\epsilon\).
+Set \(Y_0=Y\) and use \(Y_k=W_kY_{k+1}\) throughout.
+
+Convert each bracket of two small entries to three with smooth fixed entries. Let \(A\) be a fixed compactly supported smooth diffeomorphism displacing the common support ball from itself, for instance a cutoff translation flow. For \(x,y\) supported in the ball,
+\[
+     [x,y]=[[x,A],y]=[x,A][y,A][A,yx],\qquad
+     [z,A]=[A^{-1},A z A^{-1}].                                    \tag{22}
+\]
+The first equality uses commutation of \(A x^{-1}A^{-1}\) with \(y\), and the rest follow by multiplication. The same last identity handles a fixed second entry. We may therefore write
+\[
+        W_k=\prod_{i=1}^m [A_i,b_{ki}],\qquad
+        d(b_{ki})\le C\epsilon\,2^{-k}
+\]
+for fixed smooth \(A_i\) and fixed \(m\). All maps have support in a fixed compact ball.
+
+Products of any finite number of small letters with sufficiently small sum of displacement norms have displacement bounded by a constant times that sum, by (1). Infinite products with summable norms converge in \(C^r\) in either order. With new letters on the left, each incremental difference of maps is bounded by the norm of the new letter times a uniform constant, because the earlier products have bounded derivatives. Limits with sufficiently small total norm are diffeomorphisms by the inverse function theorem and the contraction argument for a small perturbation of the identity. For new letters on the right apply the argument to inverses. Inversion is continuous here by the uniform inverse Lipschitz bound for convergence of values, followed by differentiating the inverse identity inductively. This also justifies all tail estimates below.
+
+Set \(b_i^{(k)}=b_{ki}b_{k+1,i}\cdots\) and \(C_k=\prod_i[A_i,b_i^{(k)}]\). Then \(C_k\to1\) and \(C_0\) is already of the required form. Expand each \([A_i,b]\) as \((A_i b A_i^{-1})b^{-1}\). The words \(C_k\) and \(W_k C_{k+1}\) now consist of the same \(4m\) labeled small letters in different orders, using \(b_i^{(k)}=b_{ki}b_i^{(k+1)}\) and reversing the order for inverses. Each letter is \(O(\epsilon 2^{-k})\). Swapping adjacent letters replaces \(P=LxyR\) by \(Q=LyxR\), giving \(P^{-1}Q=R^{-1}[y^{-1},x^{-1}]R\). Telescope these swaps. Thus
+\[
+      E_k=C_k^{-1} W_k C_{k+1}
+\]
+is a product of a fixed number \(H\ge1\) of commutators, padded with identities if needed, with both entries \(O(\epsilon 2^{-k})\). The conjugating words have bounded length and all their entries are small. Write \(E_k=c_{kH+1}\cdots c_{(k+1)H}\), with
+\(c_j=[x_j,y_j]\), and put \(p=2^{-1/H}\).
+For \(1\le s\le H\) define
+\[
+  R_{kH+s}=c_{kH+s}\cdots c_{(k+1)H}C_{k+1}^{-1}Y_{k+1}.
+\]
+Then \(R_{kH+1}=C_k^{-1}Y_k\). Hence \(Y=C_0R_1\) and
+\(R_j=c_jR_{j+1}\) for every \(j\ge1\).
+By (1) and the fixed row width,
+\(d(R_j)+d(x_j)+d(y_j)\le C'\epsilon p^j\).
+
+Take a ball \(D_0\) with the common support strictly in its interior. Choose \(0<\lambda<1\) with \(p<\lambda^{r-1}\) and a center \(z\) so far away that the images \(D_j\) of \(D_0\) under the successive powers of \(x\mapsto z+\lambda(x-z)\) are pairwise disjoint. Indeed the distance of consecutive centers is \((1-\lambda)\lambda^j\) times the original distance to \(z\), greater than the sum of the radii for \(z\) far enough, and the centers are ordered on a line. Let \(T\) agree with that similarity on these balls. A compactly supported smooth cutoff of the contracting linear flow on a neighborhood of their convex hull gives such a diffeomorphism.
+
+Using the identification by \(T^j\), define
+\[
+  U|_{D_j}=R_{j+1}\ (j\ge0),\qquad
+  X|_{D_j}=x_j,\quad Z|_{D_j}=y_j\ (j\ge1)
+\]
+with the maps equal to the identity elsewhere. The tail estimates give \(d(R_j)\le C\epsilon p^j\). A displacement derivative of order \(k\) rescaled to \(D_j\) acquires the factor \(\lambda^{j(1-k)}\), so the displacement norms there are \(O(\epsilon(p/\lambda^{r-1})^j)\). The finite truncations of these disjointly supported maps therefore converge in \(C^r\), including at \(z\), and \(U,X,Z\) are \(O(\epsilon)\) perturbations of the identity.
+On \(D_0\), \([U,T]\) acts as \(R_1\), and on \(D_j\) for \(j\ge1\) as \(R_{j+1}R_j^{-1}=c_j^{-1}\). Thus \([U,T][X,Z]\) is exactly \(R_1\) on the original ball and the identity elsewhere. Use (22) on \([U,T]\) and \([X,Z]\), choosing a new fixed displacer
+for a ball containing the packed supports. This gives a finite
+word with fixed smooth first entries. For \(Y=\id\) take every
+moving entry equal to \(\id\).
+
+Choose a ball containing the supports of all entries in this word,
+uniformly in \(Y\). Let \(S_t\) be a compactly supported smooth
+isotopy from \(\id\) to a map \(S\) displacing this ball. For each
+bracket we have
+\[
+      [A_j,b_j]=[[A_j,S],b_j]
+\]
+because \(SA_j^{-1}S^{-1}\) commutes with \(b_j\).
+The new first entry is joined to \(\id\) by \([A_j,S_t]\).
+After decreasing \(c\), each moving entry admits its straight
+displacement isotopy. Enlarge the ball to contain these isotopies.
+
+Conjugate the entries and their paths by a fixed compactly
+supported smooth radial diffeomorphism fixing \(B_1\) pointwise
+and carrying the enlarged ball into the interior of \(B_R\).
+A sufficiently long finite time of an inward radial flow, stationary
+on \(B_1\) and outside a larger ball, does this. Conjugation fixes
+\(Y\), and the fixed conjugation estimate preserves the linear
+bound after changing its constant.
+
+\section{Passing to a manifold}
+
+For a smooth boundaryless manifold of positive dimension and compactly supported isotopies, cover a common compact support by finitely many smaller coordinate balls whose fixed enlargements are coordinate balls as well. For an increment sufficiently close to the identity, start with the increment as remainder. In each chart multiply its coordinate displacement by a fixed bump equal to one on the smaller ball and supported in an intermediate ball. This gives a diffeomorphism \(a\) near the identity. Replace the remainder \(g\) by \(a^{-1}g\). Each step keeps all previously fixed points fixed and fixes the next smaller ball. For inputs close enough, continuity of these finitely many operations makes every chart displacement pass the Euclidean test after fixed rescaling. The final remainder is the identity.
+For each intermediate ball use a prescribed enlargement still
+inside its chart. By the construction at the end of Section~8,
+the isotopies of the entries also fit in that enlargement.
+ Apply the result in each chart, extend by the identity, and use a finite subdivision of the isotopy into such increments. This proves perfectness of the compactly isotopic identity component.
+
+On a nonempty connected manifold of positive dimension, this
+component is simple. Indeed a nonidentity element \(s\) in a
+normal subgroup displaces some open ball \(U\). For each of the
+preceding chartwise commutators, carry the common compact support
+of its two entries into \(U\) by an element of the component.
+To do this, first choose a compactly supported isotopy carrying
+the chart center into \(U\), using cutoff translations along a
+path in finitely many charts. Precompose its final map with a
+contraction inside the original chart taking the two supports
+into a sufficiently small neighborhood of the center. For the
+transported pair \(x,y\) we have \([x,y]=[[x,s],y]\) by
+disjointness. This lies in the normal subgroup. Conjugating
+back and using the factorization proves simplicity.
+
+On the line, every compactly supported diffeomorphism is
+increasing, and straight interpolation with the identity
+gives a compactly supported isotopy. In particular the full
+compactly supported \(C^2\) group of the line is simple.
+
+\section{Small entries on both sides}
+
+\begin{corollary}\label{cor:small}
+The threshold \(c\) of Theorem~\ref{thm:main} can be chosen so that
+each such \(Y\) also admits a product of at most \(4J\)
+commutators \([u_l,v_l]\) with \(u_l,v_l\in G\) supported in \(B_R\)
+and
+\[
+       d(u_l)+d(v_l)\le K\sqrt{d(Y)}
+\]
+for a fixed \(K>0\).
+\end{corollary}
+
+\begin{proof}
+First suppose a fixed entry \(A\) is time one of a smooth compactly
+supported autonomous flow \(A^t\). For \(d(b)\le\epsilon\) take
+\(m=\lceil\epsilon^{-1/2}\rceil\) when \(\epsilon>0\), and put
+\[
+    a=A^{1/m},\qquad b_j=a^jba^{-j},\qquad
+    P=b_1\cdots b_{m-1},\qquad B=bP .
+\]
+Since \(a B a^{-1}=P b_m\), there are exact equalities
+\[
+    [a,B]=P b_m P^{-1} b^{-1},\qquad
+    [A,b]=[b_m,P][a,B].
+\]
+The conjugates \(b_j\) for \(0\le j\le m\) have displacement norm
+\(O(\epsilon)\), uniformly by the smooth flow on a compact time
+interval. Write \(d(b_j)\le D\epsilon\). Appending factors on the right
+in (1) bounds the displacement of every prefix of length \(k\)
+by \(kD\epsilon\exp(CDk\epsilon)\). Thus
+\(d(P)+d(B)=O(m\epsilon)\). We also have \(d(a)=O(1/m)\).
+For \(0<\epsilon\le1\) we have \(m\epsilon\le2\sqrt\epsilon\)
+and \(1/m\le\sqrt\epsilon\).
+If \(\epsilon=0\) the identity entries suffice.
+
+For general \(A\) choose a compactly supported translation flow
+with time-one map \(T\) carrying \(\supp A\) away from the fixed ball
+supporting \(b\). A cutoff of a constant field along the swept
+corridor suffices. The map \(T A^{-1}T^{-1}\) commutes with \(b\). Put
+\(U=A T A^{-1}\), \(V=T^{-1}\), both time-one maps of autonomous flows.
+Then
+\[
+              [A,b]=[UV,b]=[U,VbV^{-1}][V,b].
+\]
+Apply the preceding identity twice, observing that \(d(VbV^{-1})\)
+is \(O(\epsilon)\). This uses a common compact set over the fixed list
+of first entries. The same final radial conjugation as in Section~8
+gives the prescribed enlargement.
+In these applications \(\epsilon\) may be taken to be a fixed
+multiple of \(d(Y)\), uniformly over the finite list. Decrease
+\(c\) to meet all the smallness requirements.
+\end{proof}
+
+\section{Application to the normal map}
+Let \(\Gamma^r_n\) be the topological groupoid of germs of local \(C^r\)
+diffeomorphisms of \(\R^n\), in which each fixed local representative
+defines an open sheet parametrized by its source. Set
+\[
+   F^r_n=\operatorname{hofib}\!\left(
+        B\Gamma^r_n\xrightarrow{\,D\,} B\GL_n(\R)\right).
+\]
+Differentiation at the source defines the normal map for \(r\ge1\).
+Take the homotopy fiber at the object vertex of the linear group.
+Both classifying spaces use the fat realization of the nerve.
+
+\begin{corollary}\label{cor:connect}
+For every integer \(1\le r<\infty\) and \(n\ge1\) the space \(F^r_n\)
+is \((n+1)\)-connected. In particular \(F^2_1\) is \(2\)-connected.
+\end{corollary}
+
+\begin{proof}
+Haefliger's connectivity theorem gives \(n\)-connectivity of
+\(F^r_n\). For the compact-support Mather--Thurston comparison,
+write \(D_m\) for the group of \(C^r\) diffeomorphisms of \(\R^n\)
+supported in \(B_m\), with its \(C^r\) topology. Use the simplicial
+model
+\[
+  \mathcal X_\bullet=\varinjlim_m
+  \bigl(\operatorname{Sing}_\bullet(D_m)/D_m^\delta\bigr),
+  \qquad H_*(\mathcal X_\bullet;\mathbb Z)
+       \cong H_*(\Omega^n F^r_n;\mathbb Z).
+\]
+Here the isomorphism is the Euclidean comparison
+\cite[Main Theorem, p.~36]{Mather},
+\cite[Theorem~3.1 and equation~(2)]{N},
+\cite[Theorem~1.8 and Note~1.10]{Mei}. On the union of the \(D_m\) use the final topology of the stages.
+Every compact subset is contained in one stage. Otherwise a
+sequence of points of strictly increasing least stages would
+have all of its subsets closed, by finite intersection with each
+stage, contradicting compactness. The induced topology on each
+stage is the \(C^r\) topology, as is also seen by restriction
+of the local \(C^r\) topology. Thus each singular simplex has
+one compact support. The discrete group acts by constant
+right translations. Inversion exchanges this convention
+with the left action. Each simplex has a unique representative
+equal to \(\id\) at its first vertex, obtained by multiplying on the
+right by the inverse of its value there. Faces are restricted and
+then normalized in the same way. Thus there is one vertex, and the
+edges are precisely paths starting at \(\id\) with common compact
+support along the path.
+
+Let the path group consist of these paths modulo homotopies
+relative to both endpoints, with pointwise multiplication.
+Each homotopy is required to have one compact support.
+
+We prove that the path group is perfect. For a representative
+\(p\) and \(0\le j<m\) put
+\[
+  q_j(t)=p((j+1)t/m)\,p(jt/m)^{-1}.
+\]
+Then \(q_{m-1}\cdots q_0=p\) pointwise. All these paths stay
+arbitrarily close to \(\id\) in \(C^r\) once \(m\) is large,
+by continuity of \((s,t)\mapsto p(s)p(t)^{-1}\) on the compact
+square. Use a fixed spatial rescaling of the common support ball
+to apply Corollary~\ref{cor:small} to each piece.
+For a piece ending at \(Y\), write \(Y=\prod_l[u_l,v_l]\) as above.
+Lift each entry by its straight displacement path. All partial
+products and the entire pointwise product of the commutator paths
+stay in a fixed convex displacement neighborhood of the identity,
+by (1) and the bound \(O(\sqrt{d(Y)})\). For this choose the original
+pieces sufficiently small. A \(C^1\) displacement bound less than
+\(1/2\) gives such a neighborhood, since every interpolant there
+is a diffeomorphism. Straight interpolation between the piece and
+the product of commutator paths is a homotopy relative endpoints.
+Thus every path class is a finite product of commutators.
+
+Each edge gives a first homology class. A homotopy relative to
+the endpoints gives equal classes by dividing the parameter
+square into two triangles. Its constant sides normalize to
+degenerate edges. For two paths \(p,q\) starting at \(\id\), the
+triangle \(0\le s\le t\le1\) with value \(p(s)q(t)\) has normalized
+faces \(p,pq,q\) in that order. Thus \([pq]=[p]+[q]\).
+This gives a surjection from the path group to
+\(H_1(\mathcal X_\bullet;\mathbb Z)\), since there is only one
+vertex. Perfectness makes this homology group zero.
+The space \(\Omega^n F^r_n\) is connected and has abelian
+fundamental group \(\pi_{n+1} F^r_n\). The comparison and the
+degree-one Hurewicz theorem give \(\pi_{n+1} F^r_n=0\).
+\end{proof}
+
+For \(n=1\) the range in Corollary~\ref{cor:connect} is \(2n\).
+For \(n\ge2\), the next group to examine is \(H_2(\mathcal X_\bullet;\mathbb Z)\).
+More generally, if all preceding positive homology groups of
+\(\mathcal X_\bullet\) vanish, the next group \(H_j(\mathcal X_\bullet;\mathbb Z)\)
+identifies with \(\pi_{n+j}F^r_n\) by the same comparison and the
+first Hurewicz theorem. The arguments above establish the first
+step of this sequence.
+
+\paragraph{Formal verification.}
+The companion source archive \texttt{Critical-order-Lean.zip} gives
+a second route from the local theorem to the framed space. The
+scalar estimate and the passage to all dimensions meet in
+\texttt{Gap/QScalar.lean}. The two commutator bounds,
+perfectness of the path group and simplicity of the group of
+endpoints are stated in \texttt{Gap/Perfect.lean}.
+In \texttt{Gap/Main.lean} the real-line conclusions use the
+literal support and differentiability predicates and a finite
+ordered product of commutators. Finally
+\texttt{Gap/Answer.lean} proves the geometric conclusion in the
+path fiber by direct comparison with compactly supported plots.
+These statements have no external spectral or foliation hypothesis.
+The formal and written proofs use different implementations of
+several estimates. In particular the formal choice of factors in
+Section~4 proceeds by controlling the next inner product with the
+current sum at each step. It gives the same square-root and
+linear terms as the mean-square argument.
+
+\appendix
+\section{A direct proof of the local averaging estimate}\label{sec:elementary}
+
+We prove (4) in every dimension using fractional linear maps of the
+line. Both the operator bound and the size of the motions may be
+prescribed in advance.
+For related restricted spectral gap statements see
+\cite[Theorem~1.3]{BY} and \cite[Corollary~C]{BISG}.
+The proof here is independent of both results.
+
+The argument estimates an average of matrix coefficients at
+each spatial scale. We can take a different power of the averaging
+operator at each scale while keeping the original finite distribution
+fixed. A calculation with two powers of a self-adjoint operator
+then gives the required norm estimate. The passage to higher
+dimensions will use independent choices in the coordinates.
+
+\subsection{The estimate on the line}
+
+Work in the real Hilbert space \(H=L^2(\R,dx)\). For
+\(A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\mathrm{SL}_2(\R)\), put
+\[
+       g_A(x)=\frac{ax+b}{cx+d},\qquad
+       V_A f(x)=\frac{f(g_A(x))}{|cx+d|}.
+\]
+Values at a pole are immaterial. Since \(g_A'(x)=(cx+d)^{-2}\),
+change of variables off the pole gives an isometry.
+In this convention \(V_A V_B=V_{BA}\) and \(V_A^*=V_{A^{-1}}\).
+Measure distance between matrices by the maximum absolute difference
+of corresponding entries.
+
+\begin{lemma}\label{lem:ea-scalar}
+Given \(\delta,\varepsilon>0\), one can choose a finite nonempty list
+\((A_i)_{i\in I}\) in \(\mathrm{SL}_2(\R)\), each matrix within
+\(\delta\) of the identity, and finitely many bounded measurable
+functions \(u_l\) of compact support such that
+\[
+ \begin{aligned}
+   \|Tf\|_2^2&\le\varepsilon^2\|f\|_2^2+
+                    \sum_l|\langle f,u_l\rangle|^2,\\
+   \sum_l|\langle f,u_l\rangle|^2&\le2\|f\|_2^2,
+   \qquad T=|I|^{-1}\sum_{i\in I} V_{A_i}
+ \end{aligned}                                                     \tag{A1}\label{eq:ea-line}
+\]
+for every \(f\in H\) supported in \([-3,3]\).
+\end{lemma}
+
+The second inequality keeps the loss in the product argument
+independent of the number of tests. We first give a sufficient
+condition for \eqref{eq:ea-line} and then construct the matrices.
+
+For \(N\ge1\) and \(u\in\R\) use the interval and Haar vectors
+\[
+ \begin{aligned}
+   a_{N,u}&=N\,1_{[u,u+1/N)},\\
+   h_{N,u}&=\sqrt N\big(1_{[u,u+1/(2N))}-1_{[u+1/(2N),u+1/N)}\big).
+ \end{aligned}
+\]
+Thus \(\|h_{N,u}\|_2=1\). Put \(\chi(u)=\max(0,\min(1,5-|u|))\).
+Define the symmetric positive semidefinite forms
+\[
+ \begin{aligned}
+  \mathcal B_N(f,w)&=\int_\R
+      \langle f,a_{N,u}\rangle\langle w,a_{N,u}\rangle\,du,\\
+  \mathcal C_N(f,w)&=N\int_\R\chi(u)
+      \langle f,h_{N,u}\rangle\langle w,h_{N,u}\rangle\,du .
+ \end{aligned}
+\]
+Cauchy--Schwarz on each interval followed by integration in \(u\)
+gives \(\mathcal B_N(f,f)\le\|f\|_2^2\). Also
+\(\mathcal B_N(f,f)\to\|f\|_2^2\) as \(N\to\infty\). This follows
+first for continuous functions of compact support by uniform
+continuity and then for all \(f\) by the contraction just proved.
+Both vectors are norm-continuous in \(u\), as is seen by taking
+symmetric differences of intervals.
+
+For \(f\) supported in \([-3,3]\) and \emph{arbitrary} \(w\in H\),
+\[
+       \mathcal C_N(f,w)=
+           \mathcal B_{2N}(f,w)-\mathcal B_N(f,w).                \tag{A2}\label{eq:ea-detail}
+\]
+Indeed \(\langle f,h_{N,u}\rangle\) vanishes off \([-4,3]\), so
+\(\chi\) may be omitted. The average and half-difference of
+\(a_{2N,u}\) and \(a_{2N,u+1/(2N)}\) are \(a_{N,u}\) and
+\(\sqrt N h_{N,u}\), respectively. Expand and use translation
+invariance in \(u\). The position of the cutoff on the interval
+origin allows us to keep this exact identity.
+
+For a self-adjoint contraction \(T\) on \(H\) write
+\[
+  \mathcal M_{N,j}(T)=N\int_\R\chi(u)
+                  \langle T^j h_{N,u},h_{N,u}\rangle\,du.
+\]
+For even \(j\) this is nonnegative.
+
+\begin{lemma}[Two powers]\label{lem:ea-power}
+Let \(T\) be a self-adjoint contraction and \(L\ge1\).
+Suppose for some integer \(i_0\ge0\) and every integer \(J>i_0\)
+one can choose positive integers \(k_i\), \(i_0\le i<J\), with
+\[
+   \sum_{i=i_0}^{J-1} L^{2k_i}\mathcal M_{2^i,2k_i}(T)\le1.       \tag{A3}\label{eq:ea-mom}
+\]
+Then every \(f\) supported in \([-3,3]\) satisfies
+\[
+        \|Tf\|_2\le\frac{2}{L}\|f\|_2+
+                        \sqrt{\mathcal B_{2^{i_0}}(f,f)}.         \tag{A4}\label{eq:ea-low}
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(S=LT\). For any \(m\ge1\), \(y\in H\) and
+\(z=y+S^{2m}y\) we have
+\[
+                    \|S^l y\|_2\le\|z\|_2\qquad(0\le l\le2m).
+\]
+At the endpoints this follows from
+\(\langle y,S^{2m}y\rangle=\|S^my\|_2^2\ge0\).
+The squared norms are convex in the discrete index since
+\(2\|S^l y\|_2^2=2\langle S^{l-1}y,S^{l+1}y\rangle\)
+is bounded above by the sum of the neighboring squared norms.
+Also \(\id+S^{2m}\) has dense range, since any \(y\) orthogonal to
+that range satisfies \(\|y\|_2^2+\|S^my\|_2^2=0\).
+
+Now fix \(J\), take \(m\ge\max_i k_i\), and put
+\(w=S^{2m+1}y\). Then \(\|w\|_2\le L\|z\|_2\).
+For \(v=h_{2^i,u}\),
+\[
+ |\langle w,v\rangle|^2
+  =|\langle S^{2m+1-k_i}y,S^{k_i}v\rangle|^2
+  \le \|z\|_2^2 L^{2k_i}\langle T^{2k_i}v,v\rangle .
+\]
+Multiply by \(2^i\chi(u)\), integrate and use \eqref{eq:ea-mom}.
+Writing
+\[
+      D=\sum_{i=i_0}^{J-1}\mathcal C_{2^i},
+      \qquad E=\langle\,\cdot\,,\,\cdot\,\rangle-\mathcal B_{2^J},
+      \qquad B=\mathcal B_{2^{i_0}},
+\]
+we obtain \(D(w,w)\le\|z\|_2^2\). All three forms are positive
+semidefinite, and \eqref{eq:ea-detail} gives \(D(f,f)\le\|f\|_2^2\).
+Consequently
+\[
+ \begin{aligned}
+   |\langle Sf,z\rangle|
+     &=\big|\langle f,Sy\rangle+B(f,w)+D(f,w)+E(f,w)\big|\\
+     &\le\big(2\|f\|_2+L\sqrt{B(f,f)}+L\sqrt{E(f,f)}\big)\|z\|_2
+ \end{aligned}
+\]
+by Cauchy--Schwarz for the three forms. For each fixed \(J\) this
+bounds \(\|Sf\|_2\) by density. We can now send \(J\) to infinity,
+since \(E(f,f)\to0\) for this fixed \(f\). Divide by \(L\).
+\end{proof}
+
+Take \(L\ge1\) so large that \(6/L\le\varepsilon\).
+Once \eqref{eq:ea-mom} holds, \eqref{eq:ea-line} follows from
+\eqref{eq:ea-low} by a finite quadrature. Indeed, put \(N=2^{i_0}\).
+For \(f\) supported in \([-3,3]\) the integral defining
+\(\mathcal B_N(f,f)\) reduces to \([-4,3]\). On this compact interval the functions
+\(|\langle f,a_{N,u}\rangle|^2\) for \(\|f\|_2\le1\)
+are equicontinuous by norm continuity of \(a_{N,u}\).
+
+Thus there are finitely many points \(t_l\) and weights \(q_l\ge0\)
+such that \(F(f)=\sum_l q_l|\langle f,a_{N,t_l}\rangle|^2\)
+satisfies
+\[
+        |\mathcal B_N(f,f)-F(f)|
+              \le\min(1/4,\varepsilon^2/4)\|f\|_2^2 .
+\]
+Taking \(u_l=\sqrt{3q_l/2}\,a_{N,t_l}\), we have
+\(3F(f)/2\le 2\|f\|_2^2\). For the first bound use
+\((x+y)^2\le 3x^2+\tfrac32 y^2\), which gives
+\[
+ \|Tf\|_2^2
+ \le 3(2/L)^2\|f\|_2^2+\tfrac32\mathcal B_N(f,f)
+ \le\varepsilon^2\|f\|_2^2+\tfrac32 F(f).
+\]
+
+\subsection{The contribution of one matrix}
+
+The quantity to be averaged in \eqref{eq:ea-mom} is a trace
+localized to the interval origins. Define
+\[
+ \mathcal T_N(A)=N\int_\R\chi(u)
+                     \langle V_A h_{N,u},h_{N,u}\rangle\,du .
+\]
+For the rest of this subsection let \(X\) be sufficiently large,
+\(X^{400}\le N\le X^{401}\), and assume each entry of \(A\) has
+absolute value at most \(X\). Set \(\Delta=(a+d)^2-4\). We claim
+\[
+ \begin{aligned}
+       |\mathcal T_N(A)| &\le X^{403},\\
+       |\mathcal T_N(A)| &\le X^{205}/\sqrt{|a-d|}
+                                      &&\text{if }a\ne d,\\
+       |\mathcal T_N(A)| &\le X^{-24} &&\text{if }|\Delta|\ge X^{-240}.
+ \end{aligned}                                                       \tag{A5}\label{eq:ea-matrix}
+\]
+The exponents leave room to sum over matrices close to the
+parabolic traces. All constants in these estimates are uniform.
+
+Write \(g=g_A\), \(D(x)=cx+d\), and
+\[
+     q(x)=-cx^2+(a-d)x+b,\qquad g(x)-x=q(x)/D(x).
+\]
+Then \(\mathcal T_N(A)=N\iint K(x,u)\,du\,dx\), where
+\[
+           K(x,u)=\frac{\chi(u)}{|D(x)|}h_{N,u}(g(x))h_{N,u}(x).
+\]
+Indeed the integrand can be taken zero at the pole. Where it is
+nonzero, \(|u|\le5\), \(|x|,|g(x)|\le6\), and
+\(|g(x)-x|\le1/N\). The identity \((a-cg(x))D(x)=1\) gives
+\[
+        (7X)^{-1}\le |D(x)|\le 7X,\qquad |q(x)|\le7X/N .          \tag{A6}\label{eq:ea-supp}
+\]
+This proves absolute integrability and justifies the interchange
+of integrals. For fixed \(x\) the integral of \(|K|\) in \(u\)
+is at most \(7X\), since the two Haar factors cost at most \(N\)
+and the relevant origins occupy length at most \(1/N\).
+This proves the first estimate by integration over \([-6,6]\).
+
+For the second, put \(\xi=7X/N\). Split
+\(\{x\in[-6,6]: |q(x)|\le\xi\}\) according to the sign of \(q'\).
+For \(x,y\) on the same side, put \(m=a-d-c(x+y)\). Then
+\[
+ m^2-c^2(x-y)^2=q'(x)q'(y)\ge0,\qquad
+ m(x-y)=q(x)-q(y).
+\]
+Thus \(|c(x-y)|\le|m|\). Writing \(a-d=m+c(x+y)\)
+and using \(|x\pm y|\le12\) gives
+\(|a-d|\,|x-y|\le24|m|\), hence
+\(|a-d|\,|x-y|^2\le48\xi\). Hence the length of the two pieces
+together is at most \(16\sqrt{\xi/|a-d|}\).
+Multiplying by \(7NX\) proves the second bound in
+\eqref{eq:ea-matrix}.
+
+For the third estimate we use the zero integral of the Haar function.
+Let \(|\Delta|\ge X^{-240}\). The identity
+\[
+                  \Delta=q'(x)^2+4c q(x)
+\]
+excludes negative \(\Delta\) on the region \eqref{eq:ea-supp},
+since \(28X^2/N<X^{-240}\). Assume \(\Delta>0\) and put
+\[
+                 \lambda=\sqrt\Delta,\qquad R=16X^{121}/N.
+\]
+Every contributing \(x\) lies within \(R\) of a zero \(r\) of
+\(q\) with \(|r|\le7\). To see this, choose
+\(t\in\{\lambda,-\lambda\}\) with
+\(|q'(x)+t|\ge\lambda\). Then
+\[
+               r=x-\frac{2q(x)}{q'(x)+t}
+\]
+satisfies \(q(r)=0\) by the discriminant identity, and
+\(|x-r|\le14X/(N\lambda)\le R\). This includes the linear case.
+There are at most two such zeros. If there are two, their separation
+\(\lambda/|c|\) exceeds \(2R\), so their intervals of radius \(R\)
+are disjoint.
+
+At each such zero \(r\), \((a-cr)D(r)=1\). Thus
+\(1/(8X)\le |D(r)|\le8X\), and \(|D(x)|\ge1/(16X)\)
+on \(|x-r|\le R\). Put
+\[
+           s=\frac{q'(r)}{D(r)},\qquad l(x)=x+s(x-r).
+\]
+Since \(|q'(r)|=\lambda\), we have \(|s|NR\ge1\).
+Subtract on this interval the function
+\[
+                K_r(x,u)=\frac{\chi(r)}{|D(r)|}
+                              h_{N,u}(l(x))h_{N,u}(x).
+\]
+It vanishes unless \(|s(x-r)|\le1/N\), so its integral over the
+interval and all origins equals its integral over the plane.
+That integral is zero. Indeed put \(u=x+y\). At fixed \(y\)
+the second Haar factor is constant in \(x\), and the first is a
+translate and nonzero dilation of a Haar function in \(x\).
+These integrands have bounded support in both variables.
+
+To bound the error, observe that
+\[
+ \begin{aligned}
+ |D(x)^{-1}-D(r)^{-1}|&\le128X^3 R,\\
+ |g(x)-l(x)|&\le272 X^4 R^2 .
+ \end{aligned}
+\]
+For the second bound use the exact identity
+\[
+  g(x)-l(x)=(a-cr)(x-r)\big(D(x)^{-1}-D(r)^{-1}\big)
+\]
+and \(|a-cr|\le|a+d|\le2X\), since \(a-cr\) and \(D(r)\)
+have product one and sum \(a+d\).
+On the support of \(h_{N,u}(x)\) we have
+\(|u-r|\le1/N+R\le2R\), so the two amplitude factors differ by
+at most \(160X^3R\).
+
+For any \(v,w\in\R\), symmetric differences of the two half
+intervals give
+\[
+      \int_\R |h_{N,u}(v)-h_{N,u}(w)|\,du
+                           \le 4\sqrt N\,|v-w|.
+\]
+Changing first the amplitude and then the argument consequently gives
+\[
+ \int_\R |K(x,u)-K_r(x,u)|\,du
+               \le160X^3R+8704X^5 N R^2.
+\]
+In the second term we used \(|D(r)|^{-1}\le8X\).
+The contribution of at most two root intervals is therefore bounded by
+\[
+  4NR\big(160X^3R+8704X^5 N R^2\big)
+      \le C\,\frac{X^{245}+X^{368}}{N}\le X^{-24}
+\]
+for sufficiently large \(X\). This proves \eqref{eq:ea-matrix}.
+
+\subsection{A finite set of matrices and its word counts}
+
+Fix \(0<\delta\le1/10\). We construct an alphabet, from which
+the list of matrices in Lemma~\ref{lem:ea-scalar} will be formed
+by taking ordered pairs. For every prime \(p\ge64\) there are
+\(m\ge\alpha p\) distinct integral matrices \(M_i\) of determinant
+\(p\), with \(0<\alpha\le1\) depending only on \(\delta\), such
+that for \(U_i=M_i/\sqrt p\) all
+\[
+                     U_i^{-1}U_l,\qquad U_i U_l^{-1}
+\]
+are within \(\delta\) of the identity.
+
+In fact take \(s=\lfloor\sqrt p\rfloor\) and consider positive
+columns \((a,c)^{\mathsf T}\) with \(a,c\le s\). At most
+\(s^2\sum_{l\ge2}l^{-2}\le3s^2/4\) have a common divisor greater
+than one, by counting multiples and using
+\(l^{-2}\le1/(l-1)-1/l\) for \(l\ge3\).
+Discard also \(a\le s/8\). For each remaining column, solve
+\(ad-bc=p\) with \(0\le b<a\) by B\'ezout's identity.
+Since \(p\le4s^2\), all four entries divided by \(\sqrt p\)
+have absolute value at most \(64\). There are at least
+\(s^2/8\ge p/32\) matrices. Partition the bounded box of normalized
+entries into finitely many boxes of sufficiently small diameter.
+On the determinant-one locus the two quotient maps above are
+uniformly continuous on this compact set and take the diagonal to
+the identity. Keeping the largest part proves the assertion.
+
+For these matrices let
+\[
+              T=\frac1{m^2}\sum_{i,l=1}^m V_{U_i^{-1}U_l}.
+\]
+It is a self-adjoint contraction since the list is invariant under
+inversion. The multiplicities, including the \(m\) diagonal pairs,
+are retained. In fact \(T=Q^*Q\) for
+\(Q=m^{-1}\sum_i V_{U_i^{-1}U_1}\) by the reversed multiplication
+law. The matrices contributing to \(T^j\) have the distribution
+of \(p^{-j}W\), where \(W\) is the product of \(2j\) independent
+uniform choices alternating between \(\operatorname{adj}(M_i)\)
+and \(M_i\), beginning with the adjugates. The reversal simply
+reorders the independent pairs.
+
+Modulo \(p\) the \(M_i\) have rank one and distinct image lines.
+Indeed a zero matrix modulo \(p\) would have determinant divisible
+by \(p^2\). Equal image lines for \(M_i,M_l\) would give
+\(\operatorname{adj}(M_i)M_l\equiv0\pmod p\), making
+\(U_i^{-1}U_l\) integral and hence the identity by its closeness
+to the identity. Equal kernel lines would likewise make \(U_i U_l^{-1}\)
+integral. Thus the adjugates also have distinct image lines, since
+their images are the original kernels.
+
+For any integer \(h\ge0\) and either starting parity, a prescribed
+integral product of length \(k\) whose entries are not all divisible by \(p^{h+1}\) occurs
+at most \(2^k m^h\) times. Induct on \(k\), simultaneously for all \(h\),
+starting with the empty word. Given the product \(W\) and first letter \(B\),
+the remaining product \(Y\) is unique since \(BY=W\) and \(B\)
+is nonsingular. Its entries cannot all be divisible by \(p^{h+1}\).
+There is at most one choice of \(B\) for which \(p^h\) divides
+all entries of \(Y\). In that case \(W/p^h\) is integral
+and its nonzero reduction has image in the line of \(B\). For \(h\ge1\) the total
+number of words is consequently at most
+\[
+                  2^{k-1}m^h+m\,2^{k-1}m^{h-1}=2^km^h.
+\]
+For \(h=0\) only the first contribution occurs.
+
+For \(k=2j\) write \(W=p^{j-v}Z\), removing the largest common
+power of \(p\). Since \(\det W=p^{2j}\), we have \(0\le v\le j\).
+Put \(D=p^v\), so \(p^{-j}W=Z/D\) and \(\det Z=D^2\).
+By the count just proved, the probability of each outcome \((v,Z)\)
+is bounded by
+\[
+      \frac{2^{2j}m^{j-v}}{m^{2j}}
+       \le\frac{(4/\alpha^2)^j}{p^jD}.                          \tag{A7}\label{eq:ea-charge}
+\]
+Every entry of \(Z/D\) has absolute value at most \(4^j\), since
+each pair product has entries bounded by two.
+
+\subsection{Summing at a given resolution}
+
+We show that for all sufficiently large \(X\), uniformly when
+\[
+ \begin{gathered}
+       X^{400}\le N\le X^{401},\qquad
+       X^{800}\le p^j\le X^{801},\\
+       j\ge2,\qquad 4^j\le X,\qquad(4/\alpha^2)^j\le X ,
+ \end{gathered}                                                   \tag{A8}\label{eq:ea-regime}
+\]
+one has
+\[
+                       \mathcal M_{N,j}(T)\le X^{-16}.           \tag{A9}\label{eq:ea-decay}
+\]
+By linearity the left side is the expectation of
+\(\mathcal T_N(Z/D)\). The third bound in \eqref{eq:ea-matrix}
+contributes at most \(X^{-24}\) for all terms with
+\(|\Delta|\ge X^{-240}\) together. We count the remaining terms
+for each \(D\).
+
+Write \(Z=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)
+with \(|a|,|b|,|c|,|d|\le XD\). Every nonzero integer of absolute
+value at most \(X^{1604}\) has at most \(X^3\) ordered signed
+factorizations for large \(X\). To see this, the divisor function
+satisfies \(\tau(l)\le C_\beta l^\beta\) for every \(\beta>0\).
+In the factorization into primes \(q\), the local factor \(v+1\)
+for the power \(q^v\) is at most \(q^{\beta v}\) for \(q\ge2^{1/\beta}\).
+For each smaller prime the quotient is bounded independently of \(v\).
+Take \(\beta=1/1604\) and allow both signs.
+
+For \(bc=0\), count all traces together. The equation \(ad=D^2\)
+allows at most \(X^3\) choices, and one off-diagonal entry is free.
+Thus the first estimate of \eqref{eq:ea-matrix} bounds the sum of
+absolute contributions, before probability weights, by \(X^{409}D\).
+
+Suppose \(bc\ne0\). The integer \(s=a+d\) satisfies
+\[
+                 \big||s|-2D\big|\le D X^{-240},
+\]
+so there are at most \(X(1+D/X^{240})\) choices for \(s\).
+For fixed \(s\) and \(l=|a-d|\) the diagonal entries have at most
+two choices. Each leaves at most \(X^3\) choices for \((b,c)\),
+since \(bc=ad-D^2\) and \(|bc|\le X^2D^2\le X^{1604}\).
+
+For each such trace use the first bound in \eqref{eq:ea-matrix} at
+\(l=0\), and the second at \(l>0\), with diagonal difference
+\(l/D\) after normalization. The sum is at most
+\[
+   2X^3\left(X^{403}
+         +X^{205}\sqrt D\sum_{1\le l\le 2XD}l^{-1/2}\right)
+        \le X^{407}+X^{211}D .
+\]
+Here \(\sum_{l=1}^m l^{-1/2}\le2\sqrt m\) by telescoping
+successive square roots. Thus the total for this denominator is at most
+\[
+ X^{409}D+X(1+D/X^{240})(X^{407}+X^{211}D)
+                     \le X^{450}D+D^2/X^{24}.
+\]
+By \eqref{eq:ea-charge} and \eqref{eq:ea-regime}, multiplying by
+\(X/(p^jD)\) bounds the contribution in expectation by \(2/X^{23}\),
+using \(D\le p^j\). There are \(j+1\le4^j\le X\) denominators.
+Together with the earlier \(X^{-24}\) bound this proves
+\eqref{eq:ea-decay}.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:ea-scalar}]
+Fix the desired neighborhood, reducing \(\delta\) to at most
+\(1/10\), and take \(L\ge1\) with \(6/L\le\varepsilon\).
+Choose the corresponding \(\alpha\), then a single prime
+\[
+          p\ge\max\{64,\,4^{801},\,(4/\alpha^2)^{801},\,L^{801}\}.
+\]
+Use the alphabet for this prime and the resulting operator \(T\)
+on all scales.
+
+For \(N=2^i\) put \(X=2^{i/400}\). Once \(X\ge p^2\), let
+\(j=2k_i\) be the least positive even integer with \(p^j\ge X^{800}\).
+Then \(p^j\le p^2 X^{800}\le X^{801}\). By the choice of \(p\),
+\[
+                  4^j,\ (4/\alpha^2)^j,\ L^j\ \le X .
+\]
+Indeed, if \(u^{801}\le p\) then \(u^{801j}\le X^{801}\).
+All the conditions of \eqref{eq:ea-regime} hold. Hence on a tail
+\[
+        L^{2k_i}\mathcal M_{2^i,2k_i}(T)
+                   \le X^{-15}\le2^{-i/400}.
+\]
+Take \(i_0\) large enough for the tail sum to be at most one.
+Lemma~\ref{lem:ea-power} and the finite quadrature following it prove
+\eqref{eq:ea-line} for the list of ordered pair products.
+\end{proof}
+
+\subsection{Independent choices in the coordinates}
+
+We now deduce (4). Recall that \(n\ge1\) is the spatial dimension.
+Given the requested \(b>0\), decrease it if necessary to have
+\(b\le1/32\) and put \(\varepsilon=b/2^n\).
+Use Lemma~\ref{lem:ea-scalar} with this tolerance and with the matrix
+neighborhood to be specified below. Write \(A_i\) for the matrices
+in its resulting list and put
+\[
+      \theta(x)=\max(0,\min(1,2(3-|x|))),\qquad
+      Tf=|I|^{-1}\sum_i V_{A_i}f,\qquad
+      Uf=\theta\,T(\theta f).
+\]
+Here \(T,U\) act on functions of one real variable. Set \(v_l=\theta u_l\).
+
+Since \(0\le\theta\le1\) and \(\supp\theta\subset[-3,3]\),
+\(U\) is a contraction and \eqref{eq:ea-line} holds for \(U,v_l\)
+on all of \(H\). If \(\delta\le1/16\) the denominators of the
+fractional linear functions are positive on \([-3,3]\). Thus
+\(U\) carries continuous functions of compact support to continuous
+functions of compact support.
+
+Let \(U_m\) apply \(U\) in each of \(m\) coordinates. The operators
+on different coordinates commute by their finite formulas and
+\(U_m\) is a contraction by Fubini. For continuous \(f\) of compact
+support in \(\R^m\) we claim
+\[
+ \|U_m f\|_2^2\le(2^m-1)\varepsilon^2\|f\|_2^2+
+       \sum_{l_1,\ldots,l_m}
+       \left|\int_{\R^m} f(x)\prod_{j=1}^m v_{l_j}(x_j)\,dx\right|^2 .
+                                                                 \tag{A10}\label{eq:ea-prod}
+\]
+The case \(m=1\) has just been proved. For \(m+1\), write the
+variables as \((t,y)\in\R\times\R^m\), and set
+\(f_l(y)=\int v_l(t)f(t,y)\,dt\).
+These functions are continuous with compact support by dominated
+convergence. The second bound in \eqref{eq:ea-line} for \(v_l\)
+gives \(\sum_l\|f_l\|_2^2\le2\|f\|_2^2\).
+
+Apply \(U_m\) first in \(y\), then the scalar estimate in \(t\)
+and integrate in \(y\). The coefficient of \(v_l\) after the first
+operation is \(U_m f_l\). This yields
+\[
+            \|U_{m+1} f\|_2^2
+              \le \varepsilon^2\|f\|_2^2+\sum_l\|U_m f_l\|_2^2 .
+\]
+Applying the induction hypothesis gives the new coefficient
+\(1+2(2^m-1)=2^{m+1}-1\), and Fubini gives precisely the tests
+in \eqref{eq:ea-prod}. All product tests are in \(L^2\), so the
+inequality extends by density.
+
+\subsection{Realization by compactly supported diffeomorphisms}
+
+Choose a smooth cutoff \(\zeta\) equal to one on \(B_3\) and zero
+off the interior of \(B_4\). For \(\mathbf i=(i_1,\ldots,i_n)\in I^n\)
+define a map by prescribing its inverse
+\[
+         g_{\mathbf i}^{-1}(x)=x+\zeta(x)
+                   \big((g_{A_{i_j}}(x_j))_{j=1}^n-x\big)
+                   \qquad (x\in B_4),
+\]
+and use the identity outside \(B_4\). For \(\delta\le1/16\)
+all denominators on this ball are bounded below by \(1-5\delta>0\).
+As the matrix neighborhood shrinks, the displacement tends to zero
+in \(C^{r+1}\), uniformly over the tuples, by smooth dependence on
+the entries on this fixed compact ball. A derivative displacement of
+norm below \(1/2\) gives a global smooth diffeomorphism by contraction
+and local inversion. The inverse displacement also tends to zero in
+\(C^{r+1}\) by differentiating the inverse identity.
+
+This fixes \(\delta\) before applying Lemma~\ref{lem:ea-scalar},
+so that both displacements have \(C^{r+1}\) norm at most \(b/4\).
+All the maps belong to the identity component by the straight
+isotopy of the prescribed inverses.
+
+Use the uniform distribution on \(I^n\) and write \(P\) for the
+half-density average of these diffeomorphisms as in (4).
+For \(x\in B_{9/4}\), the point \(g_{\mathbf i}^{-1}(x)\) lies
+in \(B_{5/2}\), and every coordinate cutoff \(\theta\) at input
+and output is one. On this ball the square root of the inverse
+Jacobian is
+\[
+                  \prod_{j=1}^n |c_{i_j}x_j+d_{i_j}|^{-1},
+\]
+where \((c_i,d_i)\) is the bottom row of \(A_i\). Independence
+therefore gives \(Pf=U_n f\) on \(B_{9/4}\), first for continuous
+compactly supported functions and then almost everywhere for \(L^2\)
+inputs by boundedness. Define \(P_0=1_{B_{9/4}}P\) and let \(\Pi\)
+be the orthogonal projection onto the span of the finitely many
+product tests in \eqref{eq:ea-prod} for \(m=n\). We obtain
+\[
+       \|P_0(1-\Pi)\|^2\le(2^n-1)\varepsilon^2\le b^2 .
+\]
+If \(f\) is supported in \(B_2\), every summand of \(Pf\) is
+supported in \(B_{9/4}\), by the same displacement bound. Hence
+\(R=P_0(1-\Pi)\) and \(K=P_0\Pi\) give (4), with \(K\) of
+finite rank. The small-set argument after (4)
+gives (5) as well.
+
+\smallskip
+\noindent\emph{Formal references.}
+The moving-interval estimate is \texttt{Gap.A\_bound}.
+The single-matrix and word estimates are
+\texttt{Gap.trc\_bounds} and \texttt{Gap.powerTrace\_bound}.
+The continuous-input form of \eqref{eq:ea-line} is
+\texttt{Gap.scalar}. The product and cutoff argument is in
+\texttt{Gap.WAverage}, giving (4) in \texttt{Gap.all\_averages}.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BY}
+J. Bourgain and A. Yehudayoff,
+\href{https://arxiv.org/pdf/1108.2555\#page=5}{\emph{Monotone expansion}},
+Theorem~1.3, arXiv:1108.2555.
+
+\bibitem{Mather}
+J. N. Mather,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.2/ICM1974.2.ocr.pdf\#page=43}{\emph{Foliations and local homology of groups of diffeomorphisms}},
+Proceedings of the International Congress of Mathematicians,
+Vancouver 1974, vol.~II, 1975, pp.~35--37.
+See Theorem~2 and the Main Theorem.
+
+\bibitem{Mei}
+G. Meigniez,
+\href{https://arxiv.org/pdf/1808.02377\#page=8}{\emph{Quasi-complementary
+foliations and the Mather--Thurston theorem}},
+arXiv:1808.02377. See Theorem~1.8 and Note~1.10.
+
+
+\bibitem{BISG}
+R. Boutonnet, A. Ioana and A. Salehi Golsefidy,
+\href{https://arxiv.org/pdf/1503.06473\#page=5}{\emph{Local spectral
+gap in simple Lie groups and applications}}, Corollary~C and
+Theorem~A, arXiv:1503.06473.
+\bibitem{N}
+S. Nariman,
+\href{https://arxiv.org/html/2401.04047v2\#S2}{\emph{Foliations and
+diffeomorphism groups}}, Conjecture~2.1, Remark~2.2,
+Theorem~3.1 and Section~4, arXiv:2401.04047v2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+con-leche: stats: phases: parse 2.9s (index 0.1s), check 42.0s
+con-leche: stats: check pool: 42.036s wall, 3 workers, 127161 records, busy 126.023s (99.9%); tail 0.009s after the last start, 3 busy then, 0.003s worker-time in it (11.7%)
+con-leche: stats: phases: parse 45.5s (index 0.1s), check 2.5s
+con-leche: stats: check pool: 2.598s wall, 3 workers, 27649 records, busy 7.744s (99.3%); tail 0.034s after the last start, 3 busy then, 0.066s worker-time in it (63.8%)
+con-leche: invalid: axiom RegularityProfile.first_failure is not justified by the solution: the solution's RegularityProfile.first_failure has another type [at axiom RegularityProfile.first_failure, fold position 27648] (--verified) t=48.1s

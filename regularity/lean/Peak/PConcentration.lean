@@ -1,0 +1,40 @@
+import Peak.WBase
+import Disproof.PHigh
+
+/-! Simultaneous control on the product of the marked-cell laws. -/
+namespace Peak.P
+open Filter
+
+variable {d : Shape}
+
+theorem card_cell (d : Shape) (n : ℕ) : (Fintype.card (Cell d n) : ℝ) = wh n ^ (8*d.n) := by
+  simp only [Cell, I, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat, wh]
+  rw [← pow_mul ((2:ℝ)^n)]
+
+/-- For any fixed precision a single assignment works for all tests at once.
+The bound is uniform over the choice of finite mark space and test family. -/
+theorem wave_concentration (L b ε : ℝ) (hb : 0 < b) (he : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, ∀ (Ω T : Type) [Fintype Ω] [Nonempty Ω] [Fintype T]
+        (F : T → (Cell d n → Ω) → ℝ),
+      (Fintype.card T : ℝ) ≤ Real.exp (L * wh n ^ (6*d.n+1)) →
+      (∀ t a a' i, (∀ j, j ≠ i → a j = a' j) →
+        |F t a - F t a'| ≤ b * (wh n ^ (8*d.n))⁻¹) →
+      ∃ a, ∀ t, |F t a - avg (F t)| ≤ ε := by
+  have hw : Tendsto wh atTop atTop :=
+    tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)
+  filter_upwards [hw.eventually (eventually_ge_atTop 1),
+    hw.eventually (eventually_ge_atTop (1/(2*b))),
+    hw.eventually (eventually_gt_atTop (4*b^2*(1+L))),
+    hw.eventually (eventually_ge_atTop ε⁻¹)] with n h₁ h₂ h₃ h₄
+  intro Ω T instΩ nonemptyΩ instT F htests hdiff
+  have hdim : 2 ≤ d.n := by have := d.lo; have := d.hd; omega
+  have ht : 1 ≤ 2*b*wh n := by
+    rw [mul_comm]
+    exact (div_le_iff₀ (by positivity : 0 < 2*b)).mp h₂
+  have ht' : (wh n)⁻¹ ≤ ε :=
+    (inv_le_comm₀ (zero_lt_one.trans_le h₁) he).mpr h₄
+  obtain ⟨a,ha⟩ := HTNegative.P.high_selection d.n (wh n) L b F hdim h₁ hb ht h₃
+    (card_cell d n) htests hdiff
+  exact ⟨a, fun t => (ha t).trans ht'⟩
+
+end Peak.P

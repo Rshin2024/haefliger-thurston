@@ -1,0 +1,5 @@
+'StandardGerms.inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardGerms.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardGerms.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardGerms.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardGerms.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]

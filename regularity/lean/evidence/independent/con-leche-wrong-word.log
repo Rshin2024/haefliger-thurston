@@ -1,0 +1,5 @@
+con-leche: stats: phases: parse 2.8s (index 0.1s), check 41.4s
+con-leche: stats: check pool: 41.454s wall, 3 workers, 127161 records, busy 124.283s (99.9%); tail 0.006s after the last start, 3 busy then, 0.001s worker-time in it (9.1%)
+con-leche: stats: phases: parse 44.7s (index 0.0s), check 3.2s
+con-leche: stats: check pool: 3.242s wall, 3 workers, 31497 records, busy 9.660s (99.3%); tail 0.029s after the last start, 3 busy then, 0.034s worker-time in it (39.5%)
+con-leche: invalid: axiom FinitePerfect.factor_line is not justified by the solution: the solution's FinitePerfect.factor_line has another type [at axiom FinitePerfect.factor_line, fold position 31496] (--verified) t=47.9s

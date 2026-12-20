@@ -1,0 +1,20 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Unpacking Solution.ndjson
+Unpacking Challenge.ndjson
+Unpacking WrongDegree.ndjson
+PASS all three exact export digests
+Checking con-leche
+PASS con-leche 
+Checking con-leche-WrongDegree
+PASS con-leche-WrongDegree  (rejected incorrect statement)
+Checking con-ron
+PASS con-ron 
+Checking con-ron-WrongDegree
+PASS con-ron-WrongDegree  (rejected incorrect statement)
+Checking nanoda
+PASS nanoda 
+Checking leanchecker
+PASS leanchecker 
+Checking leanchecker-paranoid
+PASS leanchecker-paranoid 
+PASS for five statements and the negative control.

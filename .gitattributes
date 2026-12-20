@@ -6,3 +6,14 @@
 /proof/Proof-guide.html linguist-generated=true
 /proof/direct-audit/verified/** linguist-generated=true
 /proof/independent/verified/** linguist-generated=true
+
+# Keep release hashes stable across Git checkouts.
+/regularity/lean/** -text
+/regularity/models/** -text
+/regularity/evidence/** -text linguist-generated=true
+/regularity/lean/evidence/** linguist-generated=true
+/regularity/models/Consecutive-arrows/evidence/** linguist-generated=true
+/regularity/models/Orthogonal/logs/** linguist-generated=true
+/manuscript/regularity/*.tex -text
+/release-assets.sha256 -text
+/releases/*.sha256 -text

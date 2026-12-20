@@ -1,0 +1,449 @@
+{
+  "additional_controls": {
+    "dimension": "RegularityProfile.every_pair",
+    "threshold": "RegularityProfile.exact_first",
+    "word": "FinitePerfect.factor_line"
+  },
+  "arch": "arm64",
+  "changed_source": "Replace nontrivial pi_(2d+2) by nontrivial pi_(2d+1) in exactly one goal",
+  "checkers": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "control_lines_different": 541118,
+  "exporter_sha256": "a713af533017f7de5d02b8c2e88779dae2b22ee93ca96f46726c3dcca518b030",
+  "exporter_source_revision_for_reproduction": "b18d673bd29b476466a51a3be1012df2ed322b10",
+  "inventory": {
+    "objects_sha256": "0fde55bcdc97e27985bafb988bb4d08f935be640d6b591600db52f1e0498404f",
+    "source_files": 5481,
+    "source_sha256": "eed96d438449fd6f3ecaa38d642697bd6c125d7ae55df9cabd1a802bcf06660e"
+  },
+  "inventory_sha256": "6e0c1009edbb5ab2f999fb768b70908f4b8f11aa0a75817d9a52be75a253b670",
+  "lean": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+  "lean4lean_revision_for_reproduction": "0048ed71e784ecb5344de3c056cc415e8564f016",
+  "mathlib": "274ed6d67d9b226c557813b9ce437574cccdce11",
+  "os": "Darwin",
+  "packages": {
+    "LeanSearchClient": {
+      "head": "2bc7cf064315b26bc38dac2e9612fb581be9b75f",
+      "tracked_clean": true
+    },
+    "Qq": {
+      "head": "3b55e9d00c6b0018e5d984eb011b6f93c09bd163",
+      "tracked_clean": true
+    },
+    "aesop": {
+      "head": "c1c4362a130f12e632d252180a6c2a31d8fd4726",
+      "tracked_clean": true
+    },
+    "batteries": {
+      "head": "36cc05ca2d0e469bfbeea9437f460e19238e885e",
+      "tracked_clean": true
+    },
+    "importGraph": {
+      "head": "978b7ec9fbbf9a535114f1de8fe5b3778b358870",
+      "tracked_clean": true
+    },
+    "plausible": {
+      "head": "38e9c3ce15cbb63c92e90bb9a92e4eb82131f669",
+      "tracked_clean": true
+    },
+    "proofwidgets": {
+      "head": "99e8adeea3c3cd86b6b79ba01a1383bf2d31d055",
+      "tracked_clean": true
+    }
+  },
+  "second_control": "Change r = 1 to r = 2 only in RegularityProfile.classification",
+  "status": "passed",
+  "steps": {
+    "challenge": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 189611911,
+      "export_sha256": "d0a39542e1543ef34eadd363cf3f4f1f55fa2234a431476fbb451c2d9abc1a0a",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 6.48
+    },
+    "claim-Uniform.Forget": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 1.86
+    },
+    "claim-Uniform.ForgetGerms": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.0
+    },
+    "claim-Uniform.ForgetSpace": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.14
+    },
+    "claim-Uniform.ForgetWitness": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.06
+    },
+    "claim-Uniform.Question": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.2
+    },
+    "con-leche": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "365cf94934f20e74ea081c57766308784eb2176402afe00d134c1c15e7b6fefa",
+      "passed": true,
+      "seconds": 45.84
+    },
+    "con-leche-negative": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "ce5345dd0d3d91e69c50b0775589234b88984883dfcba4fdb71201135ff196ea",
+      "passed": true,
+      "seconds": 48.2
+    },
+    "con-leche-wrong-dimension": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "31c5736e1538e2075c057f2fa73c97fba842ac864fc58cdbd7f35775c3f0a8b5",
+      "passed": true,
+      "seconds": 46.91
+    },
+    "con-leche-wrong-order": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "82d87619558bbe5d4f819940a8b6ad21eff1da41c91aaf2565b577e2c51b23bd",
+      "passed": true,
+      "seconds": 46.42
+    },
+    "con-leche-wrong-threshold": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "de137209b4775d85976c5010e76388668449b7ca5b26b9c8292fa9f62d1403a3",
+      "passed": true,
+      "seconds": 43.35
+    },
+    "con-leche-wrong-word": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "4e4ea637b7da1c2b012aa167fef3fc3c4219aaff5bbf087d8f3b6f50c8eb00a3",
+      "passed": true,
+      "seconds": 48.03
+    },
+    "con-ron": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "fdc714891f34413464115443c1011230a1b1620d056bb808582c3b38d239ecb0",
+      "passed": true,
+      "seconds": 32.4
+    },
+    "con-ron-negative": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "da1bd75d72e0aec43ed730de6fb29b5bf50d9388f59db93fb440a849b2dcd5c5",
+      "passed": true,
+      "seconds": 31.29
+    },
+    "con-ron-wrong-dimension": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "f1923d1af8692ffe40f4b861fb2bd7cd1cef32e92d5d67f12faedfde50b9e563",
+      "passed": true,
+      "seconds": 32.87
+    },
+    "con-ron-wrong-order": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "32eedaaa0eca8a5f66b2f5962b2958fca6682225bbf4c81f2cc85cf8ddc9d620",
+      "passed": true,
+      "seconds": 31.72
+    },
+    "con-ron-wrong-threshold": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "d3876bf055bbc401a037674fc4c4578b0a1517d3959427da321d3c6e28a3397f",
+      "passed": true,
+      "seconds": 31.72
+    },
+    "con-ron-wrong-word": {
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "29dcd8f35538439d0fd48cea5ec959d9b87b73da31ad4ee0d40d2642432c36ec",
+      "passed": true,
+      "seconds": 32.22
+    },
+    "dimension-CoreGoals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.15
+    },
+    "dimension-export": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 189612052,
+      "export_sha256": "c8094c7493f2ef3394db2bd70cda92d89dd522abb2670c74c12e5d4e32d8c4d3",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 6.32
+    },
+    "goals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.41
+    },
+    "lean4lean": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "33b14842a139715a21737b61e2996e1eaed12f081f66b6e001417240e0dd691f",
+      "passed": true,
+      "seconds": 655.71
+    },
+    "leanchecker": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "passed": true,
+      "seconds": 277.24
+    },
+    "leanchecker-paranoid": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "passed": true,
+      "seconds": 280.95
+    },
+    "nanoda": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "2dd7d3e50f1c3e982978067e5e546957d224d34ea98145fa082ba8001f948d99",
+      "passed": true,
+      "seconds": 88.04
+    },
+    "negative-CoreGoals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 3.35
+    },
+    "negative-export": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 189612105,
+      "export_sha256": "1e391b3db2db2674339383a1eaf68ef794fd4ff7b43aa9fc541835216ffa9a7a",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 7.77
+    },
+    "order-CoreGoals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.91
+    },
+    "order-export": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 189612345,
+      "export_sha256": "fa2d7946b021eefff850f76d36c82553ba9daeeb5098c3e54b968dc5cb9885d0",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 7.26
+    },
+    "solution": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 1504299363,
+      "export_sha256": "f2a8fd6db53afc38b88f1f588575d84a80ac51ca8e9ceee50ef24a701678143d",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 51.4
+    },
+    "threshold-CoreGoals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.22
+    },
+    "threshold-export": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 189612246,
+      "export_sha256": "c187108f33487f898e539a4aee395320c63ba5dcec669b1de4d587c3c2af14cd",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 6.8
+    },
+    "word-CoreGoals": {
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 2.41
+    },
+    "word-export": {
+      "exit": 0,
+      "expected_exit": 0,
+      "export_bytes": 189611911,
+      "export_sha256": "30281ddad66eeec0e696719bae2583dd8f4d4a3bcd684aed9d09968a7abc5218",
+      "header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "version": "4.34.0-rc1"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "seconds": 6.35
+    }
+  },
+  "targets": [
+    "RegularityProfile.classification",
+    "RegularityProfile.sphere_classification",
+    "RegularityProfile.first_failure",
+    "RegularityProfile.rank_at_finite",
+    "RegularityProfile.at_one",
+    "RegularityProfile.smooth_result",
+    "RegularityProfile.smooth_extensions",
+    "RegularityProfile.no_smoothing",
+    "RegularityProfile.pointwise",
+    "RegularityProfile.every_pair",
+    "RegularityProfile.sphere_pair",
+    "RegularityProfile.refutation",
+    "RegularityProfile.through_succ",
+    "RegularityProfile.by_dimension",
+    "RegularityProfile.by_dimension_extensions",
+    "RegularityProfile.first_obstruction",
+    "RegularityProfile.obstruction_map",
+    "RegularityProfile.plane",
+    "RegularityProfile.plane_spheres",
+    "RegularityProfile.finite_lower",
+    "RegularityProfile.sharp",
+    "RegularityProfile.sharp_rank",
+    "RegularityProfile.exact_extensions",
+    "RegularityProfile.sharp_family",
+    "RegularityProfile.change_regularities",
+    "RegularityProfile.zero_contractible",
+    "RegularityProfile.zero_extends",
+    "RegularityProfile.with_zero",
+    "RegularityProfile.exact_first",
+    "RegularityProfile.exact_rank",
+    "RegularityProfile.exact_homology",
+    "RegularityProfile.first_possible",
+    "RegularityProfile.exact_through",
+    "RegularityProfile.exact_extensions_at",
+    "RegularityProfile.exact_spheres",
+    "RegularityProfile.change_of_order",
+    "FinitePerfect.literal",
+    "FinitePerfect.factor_line"
+  ],
+  "tools": {
+    "con-leche": "dc922ec3445aa87a3938adff9c4fa5c0c5bca06bc8efa3f18946a36d295f9545",
+    "con-ron": "3d0c8b8ac24058c83d57dc22181492e0316c395a6abd42578aa991d8e524b86d",
+    "lean4lean": "c1ff95d5fffe31251169cfec79d7d8aed539c9c0cae2578c8aba1ee2c59bd2bb",
+    "leanchecker": "126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00",
+    "leanchecker-paranoid": "7a75f5cddf10542e453209c9b8b87fba4d022a86d275352ea81dae8a06da76f8",
+    "nanoda_bin": "cd46b91a3273d56e0c65e447e672a97f3fd9568c117ff6606d5602f1f14eaf91"
+  },
+  "workers": 3
+}

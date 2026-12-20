@@ -1,0 +1,535 @@
+theorem RegularityProfile.classification (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) :
+  Iff
+    (forall (n : Nat),
+    LT.lt (OfNat.ofNat 0) n → (forall (x : RegularityProfile.Fiber r _ n) (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Fiber r _ n) x)))
+    (Or (Eq r (OfNat.ofNat 1)) (Eq r Top.top)) :=
+  _
+
+theorem RegularityProfile.sphere_classification (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) :
+  Iff
+    (forall (n : Nat),
+    LT.lt (OfNat.ofNat 0) n → (forall (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → (forall (f :
+        ContinuousMap (Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1)))
+          (RegularityProfile.Fiber r _ n)),
+    Exists
+      (fun (g :
+          ContinuousMap (Set.Elem (Metric.closedBall (OfNat.ofNat 0) (OfNat.ofNat 1)))
+            (RegularityProfile.Fiber r _ n)) =>
+      forall (z : Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1))),
+      Eq (DFunLike.coe g (Subtype.mk (Subtype.val z) _)) (DFunLike.coe f z)))))
+    (Or (Eq r (OfNat.ofNat 1)) (Eq r Top.top)) :=
+  _
+
+theorem RegularityProfile.first_failure (d : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (x : RegularityProfile.Framed (HMul.hMul (OfNat.ofNat 2) d)) :
+  And
+    (forall (i : Nat),
+    LT.lt i (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 2)) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Framed (HMul.hMul (OfNat.ofNat 2) d)) x))
+    (And
+      (Nontrivial
+        (HomotopyGroup.Pi (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 2))
+          (RegularityProfile.Framed (HMul.hMul (OfNat.ofNat 2) d)) x))
+      (Eq
+        (Cardinal.mk
+          (HomotopyGroup.Pi (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 2))
+            (RegularityProfile.Framed (HMul.hMul (OfNat.ofNat 2) d)) x))
+        (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0))) :=
+  _
+
+theorem RegularityProfile.rank_at_finite (d : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (x : RegularityProfile.Framed (HMul.hMul (OfNat.ofNat 2) d)) :
+  Eq
+    (Module.rank Rat
+      (TensorProduct Int Rat
+        (Additive
+          (HomotopyGroup.Pi (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 2))
+            (RegularityProfile.Framed (HMul.hMul (OfNat.ofNat 2) d)) x))))
+    (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0) :=
+  _
+
+theorem RegularityProfile.at_one (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n)
+  (x : RegularityProfile.Fiber (OfNat.ofNat 1) _ n) (i : Nat) :
+  Subsingleton (HomotopyGroup.Pi i (RegularityProfile.Fiber (OfNat.ofNat 1) _ n) x) :=
+  _
+
+theorem RegularityProfile.smooth_result : RegularityProfile.ConnectedInRange Top.top _ := _
+
+theorem RegularityProfile.smooth_extensions : RegularityProfile.SphereProperty Top.top _ := _
+
+theorem RegularityProfile.no_smoothing (d : Nat) (hd : LT.lt (OfNat.ofNat 0) d) :
+  Exists
+    (fun (f :
+        (Nat → Bool) → ContinuousMap
+          (RegularityProfile.Sphere (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 2)))
+          (RegularityProfile.Framed (HMul.hMul (OfNat.ofNat 2) d))) =>
+    And (forall (a b : Nat → Bool), Ne a b → Not (ContinuousMap.Homotopic (f a) (f b)))
+      (forall (a : Nat → Bool),
+      And (Not (RegularityProfile.Bounds (f a)))
+        (And
+          (forall (g :
+              ContinuousMap
+                (RegularityProfile.Sphere (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 2)))
+                (RegularityProfile.Fiber Top.top _ (HMul.hMul (OfNat.ofNat 2) d))),
+          Not
+            (ContinuousMap.Homotopic (f a)
+              (ContinuousMap.comp (RegularityProfile.forget _ (HMul.hMul (OfNat.ofNat 2) d)) g)))
+          (RegularityProfile.Bounds
+            (ContinuousMap.comp (RegularityProfile.forget _ (HMul.hMul (OfNat.ofNat 2) d))
+              (f a)))))) :=
+  _
+
+theorem RegularityProfile.pointwise (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) (r : ENat)
+  (hr : LE.le (OfNat.ofNat 1) r) (x : RegularityProfile.Fiber r _ n) :
+  Iff
+    (forall (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Fiber r _ n) x))
+    (Or (Eq n (OfNat.ofNat 1)) (Or (Eq r (OfNat.ofNat 1)) (Eq r Top.top))) :=
+  _
+
+theorem RegularityProfile.every_pair (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) (r : ENat)
+  (hr : LE.le (OfNat.ofNat 1) r) :
+  Iff
+    (forall (x : RegularityProfile.Fiber r _ n) (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Fiber r _ n) x))
+    (Or (Eq n (OfNat.ofNat 1)) (Or (Eq r (OfNat.ofNat 1)) (Eq r Top.top))) :=
+  _
+
+theorem RegularityProfile.sphere_pair (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) (r : ENat)
+  (hr : LE.le (OfNat.ofNat 1) r) :
+  Iff
+    (forall (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → (forall (f :
+        ContinuousMap (Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1)))
+          (RegularityProfile.Fiber r _ n)),
+    Exists
+      (fun (g :
+          ContinuousMap (Set.Elem (Metric.closedBall (OfNat.ofNat 0) (OfNat.ofNat 1)))
+            (RegularityProfile.Fiber r _ n)) =>
+      forall (z : Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1))),
+      Eq (DFunLike.coe g (Subtype.mk (Subtype.val z) _)) (DFunLike.coe f z))))
+    (Or (Eq n (OfNat.ofNat 1)) (Or (Eq r (OfNat.ofNat 1)) (Eq r Top.top))) :=
+  _
+
+theorem RegularityProfile.refutation :
+  Not
+    (forall (n : Nat),
+    LT.lt (OfNat.ofNat 0) n → (forall (r : ENat) (hr : LE.le (OfNat.ofNat 1) r)
+      (x : RegularityProfile.Fiber r _ n) (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Fiber r _ n) x))) :=
+  _
+
+theorem RegularityProfile.through_succ (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) (n : Nat)
+  (hn : LT.lt (OfNat.ofNat 0) n) (x : RegularityProfile.Fiber r _ n) (i : Nat)
+  (hi : LE.le i (HAdd.hAdd n (OfNat.ofNat 1))) :
+  Subsingleton (HomotopyGroup.Pi i (RegularityProfile.Fiber r _ n) x) :=
+  _
+
+theorem RegularityProfile.by_dimension (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) :
+  Iff
+    (forall (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) (x : RegularityProfile.Fiber r _ n) (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Fiber r _ n) x)) (Eq n (OfNat.ofNat 1)) :=
+  _
+
+theorem RegularityProfile.by_dimension_extensions (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) :
+  Iff
+    (forall (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → (forall (f :
+        ContinuousMap (RegularityProfile.Sphere i) (RegularityProfile.Fiber r _ n)),
+    RegularityProfile.Bounds f)) (Eq n (OfNat.ofNat 1)) :=
+  _
+
+theorem RegularityProfile.first_obstruction (d n : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LE.le (OfNat.ofNat 2) n) :
+  Exists
+    (fun (k : Nat) =>
+    And (LE.le (HAdd.hAdd n (OfNat.ofNat 2)) k)
+      (And (LE.le k (HMul.hMul (OfNat.ofNat 2) n))
+        (And
+          (forall (x : RegularityProfile.Framed n) (i : Nat),
+          LT.lt i k → Subsingleton (HomotopyGroup.Pi i (RegularityProfile.Framed n) x))
+          (And
+            (forall (x : RegularityProfile.Framed n),
+            Nontrivial (HomotopyGroup.Pi k (RegularityProfile.Framed n) x))
+            (And
+              (forall (i : Nat),
+              LT.lt i k → (forall (f :
+                  ContinuousMap (RegularityProfile.Sphere i) (RegularityProfile.Framed n)),
+              RegularityProfile.Bounds f))
+              (Exists
+                (fun (f :
+                    ContinuousMap (RegularityProfile.Sphere k) (RegularityProfile.Framed n)) =>
+                Not (RegularityProfile.Bounds f)))))))) :=
+  _
+
+theorem RegularityProfile.obstruction_map (d n : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LE.le (OfNat.ofNat 2) n) :
+  Exists
+    (fun (k : Nat) =>
+    And (LE.le (HAdd.hAdd n (OfNat.ofNat 2)) k)
+      (And (LE.le k (HMul.hMul (OfNat.ofNat 2) n))
+        (Exists
+          (fun (f : ContinuousMap (RegularityProfile.Sphere k) (RegularityProfile.Framed n)) =>
+          And (Not (RegularityProfile.Bounds f))
+            (And
+              (forall (g :
+                  ContinuousMap (RegularityProfile.Sphere k) (RegularityProfile.Fiber Top.top _ n)),
+              Not (ContinuousMap.Homotopic f (ContinuousMap.comp (RegularityProfile.forget _ n) g)))
+              (RegularityProfile.Bounds
+                (ContinuousMap.comp (RegularityProfile.forget _ n) f))))))) :=
+  _
+
+theorem RegularityProfile.plane (d : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (x : RegularityProfile.Framed (OfNat.ofNat 2)) :
+  And
+    (forall (i : Nat),
+    LT.lt i (OfNat.ofNat 4) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Framed (OfNat.ofNat 2)) x))
+    (And
+      (Nontrivial (HomotopyGroup.Pi (OfNat.ofNat 4) (RegularityProfile.Framed (OfNat.ofNat 2)) x))
+      (And
+        (Eq
+          (Cardinal.mk
+            (HomotopyGroup.Pi (OfNat.ofNat 4) (RegularityProfile.Framed (OfNat.ofNat 2)) x))
+          (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0))
+        (Eq
+          (Module.rank Rat
+            (TensorProduct Int Rat
+              (Additive
+                (HomotopyGroup.Pi (OfNat.ofNat 4) (RegularityProfile.Framed (OfNat.ofNat 2)) x))))
+          (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0)))) :=
+  _
+
+theorem RegularityProfile.plane_spheres (d : Nat) (hd : LT.lt (OfNat.ofNat 0) d) :
+  Exists
+    (fun (f :
+        (Nat → Bool) → ContinuousMap (RegularityProfile.Sphere (OfNat.ofNat 4))
+          (RegularityProfile.Framed (OfNat.ofNat 2))) =>
+    And (forall (a b : Nat → Bool), Ne a b → Not (ContinuousMap.Homotopic (f a) (f b)))
+      (forall (a : Nat → Bool),
+      And (Not (RegularityProfile.Bounds (f a)))
+        (And
+          (forall (g :
+              ContinuousMap (RegularityProfile.Sphere (OfNat.ofNat 4))
+                (RegularityProfile.Fiber Top.top _ (OfNat.ofNat 2))),
+          Not
+            (ContinuousMap.Homotopic (f a)
+              (ContinuousMap.comp (RegularityProfile.forget _ (OfNat.ofNat 2)) g)))
+          (RegularityProfile.Bounds
+            (ContinuousMap.comp (RegularityProfile.forget _ (OfNat.ofNat 2)) (f a)))))) :=
+  _
+
+theorem RegularityProfile.finite_lower (d n : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LT.lt (OfNat.ofNat 0) n) (x : RegularityProfile.Framed n) (i : Nat)
+  (hi : LE.le i (HAdd.hAdd n (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d))) :
+  Subsingleton (HomotopyGroup.Pi i (RegularityProfile.Framed n) x) :=
+  _
+
+theorem RegularityProfile.sharp (d n : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LE.le (HMul.hMul (OfNat.ofNat 2) d) n) (x : RegularityProfile.Framed n) :
+  And
+    (forall (i : Nat),
+    LT.lt i
+        (HAdd.hAdd n (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d) (OfNat.ofNat 1))) →
+    Subsingleton (HomotopyGroup.Pi i (RegularityProfile.Framed n) x))
+    (And
+      (Nontrivial
+        (HomotopyGroup.Pi
+          (HAdd.hAdd n (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d) (OfNat.ofNat 1)))
+          (RegularityProfile.Framed n) x))
+      (Eq
+        (Cardinal.mk
+          (HomotopyGroup.Pi
+            (HAdd.hAdd n (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d) (OfNat.ofNat 1)))
+            (RegularityProfile.Framed n) x)) (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0))) :=
+  _
+
+theorem RegularityProfile.sharp_rank (d n : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LE.le (HMul.hMul (OfNat.ofNat 2) d) n) (x : RegularityProfile.Framed n) (k : Nat)
+  (hk :
+    Eq k (HAdd.hAdd n (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d) (OfNat.ofNat 1)))) :
+  forall [inst._@.Result.Sharp.2120472595._hygCtx._hyg.42 : Nontrivial (Fin k)],
+  Eq
+    (Module.rank Rat
+      (TensorProduct Int Rat (Additive (HomotopyGroup.Pi k (RegularityProfile.Framed n) x))))
+    (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0) :=
+  _
+
+theorem RegularityProfile.exact_extensions (d n N : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LE.le (HMul.hMul (OfNat.ofNat 2) d) n) :
+  Iff
+    (forall (i : Nat),
+    LE.le i N → (forall (f :
+        ContinuousMap (RegularityProfile.Sphere i) (RegularityProfile.Framed n)),
+    RegularityProfile.Bounds f))
+    (LT.lt N
+      (HAdd.hAdd n (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d) (OfNat.ofNat 1)))) :=
+  _
+
+theorem RegularityProfile.sharp_family (d n : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LE.le (HMul.hMul (OfNat.ofNat 2) d) n) (k : Nat)
+  (hk :
+    Eq k (HAdd.hAdd n (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d) (OfNat.ofNat 1)))) :
+  Exists
+    (fun (f :
+        (Nat → Bool) → ContinuousMap (RegularityProfile.Sphere k)
+          (RegularityProfile.Framed n)) =>
+    And (forall (a b : Nat → Bool), Ne a b → Not (ContinuousMap.Homotopic (f a) (f b)))
+      (forall (a : Nat → Bool), Not (RegularityProfile.Bounds (f a)))) :=
+  _
+
+theorem RegularityProfile.change_regularities (d n : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hn : LE.le (HMul.hMul (OfNat.ofNat 2) d) n) (k : Nat)
+  (hk :
+    Eq k (HAdd.hAdd n (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) d) (OfNat.ofNat 1)))) :
+  Exists
+    (fun (f :
+        (Nat → Bool) → ContinuousMap (RegularityProfile.Sphere k)
+          (RegularityProfile.Framed n)) =>
+    And (forall (a b : Nat → Bool), Ne a b → Not (ContinuousMap.Homotopic (f a) (f b)))
+      (forall (a : Nat → Bool),
+      And (Not (RegularityProfile.Bounds (f a)))
+        (And
+          (forall (g :
+              ContinuousMap (RegularityProfile.Sphere k) (RegularityProfile.Fiber Top.top _ n)),
+          Not (ContinuousMap.Homotopic (f a) (ContinuousMap.comp (RegularityProfile.forget _ n) g)))
+          (And (RegularityProfile.Bounds (ContinuousMap.comp (RegularityProfile.forget _ n) (f a)))
+            (forall (c : Nat),
+            LT.lt (OfNat.ofNat 0) c → LE.le k
+                (HAdd.hAdd n (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) c)) →
+            (forall (h : LE.le RegularityProfile.Regularity.val RegularityProfile.Regularity.val),
+            RegularityProfile.Bounds
+              (ContinuousMap.comp (RegularityProfile.forget _ n) (f a)))))))) :=
+  _
+
+theorem RegularityProfile.zero_contractible (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) :
+  ContractibleSpace (RegularityProfile.Fiber r _ (OfNat.ofNat 0)) :=
+  _
+
+theorem RegularityProfile.zero_extends (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) (i : Nat)
+  (f : ContinuousMap (RegularityProfile.Sphere i) (RegularityProfile.Fiber r _ (OfNat.ofNat 0))) :
+  RegularityProfile.Bounds f :=
+  _
+
+theorem RegularityProfile.with_zero (n : Nat) (r : ENat) (hr : LE.le (OfNat.ofNat 1) r) :
+  Iff
+    (forall (x : RegularityProfile.Fiber r _ n) (i : Nat),
+    LE.le i (HMul.hMul (OfNat.ofNat 2) n) → Subsingleton
+      (HomotopyGroup.Pi i (RegularityProfile.Fiber r _ n) x))
+    (Or (LE.le n (OfNat.ofNat 1)) (Or (Eq r (OfNat.ofNat 1)) (Eq r Top.top))) :=
+  _
+
+theorem RegularityProfile.exact_first (n r : Nat) (hn : LE.le (OfNat.ofNat 1) n)
+  (hr : LE.le (OfNat.ofNat 2) r) (h : LE.le (OfNat.ofNat 1) (Nat.cast r))
+  (x : RegularityProfile.Fiber (Nat.cast r) _ n) :
+  And
+    (forall (i : Nat),
+    LT.lt i
+        (HAdd.hAdd n
+          (Max.max (OfNat.ofNat 2)
+            (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+              (OfNat.ofNat 1)))) →
+    Subsingleton (HomotopyGroup.Pi i (RegularityProfile.Fiber (Nat.cast r) _ n) x))
+    (And
+      (Nontrivial
+        (HomotopyGroup.Pi
+          (HAdd.hAdd n
+            (Max.max (OfNat.ofNat 2)
+              (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+                (OfNat.ofNat 1)))) (RegularityProfile.Fiber (Nat.cast r) _ n) x))
+      (Eq
+        (Cardinal.mk
+          (HomotopyGroup.Pi
+            (HAdd.hAdd n
+              (Max.max (OfNat.ofNat 2)
+                (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+                  (OfNat.ofNat 1)))) (RegularityProfile.Fiber (Nat.cast r) _ n) x))
+        (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0))) :=
+  _
+
+theorem RegularityProfile.exact_rank (n r k : Nat) (hn : LE.le (OfNat.ofNat 1) n)
+  (hr : LE.le (OfNat.ofNat 2) r)
+  (hk :
+    Eq k
+      (HAdd.hAdd n
+        (Max.max (OfNat.ofNat 2)
+          (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+            (OfNat.ofNat 1))))) (h : LE.le (OfNat.ofNat 1) (Nat.cast r))
+  (x : RegularityProfile.Fiber (Nat.cast r) _ n) :
+  forall [inst._@.Result.Exact.3201633179._hygCtx._hyg.57 : Nontrivial (Fin k)],
+  And
+    (Eq
+      (Module.rank Int (Additive (HomotopyGroup.Pi k (RegularityProfile.Fiber (Nat.cast r) _ n) x)))
+      (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0))
+    (And
+      (Eq
+        (Module.rank Rat
+          (TensorProduct Int Rat
+            (Additive (HomotopyGroup.Pi k (RegularityProfile.Fiber (Nat.cast r) _ n) x))))
+        (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0))
+      (Exists
+        (fun (L :
+            LinearMap (RingHom.id Int) (Finsupp (Nat → Bool) Int)
+              (Additive (HomotopyGroup.Pi k (RegularityProfile.Fiber (Nat.cast r) _ n) x))) =>
+        Function.Injective (DFunLike.coe L)))) :=
+  _
+
+theorem RegularityProfile.exact_homology (n r : Nat) (hn : LE.le (OfNat.ofNat 1) n)
+  (hr : LE.le (OfNat.ofNat 2) r) (h : LE.le (OfNat.ofNat 1) (Nat.cast r)) :
+  And
+    (forall (i : Nat),
+    LT.lt (OfNat.ofNat 0) i → LT.lt i
+        (HAdd.hAdd n
+          (Max.max (OfNat.ofNat 2)
+            (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+              (OfNat.ofNat 1)))) →
+    CategoryTheory.Limits.IsZero
+      (SSet.homology
+        (CategoryTheory.Functor.obj TopCat.toSSet
+          (TopCat.of (RegularityProfile.Fiber (Nat.cast r) _ n))) (ModuleCat.of Int) i))
+    (Eq
+      (Module.rank Int
+        (ModuleCat.carrier
+          (SSet.homology
+            (CategoryTheory.Functor.obj TopCat.toSSet
+              (TopCat.of (RegularityProfile.Fiber (Nat.cast r) _ n))) (ModuleCat.of Int)
+            (HAdd.hAdd n
+              (Max.max (OfNat.ofNat 2)
+                (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+                  (OfNat.ofNat 1))))))) (HPow.hPow (OfNat.ofNat 2) Cardinal.aleph0)) :=
+  _
+
+theorem RegularityProfile.first_possible (n r : Nat) (hn : LE.le (OfNat.ofNat 1) n)
+  (hr : LE.le (OfNat.ofNat 2) r) (h : LE.le (OfNat.ofNat 1) (Nat.cast r))
+  (x : RegularityProfile.Fiber (Nat.cast r) _ n) :
+  Iff
+    (Nontrivial
+      (HomotopyGroup.Pi (HAdd.hAdd n (OfNat.ofNat 2)) (RegularityProfile.Fiber (Nat.cast r) _ n) x))
+    (LE.le n (HMul.hMul (OfNat.ofNat 2) (HSub.hSub r (OfNat.ofNat 1)))) :=
+  _
+
+theorem RegularityProfile.exact_through (n r N : Nat) (hn : LE.le (OfNat.ofNat 1) n)
+  (hr : LE.le (OfNat.ofNat 2) r) (h : LE.le (OfNat.ofNat 1) (Nat.cast r))
+  (x : RegularityProfile.Fiber (Nat.cast r) _ n) :
+  Iff
+    (forall (i : Nat),
+    LE.le i N → Subsingleton (HomotopyGroup.Pi i (RegularityProfile.Fiber (Nat.cast r) _ n) x))
+    (LT.lt N
+      (HAdd.hAdd n
+        (Max.max (OfNat.ofNat 2)
+          (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+            (OfNat.ofNat 1))))) :=
+  _
+
+theorem RegularityProfile.exact_extensions_at (n r N : Nat) (hn : LE.le (OfNat.ofNat 1) n)
+  (hr : LE.le (OfNat.ofNat 2) r) (h : LE.le (OfNat.ofNat 1) (Nat.cast r)) :
+  Iff
+    (forall (i : Nat),
+    LE.le i N → (forall (f :
+        ContinuousMap (RegularityProfile.Sphere i) (RegularityProfile.Fiber (Nat.cast r) _ n)),
+    RegularityProfile.Bounds f))
+    (LT.lt N
+      (HAdd.hAdd n
+        (Max.max (OfNat.ofNat 2)
+          (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+            (OfNat.ofNat 1))))) :=
+  _
+
+theorem RegularityProfile.exact_spheres (n r k : Nat) (hn : LE.le (OfNat.ofNat 1) n)
+  (hr : LE.le (OfNat.ofNat 2) r)
+  (hk :
+    Eq k
+      (HAdd.hAdd n
+        (Max.max (OfNat.ofNat 2)
+          (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+            (OfNat.ofNat 1))))) (h : LE.le (OfNat.ofNat 1) (Nat.cast r)) :
+  Exists
+    (fun (f :
+        (Nat → Bool) → ContinuousMap (RegularityProfile.Sphere k)
+          (RegularityProfile.Fiber (Nat.cast r) _ n)) =>
+    And (forall (a b : Nat → Bool), Ne a b → Not (ContinuousMap.Homotopic (f a) (f b)))
+      (forall (a : Nat → Bool), Not (RegularityProfile.Bounds (f a)))) :=
+  _
+
+theorem RegularityProfile.change_of_order (n r k : Nat) (hn : LE.le (OfNat.ofNat 2) n)
+  (hr : LE.le (OfNat.ofNat 2) r)
+  (hk :
+    Eq k
+      (HAdd.hAdd n
+        (Max.max (OfNat.ofNat 2)
+          (HAdd.hAdd (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub r (OfNat.ofNat 1)))
+            (OfNat.ofNat 1))))) (h : LE.le (OfNat.ofNat 1) (Nat.cast r)) :
+  Exists
+    (fun (f :
+        (Nat → Bool) → ContinuousMap (RegularityProfile.Sphere k)
+          (RegularityProfile.Fiber (Nat.cast r) _ n)) =>
+    And (forall (a b : Nat → Bool), Ne a b → Not (ContinuousMap.Homotopic (f a) (f b)))
+      (forall (a : Nat → Bool),
+      And (Not (RegularityProfile.Bounds (f a)))
+        (And
+          (forall (g :
+              ContinuousMap (RegularityProfile.Sphere k) (RegularityProfile.Fiber Top.top _ n)),
+          Not (ContinuousMap.Homotopic (f a) (ContinuousMap.comp (RegularityProfile.forget _ n) g)))
+          (And (RegularityProfile.Bounds (ContinuousMap.comp (RegularityProfile.forget _ n) (f a)))
+            (forall (s : Nat),
+            LE.le (OfNat.ofNat 2) s → LT.lt k
+                (HAdd.hAdd n
+                  (Max.max (OfNat.ofNat 2)
+                    (HAdd.hAdd
+                      (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (HSub.hSub s (OfNat.ofNat 1)))
+                      (OfNat.ofNat 1)))) →
+            (forall (hs : LE.le (OfNat.ofNat 1) (Nat.cast s))
+              (he : LE.le (Nat.cast s) (Nat.cast r)),
+            RegularityProfile.Bounds
+              (ContinuousMap.comp (RegularityProfile.forget _ n) (f a)))))))) :=
+  _
+
+theorem FinitePerfect.literal (r : Nat) (hr : LE.le (OfNat.ofNat 1) r) :
+  Exists
+    (fun (G : Subgroup (Equiv.Perm Real)) =>
+    And
+      (forall (f : Equiv.Perm Real),
+      Iff (Membership.mem G f)
+        (And (HasCompactSupport (HSub.hSub (DFunLike.coe f) id))
+          (And (ContDiff Real (Nat.cast r) (DFunLike.coe f))
+            (ContDiff Real (Nat.cast r) (DFunLike.coe (Equiv.symm f))))))
+      (And (Eq (commutator (Subtype (fun (x : Equiv.Perm Real) => Membership.mem G x))) Top.top)
+        (IsSimpleGroup (Subtype (fun (x : Equiv.Perm Real) => Membership.mem G x))))) :=
+  _
+
+theorem FinitePerfect.factor_line (f : Equiv.Perm Real)
+  (hs : HasCompactSupport (HSub.hSub (DFunLike.coe f) id))
+  (hf : ContDiff Real (OfNat.ofNat 2) (DFunLike.coe f))
+  (hi : ContDiff Real (OfNat.ofNat 2) (DFunLike.coe (Equiv.symm f))) :
+  Exists
+    (fun (L : List (Prod (Equiv.Perm Real) (Equiv.Perm Real))) =>
+    And
+      (Eq
+        (List.prod
+          (List.map
+            (fun (p : Prod (Equiv.Perm Real) (Equiv.Perm Real)) =>
+            HMul.hMul (HMul.hMul (HMul.hMul (Prod.fst p) (Prod.snd p)) (Inv.inv (Prod.fst p)))
+              (Inv.inv (Prod.snd p))) L)) f)
+      (forall (p : Prod (Equiv.Perm Real) (Equiv.Perm Real)),
+      Membership.mem L p → (forall (h : Equiv.Perm Real),
+      Membership.mem (List.cons (Prod.fst p) (List.cons (Prod.snd p) List.nil)) h → And
+        (HasCompactSupport (HSub.hSub (DFunLike.coe h) id))
+        (And (ContDiff Real (OfNat.ofNat 2) (DFunLike.coe h))
+          (ContDiff Real (OfNat.ofNat 2) (DFunLike.coe (Equiv.symm h))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 131979 declarations with no errors

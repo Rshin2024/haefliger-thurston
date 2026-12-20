@@ -1,0 +1,142 @@
+{
+  "sources": "65cdd1c3b3f356b1b99e15fc63df7b6ff1f0fbf16de1a37e87cf787b6c342309",
+  "mathlib": "274ed6d67d9b226c557813b9ce437574cccdce11",
+  "targets": [
+    "StandardGerms.unique",
+    "StandardGerms.inhabited",
+    "StandardGerms.criterion",
+    "StandardGerms.plane",
+    "StandardGerms.counterexample",
+    "StandardGerms.refutation",
+    "StandardGerms.exact_first",
+    "StandardGerms.exact_rank",
+    "StandardGerms.round"
+  ],
+  "checks": {
+    "compiler": {
+      "exit": 0,
+      "log": "1c62963ee58f7153ff9e007b1bae43652dda86d3a020699555235e5be7aefad7"
+    },
+    "proof-Question": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "proof-Faces": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "proof-Derivative": {
+      "exit": 0,
+      "log": "162d324298a1cee7ae8273741d4c2f795b3f7f54a9ddaa241020e4a75f4f35cf"
+    },
+    "proof-Answer": {
+      "exit": 0,
+      "log": "0f1da40fed839928c51145e359507f66ff842bcab57fc09b0017f0ef5e92858d"
+    },
+    "proof-Exact": {
+      "exit": 0,
+      "log": "1c56507f2334aa77cc66994f1fb95047ae200ec2f6763628682ae0da2b174c5b"
+    },
+    "fresh": {
+      "exit": 0,
+      "log": "8a7238af7db2996311ceb927937d709bca7c6c6926d64cd1e2a0f7545117ada2"
+    },
+    "checkers": {
+      "exit": 0,
+      "log": "904ba10b229a4da6dcc91347560b4959587cb0bdc85dd186604e1a270e1e5ecb"
+    },
+    "solution": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export": "feb3e518f092b00c17e8f4f8593a7ce5df8fc2e37d573d4f7628327ab0f4f53d"
+    },
+    "original-Question": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-Challenge": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-export": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export": "546404e2eb4b8cfea9c59a38559b3422b74bb23f335de1b65e16cfb3befdfe26"
+    },
+    "degree-Question": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "degree-Challenge": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "degree-export": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export": "1bdc2729e50ccdfd999e2dff309dee82d13552aafc64b82e13c2f73ac59f8213"
+    },
+    "charts-Question": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "charts-Challenge": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "charts-export": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export": "ca73dc9f7cfdac226ea3128e98a13f91a3a37f357eae7d64e55a48360b73e889"
+    },
+    "faces-Question": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "faces-Challenge": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "faces-export": {
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export": "ed795207513b37e1e349f896a4ea56a24c90517c29dc0e2ac893e7b46c061617"
+    },
+    "con-leche-original": {
+      "exit": 0,
+      "log": "2fa9da89052c83826e156b44710b552d3264b18774128a53caa87e56f2a1fa62"
+    },
+    "con-leche-degree": {
+      "exit": 1,
+      "log": "c20eba4e9b8c93b2869d827d828a9103de1fc51768c7fc646d800c3199ec4d24"
+    },
+    "con-leche-charts": {
+      "exit": 1,
+      "log": "959991a9a255d2942148029d6bed9ee555d2648d2692f557f4f23d440e2f4bd3"
+    },
+    "con-leche-faces": {
+      "exit": 1,
+      "log": "73db8c828ee527b50e5dbe202831f5a93695da3a45e66b244f3daca363f2df28"
+    },
+    "con-ron-original": {
+      "exit": 0,
+      "log": "f82c214a36e93347fea2f02d051ed7bbb6dbe7c2e9c5bae401dc3bd462dd8074"
+    },
+    "con-ron-degree": {
+      "exit": 1,
+      "log": "790d69a65c593e02332f1d88ce63b9e9cd343e2e9272b64b4c172371fa0b840e"
+    },
+    "con-ron-charts": {
+      "exit": 1,
+      "log": "0c72328d46c29419765454a95a83ee48b2881abf7db4e7b096bbe6799d3885d1"
+    },
+    "con-ron-faces": {
+      "exit": 1,
+      "log": "8837f1737fd3cff4f03b46fd08a431b9ba96326d562aa5c48eb4a6defb5ba056"
+    }
+  },
+  "status": "passed",
+  "compiler": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+  "checker": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "exporter": "a713af533017f7de5d02b8c2e88779dae2b22ee93ca96f46726c3dcca518b030"
+}

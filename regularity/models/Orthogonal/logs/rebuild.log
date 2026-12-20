@@ -1,0 +1,86 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+t1 objects single input directory
+t1 sources.json 65cdd1c3b3f356b1b99e15fc63df7b6ff1f0fbf16de1a37e87cf787b6c342309
+Mathlib pin 274ed6d67d9b226c557813b9ce437574cccdce11
+Digests checked for 10 direct t1 imports, 9 direct Mathlib imports and 27 local modules.
+Fresh local build with warnings as errors using 2 worker(s).
+OK Ortho.BarJoin
+OK Ortho.BarForm
+OK Ortho.Singular
+OK Ortho.BarStep
+OK Ortho.TransportPrism
+OK Ortho.BarNormalize
+OK Ortho.TransportMap
+OK Ortho.Transport
+OK Ortho.BarMetric
+OK Ortho.BarTurn
+OK Ortho.BarBase
+OK Ortho.BarMatrix
+OK Ortho.BarLiteral
+OK Ortho.Reduction
+OK Ortho.Nerve
+OK Ortho.Fiber
+OK Ortho.Coordinates
+OK Ortho.Left
+OK Ortho.Reverse
+OK Ortho.Right
+OK Ortho.Equiv
+OK Ortho.Boundary
+OK Ortho.Homology
+OK Ortho.Decision
+OK Ortho.Spheres
+OK Ortho.Exact
+OK Ortho.Main
+'RegularityProfile.Ortho.matrix_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.stringsHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.edgeFace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.asLinear_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.inclusion_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.retractHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.classifier_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.barEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.fiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.atOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.atOrder_basepoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.atOrder_invPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.lower_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.lower_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.lower_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.piEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.piMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.piAddEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.bounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.singularIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.sphere_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.sphere_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.zero_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.with_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.sphere_with_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.one_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.through_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.exact_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.exact_homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.first_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.exact_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.exact_extensions_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.exact_spheres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.change_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.stringFiberHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.stringEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.string_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.string_spheres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.string_exact_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.piEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.piMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularityProfile.Ortho.piAddEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh kernel check of Ortho.Main
+replaying Ortho.Main with --fresh
+Fresh kernel check passed.
+PASS 27 local modules, 49 axiom checks, 46 distinct declarations.

@@ -1,0 +1,5 @@
+con-leche: stats: phases: parse 2.7s (index 0.1s), check 40.8s
+con-leche: stats: check pool: 40.806s wall, 3 workers, 127161 records, busy 122.339s (99.9%); tail 0.009s after the last start, 3 busy then, 0.003s worker-time in it (10.9%)
+con-leche: stats: phases: parse 44.0s (index 0.0s), check 2.3s
+con-leche: stats: check pool: 2.365s wall, 3 workers, 27644 records, busy 7.079s (99.7%); tail 0.001s after the last start, 3 busy then, 0.000s worker-time in it (16.7%)
+con-leche: invalid: axiom RegularityProfile.classification is not justified by the solution: the solution's RegularityProfile.classification has another type [at axiom RegularityProfile.classification, fold position 27642] (--verified) t=46.3s

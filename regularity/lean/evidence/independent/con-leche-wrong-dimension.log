@@ -1,0 +1,5 @@
+con-leche: stats: phases: parse 2.9s (index 0.1s), check 40.8s
+con-leche: stats: check pool: 40.876s wall, 3 workers, 127161 records, busy 122.548s (99.9%); tail 0.008s after the last start, 3 busy then, 0.002s worker-time in it (11.1%)
+con-leche: stats: phases: parse 44.3s (index 0.0s), check 2.5s
+con-leche: stats: check pool: 2.567s wall, 3 workers, 28502 records, busy 7.653s (99.3%); tail 0.029s after the last start, 3 busy then, 0.052s worker-time in it (58.8%)
+con-leche: invalid: axiom RegularityProfile.every_pair is not justified by the solution: the solution's RegularityProfile.every_pair has another type [at axiom RegularityProfile.every_pair, fold position 28501] (--verified) t=46.8s

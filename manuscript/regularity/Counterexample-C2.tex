@@ -1,0 +1,787 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{035F60}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0pt plus .5pt}
+\widowpenalty=6000
+\clubpenalty=6000
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Diff}{\mathrm{Diff}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\suppc}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\definecolor{headgray}{HTML}{576372}
+\definecolor{headrule}{HTML}{8CB5B1}
+\makeatletter
+\def\ps@research{%
+ \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\vbox{\hbox to\textwidth{%
+   \normalfont\sffamily\fontsize{8}{10}\selectfont
+   \color{link}\bfseries GEOMETRIC TOPOLOGY\quad/\quad FINITE DIFFERENTIABILITY\hfil
+   \color{headgray}\mdseries RESEARCH DRAFT\quad/\quad UNREVIEWED}%
+   \vskip7pt{\color{headrule}\hrule height .45pt}}}
+ \let\@evenhead\@oddhead}
+\makeatother
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{20pt}
+\pagestyle{research}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\hfib}{\operatorname{hofib}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\T}{\mathbb T}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\cstatus}{\noindent\textsf{\bfseries\color{link}Status.}\enspace
+This is an unreviewed, AI-assisted research manuscript.
+The mathematical argument is given below, with external theorems identified where used.
+Independent scrutiny is needed.}
+\setlength{\parindent}{1.25em}
+\title{A counterexample to the finite-regularity\\ Haefliger--Thurston conjecture}
+\author{Codimension two and differentiability two}
+\date{December 2026}
+\hypersetup{pdftitle={A counterexample to the finite-regularity Haefliger-Thurston conjecture},pdfsubject={Commuting diffeomorphisms and a nonzero fourth homotopy group}}
+\begin{document}
+\maketitle\thispagestyle{research}
+\begin{abstract}
+We construct an infinite-order class in the fourth homotopy group
+of the homotopy fiber of the derivative map for germs of \(C^2\)
+local diffeomorphisms of the plane. In fact this group has rational
+rank continuum. The cycles come from commuting pairs with disjoint
+sets of moved points. A probabilistic construction makes it impossible
+to fill a certain family of such pairs by a uniformly bounded number
+of group simplices with uniformly bounded \(C^2\) norms and supports.
+A category argument turns this failure of uniform bounds into an
+ordinary nonzero homology class. The Mather--Thurston theorem and
+the known three-connectivity of the fiber give the homotopy statement.
+\end{abstract}
+
+\cstatus
+
+\section{The question and the result}
+
+Write \(\Gamma^r_n\) for the topological groupoid of germs of local
+\(C^r\) diffeomorphisms of \(\R^n\). Its objects are the points of
+\(\R^n\). For each fixed local representative the corresponding germs,
+parametrized by their sources, form an open sheet. For integer
+\(r\ge1\) the differential at the source gives the normal map. Set
+\[
+ F_n^r=\hfib\!\left(B\Gamma^r_n\xrightarrow{\,D\,}B\GL_n(\R)\right).
+\]
+Both nerves use fat realization. Use the usual topology on the linear group and take the fiber
+over its object vertex. The proposed \(2n\)-connectivity for general
+regularity appears in \cite[Conjecture~2.1]{N}.
+
+\begin{theorem}\label{thm:plane}
+The group \(\pi_4(F_2^2)\) has rational rank \(2^{\aleph_0}\).
+In particular \(F_2^2\) is not \(4\)-connected.
+\end{theorem}
+
+The result concerns the finite-regularity formulation. The distinct
+question for smooth germs, as in \cite[Question~9.1]{NY}, is untouched
+by the construction. The proof uses two features of order two.
+Bounds on first derivatives of coordinate changes control the volume
+in each small cell. Bounds on second derivatives limit how many
+different cells a change of coordinates can treat independently.
+At the same time, a second derivative of a test diffeomorphism
+can oscillate with order-one amplitude on those cells.
+
+\section{Tori and the boundedness issue}
+
+Let \(G=\Diff_c^2(\R^2)\) and \(fg=f\circ g\). Compact support means
+that the map is the identity off a compact set. Put
+\[
+ d(f)=\|f-\id\|_{C^2}
+    =\max_{0\le j\le2}\sup_x\big|D^j(f-\id)(x)\big|.
+\]
+Use Euclidean norms and the associated multilinear operator norms.
+All maps in \(G\) preserve orientation, since the Jacobian has
+constant sign and is positive near infinity.
+
+For a pair with \emph{disjoint moved sets}, that is,
+\[
+              |f(x)-x|\,|g(x)-x|=0\quad\text{for all }x,          \tag{1}
+\]
+the maps commute. Indeed each bijection preserves its moved set.
+Their closed supports can meet. In the integral inhomogeneous bar
+complex of the discrete group, the chain
+\(z(f,g)=[f\mid g]-[g\mid f]\)
+is a cycle. We use trivial coefficients and the unnormalized complex
+with boundary formulas
+\[
+\begin{aligned}
+ \partial[f\mid g]&=[g]-[fg]+[f],\\
+ \partial[f\mid g\mid h]&=[g\mid h]-[fg\mid h]+[f\mid gh]-[f\mid g].
+\end{aligned}
+\]
+
+\begin{theorem}\label{thm:bar}
+For every \(\eta>0\) there are \(2^{\aleph_0}\) pairs satisfying (1),
+supported in the closed unit disk, with \(d(f),d(g)<\eta\), whose
+cycles \(z(f,g)\) are linearly independent in \(H_2(G^\delta;\Q)\).
+\end{theorem}
+
+The proof will construct a real two-cocycle on a group of sequences.
+This intermediate group keeps track of three finite bounds on a
+filling, namely the number of simplices, the common support radius,
+and the \(C^2\) sizes of all labels and their inverses. A family
+of fillings satisfying these bounds would give a single filling
+on the sequence group after a subsequence. The cocycle obstructs
+that filling. We then use the Baire category theorem to pass to
+individual pairs in \(G\).
+
+The analytic point is to make two scalar functions supported
+on different cells indistinguishable by their autocorrelations
+but orthogonal in every mixed correlation. This must hold even
+after a choice of changes of coordinates depending on the functions.
+We will arrange it for the entire bounded class of changes at once.
+A logarithmic spread of wavelengths allows the two functions
+to oscillate along different axes.
+
+\section{Two families of scalar functions}\label{sec:waves}
+
+Fix a closed square \(D\subset\R^2\) of positive side length.
+Choose \(\chi\in C^\infty_c((0,1)^2)\), with \(0\le\chi\le1\) and
+\(\int\chi^2>0\). Write \(e_1,e_2\) for the coordinate vectors.
+Fix an aperture \(0<\delta<1/20\). The parameter \(H\) runs through
+positive powers of two and tends to infinity. Split \(D\) into
+\(H^8\) equal parts along each axis. Write \(\chi_Q\) for the bump
+rescaled to one of the \(H^{16}\) cells \(Q\). For each cell,
+independently, choose a fair color \(j_Q\in\{1,2\}\), a phase
+\(\phi_Q\) uniform modulo \(2\pi\), a radius \(R_Q\) with
+\(\log R_Q\) uniform on \([10\log H,11\log H]\), and a unit vector
+\(\theta_Q\) uniform on the arc of angular half-width \(\delta\)
+about \(e_{j_Q}\). The choices are independent given the color.
+
+Use the two real functions
+\[
+       u_{j,H}(x)=\sum_{Q:\,j_Q=j}
+         \chi_Q(x)\cos(R_Q\theta_Q\cdot x+\phi_Q),\qquad j=1,2.    \tag{2}
+\]
+Both have sup norm at most one and Lipschitz constant \(O_D(H^{11})\).
+Their supports in \(D\) are disjoint and have a positive separation
+at each fixed \(H\).
+
+\begin{center}
+\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+\definecolor{first}{HTML}{016864}
+\definecolor{second}{HTML}{8E4D19}
+\foreach \x/\y in {0/0,2/0,3/0,5/0,6/0,0/1,1/1,4/1,6/1,0/2,2/2,3/2,4/2,5/2,1/3,2/3,6/3,1/4,4/4,5/4,6/4,0/5,1/5,3/5,5/5,6/5}{
+\fill[first!10] (\x+0.07,\y+0.07) rectangle (\x+.93,\y+.93);
+\foreach \i in {0,...,4} {\draw[first,line width=.4pt] (\x+.21+\i*.145,\y+.18)--(\x+.21+\i*.145,\y+.82);}}
+\foreach \x/\y in {1/0,4/0,2/1,3/1,5/1,1/2,6/2,0/3,3/3,4/3,5/3,0/4,2/4,3/4,2/5,4/5}{
+\fill[second!10] (\x+0.07,\y+0.07) rectangle (\x+.93,\y+.93);
+\foreach \i in {0,...,4}{\draw[second,line width=.4pt] (\x+.18,\y+.21+\i*.145)--(\x+.82,\y+.21+\i*.145);}}
+\draw[headgray!40,very thin] (0,0) grid (7,6);
+\draw[headgray] (0,0) rectangle (7,6);
+\node[anchor=west,align=left,text width=8.65cm] at (8.2,3)
+{\small\textsf{\bfseries\color{first}A cell of color one} carries a wave whose
+gradient is nearly horizontal.\\[5pt]
+\textsf{\bfseries\color{second}A cell of color two} carries a wave whose
+gradient is nearly vertical.\\[5pt]
+The blank margins keep the supports apart. The sketch shows a few
+level lines. Actual wavelengths and directions vary by cell.};
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{lem:waves}
+There are deterministic choices in (2) with the following properties,
+where \(a_D=\frac14|D|\int\chi^2>0\).
+For each color \(j\), we have \(\int u_{j,H}^2\to a_D\).
+For a fixed \(K\ge1\) take any \(p,q\in G\) with
+\(d(p),d(q),d(p^{-1}),d(q^{-1})\le K\), and any scalar \(w\)
+with \(\|w\|_\infty,\Lip(w)\le K\). Set
+\[
+       I_{ij}=\int_{\R^2} w(x)\,u_{i,H}(p(x))\,u_{j,H}(q(x))\,dx .
+\]
+Then, uniformly over these choices,
+\[
+       I_{11}-I_{22}\longrightarrow0,\qquad
+       I_{12},I_{21}\longrightarrow0,\qquad
+       \int w(x)u_{j,H}(p(x))\,dx\longrightarrow0.                 \tag{3}
+\]
+The same functions work for every fixed \(K\).
+\end{lemma}
+
+\begin{proof}
+We first compute the expectations. A single factor has mean zero
+by its phase. Two factors evaluated in different cells are independent.
+Two factors of different colors vanish identically when evaluated
+in the same cell. When the color is common and \(p(x),q(x)\)
+lie in the same cell \(Q\), their expected product is
+\[
+ \tfrac14\chi_Q(p(x))\chi_Q(q(x))\,
+       \EE_{R,\theta_j}\cos\big(R\theta_j\cdot(p(x)-q(x))\big),   \tag{4}
+\]
+where \(\theta_j\) has the indicated arc distribution.
+One factor \(1/2\) is the probability of the color and the other
+comes from averaging over the phase. Setting both maps to the
+identity and \(w=1\) gives the expected energies \(a_D\).
+
+For \(s\ge0\), put
+\[
+ L_H(s)=\frac{1}{\log H}\int_{H^{10}}^{H^{11}}
+                     \mathbf 1_{\{as\le 1\}}\frac{da}{a}.
+\]
+Uniformly in real \(z\), the expectation of \(\cos(Rz)\) is
+\(L_H(|z|)+O(1/\log H)\). For \(z\ne0\) substitute \(u=a|z|\).
+Below one, use \(|1-\cos u|\le u^2/2\). Above one, integration
+by parts bounds the integral of \(\cos u/u\) on every subinterval
+of \([1,\infty)\). At zero the equality is exact.
+
+For nonzero \(v\in\R^2\), write \(\widehat v=v/|v|\). Comparing
+interval lengths on the logarithmic scale gives
+\[
+ \big|L_H(|\theta\cdot v|)-L_H(|v|)\big|
+         \le\frac{\big|\log|\theta\cdot\widehat v|\big|}{\log H}
+\]
+off the two perpendicular directions. The integral of the numerator
+over the whole circle is finite and independent of \(\widehat v\).
+Each arc has fixed positive length. Thus the last factor in (4)
+is \(L_H(|p(x)-q(x)|)+O_\delta(1/\log H)\) for either color,
+including at coincident points. The integrals have a common
+bounded domain of integration for fixed \(D,K\). This proves the
+desired convergence of the expectations.
+
+We next choose the cells so that the estimates hold for all the
+test functions simultaneously. For any one fixed test integral
+\(I\), changing a single draw affects only
+\(p^{-1}Q\cup q^{-1}Q\), or \(p^{-1}Q\) for a one-factor test.
+The inverse derivative bounds make the area \(O_{D,K}(H^{-16})\).
+Thus a change of one draw costs at most \(b=C_{D,K}H^{-16}\) in \(I\).
+Expose the \(H^{16}\) draws successively and take conditional
+expectations of \(I\). Each increment has conditional mean zero and
+absolute value at most \(b\). By convexity its conditional exponential
+moment at \(s\) is at most \(\cosh(sb)\le\exp(s^2b^2/2)\).
+Iterating, applying the exponential Markov bound with both signs and
+optimizing \(s\) gives
+\[
+       \Prob\{|I-\EE I|>H^{-1}\}
+                   \le 2\exp(-c_{D,K}H^{14}).                     \tag{5}
+\]
+
+On a fixed box containing all the relevant preimages, make a grid
+of mesh \(H^{-6}\). Round values of an admissible map to accuracy
+\(H^{-12}\) and first derivatives to \(H^{-6}\) at every grid point.
+Two maps with the same rounded data differ in sup norm by at most
+\(C_KH^{-12}\), by Taylor's inequality. The number of grid points
+is \(O_{D,K}(H^{12})\) and the number of choices per point is
+polynomial in \(H\). Take one actual admissible representative of
+every realized list. In particular the inverse bounds used for (5)
+hold for these representatives too. For \(w\), rounding values on a
+mesh of size \(H^{-1}\) to precision \(H^{-1}\) suffices.
+
+The Lipschitz bound of (2) shows that replacing a test by the
+chosen representative changes its value by \(O_{D,K}(H^{-1})\),
+for every draw, hence also in expectation. The logarithm of the total
+number of representatives for the tests is \(O_{D,K}(H^{12}\log H)\).
+This is \(o(H^{14})\). A union bound in (5) proves that the required
+estimates hold simultaneously with probability tending to one at
+each fixed \(K\). For integer \(K=1,2,\ldots\) choose increasing
+thresholds beyond which the total error can be made at most \(1/K\)
+on the \(K\)-th test class. At each \(H\) use the largest threshold
+reached. This yields the required deterministic choices.
+\end{proof}
+
+The order of the quantifiers in Lemma~\ref{lem:waves} is essential.
+There is a single sequence of pairs of functions. An admissible
+sequence of transformations may be chosen after all its values
+are known.
+\section{An invariant pairing on sequences}
+
+Let \(\cG\) be the group of sequences \(g=(g_H)\) in \(G\) with
+a common compact support and
+\(\sup_H (d(g_H)+d(g_H^{-1}))<\infty\).
+Both requirements are per sequence. The chain rule gives closure
+under finite products. We may take any subsequence of the indices
+in Lemma~\ref{lem:waves} before defining this group.
+
+Fix a nonprincipal ultrafilter on the indices. On sequences of real
+\(L^2(\R^2)\) functions of bounded \(L^2\) norm, take the ultralimit
+of the inner products. Divide by vectors of length zero and complete,
+obtaining a real Hilbert space \(\cH\). Write \(u_j\in\cH\) for the
+vector of the \(j\)-th family in (2), so that \(\|u_j\|^2=a_D\).
+We impose no norm equivalence relation on \(\cG\). Small changes of
+variables can act nontrivially on \(\cH\).
+
+Omitting the index where unambiguous, write \(J_g=\det Dg>0\).
+For \(g\in\cG\) and a sequence \(w\) of uniformly bounded, uniformly
+Lipschitz real functions, define
+\[
+           R_g v=\sqrt{J_g}\,(v\circ g),\qquad M_w v=w v.
+\]
+Change of variables gives an isometry \(R_g\), with inverse
+\(R_{g^{-1}}\), and \(M_w\) is bounded self-adjoint.
+These operators extend to the completion.
+We have \(R_hR_g=R_{gh}\) and \(R_hM_w=M_{w\circ h}R_h\).
+Both \(J_g^{1/2}\) and \(J_g^{-1/2}\) have uniform sup and Lipschitz
+bounds, since the first two derivatives are bounded and the direct
+and inverse bounds keep the determinant in a compact interval of
+positive numbers.
+
+For \(j=1,2\) let \(V_j\subset\cH\) be the closed span of the vectors
+\(M_wR_g u_j\) for all these \(w,g\). Equation (3) gives
+\[
+ V_1\perp V_2,\qquad
+ \langle M_wR_g u_1,M_vR_h u_1\rangle
+  =\langle M_wR_g u_2,M_vR_h u_2\rangle .
+\]
+Indeed the test weight is \(wv\sqrt{J_gJ_h}\), an allowed multiplier.
+Matching the corresponding vectors preserves the squared norm of
+every finite linear combination. This gives a well-defined
+surjective isometry \(S:V_1\to V_2\).
+
+Define \(A\) by \(S\) on \(V_1\), by \(S^{-1}\) on \(V_2\),
+and by zero on \((V_1\oplus V_2)^\perp\).
+This is a self-adjoint contraction and \(Au_1=u_2\).
+It commutes with all \(M_w,R_g\). On the generating vectors the
+formulas for multiplication and composition are independent of
+the color. The adjoints preserve both subspaces too, so the common
+orthogonal complement is invariant.
+Finally \(A\) kills every constant sequence of \(L^2\) functions.
+For a fixed smooth compactly supported function, orthogonality
+to the generators follows from the one-factor test in (3).
+The general assertion follows by \(L^2\) approximation.
+
+On the space \(\cH^2\) of pairs of scalar vectors, write \(A\)
+also for componentwise application. Covector pullback
+\[
+          g^*\alpha=(Dg)^{\mathsf T}(\alpha\circ g)
+             =\frac{(Dg)^{\mathsf T}}{\sqrt{J_g}}R_g\alpha
+\]
+is a bounded operator commuting with \(A\), since every matrix
+entry in the second expression is an allowed multiplier.
+Define the real bilinear form
+\[
+ B(\alpha,\beta)=
+   \langle A\alpha_1,\beta_2\rangle-\langle A\alpha_2,\beta_1\rangle .
+                                                               \tag{6}
+\]
+
+It is alternating by self-adjointness and has norm at most one.
+It is invariant under simultaneous covector pullback. Indeed the
+same expression with the identity in place of \(A\) is the integral
+of the wedge product. In each coordinate this integral is unchanged
+by pullback, since the two matrix factors contribute \(J_g\) and
+change of variables removes it. Taking limits and extending by
+continuity gives the claim for that expression. Now use
+\(Ag^*=g^*A\). This justification does not require \(A\) to be
+given by a sequence of operators on the individual planes.
+
+\section{The cocycle and its evaluation}
+
+For \(g\in\cG\) put \(c(g)=\dd\log J_g\), taken in each coordinate.
+These one-forms have common compact support and uniformly bounded
+sup norms for each \(g\), hence define elements of \(\cH^2\).
+The chain rule gives
+\[
+      c(fg)=g^*c(f)+c(g),\qquad (fg)^*=g^*f^*.
+\]
+Consequently
+\[
+ \Omega(f,g)=B(g^*c(f),c(g))=B(c(fg),c(g))                       \tag{7}
+\]
+is a normalized real two-cocycle on the abstract group \(\cG\).
+In fact both \(\Omega(f,g)+\Omega(fg,h)\) and
+\(\Omega(f,gh)+\Omega(g,h)\) expand to
+\[
+  B((gh)^*c(f),h^*c(g))+
+  B((gh)^*c(f),c(h))+B(h^*c(g),c(h)).
+\]
+Here the equality for the first term uses invariance of (6).
+
+If two maps have disjoint moved sets, \(c(f)\) vanishes on the
+moved set of \(g\), since \(f\) is locally the identity there.
+It also vanishes on its closure by continuity. Off that closure
+\(g\) is locally the identity. It follows that \(g^*c(f)=c(f)\).
+Thus for sequences satisfying (1),
+\[
+                 \Omega(z(f,g))=2 B(c(f),c(g)).                  \tag{8}
+\]
+
+For a fixed small \(\lambda>0\), use the same draws as in (2) to
+define
+\[
+ f_{j,H}(x)=x-\lambda e_j\sum_{Q:\,j_Q=j}
+  \frac{\chi_Q(x)\cos(R_Q\theta_Q\cdot x+\phi_Q)}
+       {R_Q^2(\theta_Q\cdot e_j)^2},\qquad j=1,2.                 \tag{9}
+\]
+Only one cell can contribute at a given point, and the denominator
+in direction is bounded away from zero. The displacements, their
+first derivatives and their second derivatives have sup norms bounded
+respectively by
+\[
+           C_D\lambda H^{-20},\qquad
+           C_D\lambda H^{-10},\qquad C_D\lambda .
+\]
+Indeed a derivative falling on the cutoff costs \(O_D(H^8)\)
+instead of a frequency at least \(H^{10}\).
+For sufficiently large \(H\) the maps are diffeomorphisms. The
+displacement is Lipschitz with constant below \(1/2\), so subtracting
+it from a prescribed target is a contraction in the preimage variable.
+The inverse function theorem and differentiation of the inverse identity
+give uniform inverse bounds. Each is smooth and supported in \(D\).
+The two moved sets are disjoint.
+
+For \(f_{j,H}=\id+e_j v\), the exact determinant and its
+logarithmic differential are
+\[
+                 J_{f_{j,H}}=1+\partial_j v,\qquad
+           c(f_{j,H})=\frac{\dd\partial_j v}{1+\partial_j v}.
+\]
+In a cell of color \(j\) the leading part of the numerator is
+\[
+        \lambda\frac{\theta_Q}{\theta_Q\cdot e_j}
+                         \chi_Q(x)\cos(R_Q\theta_Q\cdot x+\phi_Q).
+\]
+The remaining terms are \(O_D(\lambda H^{-2})\) in sup norm.
+The denominator tends uniformly to one. Identifying vectors and
+covectors with the fixed coordinate basis, put \(f_j=(f_{j,H})_H\).
+
+Since \(|\theta_Q/(\theta_Q\cdot e_j)-e_j|\le\tan\delta\)
+in a cell of color \(j\), the resulting vectors satisfy
+\[
+  \big\|c(f_j)-\lambda e_j u_j\big\|_{\cH^2}
+                         \le \lambda\tan(\delta)\sqrt{a_D}.
+\]
+With \(Au_1=u_2\), formula (6) now gives
+\[
+ B(c(f_1),c(f_2))\ \ge\
+         \lambda^2 a_D(1-2\tan\delta-\tan^2\delta)>0.             \tag{10}
+\]
+All estimates persist on every subsequence and for every choice
+of nonprincipal ultrafilter there. The amplitude \(\lambda\) can be
+chosen as small as needed \emph{before} taking the limit. It is held
+positive and fixed in (10).
+
+\paragraph{Why the supports matter.}
+If a single Lipschitz cutoff were one on the first support
+and zero on the second at every index, the pairing would vanish
+by commutation with cutoffs. The same would be true for a sequence
+of such cutoffs with a common Lipschitz bound. The two colors in
+(2) can be separated at each fixed \(H\). The bounds required to
+separate them cannot be chosen uniformly as \(H\to\infty\). In
+particular (10) does not give a nonzero value on any one of the
+smooth pairs (9). It gives a nonzero value on a group of sequences.
+The next step is needed to get an individual counterexample.
+\section{Individual diffeomorphisms}\label{sec:baire}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bar}]
+Fix \(\eta>0\). Choose closed squares \(D_l\) in the open unit
+disk, with pairwise disjoint closures, accumulating only at the origin,
+each avoiding the origin. Take centers \(2^{-l}e_1\)
+and side lengths \(2^{-l-3}\), \(l\ge1\).
+In each square use a separate sequence from (9). Choose its
+amplitude \(\lambda_l>0\) sufficiently small that, after discarding
+a finite initial segment, the two maps and their inverses have
+displacement norms below
+\[
+                   \gamma_l=\min(1,\eta)\,2^{-l^2-4}.
+\]
+Write the surviving pairs as \((a_{l,k},b_{l,k})\), \(k=1,2,\ldots\),
+and add the option \((a_{l,0},b_{l,0})=(\id,\id)\).
+
+Let \(\mathcal P=\prod_{l\ge1}\mathbb N_0\), with each factor
+discrete. A choice \(v\in\mathcal P\) defines a pair \((a(v),b(v))\)
+by taking its chosen pair on each square and using the identity
+elsewhere. The finite truncations converge uniformly with their first
+two derivatives, as do their inverses. Indeed the displacements
+of the pieces are supported in disjoint squares and their norms
+are summable. The limits are \(C^2\) diffeomorphisms by the inverse
+identities or the inverse function theorem. They satisfy (1) with
+the required norm bounds. They are smooth away from the origin,
+and each displacement derivative through order two even vanishes
+faster than every power of the distance to the origin.
+Write \(z(v)=z(a(v),b(v))\).
+
+Fix a finite nonzero list \((m_1,\ldots,m_s)\in\Z^s\) and a
+positive integer \(N\). Call a tuple \((v_1,\ldots,v_s)\) fillable
+at this bound if
+\[
+    \sum_{j=1}^s m_j z(v_j)=
+        \partial\left(\sum_{\alpha=1}^{t}
+           \epsilon_\alpha[p_\alpha\mid q_\alpha\mid h_\alpha]\right),
+       \qquad t\le N,\quad\epsilon_\alpha\in\{-1,1\},              \tag{11}
+\]
+where all the maps on the right are supported in the ball of
+radius \(N\), with their own and their inverse displacement norms
+at most \(N\). We claim that the closure of this set in
+\(\mathcal P^s\) has empty interior.
+
+Suppose otherwise. A product of cylinders, prescribing just the
+first \(L\) entries in every factor, lies in the closure. Fix an
+index \(j_0\) with \(m_{j_0}\ne0\) and set \(l=L+1\).
+For each \(k\ge1\), prescribe in addition option \(k\) at square
+\(l\) in factor \(j_0\) and option zero there in every other factor.
+Prescribe option zero in all factors on the next \(k\) squares.
+These finite prescriptions form a nonempty open set in that product
+of cylinders. Hence there is a tuple satisfying every prescription
+and admitting (11) with the same bound \(N\).
+
+\paragraph{Passing an equation to the sequence group.}
+Choose one such filling at each \(k\). Expand (11) into a signed
+list, including multiplicities on the left. Equality in the free
+abelian group gives a pairing of opposite occurrences with identical
+ordered pairs of maps. There are only finitely many possible lengths,
+sign lists and matching patterns. Take an infinite subsequence on
+which they are fixed. Each matched equality holds on this entire
+subsequence.
+
+Every column of maps on the right belongs to \(\cG\) on this
+subsequence by the defining bounds. The same holds on the left by
+the construction of \(\mathcal P\). The pairings therefore give
+(11) \emph{as an equality of finite chains over \(\cG\)}.
+Form (7) for the chosen square \(D_l\) on this subsequence,
+using a nonprincipal ultrafilter on the surviving indices.
+
+For maps with disjoint moved sets \(c(fg)=c(f)+c(g)\), as seen
+before (8). Thus the logarithmic differentials on the left of
+(11) split into three parts. The first \(L\) squares give constant
+sequences, killed by \(A\). The tail beginning after the \(k\) zeros
+tends to zero in \(L^2\). Indeed its displacement tends uniformly
+to zero through order two on a common support, and \(c\) is bounded
+there by a constant times the second derivative norm for maps
+sufficiently close to the identity. The one remaining contribution
+is the selected wave pair on \(D_l\) in factor \(j_0\).
+By (8) and (10) the value on the left is nonzero. The right side
+is a boundary and its value is zero. This proves the claim.
+
+\paragraph{Selecting independent classes.}
+Already for \(s=1\), Baire's theorem gives an infinite-order
+class by avoiding the countably many closed sets just obtained.
+For the rank assertion, enumerate the closed sets for all \(s\),
+all nonzero integer lists and all \(N\).
+Construct a binary tree of nonempty cylinders in \(\mathcal P\),
+with two disjoint subcylinders at each step and with prefix length
+at least the depth. At depth \(b\) require that every ordered tuple
+of distinct cylinders of the appropriate arity have product disjoint
+from each of the first \(b\) closed sets on the list.
+
+This can be done by shrinking the cylinders in turn. Each requirement
+applies to a product of distinct open sets, and the complement of
+the forbidden set is dense and open there. It contains a nonempty
+open rectangle. Shrink the indicated cylinders into that rectangle,
+retaining all earlier requirements. There are only finitely many
+at each step.
+
+Each infinite binary sequence now specifies one choice \(v\).
+Different branches eventually have distinct prefixes. A nontrivial
+rational dependence among the resulting classes would, after
+clearing denominators in both the coefficients and the finite
+rational filling, give (11) for some \(s\), nonzero integer list
+and \(N\). That is excluded by the construction. This proves
+Theorem~\ref{thm:bar}.
+\end{proof}
+
+\section{The fourth homotopy group}
+
+We give the short deduction using the classical comparison theorem.
+Section~\ref{sec:check} describes an independent formal route to
+nonvanishing.
+
+Let \(S_\bullet G\) be the simplicial group of families of
+diffeomorphisms on ordinary simplices continuous in the \(C^2\)
+topology, with one compact support for each family. Put
+\[
+               X_\bullet=S_\bullet G/G^\delta
+\]
+using constant right multiplication. The action convention can
+be switched by inversion. More explicitly a simplex is represented
+by \(g_t\), and its transport from \(s\) to \(t\) is \(g_tg_s^{-1}\).
+The quotient records exactly these transports. Continuity here is
+equivalent to joint continuity of the spatial jets through order two,
+on each fixed compact support.
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+There is a simplicial map from \(X_\bullet\) to the discrete bar
+construction. Take the list of values at the vertices and form
+successive right quotients,
+\[
+  g_\bullet\longmapsto
+  [g_{e_0}g_{e_1}^{-1}\mid g_{e_1}g_{e_2}^{-1}\mid
+                \cdots\mid g_{e_{k-1}}g_{e_k}^{-1}].
+\]
+It is independent of the representative. The internal faces multiply
+adjacent quotients, and the other faces drop the first or last one.
+
+All the torus cycles of Theorem~\ref{thm:bar} lift to this model if
+\(\eta\) is chosen sufficiently small. Use the difference between
+the affine families on the two ordered lists
+\[
+                 (fg,g,\id),\qquad(gf,f,\id).                    \tag{12}
+\]
+For example the first is \(t_0fg+t_1g+t_2\id\) as a map into the
+plane at each spatial point. These are diffeomorphisms since the
+spatial derivative of every displacement is uniformly smaller than
+one. For the product vertices the bound \(2\eta+\eta^2<1\)
+suffices. The two triangles have the required edge cancellations.
+The middle faces agree since \(fg=gf\), and the edge
+\((fg,g)\) is the edge \((f,\id)\) multiplied on the right by
+\(g\) throughout. The same applies to \((gf,f)\). Thus (12)
+is a cycle even before normalizing degenerate simplices.
+Its image is \(z(f,g)\). It follows by linearity that the lifted
+classes are rationally independent. In particular
+\[
+                     \dim_{\Q} H_2(X_\bullet;\Q)=2^{\aleph_0}.   \tag{13}
+\]
+The upper bound follows since each simplex is determined by a
+continuous family on a separable domain, with values specified by
+evaluations in the plane.
+
+For completeness, in the direct limit of the groups supported in
+closed balls with their \(C^2\) topologies, a compact set lies in one
+stage. Otherwise one can choose a sequence of its elements with
+strictly increasing least integer stages. Every subset of the sequence
+is closed, since its intersection with each stage is finite. This
+would give an infinite closed discrete subspace of a compact space.
+The inclusions are embeddings with closed images, by the support
+and uniform jet tests. Thus the common-support convention agrees
+with the singular-simplex model of local homology in
+\cite[p.~36]{Mather}. Equivalently one may take the filtered
+union over supports. The left action there is converted to the right
+action here by inversion.
+
+By the compact-support Mather--Thurston theorem,
+\[
+                H_2(X_\bullet;\Z)\simeq H_2(\Omega^2 F_2^2;\Z).
+\]
+See \cite[Main Theorem]{Mather}, \cite[Theorem~3.1]{N} and the
+finite-order clause of \cite[Note~1.10]{Mei}. The version using
+\(B\mathrm O(2)\) agrees with the derivative target by the homotopy
+equivalence induced by \(\mathrm O(2)\hookrightarrow\GL_2(\R)\).
+The classical \((n+1)\)-connectivity theorem applies here since
+\(r=2\ne3=n+1\), giving \(3\)-connectivity of \(F_2^2\)
+\cite[Theorem~2]{Mather}. Its double loop space is simply
+connected. Integral Hurewicz now identifies the group on the
+right with \(\pi_2(\Omega^2 F_2^2)=\pi_4(F_2^2)\).
+Tensoring with \(\Q\) and applying (13) proves the claim.
+\end{proof}
+\section{Reading the formal proof}\label{sec:check}
+
+The plane archive states the bar obstruction in
+\texttt{Disproof/Plain.lean}, which imports only Mathlib.
+The file \texttt{Disproof/Answer.lean} contains the proof,
+\texttt{PlaneTorus.answer}. It gives tori with no positive
+multiple bounding, in every neighborhood of the identity. The stronger independent-family and
+rank results for the discrete group and both compact transport
+complexes are in \texttt{AQMany.lean} and \texttt{MRank.lean}.
+
+The definitions of the spaces are in the \texttt{FiniteDirect} directory,
+in the files \texttt{Order.lean} and \texttt{PlainQuestion.lean}. The positive
+regularity is specified by its predecessor. In the counterexample
+the predecessor is one. These files define the space directly from
+local diffeomorphisms, germ equivalence, the face identifications
+in the topological nerve, and the path fiber of the differential.
+The nerve stores all composites between vertices. Projection onto
+consecutive arrows is a homeomorphism onto the usual space of strings.
+Continuity of the inverse follows from continuity of inversion and
+composition on the individual open sheets. A linear string stores
+the inverse matrices by the same convention.
+
+The main results are collected under the namespace
+\texttt{FiniteCounterexample} in the file \texttt{Disproof/Theorem.lean}.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}lp{.71\linewidth}@{}}
+\hline
+\texttt{refutation} & The assertion for all positive integer orders
+and codimensions fails already at \(r=n=2\).\\
+\texttt{lower} & The \(C^2\) plane fiber is \(3\)-connected.\\
+\texttt{piFour} & Its fourth homotopy group is nontrivial
+at every point.\\
+\texttt{sphere} & A continuous map from the unit \(4\)-sphere in
+\(\R^5\) to the fiber has no extension over the unit ball.\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Differences in implementation.}
+The formal proof uses a finite distribution of frequencies at
+dyadic radii, with small independent offsets along the two axes
+and four possible phases. It estimates the finite cosine sums by
+geometric series. This gives the same uniform correlation limits.
+The exchange operator can be written as the difference of the two
+orthogonal projections onto the closed spans of
+\(M_w R_g(u_1+u_2)\) and \(M_w R_g(u_1-u_2)\), respectively,
+over all admissible \(w,g\). The rank proof uses a common sequence
+of probes and binary choices of active squares, with a recurring
+list of finite prefixes that separate any finite set of branches.
+
+\paragraph{The direct geometric argument.}
+The four displayed Lean results do not take the Mather--Thurston
+theorem or lower connectivity as premises. The formal proof uses
+compact transports and their local analogues on a square. One
+can prescribe horizontal transport at the two ends of each spatial
+coordinate. Both directions prescribed give the compact model.
+No directions prescribed give the free square. If the germ fiber
+were \(4\)-connected, compatible boundaries of local families
+would give nullhomotopic framed atlases, which are thickened back
+over the boundary and rescaled in the spatial variables. The result
+is an integral filling through degree four on the free square
+(\texttt{RecoveryFinal.lean}).
+Requiring horizontality successively in the two directions gives
+a filling through degree two for compact transports
+(\texttt{GReverseDirect.lean}), contradicting the torus calculation.
+This proves the refutation. To locate the failure in degree four,
+\texttt{GPlane.lean} first proves compact degree-one vanishing by
+subdivision and disjoint similarities. The forward spatial argument
+then gives three-connectivity, as assembled in
+\texttt{CounterFour.lean}.
+
+The exact rational rank of the homotopy group in
+Theorem~\ref{thm:plane} follows in this text from the classical
+comparison and Hurewicz. The plane archive computes rank
+in degree-two homology. The common project also proves the
+homotopy rank in \texttt{Result/Obstruction.lean}, theorem
+\texttt{plane} at \(d=1\). The sphere theorem is existential.
+The proof makes no choice of a preferred representative of the
+nonzero homotopy class.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Mather}
+J. N. Mather,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.2/ICM1974.2.ocr.pdf\#page=43}{\emph{Foliations and local homology of groups of diffeomorphisms}},
+Proceedings of the International Congress of Mathematicians,
+Vancouver 1974, vol.~II, 1975, pp.~35--37.
+See Theorem~2 and the Main Theorem.
+
+\bibitem{Mei}
+G. Meigniez,
+\href{https://arxiv.org/pdf/1808.02377\#page=8}{\emph{Quasi-complementary
+foliations and the Mather--Thurston theorem}},
+arXiv:1808.02377. See Theorem~1.8 and Note~1.10.
+
+\bibitem{N}
+S. Nariman,
+\href{https://arxiv.org/html/2401.04047v2\#S2}{\emph{Foliations and
+diffeomorphism groups}}, arXiv:2401.04047v2.
+See Conjecture~2.1, Theorem~3.1 and equation~(2).
+
+\bibitem{NY}
+S. Nariman and M. Yazdi,
+\href{https://arxiv.org/pdf/2503.18274\#page=31}{\emph{Problem
+list on foliations and diffeomorphism groups}}, arXiv:2503.18274.
+See Section~9.1 by G. Meigniez.
+
+\end{thebibliography}
+\end{document}

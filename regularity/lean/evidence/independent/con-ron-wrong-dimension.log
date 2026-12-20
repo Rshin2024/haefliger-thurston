@@ -1,0 +1,1 @@
+con-ron: rejected: axiom RegularityProfile.every_pair is not justified by the solution: the solution's RegularityProfile.every_pair has another type [at axiom RegularityProfile.every_pair, fold position 28501] (--verified) t=32.834s

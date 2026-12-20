@@ -1,0 +1,1944 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{035F60}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0pt plus .5pt}
+\widowpenalty=6000
+\clubpenalty=6000
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Diff}{\mathrm{Diff}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\suppc}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\definecolor{headgray}{HTML}{576372}
+\definecolor{headrule}{HTML}{8CB5B1}
+\makeatletter
+\def\ps@research{%
+ \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\vbox{\hbox to\textwidth{%
+   \normalfont\sffamily\fontsize{8}{10}\selectfont
+   \color{link}\bfseries GEOMETRIC TOPOLOGY\quad/\quad FINITE DIFFERENTIABILITY\hfil
+   \color{headgray}\mdseries RESEARCH DRAFT\quad/\quad UNREVIEWED}%
+   \vskip7pt{\color{headrule}\hrule height .45pt}}}
+ \let\@evenhead\@oddhead}
+\makeatother
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{20pt}
+\pagestyle{research}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\hfib}{\operatorname{hofib}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\T}{\mathbb T}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\cstatus}{\noindent\textsf{\bfseries\color{link}Status.}\enspace
+This is an unreviewed, AI-assisted research manuscript.
+The mathematical argument is given below, with external theorems identified where used.
+Independent scrutiny is needed.}
+\setlength{\parindent}{1.25em}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\bvec}{\mathbf b}
+\newcommand{\redH}{\widetilde H}
+\newcommand{\Tot}{\operatorname{Tot}}
+\title{The first homotopy obstruction\\ at finite differentiability}
+\author{The sharp range in codimensions \(n\ge2(r-1)\)}
+\date{December 2026}
+\hypersetup{pdftitle={The first homotopy obstruction at finite differentiability}}
+\begin{document}
+\maketitle\thispagestyle{research}
+
+\begin{abstract}
+Fix an integer \(r\ge2\). We prove vanishing of the integral local homology of compactly supported \(C^r\)
+diffeomorphisms of \(\R^n\) in positive degrees \(p\) with
+\(p(r-1)<n\). The proof keeps track of disjointly supported
+differences of families, allowing changes to the common base
+outside their supports. A placement of subdivided cubes makes
+the finitely many required partitions into spatially separated
+pieces. Combined with the higher-degree nonvanishing argument
+in the companion manuscript, this locates the first nonzero
+homotopy group of the framed Haefliger space in degree
+\(n+\lceil n/(r-1)\rceil\) throughout \(n\ge2(r-1)\).
+\end{abstract}
+
+\cstatus\ The formal development in \texttt{Sharp-range-Lean.zip}
+proves both the lower bound and the first nonzero homotopy
+degree with its rank. It also computes the ranks of transport
+homology in all higher degrees. The argument about higher
+\emph{homotopy} groups uses the separate primitive calculation
+in the companion paper.
+
+\section{Statements}
+
+Let \(G(U)=\Diff_c^r(U)\) for open \(U\subseteq\R^n\).
+Regard its elements as maps of \(\R^n\) equal to the identity
+off a compact subset of \(U\). A \(k\)-simplex of \(X(U)\)
+is a map \(\Delta^k\to G(U)\), continuous in spatial \(C^r\)
+with common compact support, modulo constant right multiplication.
+Write \(X=X(\R^n)\). The vertex is unique. Throughout, unadorned
+homology and chains have integral coefficients.
+
+\begin{theorem}[Strict vanishing]\label{t:van}
+If \(p\ge1\), \(r\ge2\) and \(n>p(r-1)\), all integers, then
+\[
+                    H_j(X;\Z)=0\qquad(1\le j\le p).
+\]
+\end{theorem}
+
+Write \(F_n^r=\hfib(B\Gamma_n^r\to B\GL_n(\R))\) for the
+homotopy fiber of the differential of germs of local \(C^r\)
+diffeomorphisms. We use the usual topology on germs, the fat
+realizations and the vertex of the linear classifying space.
+The connectivity question of \cite[Conjecture~2.1]{N} concerns
+vanishing through degree \(2n\).
+
+\begin{corollary}[First nonzero degree]\label{c:range}
+For integers \(r\ge2\), \(n\ge 2(r-1)\), let
+\(b=\lceil n/(r-1)\rceil\). Then \(F_n^r\) is
+\((n+b-1)\)-connected and
+\[
+       \dim_{\Q}\big(\pi_{n+b}(F_n^r)\otimes_\Z\Q\big)
+                      =2^{\aleph_0}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{t:van} with \(p=b-1\).
+The Euclidean Mather--Thurston theorem gives
+\(H_*(X;\Z)\cong H_*(\Omega^n F_n^r;\Z)\)
+\cite[Main Theorem, p.~36]{Mather}
+\cite[Theorem~1.8 and Note~1.10]{Mei}.
+The local homology convention with constant left multipliers
+is equivalent by inversion. Compact families belong to one
+fixed-support stage of the direct limit, as explained in
+\cite[Section~10]{F}.
+The fiber is \(n\)-connected by the classical connectivity
+theorem \cite[p.~36]{Mather}, so its \(n\)-fold loop space is
+path connected. Its fundamental group is abelian and hence zero
+by degree-one Hurewicz. Induction with Hurewicz in each successive
+degree gives vanishing of homotopy through \(b-1\) in the loop
+space. This proves the lower bound on connectivity. The upper
+bound and ranks are exactly the separate nonvanishing result
+\cite[Theorem~3]{F} with \(p=b\).
+\end{proof}
+
+The same reference gives the equal rational rank
+\(2^{\aleph_0}\) in degrees \(n+j\) for \(j>b\), by using
+primitive classes in loop homology. The formal first-degree
+proof does not use this stronger statement.
+
+For \(C^2\) this gives connectivity exactly
+through \(2n-1\) in every codimension \(n\ge2\). For \(C^3\)
+in codimension five the first failure is in degree
+eight. For \(n=2(r-1)\) the first failure and rank were already
+obtained in the formal proof of \cite[Theorem~1]{F}.
+
+\paragraph{Strategy.}
+Work in a fixed degree \(p\). The spatial scale \(q^m\) for
+a family of charts and the parameter scale \(B^{-m}\) of its
+labels will satisfy
+\[
+                      Bq^{r-1}>1 .                               \tag{1}
+\]
+A rescaled displacement of \(C^r\) size \(O(B^{-m})\) then
+tends to zero in spatial \(C^r\). We group infinitely many
+small simplices into one simplex on disjoint charts. The problem
+is that dividing such a family into two subfamilies does not
+give an additive identity in the free chain group. We will
+identify the error, show it contributes nothing in homology,
+and then extract an ordinary finite filling.
+
+Two choices make this possible. The spatial arrangement separates
+each of the finitely many required partitions even at accumulation
+points. The algebra uses several marked differences of plots with
+a common base. We may forget the base outside the differences,
+so chart motions need agree only where the plots are active.
+
+\section{Marked plots and the induction}\label{s:marks}
+
+Represent each simplex in \(X(U)\) by the unique plot \(g\) based
+at its first vertex, so \(g(v_0)=\id\). For a simplicial operator
+\(\alpha\), also denoting its affine map by \(\alpha\), restriction
+has the formula
+\[
+                    g^\alpha(s)=g(\alpha s)g(o)^{-1},
+                              \qquad o=\alpha(v_0).
+\]
+For \(t\ge1\) and \(\bvec=(b_1,\ldots,b_t)\) a list of positive
+integers, define \(Y_t(\bvec;U)\) to consist of based tuples
+\(g_0,g_{i,l}\), \(1\le i\le t,\ 1\le l\le b_i\), with
+the open sets
+\[
+             A_i=\bigcup_{l,s}\{x:g_{i,l}(s)x\ne g_0(s)x\}
+\]
+pairwise disjoint. There is no disjointness restriction inside one
+block, and the closures of different \(A_i\)'s may meet. We
+often suppress the fixed parameters and use \(Y\) for this
+space. Write \(A=\bigcup_i A_i\) and \(w_{i,l}=g_0^{-1}g_{i,l}\)
+pointwise in the parameter. Each \(w_{i,l}(s)\) fixes the
+complement of \(A_i\), hence preserves \(A_i\) setwise.
+Under separate rebasing of all entries, the new relative maps are
+\[
+     w_{i,l}^{\rm new}(s)=g_0(o)\,w_{i,l}(\alpha s)w_{i,l}(o)^{-1}
+                                                   g_0(o)^{-1}.   \tag{2}
+\]
+Their active sets are contained in \(g_0(o)A_i\). Thus this
+condition defines a simplicial subset.
+
+Define \(Z_t(\bvec;U)\), or \(Z\), by keeping all \(w_{i,l}\)
+and the restrictions of \(g_0(s)\) to \(A\). We mean the quotient
+of actual tuples by equality of these data. If another based
+plot \(h\) agrees with \(g_0\) on \(A\), its entries must be
+\(h w_{i,l}\), and they define the same element of \(Z\).
+Formula (2) is independent of that choice. Indeed the two maps
+at \(o\) agree on \(A\), their inverses agree on its image,
+and the old relative maps preserve \(A\). The rebased base
+plots agree on that image. This proves simpliciality of the
+quotient.
+
+\paragraph{The chain projection.}
+Let \(e_i\) set every entry of block \(i\) equal to the base.
+This is a simplicial endomorphism on both \(Y\) and \(Z\). In
+the latter case the set on which the base has to be remembered
+only decreases. These idempotents commute. On integral chains put
+\[
+                       P_t=\prod_{i=1}^t(1-e_i).
+\]
+Write \(C(V)\) for the reduced normalized chain complex of a
+one-vertex simplicial set \(V\), obtained by removing the point
+summand. Then \(P_t C(Y)\) is the relative complex with respect
+to the union of the inactive-block subspaces \(A_i=\varnothing\).
+Indeed \(P_t\) kills the sum of the images of the \(e_i\)'s and
+differs from the identity by a map into this sum. The union of
+the subspaces contributes precisely that sum, since they are
+simplicial subsets. The same argument works for \(Z\) and with
+unnormalized chains.
+
+\begin{lemma}\label{l:block}
+For all \(U,t,\bvec\), \(H_j(P_t C(Y))=0\) for \(j<t\).
+\end{lemma}
+\begin{proof}
+First use the simplicial set \(W\) of \(w\)-tuples with disjoint
+block moved sets and ordinary independent rebasing, without any
+base plot. Use the union of its inactive-block subspaces for the
+relative chains. For open \(D\subset U\), write \(X[D]\) for the
+based plots in \(X(U)\) fixing \(D^c\) pointwise throughout the
+simplex. Their common compact support in \(U\) may meet
+\(\partial D\). Cover \(W\) by the simplicial subsets
+\[
+                 \prod_{i=1}^t X[D_i]^{b_i}
+\]
+for all lists of disjoint open sets \(D_i\subset U\).
+Every simplex occurs, by taking \(D_i=A_i\) for its moved sets.
+Intersections are the same products with the \(D_i\) intersected
+coordinatewise. On each intersection relative chains are chain
+equivalent by Eilenberg--Zilber to a tensor product of \(t\)
+reduced complexes, each zero in degree zero. This follows also
+by applying the commuting projections to the natural ordinary
+product equivalence. Homology is therefore zero below \(t\).
+The complex of ordered intersections of the cover computes
+relative chains of \(W\) up to quasi-isomorphism. In each
+simplicial degree the augmented row on each active simplex is
+the augmented simplex complex of the nonempty list of covering
+indices containing it, contracted by prepending one index.
+Taking the other filtration proves the same vanishing for \(W\).
+
+Now take the bisimplicial set with entries \(X(U)_a\times W_b\).
+A horizontal operator \(\alpha\) rebases the first entry as above
+and conjugates the second entry simultaneously by \(g_0(o)\).
+Indeed the conjugators for two successive operations multiply
+to \(g_0(\alpha\beta(v_0))\). The vertical operators are the
+ordinary ones on \(W\), which commute with constant conjugation.
+By (2) the diagonal is \(Y\). Take the pair with the corresponding
+inactive locus. In every horizontal degree the vertical relative
+complex is a direct sum of copies of the relative complex of
+\(W\), indexed by the base simplex. Bisimplicial Eilenberg--Zilber
+and the first-quadrant filtration now give the assertion.
+\end{proof}
+
+\begin{lemma}\label{l:cech}
+Assume that \(H_j(P_{t+1}C(Y_{t+1}(\bvec,k;U)))=0\)
+for all \(k\ge1\) and all \(j\le p\), where \(k\) is the length
+of the extra block. Then \(Y\to Z\) induces an isomorphism on
+relative homology through degree \(p\).
+\end{lemma}
+\begin{proof}
+Use unnormalized chains in both directions of the \v Cech nerve of
+\(Y\to Z\). In horizontal column \(k\) this consists of \(k+1\)
+variants of a single class of \(Z\). Take the relative complex
+for inactivity of any original block. This condition is independent
+of the variant. For \(k\ge1\), the vertical simplicial set of
+variants identifies with \(Y_{t+1}(\bvec,k;U)\). Keep the first
+variant and take as the extra block the bases of the other \(k\)
+variants. Those bases agree with the first on \(A\). They can
+move points of \(A\), but their \emph{differences} from the first
+base have moved set disjoint from \(A\). Conversely, any such
+bases reconstruct the original marked entries by multiplication
+with the retained \(w_{i,l}\)'s. The forward map selects
+coordinates and hence respects every vertical operator.
+
+The constant horizontal complex on the original relative pair
+embeds by repeating the first variant in every slot. The quotient
+has column zero equal to zero. For \(k\ge1\) it has vertical
+complex the relative chains on \(Y_{t+1}(\bvec,k;U)\) for all
+\(t+1\) blocks, since the diagonal of all variants is exactly the
+triviality of the added block. By the hypothesis the quotient total
+complex has zero homology through degree \(p+1\). Indeed every
+remaining column starts at \(k\ge1\), so the required vertical
+degrees are at most \(p\). Thus the diagonal embedding gives
+an isomorphism through degree \(p\).
+
+The constant horizontal complex augments quasi-isomorphically to
+the original relative chains. The \v Cech complex augments
+quasi-isomorphically to those on \(Z\), by the same
+prepending contraction on each nonempty fiber in a given vertical
+degree. The augmentations commute with the quotient and diagonal
+maps. Normalization of simplicial pairs proves the result.
+\end{proof}
+
+\paragraph{Induction order.}
+We prove vanishing in degree \(p\) for \(P_t C(Y)\) on \(\R^n\),
+for every \(t\ge1\) and every positive list \(\bvec\).
+Induct first on \(p\), since the strict numerical hypothesis holds
+in all lower positive degrees. For fixed \(p\), induct downwards
+in \(t\), starting with \(t>p\) by Lemma~\ref{l:block}.
+At the current step Lemma~\ref{l:cech} applies. Thus it suffices
+to kill each such cycle in \(C(Z)\). We will do so even before
+applying the relative projection in the target.
+
+At this step a useful consequence of the earlier degrees is
+\[
+        H_j\big(C(Z_t(\bvec;V))\big)=0\quad\text{for }j<p       \tag{3}
+\]
+when \(V\) is a finite disjoint union of open sets diffeomorphic
+to balls. For one ball, apply the earlier induction and
+Lemma~\ref{l:cech} to every nonempty subset of the blocks.
+Splitting by the commuting maps \(e_i\) decomposes the complex
+as the direct sum of these relative complexes. The empty subset
+gives zero since a wholly inactive tuple has its entire base
+forgotten. Transport by a coordinate diffeomorphism preserves
+the construction by the relative-map description of \(Z\).
+On a disjoint union the simplicial sets are products. A based plot
+preserves every component, and the restrictions, disjointness
+conditions and quotient are componentwise. Ordinary K\"unneth
+followed by removal of the point summand proves (3). For \(p=1\)
+only the unique vertex is needed.
+
+The final case \(t=1,b_1=1\) is sufficient for the theorem.
+Then \(Y=X\times X\), and inactivity is the diagonal. The
+difference of the second and first chain projections descends
+to the relative complex and splits the inclusion \(g\mapsto
+(\id,g)\) on reduced chains.
+
+\section{Allowing the charts to move}\label{s:move}
+
+Let \(F_s:U\to V\) be embeddings depending continuously on
+\(s\in\Delta^k\) in the local spatial \(C^r\) topology.
+There is a simplicial operation, with one argument the parameter
+family of embeddings and the other a simplex of \(Z(U)\), giving
+a simplex of \(Z(V)\). For a representative of the latter input
+based at \(o=v_0\), carry the active sets to \(F_o(A_i)\).
+On \(F_o(A)\) use the restrictions
+\[
+                    F_s g_j(s) F_o^{-1}                         \tag{4}
+\]
+for every entry, including the base. Set every marked difference
+to zero outside \(F_o(A)\). We explain why these data are sufficient.
+
+Choose a compact \(K\Subset U\) containing all input supports.
+Every input map preserves \(K\). We can realize \(F_s F_o^{-1}\)
+on \(F_o K\) by a based family in \(G(V)\). Choose a smooth
+cutoff \(\chi\) supported compactly in \(U\), equal to one on
+\(K\). For close parameters \(a,b\) take identity plus the
+displacement
+\[
+       \big(\chi(F_b-F_a)\big) F_a^{-1}\quad\text{on } F_a U,
+\]
+where the final operation denotes precomposition. Extend the
+displacement by zero. The family is continuous in \(C^r\), by
+local inversion and compactness of the union of the images of
+\(\supp\chi\) in the parameter product. Indeed near a point of
+this compact set the inverse is defined on a common neighborhood
+for nearby parameters, by the local inverse estimate. Its successive
+spatial derivatives vary continuously by differentiating the inverse
+identity. Away from the compact set the extended displacement is
+locally zero. Uniformly for \(a,b\) sufficiently close its derivative
+has norm less than \(1/2\), so identity plus this displacement
+is a global diffeomorphism. Subdivide each straight segment from
+\(o\) to \(s\) into a common large number of steps and compose these
+diffeomorphisms. This gives the required based family.
+
+Conjugate all original entries by the fixed embedding \(F_o\),
+extending by identity, then multiply by this family on the left.
+On the active set this gives (4), and elsewhere the marked
+differences vanish. It therefore defines precisely the prescribed
+class. The construction is independent of the representative,
+since each \(w_{i,l}\) preserves \(A_i\) and the old base on \(A\)
+is specified. Under a parameter restriction with new initial point
+\(a\), the active sets lie in \(F_a g_0(a) A_i\) and the new maps
+there use
+\[
+                     F_s g_j(s)g_j(a)^{-1}F_a^{-1}.
+\]
+Thus the operations commute with face and degeneracy maps. They
+also commute with erasing a block and with composition of
+embeddings. A family of embeddings acts trivially on a fully
+inactive simplex in the quotient. Finally two families agreeing
+on the complete tracks of all active points give identical output.
+This last fact permits embeddings to agree on a compact union of
+balls even when their extensions differ between the balls.
+
+\section{Placing a subdivided parameter grid}\label{s:grid}
+
+Put \(d=r-1\). We first construct the spatial positions needed
+for the argument. The relevant addresses are
+\[
+         (m,x),\quad m\ge0,\quad x\in\{0,\ldots,B^m\}^{p}.
+\]
+They record the lower corners or vertices of a parameter grid.
+We call a test of addresses admissible if it is a finite Boolean
+combination of the following tests for fixed nonnegative integers
+and residues
+\[
+          m=k,\qquad x_i\bmod B^k=b,\qquad
+                     x_i=b,\qquad B^m-x_i=b.                    \tag{5}
+\]
+Allowing intervals of bounded depths gives the same tests. A
+slot will mean a closed round ball of positive radius, with its
+specified positive similarity from the unit model ball.
+
+\begin{lemma}[Separated charts]\label{l:grid}
+For \(n>pd\) there are \(B\ge2\), \(0<q<1\) satisfying (1)
+and a bounded arrangement of disjoint slots in \(\R^n\), one at
+each address, of radii \(\rho q^m\) for one constant \(\rho>0\),
+with the following properties. Write \(K\) for the closure of the
+union of slots.
+\begin{enumerate}
+\item Each test (5) cuts out a clopen subset of \(K\) by taking
+the closure of the selected slots.
+\item Unit steps \(x\mapsto x\pm e_i\) within the grid, and the
+depth step \((m,x)\mapsto(m+1,Bx)\) and its inverse, carry the
+source slots to the corresponding target slots in their given
+coordinates. Each is the restriction of a \(C^r\) embedding of a
+neighborhood of its source compactum with positive scalar derivative
+there on the compactum. Images and inverse images of admissible
+sublists under these partial maps are admissible.
+\item Inside any neighborhood of \(K\), it has a cover by interiors
+of finitely many disjoint closed round balls. Given any positive
+tolerance, each ball can be taken either smaller in diameter than
+that tolerance, or a concentric enlargement of one isolated slot
+by less than that tolerance in radius, meeting no other part of
+\(K\). Each ball meets \(K\).
+\end{enumerate}
+These properties hold for admissible restrictions and bounded
+compositions on their domains.
+\end{lemma}
+
+\begin{proof}
+Use \(p\) private coordinate blocks of dimension \(d\) and one
+additional scalar coordinate with unit vector \(u\). Set any extra
+coordinates to zero in specifying the centers.
+For a large even integer \(L\) put
+\[
+  J=\lfloor L^{1/(2p)}\rfloor,\qquad B=L^d J,\qquad
+      q=L^{-1}J^{-1/(2d)},\qquad \sigma=\sqrt{q/L}.
+\]
+Then \(Lq\to0\), \(J^p/L\to0\), \(q/\sigma\to0\),
+\(L\sigma\to0\), and \(Bq^d=J^{1/2}\to\infty\).
+We will fix one sufficiently large \(L\). All bounds uniform
+in depth may depend on this fixed choice.
+
+\paragraph{One digit.}
+Choose a polygonal loop \(h=(h^P,h^S)\) of period one in
+\(\R^d\times\R\) visiting the \(B\) grid points of
+\[
+        \{0,1/L,\ldots,(L-1)/L\}^d
+           \times\{0,1/J,\ldots,(J-1)/J\}
+\]
+once each, starting at zero and moving along one grid edge
+on each interval of length \(1/B\). To construct it, take one
+private axis as the column axis and list the remaining grid by
+a path along edges, traversing successive slices in alternating
+directions recursively. The resulting rectangle has \(L\)
+columns and \(L^{d-1}J\) rows. Reserve the bottom row, start
+at the bottom left, traverse all higher rows up and down successive
+columns, and return along the bottom row. Evenness of \(L\)
+makes this a cycle.
+
+Measure distances for the moment in grid units, multiplying
+the private coordinates by \(L\) and the last one by \(J\).
+At a fixed phase \(0\le v<1\) the points \(h((k+v)/B)\),
+\(0\le k<B\), are at least \(1/\sqrt 2\) apart in these units.
+Nonincident edges have separation at least one. Consecutive
+edges have no reversal, and their equal-phase points have
+separation at least \(\sqrt{v^2+(1-v)^2}\).
+
+To distinguish endpoints from congruent interior coordinates fix
+\(0<\epsilon<1/(100\sqrt{d+1})\), \(a_0=\epsilon/B\), and put
+\(\psi(t)=\max(0,\min(1,2-2t/a_0))\) for \(t\ge0\).
+For \(0\le t\le M\) with \(M\) a positive integer, use
+\[
+ H(t,M)=h(t)-\big(4\psi(t)+8\psi(M-t)\big)(e_1,0).
+\]
+Here \(e_1\) is the first private unit vector. The Lipschitz
+bound in \(t\) is uniform over \(M\). Two arguments whose residues
+differ by a nonzero multiple of \(1/B\) modulo one still give
+separation at least \(1/2\) in grid units, even for different
+\(M\). Indeed they cannot both be in endpoint collars.
+The altered private component of a point in a collar was at most
+\(\epsilon\) in grid units before subtraction, and the unaltered
+point has nonnegative entries. The loss of distance is therefore
+at most \(\epsilon\).
+
+Fix \(0<c<1/20\). For \(t=(t_1,\ldots,t_p)\in[0,M]^p\) write
+\(F(t,M)\) for the vector whose private blocks are \(H^P(t_i,M)\)
+and whose shared scalar is
+\[
+                    \sum_{i=1}^p(c/J)^{i-1} H^S(t_i,M).
+\]
+These vectors have a common norm bound \(C\) independent of the
+large parameters and a Lipschitz bound in \(t\) independent of \(M\).
+The scalar records a difference in the earliest differing coordinate
+whose private block alone cannot resolve it.
+
+\paragraph{Centers and separation.}
+For an address \((m,x)\) put
+\[
+\begin{split}
+   F_j(m,x)&=F(x/B^j,B^{m-j})\qquad (0\le j\le m),\\
+   Z_m(x)&=\sum_{j=0}^{m-1}q^j F_j(m,x)
+                  +\frac{q^m}{1-q}F_m(m,x)+\sigma q^m u .
+\end{split}                                                        \tag{6}
+\]
+This continues the last digit constantly. Compare two addresses
+\((m,x),(m',y)\). Put \(b=\min(m,m')\). At indices \(j=0,\ldots,b\)
+compare the residues modulo \(B^j\) and the lower and upper collar
+values in every coordinate. Let \(j\) be the first discrepancy,
+or \(b\) if the tests agree throughout and the depths differ.
+
+If some residues first differ at \(j\), the phases of that
+coordinate differ by a nonzero multiple of \(1/B\) modulo one.
+The previous digits agree. Either a private block gives a
+difference at least \(1/(4L)\), or the earliest differing
+residue coordinate, say \(i\), has shared component difference
+at least \(1/(4J)\) before weighting. Earlier equal residues
+give equal shared contributions. The later weighted terms can
+offset at most \((c/J)^i/(1-c/J)\). Thus the scalar difference
+in the second case is at least \(c_p/J^p\) for a constant
+\(c_p>0\) independent of \(L\). Both bounds dominate a fixed
+positive multiple of \(1/L\). The remaining digit tails contribute
+at most \(2C q^{j+1}/(1-q)\) and the marker difference is at most
+\(\sigma q^j\). The centers therefore have distance at least
+\(c'_p q^j/L\) for large \(L\).
+
+Suppose the residues still agree at \(j\) but a collar value
+differs. Opposite collars with equal fractional part force the
+two actual endpoints and hence a private difference of four at
+that digit. If only one point is in a collar and \(j<b\), look
+also at the next digit. The point in the collar now has full
+amplitude four or eight. The other is in neither collar. For
+example in the lower-collar case its distance to the lower end
+in the old units is at least one, and to the upper end at least
+\(1-a_0\), by equality of fractional parts. Dividing by \(B\)
+keeps both distances greater than \(a_0\). Thus at the next digit
+the same private component differs with the same sign by at
+least three, since the polygon coordinates are in \([0,1]\).
+Later tails are \(O(q^{j+2})\). This gives distance at least
+\(q^{j+1}\).
+
+When \(j=b\), the depths differ and residues agree through \(b\),
+the shared scalar agrees through that digit apart from the marker.
+Its difference is at least \((1-q)\sigma q^b\), dominating the
+remaining shared tails. For equal depths, equal residues through
+\(b\) can leave a choice only between opposite endpoints,
+already distinguished by their full collars.
+
+We obtain a constant \(c_*>0\), with the large parameters now
+fixed, such that the center distance at a first discrepancy is
+at least \(c_*q^j\). Take \(\rho>0\) sufficiently small that
+the slots and a fixed slight enlargement still have half this
+lower bound. In particular any two different slots which
+approach one another must agree on arbitrarily long initial
+lists of digit tests.
+
+\paragraph{The clopen tests.}
+Each fixed depth consists of finitely many isolated slots, by
+the same separation estimate. Any fixed residue test becomes
+constant on a fixed sufficiently long prefix of digit data,
+apart from those finitely many early depths. For a condition
+\(x_i=a\), take \(k\) so large that \(a/B^k<a_0/2\).
+At depths at least \(k\), the full lower collar at digit \(k\)
+and the residue \(a\bmod B^k\) force \(x_i=a\), and conversely.
+Use the upper collar for the opposite endpoint. Thus the true
+and false parts of each test have disjoint compact closures.
+They are complementary clopens in \(K\). Finite Boolean
+combinations preserve this statement.
+
+The domain of a unit step is given by an endpoint exclusion.
+The image of a depth step is the list at depths at least one
+whose coordinates are divisible by \(B\). Pulling tests back
+along these maps and their inverses only changes the fixed
+distances or residues, or changes a tested depth or modulus
+index by one. For example, testing distance \(a\) from an
+endpoint after division by \(B\) amounts to testing distance
+\(Ba\) before division. Impossible tests give the empty set.
+As the inverse maps have the same property, both image and
+preimage assertions follow.
+
+\paragraph{The embeddings.}
+On a fixed endpoint class the depth step is a positive homothety,
+since
+\[
+       Z_{m+1}(Bx)=F(Bx,B^{m+1})+q Z_m(x)
+\]
+and the first term depends just on whether each coordinate is
+lower, upper, or interior. The equality includes the marker.
+The disjoint clopens and their disjoint images permit these
+homotheties on disjoint small neighborhoods.
+
+For a legal unit step \(v=\pm e_i\), define the displacement
+\(D_v\) on each source slot to be the constant
+\(Z_m(x+v)-Z_m(x)\). We claim that
+\[
+   |D_v(z)-D_v(z')|=o(|z-z'|^r)\quad\text{as }|z-z'|\to0.       \tag{7}
+\]
+For distinct slots with first discrepancy \(j\), their
+displacement contributions through digit \(k\le j-3\) agree.
+The periodic terms agree by the residues. If a collar before
+or after shifting can contribute, the original endpoint distance
+in integer units is at most \(a_0 B^k+1\). At digit \(k+2<j\)
+this gives a full collar since
+\((a_0 B^k+1)/B^{k+2}<a_0/2\) for sufficiently large \(B\).
+The same oriented full collar and residue at \(k+2\) on the
+other address force precisely that same distance. This also
+handles the upper endpoint, since both grid lengths are
+divisible by \(B^{k+2}\). Thus the contributions agree.
+The Lipschitz bound on digit \(k\) gives displacement
+\(O_L(B^{-k})\) before weighting, and the markers cancel.
+Summing the remaining weighted terms, including the constant
+continuations, bounds the difference by \(C_L(q/B)^j\).
+Dividing by the \(r\)-th power of the slot separation gives
+a bound \(C'_L(Bq^{r-1})^{-j}\), tending to zero by (1).
+On one slot the difference is zero, proving (7).
+
+The function extends continuously to the source compactum,
+where (7) still holds. Assign all its positive-order derivatives
+through order \(r\) the value zero. Equation (7) is precisely
+the remaining Whitney condition for these constant Taylor
+polynomials. The finite-order extension theorem \cite{W}
+therefore gives a \(C^r\) displacement in a neighborhood.
+After adding the identity, the derivative is the identity on
+the compactum. The reverse step has the same construction on
+the image compactum. The maps are inverse there by density.
+The direct map is consequently an embedding on a smaller
+neighborhood. Otherwise one could take collapsing pairs in
+neighborhoods shrinking to the compactum. Their limiting points
+must coincide by injectivity there, contradicting local
+invertibility. This also justifies using the inverses of the
+depth steps. Finite compositions restrict to suitable neighborhoods.
+
+\paragraph{Round-ball covers.}
+Fix an integer \(k\). Keep the finitely many slots at levels
+\(m\le k\) separately. For the others group addresses by residues
+through digit \(k\) and all collar values strictly before \(k\).
+There are finitely many such groups. Within one group at most
+\(3^p\) different partial sums through digit \(k\) are possible.
+At each coordinate its fractional part is fixed, leaving only
+the options of lower collar, upper collar, or neither. The
+remaining tail, marker and slot radius cost at most
+\(C_0q^{k+1}\), with \(C_0\) independent of \(L,J,k\).
+Distinct groups have center separation at least a fixed positive
+multiple of \(q^k/L\), by the residue estimate or a collar-only
+discrepancy before \(k\). Separation from a slot at depth
+\(m\le k\) is at least a constant times
+\(\min(1/L,\sigma)q^m\). Indeed the marker estimate applies
+at the last common digit if the residues agree that far.
+All constants in these last two estimates can be fixed before
+taking \(L\) large. Choose \(\rho\) smaller than the necessary
+head separation constant after choosing \(L\).
+
+In each group put balls of radius \(2C_0q^{k+1}\) about the
+realized partial sums. Merge intersecting pairs iteratively.
+Two intersecting closed balls are contained in a closed ball of
+radius at most the sum of their radii. At the end the radii are
+at most \(2\cdot3^p C_0q^{k+1}\). These balls miss the other
+groups and the early slots by \(qL\to0\) and \(q/\sigma\to0\),
+taking \(L\) sufficiently large once for all \(k\).
+The initial factor of two preserves an interior margin even for
+the limits of the slots. Enlarge the finitely many early slots
+slightly and separately to get the requested cover. Taking \(k\)
+large and the early enlargements small fits any given neighborhood
+and tolerance. The argument applies also to sublists, retaining
+only realized partial sums and early slots. This proves the lemma.
+\end{proof}
+
+\section{Coherent families of embeddings}\label{s:emb}
+
+Call a compact set with the slot and cover property of
+Lemma~\ref{l:grid} a compact arrangement. Its clopen subsets
+are closures of sublists of slots, since each slot is connected
+and their union is dense. We use the following extension fact.
+
+\begin{lemma}\label{l:embed}
+Let \(K\) be a compact arrangement. Suppose a boundary family
+on \(\partial\Delta^h\), \(1\le h<n\), consists of embeddings
+of \(K\) into \(\R^n\), positive similarities on the individual
+slots with positive scalar derivative on \(K\). Assume each
+closed face comes with a continuous family of \(C^r\) extensions
+on a neighborhood of \(K\), agreeing on \(K\) along intersections.
+Then it extends to a family on \(\Delta^h\) with the same
+properties, realized by embeddings on one common neighborhood.
+\end{lemma}
+
+\begin{proof}
+Choose a common compact neighborhood strictly inside the domains.
+On the boundary we may first arrange agreement of the extensions
+on this entire neighborhood. Work in increasing dimension of
+proper faces. On a face the already chosen data on its boundary
+differ from the given extension by functions vanishing with all
+spatial derivatives through order \(r\) on \(K\). Indeed equality
+on slot interiors gives equality of derivatives there, and
+density gives it on \(K\). Cone the difference linearly to zero
+at the face barycenter, using the vector space of such functions,
+then add to the given extension. This gives the desired agreement
+and continuity. The resulting family \(F_s\) consists of embeddings
+on some common smaller neighborhood. As for (7), failure on every
+shrinking neighborhood would produce a sequence of collapsing pairs,
+with parameters converging in the compact boundary. Their limits
+are equal by injectivity on \(K\). On a small convex ball about
+this point all relevant derivatives are uniformly close to one fixed
+invertible matrix, excluding such pairs by integration along segments.
+
+Let \(\mu>0\) be the minimum of the scalar derivatives on
+\(\partial\Delta^h\times K\). Choose \(0<\eta<\mu/4\).
+Use the round-ball cover to choose pairwise disjoint closed
+balls \(C_i\) of centers \(c_i\), radii \(R_i\), in the common
+embedding neighborhood with interiors covering \(K\), so
+\[
+      \sup_{x\in C_i}
+         \|DF_s(x)-\lambda_i(s)\mathrm{Id}\|<\eta,\qquad
+                 \lambda_i(s)\ge\mu.                             \tag{8}
+\]
+For small balls take the derivative at a chosen point of
+\(K\cap C_i\). On an enlargement of an isolated slot the derivative
+is constant on the slot and the enlargement can be as small as
+needed. Both assertions use uniform continuity over the parameters.
+
+Put \(b_i(s)=F_s(c_i)\). Each \(F_s(C_i)\) is star-shaped about
+\(b_i(s)\). For \(x\in C_i,\ 0\le t<1\), let
+\(y=c_i+t(x-c_i)\). Subtracting the affine part in (8) on
+the two subsegments gives
+\[
+\begin{split}
+ |F_s(y)-((1-t)b_i(s)+tF_s(x))|&\le2\eta t(1-t)R_i,\\
+ \operatorname{dist}\big(F_s(y),F_s(\partial C_i)\big)
+                    &\ge(\lambda_i(s)-\eta)(1-t)R_i .
+\end{split}
+\]
+The second line follows from the lower Lipschitz bound on \(C_i\)
+and exceeds the first line. The image of the boundary is the
+boundary of the image since \(F_s\) is an embedding on a
+neighborhood. This proves star-shapedness. Consequently shrinking
+all images about their respective centers preserves disjointness.
+
+Extend the center configurations \(b_i(s)\) over \(\Delta^h\)
+without collisions. For completeness, triangulate the boundary
+finely and cone to an interior point. Perturb the boundary vertex
+data slightly and choose the interior data so that on every simplex,
+for each pair of indices, the center-difference vectors at its
+vertices are linearly independent. There are at most \(h+1\le n\)
+vectors in each test. The excluded choices form a finite union of
+proper algebraic subsets of the vertex data. Linear interpolation
+gives no collisions since the differences cannot have zero in their
+convex hull. Uniform approximation on the boundary within one
+quarter of the minimum center separation allows a collar interpolating
+to the exact prescribed data. For a single center simply cone.
+Extend \(\lambda_i\) by coning to positive constants.
+
+Write the extended centers and scales as \(B_i(s),\Lambda_i(s)\).
+Choose \(\varepsilon>0\) so small that the balls of radii
+\(\varepsilon(\Lambda_i(s)+\eta)R_i\) about \(B_i(s)\)
+are disjoint for every parameter, by compactness.
+On a first parameter collar shrink the images about \(b_i(s)\)
+from ratio one to \(\varepsilon\). On a second interpolate by
+\[
+ x\longmapsto b_i(s)+\varepsilon
+ \big((1-v)(F_s(x)-b_i(s))+v\lambda_i(s)(x-c_i)\big),
+                       \qquad 0\le v\le1.
+\]
+This retains a positive lower Lipschitz bound by (8) and the
+images stay disjoint by the choice of \(\varepsilon\).
+On the remaining core use
+\(B_i(s)+\varepsilon\Lambda_i(s)(x-c_i)\), with the extended
+parameters rescaled to the core. Each slot is entirely in one
+cover ball. All stages preserve positive similarities on it
+and positive scalar derivatives on \(K\). The interiors give
+a common neighborhood with the desired continuous family.
+\end{proof}
+
+\paragraph{A finite category of chart changes.}
+Call a finite category direct if a height strictly increases on
+every nonidentity arrow. Parallel arrows are allowed. Assign to
+each object \(i\) a compact arrangement \(K_i\), and to each
+arrow \(a:i\to j\) a map \(k_a:K_i\to K_j\) onto a clopen
+subarrangement, respecting the specified slot coordinates.
+Require \(k_{ba}=k_b k_a\) on \(K_i\) and identity arrows to
+act identically. Assume each arrow extends to a \(C^r\) embedding
+on a neighborhood, with positive scalar derivative on \(K_i\).
+
+For each flag \(\alpha=(i_0\to\cdots\to i_h)\), \(h\le p\),
+we can choose a family of embeddings \(F_\alpha(s)\) of
+\(K_{i_0}\) over \(\Delta^h\). For \(h=0\) use inclusion.
+On the zeroth face prescribe the shorter family precomposed with
+the first arrow. On every other face prescribe the shorter family.
+The face identities hold on \(K_{i_0}\) by the composition rule.
+Use Lemma~\ref{l:embed} successively since \(p<n\), and use
+degenerate families on flags with inserted identities.
+If a face-closed system of flags already uses identical coordinates
+and all its arrows are inclusions, choose constant families there.
+Agreement of other choices is required only on the compact sets.
+
+\section{The error in adding disjoint pieces}\label{s:mixed}
+
+All simplicial chains below are normalized unless otherwise
+specified. For a covariant diagram \(D\) of chain complexes on
+a small category \(\cC\), let \(B_\cC(D)\) be its simplicial
+replacement, totalized by direct sums. In horizontal degree \(h\)
+use a copy of \(D(i_0)\) for every flag \(i_0\to\cdots\to i_h\)
+of nonidentity arrows. The zeroth face applies the first
+coefficient map. The other faces compose arrows or omit the
+last object. Use alternating signs, and vertical differential
+with sign \((-1)^h\). A flag with an identity is degenerate.
+
+Fix \(Y,Z\) as in the current induction step in
+Section~\ref{s:marks}. Suppose for a finite direct category as
+above that at each object \(i\) we have a one-vertex simplicial
+set of arrays of \(Y\)-labels in the model balls of its slots.
+Its reduced complex is \(D(i)\). We require the following properties.
+\begin{enumerate}
+\item Restriction to the pieces of any finite clopen partition
+identifies the arrays with the product of the corresponding array
+spaces. The same holds on subarrangements. Arrows act by copying
+in the given coordinates and inserting identities in the unused
+slots, with these operations commuting in the evident way.
+\item Placing the labels simultaneously by the specified similarities
+gives an actual simplex of \(Y(U)\) in every open neighborhood
+\(U\) of the occupied compact arrangement. The placed maps
+preserve the slots, are identity off them, and placement respects
+restriction of parameters and disjoint union.
+\end{enumerate}
+Write \(N(i)\subset D(i)\) for the subcomplex of chains whose
+projections onto all parts of \emph{some finite clopen partition}
+are zero as chains. Refining a partition preserves this condition.
+The \(N(i)\) form a subdiagram by clopen extension. Modulo \(N(i)\)
+a chain can be replaced by the sum of its restrictions to any
+finite clopen partition, extended separately by identity.
+This is the precise additivity that will be used.
+
+We have a chain map through degree \(p+1\)
+\[
+                \rho:B_\cC(D)\longrightarrow C(Z).              \tag{9}
+\]
+On a flag \(\alpha\) place the input on the first object and
+pass to \(Z\). Shuffle the parameter simplex of \(F_\alpha\)
+with the vertical simplex, parameter first. On each shuffle
+apply (4), using the induced parameters. A constant vertical
+input contributes zero after reduction since its base is
+forgotten. As \(D(i)_0=0\), only flags of length at most \(p\)
+are used. The shuffle boundary formula and the prescriptions
+of the preceding section give the chain map identity. On the
+zeroth face the copied data are supported on the source slots
+inside the target, so exact equality on those slots suffices,
+also after rebasing by (2).
+
+\begin{proposition}\label{p:mixed}
+Under hypothesis (3) the map (9) kills the image of
+\(H_p(B_\cC(N))\).
+\end{proposition}
+
+The argument occupies this and the next section. We retain a
+record of at least two separated spatial pieces until after the
+parameter families of embeddings are subdivided into small
+enough pieces.
+
+\subsection{Recording separated pieces}
+
+For an object \(i\) use the poset \(\cP(i)\) of finite unordered
+families \(\cA\) of at least two pairwise disjoint nonempty clopen
+subsets of \(K_i\). They need not cover \(K_i\). Order by
+\(\cA\le\cB\) when each member of \(\cA\) lies in a member of
+\(\cB\) and each member of \(\cB\) receives at least one member
+of \(\cA\). Here and below write \(\cB\) for another such family.
+For the reduced chains of the product of the array spaces on the
+pieces in \(\cA\) apply the projection
+\[
+              m_{\cA}=\prod_{A\in\cA}(1-r_A),
+\]
+where \(r_A\) replaces the entire spatial piece \(A\) by the constant
+array. These operators concern spatial pieces and are distinct
+from the block operators \(e_i\). Write \(D_{\cA}\) for the
+projected complex. Arrows combine disjoint pieces and extend
+by identity. Erasing a target piece erases a nonempty list of
+source pieces. Thus a chain in the kernel of each corresponding
+source erasure maps into the kernel of each target erasure.
+There is an augmentation
+\[
+             B_{\cP(i)}(D_{\cA})\longrightarrow N(i)             \tag{10}
+\]
+by extension on flags of length zero and zero on longer flags.
+
+To check (10) is a quasi-isomorphism, first fix a finite clopen
+partition with atoms \(L_1,\ldots,L_s\). Restrict \(\cP(i)\)
+to families of unions of atoms, and replace \(N(i)\) by the
+kernel of projection to the individual atoms. Split each chain
+group by the commuting atom erasures. The summand with active
+atom index set \(J\) uses \(1-r_{L_j}\) for \(j\in J\) and
+\(r_{L_j}\) otherwise. On extension to \(K_i\) this summand
+is present for a family precisely if its pieces together cover
+the active atoms and each piece receives at least one active
+atom. The maps out of such an object preserve this condition
+and identify the same summand. For \(|J|\ge2\) this indexing
+poset has the initial object consisting of the active atoms
+themselves. Its augmented flag complex is contractible by
+prepending that object. For fewer than two active atoms there
+is no such family. This calculates exactly the stated kernel,
+since a single active atom is detected by its projection and
+the zero-atom summand is removed by reduction.
+Taking filtered unions over finite partitions proves (10).
+Every finite collection of clopens is a collection of unions
+of atoms of a common finite partition. The augmentation is
+natural under the clopen embeddings.
+
+\subsection{Combining the two flag directions}
+
+Let \(\cJ\) have objects \((i,\cA)\), and morphisms an arrow
+\(a:i\to j\), possibly the identity, and a relation
+\(k_a\cA\le\cB\) in the target. For these morphisms use the
+same copying, merging and extension maps. There is a surjection
+\[
+  H_p\big(B_\cJ(D_{\cA})\big)\longrightarrow H_p(B_\cC(N)).     \tag{11}
+\]
+Indeed take the double replacement, with outer flags in \(\cC\)
+and inner flags in the poset over the first object. A zeroth
+outer face moves the whole inner flag forward. The inner
+augmentation (10) gives a quasi-isomorphism of totals to
+\(B_\cC(N)\), by filtration by outer length. To factor this on
+chains through \(B_\cJ(D_{\cA})\), transport each inner flag along
+its outer flag. This produces a commuting rectangle in \(\cJ\).
+Sum its increasing staircases with the signs of the corresponding
+shuffles. This is a chain map by the ordinary shuffle identity,
+including the first coefficient map on deleting a first vertex.
+Projecting the staircases back to \(\cC\) gives degeneracies
+whenever the inner length is positive. At length zero it gives
+exactly the augmentation. This proves (11).
+
+For the remainder of the proof fix an individual cycle lifting
+a given class by (11). Restrict to a finite full subcategory of
+\(\cJ\) containing its support. There are only finitely many arrows
+on these objects, and the category is direct since a nonidentity
+arrow either raises the height in \(\cC\) or strictly increases
+the order in one finite subposet. Use on its flags the families
+from (9) restricted to the occupied source pieces. For a flag
+whose projection has an identity use the corresponding degenerate
+parameter family. The full uncut evaluation then vanishes on this
+flag in normalized chains. Thus the resulting map is the composite
+with (9).
+
+\section{The moving supports of a mixed chain}\label{s:tracks}
+
+To finish Proposition~\ref{p:mixed} we subdivide the parameter
+simplices. This ensures that pieces separated at each parameter
+remain separated over an entire small parameter simplex.
+
+\subsection{Choosing neighborhoods}
+
+Use only flags of length at most \(p\) in the finite category
+just described. Take the same number of barycentric subdivisions
+on their parameter simplices, so every inclusion of an ordered
+face respects the subdivisions. Use at least one subdivision
+and order each small simplex by increasing dimensions in
+its last barycentric flag. Thus all the face maps used on
+these triangulations are order preserving. For a flag
+\(\alpha=(z_0\to\cdots\to z_h)\), \(z_0=(i,\cA)\), and a
+nonempty small simplex \(L\) in the triangulation put
+\[
+            T_A(\alpha,L)=\bigcup_{s\in L} F_\alpha(s)(A),
+                                      \qquad A\in\cA .
+\]
+Use a category \(\cQ\) of these pairs \((\alpha,L)\).
+A morphism to \((\beta,L')\) chooses a face flag \(\beta\)
+of \(\alpha\), possibly the same flag, such that \(L\) lies on
+the indicated face and \(L\subseteq L'\) as a simplicial face.
+Remember the particular face inclusion in case of repetitions.
+Composites use the composed face inclusions.
+
+The source pieces map onto the list of target pieces under the
+prescribed mergers, possibly with identity changes of indices.
+If \(A\) goes to \(A'\), exact agreement on the compacta gives
+\[
+                   T_A(\alpha,L)\subseteq T_{A'}(\beta,L').        \tag{12}
+\]
+A nonidentity step decreases the flag length or increases the
+dimension of the small simplex, never reversing either change.
+Hence any chain of such steps has length at most \(2p\).
+
+For sufficiently fine subdivisions choose neighborhoods \(V_A\)
+of these compact tracks, finite unions of open sets diffeomorphic
+to balls. We require pairwise disjoint closures within each object,
+and \(V_A\subseteq V_{A'}\) for the inclusions (12). Here are
+details of the simultaneous choice. At one parameter the compact
+images of different pieces are disjoint. Use the slot cover
+property and the embedding to cover each by a finite union of
+disjoint images of open balls with disjoint closures inside any
+prescribed neighborhood of the image. Given an outer distance
+\(\delta>0\), the neighborhoods may be chosen to contain an
+\(\epsilon\)-neighborhood of the image while staying within
+distance \(\delta\) of it, for a single \(\epsilon>0\) over
+all flags and parameters. First choose covers with outer distance
+less than \(\delta/3\) at each parameter. Compactness provides a
+positive inner margin there. These margins, reduced if necessary,
+work on open parameter neighborhoods by continuity. Use finite
+subcovers and take the minimum.
+
+Choose successive pairs of margins \(\delta_j,\epsilon_j\)
+for \(0\le j\le 2p\), with \(\delta_{j+1}<\epsilon_j/4\)
+and \(\epsilon_j<\delta_j\). Subdivide until each small simplex
+gives motion less than a quarter of the least inner margin.
+For an object use the margins indexed by the greatest length
+of a strict chain starting there. A cover at one point of its
+small simplex then contains the whole track with at least half
+that inner margin, and stays within the outer distance of the
+track. A strict arrow decreases this index, so (12) gives the
+required inclusions.
+
+\subsection{A target that has zero homology in the required range}
+
+Form two covariant diagrams on \(\cQ\),
+\[
+\begin{split}
+      D'(\alpha,L)&=C_*^{\mathrm{simp}}(L)\otimes D_{\cA},\\
+      M(\alpha,L)&=m_{\cA} C\left(\prod_{A\in\cA}Z(V_A)\right).
+\end{split}
+\]
+The first factor in the first line uses ordinary unreduced
+oriented simplicial chains of \(L\) and its faces. The maps
+use inclusion of those chains and the earlier maps on coefficients.
+In the second line take the spatial replacement projections as
+before. The maps merge plots in disjoint open regions by extending
+by the identity into the receiving region. They are defined on the
+quotients, since the differences and the base on their active
+sets are specified. They preserve the projected complexes by the
+nonempty preimage condition on pieces.
+
+By (3), \(M\) has zero homology through degree \(p\) objectwise.
+Indeed the projected product retains at least two positive
+reduced factors, each with vanishing homology below \(p\).
+Apply integral K\"unneth to the ordinary product and keep the
+summand selected by \(m_{\cA}\). Every surviving tensor term has
+total degree at least \(2p\) and Tor costs a further degree.
+Consequently the filtration by flag length gives
+\[
+                       H_j B_\cQ(M)=0\qquad(j\le p).             \tag{13}
+\]
+
+The operation (4) defines a natural chain map \(D'\to M\).
+For each \(A\) use the same parameter argument, shuffle it with
+the array simplex, and move that part of the placed plot by the
+embedding family. The extensions can be restricted to neighborhoods
+of \(A\) whose images stay in \(V_A\) on \(L\), by compactness
+and the choice of margins. Erasing a spatial piece commutes with
+the operation because no difference remains there. To check
+naturality, consider one simplex before taking the shuffle. Each
+occupied slot is carried to the slot with the same label in the
+merged product. The two versions of (4) agree on the complete
+track of every active point, by the face prescription and the
+slot coordinates. Elsewhere all marked differences agree and
+vanish on unused slots. Hence the quotient gives exact equality.
+This check does not require any equality of the ambient extensions
+away from the slots.
+
+There is an augmentation \(B_\cQ(M)\to C(Z)\) by joining the
+spatial pieces at horizontal length zero and using zero at
+positive length. It is a chain map by compatibility with the
+arrows. To apply (13), it remains to see that the evaluation of
+our lifted cycle factors on homology through this augmentation.
+
+\subsection{The two orders of faces}
+
+We give the chain calculation, since the face-flag order in
+\(\cQ\) and the parameter-face order go in opposite directions.
+For a facet inclusion \(b\subset a\) of ordered simplices let
+\([a:b]\) be its boundary incidence sign. Keep face occurrences
+in all sums. Begin with a flag \(\alpha\) of length \(h\) and
+coefficient \(x\) on its initial object. Use the intermediate
+complex of symbols
+\[
+              (\alpha_0\supset\cdots\supset\alpha_j,\ c,\ x),
+\]
+with flags decreasing by strict faces, \(c\) a chain of the
+triangulation on the last flag's parameter simplex, and \(x\)
+based at the first object of the first flag. Use the total order
+of degrees given by descending flag, parameter, coefficient.
+The flag boundary deletes an entry with its alternating sign.
+First deletion maps the coefficient forward. Last deletion
+includes \(c\) into the preceding parameter simplex.
+
+Take all descending chains of successive facets starting at
+\(\alpha_0=\alpha\), including length zero, with \(c\) the subdivided
+oriented fundamental chain of \(\alpha_j\). Give each symbol the
+coefficient \(\prod_{v=1}^j[\alpha_{v-1}:\alpha_v]\).
+This defines a chain map. The first deletion gives exactly
+the original flag boundary, intermediate deletions cancel by
+the two ways to delete two vertices, and the last deletion with
+sign \((-1)^j\) cancels the parameter boundary of the shorter
+chain with sign \((-1)^{j-1}\). The total sign on the coefficient
+boundary is unchanged since \(j+\dim c=h\).
+
+Next replace each oriented parameter simplex \(L\) in \(c\) by the
+sum over ascending chains of successive facets
+\(L_0\subset\cdots\subset L_b=L\), including length zero,
+with parameter entry the oriented simplex \(L_0\) and weight
+\[
+             (-1)^{b(b+1)/2}\prod_{v=1}^{b}[L_v:L_{v-1}].
+                                                                    \tag{14}
+\]
+The ascending first face includes the parameter chain forward.
+The ratio of sign factors for \(b\) and \(b-1\) is \((-1)^b\),
+so the first deletion cancels the shorter parameter boundary
+and the last deletion gives the original boundary of \(L\).
+Intermediate deletions again cancel in pairs. This operation
+is natural for inclusions of triangulated faces. We use order
+descending flags, ascending flags, parameter, coefficient,
+with the ordinary signs for totalization.
+
+Every pair \((\alpha_i,L_v)\) now belongs to \(\cQ\). The two
+flag directions form a commuting rectangle. Their signed shuffle
+gives a chain map to \(B_\cQ(D')\), with the parameter and
+coefficient entries at the initial pair \((\alpha_0,L_0)\).
+After evaluation through \(M\) only \(j=b=0\) survives the
+augmentation, so this is precisely the evaluation (9) with
+the parameter simplex subdivided. It is zero on the lifted
+class by (13).
+
+The subdivided and unsubdivided evaluations agree on homology.
+On the parameter simplices the difference between subdivision
+and identity has a natural homotopy for ordered face inclusions.
+Construct it inductively by coning the discrepancy corrected
+by the already chosen homotopies on the boundary to the
+barycenter. Evaluate the resulting affine parameter chains
+with \(F_\alpha\) and shuffle with the vertical argument.
+The shuffle boundary identity is the required homotopy identity.
+This uses the same families of embeddings on the same parameter
+simplices. It also covers projected degenerate flags whose
+individual subdivided pieces might not be degenerate.
+Proposition~\ref{p:mixed} follows by (11). \(\square\)
+
+\section{A subdivision with finitely many kinds of faces}\label{s:types}
+
+We now return to the cycle of the induction step. We give the
+incidence details, including the treatment of lower-dimensional
+faces, since a bound on the total number of simplices at each
+depth would not by itself suffice.
+
+\subsection{From a marked cycle to cubes}
+
+Take a relative cycle in degree \(p>0\) on \(Y\). Apply the
+projection \(P_t\) and the natural chain section from normalized
+to unnormalized chains to obtain an ordinary unnormalized cycle
+in the absolute complex. The projection commutes with the section
+by naturality. It suffices to show that the resulting class dies
+in absolute reduced homology of \(Z\). Write the cycle as a
+finite signed sum with repetitions and pair its opposite ordered
+facets. An empty sum needs no argument. All the finitely many plots
+can be taken to be supported in the interior of one model unit
+ball, since applying a common positive similarity to the spatial
+coordinates is an automorphism with an inverse.
+
+Subdivide sufficiently finely by iterated barycentric subdivision,
+retaining all paired faces. Order the vertices of the last
+subdivision by the dimensions in the defining flags. On every
+new simplex the colors of these vertices are \(0,\ldots,p\).
+Gluings preserve the ordered colors. Thus two paired facets omit
+the same color and their containing simplex occurrences have
+opposite signs. The usual subdivision prism works here by affine
+reading of the plots, with common supports and with marked sets
+only decreasing on restriction, up to the common change of
+coordinates in (2).
+
+Straighten every plot coordinate on the new simplices by affine
+interpolation of its vertex values. The interpolations and their
+straight homotopies are diffeomorphisms for a sufficiently fine
+common subdivision. After composing on the right by the inverse
+at one vertex the displacement derivatives are uniformly smaller
+than \(1/2\), and convex combinations retain that bound.
+Precomposition by each constant right multiplier commutes with
+affine combination of maps. Hence the operation respects the
+ordered faces in the based convention. Outside any active set
+the corresponding maps equal the base throughout, so the affine
+homotopies preserve the disjointness condition. Inversion is
+continuous on fixed supports. These finite homotopies therefore
+preserve the class in \(Y\).
+
+In cumulative coordinates \(1\ge t_1\ge\cdots\ge t_p\ge0\),
+the ordered vertices of the standard simplex have successively
+zero, one, up to \(p\) initial ones, with the other entries zero.
+For every signed simplex use a cube \([0,1]^p\) and pull the
+straightened plots back by
+\[
+                       t_i=\prod_{j=1}^i u_j.                   \tag{15}
+\]
+On \(u_i=1\) this lies on the facet omitting color \(i-1\).
+Pair such faces by that facet pairing. On \(u_i=0\), every
+\(t_j\) with \(j\ge i\) is zero. Use the original pairing of
+the facet omitting color \(p\) for every such lower face,
+with the same \(i\) on both sides. Thus in all gluings the fixed
+coordinate is the same, every free coordinate is preserved, and
+the induced signs cancel. Collapsed parameter faces are retained.
+
+To see that the cube sum represents the given class, triangulate
+by increasing coordinate staircases. On each staircase, the
+affine interpolant of the parameter map (15) on vertices is
+\(t_i=\min_{j\le i}u_j\). At vertices this is immediate and
+each successive minimum on a staircase is a fixed coordinate.
+Only the staircase increasing the coordinates in the order
+\(1,\ldots,p\) gives a nondegenerate simplex in parameter space.
+It reproduces the original ordered simplex with positive sign.
+Every other staircase gives repeated consecutive vertices in
+an ordered affine simplex map and thus a degenerate label.
+The straight interpolation in parameter space between the
+minimum map and (15) stays compatible on all paired faces,
+including every lower face. The prism therefore proves the
+claim on normalized homology. Let \(z\) denote the finite
+oriented chain of the cubes triangulated and read using (15).
+
+\subsection{The tower}
+
+In each cube sheet use grids with denominator \(B^m\) at integer
+times \(m\ge0\), triangulating by increasing staircases in each
+little cube. For each closed coarse cube at level \(m\) take the
+prism to its refinement at time \(m+1\). Use the given bottom
+and top triangulations. On each side prism recursively triangulate
+its boundary by this rule and cone to its center, with the new
+vertex last. Use a single ordered interval in dimension one if
+desired. Cone the whole resulting boundary to the center of the
+prism. These choices, made once on a template and on its ordered
+coordinate faces, agree on adjacent cubes and across the original
+paired sheets. The order on a coned face keeps the inherited order
+of its old face. The bottom and top have the same order as in the
+adjoining layers. Each prism therefore has finitely many possible
+simplex and face positions depending only on \(p,B\).
+
+Orient the signs for bottom minus top, using the sheet signs.
+Assign a plot simplex to each prism simplex by projecting affinely
+to the corresponding part of the parameter cube and reading (15).
+Use the unique based representative in each coordinate separately.
+All face labels agree on the identifications. In the resulting
+oriented system \(W\) of dimension \(p+1\), every facet occurrence
+cancels except those of \(z\) at time zero. This is an incidence
+identity, initially only locally finite.
+
+Every simplex in one layer at depth \(m\) has label displacement
+and inverse displacement \(O(B^{-m})\) through spatial order \(r\)
+in model coordinates, uniformly in parameters. Indeed the original
+straightened plots after (15) are polynomials in the cube coordinates
+with \(C^r\) coefficients for their displacements. On a coarse cube
+the difference between any two values of such a plot is bounded
+by \(CB^{-m}\) in \(C^r\). Normalization gives
+\[
+               g(s)g(a)^{-1}-\id=(g(s)-g(a))\circ g(a)^{-1}.
+\]
+The inverse derivatives on the finite family are uniformly bounded,
+and exchanging the two points gives the estimate in the other
+direction. The same estimate with a different fixed constant holds
+on every face. All these plots keep a common support strictly inside
+the model ball.
+
+\subsection{Indexing the nonempty faces}
+
+Use nonempty simplices of all dimensions as the faces of \(W\).
+Each ordered inclusion of a subface is retained, including its
+vertex positions. The number of incidences at any nonempty face
+is bounded uniformly in depth. Indeed a point with specified
+parameters and time lies in at most two layers and at most \(2^p\)
+closed coarse cubes per sheet in each such layer. There are finitely
+many sheets and a fixed triangulation template. Since paired facets
+preserve the full coordinates, identifications cannot increase
+this bound beyond that finite count.
+
+We partition these faces into finitely many types so that the
+following hold.
+\begin{enumerate}
+\item The occurrences in any one type have distinct addresses
+\((m,x)\) from the grid of Section~\ref{s:grid}, forming an
+admissible sublist.
+\item Each ordered deletion leaving a nonempty face takes a
+type to one type by an injection of occurrences onto an
+admissible sublist. The corresponding change in addresses is a
+bounded composition of the permitted grid steps, after finite
+admissible splits.
+\item Orientation signs on the top occurrences and on the
+initial surface are fixed within each type. Each initial face
+is a singleton type.
+\end{enumerate}
+
+Here is an explicit verification. A horizontal face at integer
+time \(m\) uses depth \(m\), even when it is the top of the
+preceding prism. A face meeting the open layer \((m,m+1)\) uses
+depth \(m\). In either case take \(x\) to be the lower corner
+of the smallest closed grid cell of that depth containing all
+the spatial projections of its vertices, in grid units. If
+all projected coordinates in one direction agree at a grid
+point, use that point in that direction. A point strictly between
+two grid points belongs to only one unit interval.
+Record the ordered offsets of the vertices from the resulting
+corner and their time tags. The offsets lie in
+\(\{0,1/B,\ldots,1\}\cup\{1/2\}\), and the relative time tags
+are \(0,1/2,1\). Thus this information, together with the sheet,
+the kind of face and the finite template position where needed,
+uses only finitely many possibilities. Horizontal faces have their
+own grid templates.
+
+Different possible descriptions on the same layer come from
+neighboring cubes with offsets differing by at most one in
+each direction. Across a paired sheet a face must lie on the
+paired boundary, tested by fixed endpoint coordinates. The full
+list of sheet identifications at that face is the equivalence
+relation on the finite sheet names generated by just those
+paired sides. Choose the least such sheet and a fixed order of
+the finitely many descriptions. Whether a candidate exists
+uses only endpoint tests for coarse corners and these fixed
+offsets. At a horizontal interface viewed from a coarser
+prism the finer index has the form \(Bx+w\) for one of finitely
+many offsets \(w\). Its coarse descriptions are decided by
+residues modulo \(B\), the depth-zero exception and endpoint
+tests. This gives canonical descriptions. In particular the
+ordered subface is determined by its positions in the specified
+simplex, irrespective of the sheet used to read it.
+
+For a fixed deletion and fixed template data, the new anchor
+is \(x+w\) at the same depth or \(Bx+w\) at the next depth.
+In the latter case all remaining vertices lie on the top mesh.
+In each case \(w\) belongs to a fixed finite list, since the
+ordered offsets are fixed. Unit steps may be taken monotonically
+between the two grid points in each coordinate, hence remain
+legal. Every such change is injective with admissible image and
+admissible inverse images of all tests, by Lemma~\ref{l:grid}.
+If necessary split by the finitely many template choices before
+applying it.
+
+Finally refine the types in increasing dimension. Once the lower
+dimensions are finalized, split a type by the inverse images of
+the finalized types of every proper nonempty ordered face, recording
+also the particular change in address. These are finite admissible
+splits. Early depths and bottom signs can be recorded at the start.
+There are only finitely many steps since the dimension is at most
+\(p+1\). This proves the three properties. It is important that
+a face map need only have image a sublist of its target. No
+iterated refinement back and forth along the entire tower is used.
+
+\section{The finite chain calculation}\label{s:finish}
+
+We finish the induction step of Section~\ref{s:marks} using the
+chain construction of Sections~\ref{s:mixed}--\ref{s:tracks}.
+
+\paragraph{Objects and arrays.}
+Make a finite direct category \(\cC\) with the nonempty types
+just constructed as its objects. A morphism out of a type of
+dimension \(a\) selects a nonempty ordered subset of its \(a+1\)
+vertex positions. The target type and injection of occurrences
+are as above. Compose by taking the corresponding ordered subset
+of the original positions. Directness follows from decreasing
+dimension. Arrows selecting different positions can be distinct
+even with the same target.
+
+Use the slots of Lemma~\ref{l:grid} for each object separately.
+No disjointness between different objects is required. For each
+bottom singleton use instead the identity chart on the unit model
+ball. Its face maps are then inclusions with identical coordinates.
+An arrow to a singleton has at most one source occurrence by
+injectivity, so a change involving such a singleton is implemented
+by a single similarity. Other arrows give clopen embeddings by
+the grid lemma. The finite pieces with their disjoint clopen
+images give one embedding on a neighborhood, by shrinking the
+finitely many domains. Composite maps agree exactly on the
+compacta, since they agree on each slot by its model coordinates
+and the slots are dense there. Thus Section~\ref{s:emb} applies,
+with constant families for the bottom subcategory.
+
+At each object use simultaneous arrays of \(Y\)-simplices on
+the unit model ball. Require one compact support in its interior
+for a whole array, and for slots at depth \(m\) require a bound
+\(O(B^{-m})\) on the \(C^r\) displacement and inverse displacement
+of all plot coordinates, uniformly over their parameters.
+The constant is allowed to depend on the array.
+This condition is stable under rebasing, by the same difference
+formula and bounded inverse estimates used for the labels of
+\(W\). Identity insertions and coordinate copies along the
+arrows are permitted because the change of depth is bounded.
+A finite clopen partition is a product decomposition of the
+array space.
+
+The corresponding placements are actual \(Y\) simplices.
+Indeed conjugation by a similarity of radius \(\rho q^m\)
+multiplies the displacement derivative of order \(j\) by
+\((\rho q^m)^{1-j}\) in the rescaled variables. Thus the placed
+norm through order \(r\), including for the inverses, has bound
+\[
+                   C(Bq^{r-1})^{-m}\longrightarrow0 .          \tag{16}
+\]
+In each depth there are only finitely many slots. All tails
+of the disjoint pasted displacements have \(C^r\) norm bounded
+by the largest corresponding term. Hence finite pastings converge
+in \(C^r\) with continuous parameters. Pasting the inverses
+shows the inverse law. The active sets remain disjoint between
+marked blocks by the same condition on each slot. Supports are
+contained in the compact closure of the chosen slots, hence
+compactly contained in any neighborhood of that closure.
+Placement respects rebasing because every slot is preserved.
+Both hypotheses of Section~\ref{s:mixed} are verified.
+
+\paragraph{The flags and their signs.}
+Write \(\epsilon_i\) for the constant top sign on a top type.
+For every descending saturated flag of types
+\[
+           \alpha=(i_0\to i_1\to\cdots\to i_h),
+                \qquad \dim i_j=p+1-j,
+\]
+use the coefficient \(x_\alpha\) in \(D(i_0)\) obtained by reading
+on each starting slot the simplex label of its selected terminal
+face. This is one simultaneous simplex, even if there are infinitely
+many occurrences. Each step deletes a vertex, so carries a
+boundary incidence \([i_{j-1}:i_j]\) specified by the arrow.
+Form the finite total chain
+\[
+    S=\sum_{\alpha}
+        \epsilon_{i_0}\!
+         \left(\prod_{j=1}^h[i_{j-1}:i_j]\right)
+                          (\alpha,x_\alpha)\quad\text{in }B_\cC(D).
+                                                                    \tag{17}
+\]
+Sum over \(0\le h\le p\) and over the individual facet arrows,
+including distinct choices with the same object sequence.
+The total degree is \(p+1\). Terms with
+vertical degree zero are zero by reduction. Form \(S_0\) in the
+same way using the initial surface \(z\) in place of the top
+simplices of \(W\). Its total degree is \(p\).
+
+We claim that
+\[
+                \partial S-S_0\in B_\cC(N),\qquad
+                \partial S_0=0 .                                \tag{18}
+\]
+To see it, expand the differential of (17). An intermediate
+flag deletion has two completions by facets of the same
+occurrence, with equal composite arrow and opposite incidence
+products. The two readings in the starting array are identical.
+A last deletion contributes sign \((-1)^h\) and the incidence
+of the terminal facet. It cancels the corresponding vertical
+boundary at the shorter flag with sign \((-1)^{h-1}\), by actual
+face restriction on that starting array. If a simplex becomes
+degenerate these equalities still hold after normalization,
+since they are identities with the full alternating boundary.
+
+For a first deletion fix the remaining flag, which starts at a
+facet type. The coefficient is now pushed to that type by the
+first arrow and padded by identities. Partition the target slots
+by membership in all incoming images for this facet and by the
+finite incidence data. These images are clopen. On each part,
+every contributing term is either the identity or exactly the
+same simultaneous terminal label read on the current list.
+This follows from the paired ordered faces, the fixed orders
+of all restrictions and the injectivity of the occurrence maps.
+After factoring out the common signs of the surviving flag,
+the sum of the incoming signs is the facet coefficient of the
+original incidence boundary of \(W\), zero except at the bottom,
+where it equals the corresponding sign of \(z\).
+Hence the difference from the initial contribution projects
+to zero on every part of this finite partition, which is the
+definition of \(N\). On the bottom all slots are singletons,
+so the analogous calculation for the cycle \(z\) gives zero
+literally. This proves (18). In particular the argument uses
+simultaneous identities on finitely many clopen parts, without
+inferring them from vanishing at individual slots alone.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{t:van}]
+By (18) we have a degree-\(p\) cycle in \(B_\cC(N)\). Apply (9).
+Proposition~\ref{p:mixed} shows that
+\(\rho(\partial S)-\rho(S_0)\) represents zero in \(C(Z)\).
+The first term is a boundary. In \(S_0\) all embeddings are
+constant at the specified identity chart, so a positive-length
+flag contributes zero after the shuffle and normalization.
+Indeed a parameter step then repeats the vertical entry.
+The remaining length-zero term is exactly the image of \(z\)
+in \(C(Z)\). This image thus bounds.
+
+Applying \(P_t\) shows that the original relative cycle dies in
+the relative complex of \(Z\). By Lemma~\ref{l:cech} it already
+vanishes in relative homology of \(Y\). This closes the descending
+induction on \(t\), then the induction on degree. The splitting
+at \(t=1,b_1=1\) gives the asserted vanishing for \(X\).
+\end{proof}
+
+\paragraph{Scope of the strict inequality.}
+Decay in (16) ensures \(C^r\) pasting for the entire class of
+arrays subject to the given size bound. An individual array may
+decay faster than that bound. At equality
+\(n=p(r-1)\), a disjoint placement of \(B^{mp}\) equal balls
+of radius \(\rho q^m\) at each depth in a bounded region would
+require \(B^p q^n<1\), by volume summability. This contradicts
+\(Bq^{r-1}>1\). Thus the placement argument stops at the stated
+strict inequality. Nonvanishing at and above the first obstructed
+degree in Corollary~\ref{c:range} relies on the separate construction
+in \cite{F}.
+
+\paragraph{Jointly differentiable plots.}
+For the ordinary space \(X\), the same vanishing holds if plots
+are required to have joint \(C^r\) extensions in the parameter
+and spatial variables near the closed simplex. The inclusion into
+continuous-parameter plots induces an isomorphism on homology.
+Use unnormalized chains for this argument, lifting any normalized
+chain and its filling by the same natural chain section before
+subdivision. The section commutes with the inclusion of joint
+plots, so the boundary equality holds literally. Project back to
+normalized chains only at the end. For a finite cycle, subdivide
+until the vertex interpolation and
+straight homotopy used in Section~\ref{s:types} are valid.
+The interpolant has a joint extension, and the construction
+respects faces. Normalization by a fixed right factor preserves
+joint regularity. If the original plots already have joint
+extensions, the homotopy has such extensions as well.
+For surjectivity apply this to the given cycle. For injectivity
+take a continuous filling of a joint cycle and make the same
+subdivision and interpolation on the filling and boundary.
+The new filling is joint and the chain comparing the old and
+new boundary is joint. This argument involves only finite
+chains and the inverse function theorem with parameters.
+
+
+\section{An alternative proof by finite tests}\label{s:finite}
+
+We explain the version of the upper bound used in
+\texttt{Peak/Main.lean}. The calculation is also a shorter route
+from the oscillations of \cite[Sections~3--6]{F} to the
+obstruction. It uses a finite partition depending on the
+proposed filling. In this section put \(d=r-1\) and fix
+\[
+                      2d\le n\le pd,\qquad d\ge1 .
+\]
+Neither the derivative estimates nor the construction of the
+bar classes require minimality of \(p\).
+
+\subsection{Frequencies and masks}
+
+Use the convention \(gh=g\circ h\). A sequence of actors consists
+of compactly supported diffeomorphisms, with a common support
+bound and common \(C^{d+1}\) bounds on displacements in both
+directions. All bounds may depend on the sequence.
+Set \(J_g=\det Dg>0\) and \(c(g)=D^d\log J_g\).
+Write \(m=2^M,\ L_k=m^{10}2^k\), with \(0\le k<M\).
+On a fixed small cube take disjoint smooth cutoffs
+\(\chi_Q\) on cells of side comparable to \(m^{-8}\), equal
+to one on a fixed fraction of each cell. Write \(b=\sum_Q\chi_Q\)
+and \(v=\max(0,2b-1)\), so \(0\le b\le1\) and
+\(\int vb^2\) has a fixed positive lower bound.
+
+Independently in each cell choose a color \(1\le i_Q\le p\),
+a band \(k_Q\), a direction \(\theta_Q\), a radial factor
+\(u_Q\in[1,2]\) and a phase \(\phi_Q\). The color and band are
+uniform and the phase is uniform on four quadrature phases.
+For the angular and radial variables take fine finite rules for
+the uniform spherical and interval probabilities. Write
+\(\rho_Q=L_{k_Q}u_Q\) and fix a small amplitude \(\lambda>0\).
+Set
+\[
+ Z_{i,Q}(y)=\lambda\chi_Q(y)1_{\{i_Q=i\}}
+        \cos(\rho_Q\theta_Q\cdot y+\phi_Q).
+\]
+Use as displacement in color \(i\) the sum of the same terms with
+phase decreased by \(r\pi/2\), multiplied by
+\(\rho_Q^{-r}\theta_Q\). The corresponding maps \(f_i\)
+have disjoint moved sets and can be made arbitrarily small in
+\(C^r\). Uniformly in space,
+\[
+                 c(f_i)=\sum_Q Z_{i,Q}\theta_Q^{\otimes d}+o(1).
+\]
+This follows by the cutoff and logarithmic derivative calculation
+of \cite[Section~3]{F}. The first-order perturbation of the log
+determinant is divergence, and all terms hitting the cutoff
+save at least a factor \(O(m^{-2})\).
+
+Fix a finite list \(A\) of actors, including \(e=\id\). At each
+\(y,k\), for each pair \(a,a'\) form the ratio
+\[
+                 u=\frac{L_k|a y-a'y|}{M+1}.
+\]
+Use a near weight equal to one up to \(1\) and zero from \(2\)
+onward, and a far weight zero up to \(4\) and one from \(8\)
+onward. Interpolate linearly. Multiply one of the two weights
+for each pair. On every nonzero product the near pairs form
+an equivalence relation by the triangle inequality. Use the
+first actor in each class as its representative.
+
+For each \(a\) also take a finite Lipschitz partition of unity
+on the compact positive range of \(J_a\). To each part attach
+\(0<t\le1\) so that on its nonzero set
+\[
+       t^p\le J_a,\qquad t<1\ \Longrightarrow\ J_a\le4t^p.
+\]
+For example use linear hats on a mesh of width less than a
+quarter of the lower Jacobian bound and truncate the lower
+endpoint of each active hat at one to obtain \(t^p\).
+Multiply one part for each actor, a full near/far product,
+and \(v\). Denote the masks by \(W_{\ell,k}(y)\), the
+associated scales by \(t_{\ell a}\), and the representative sets
+by \(R_\ell\). The latter depend only on the near/far pattern.
+
+We have \(0\le\sum_\ell W_{\ell,k}\le1\). For fixed \(y\) each
+pair loses weight on at most three bands, since the ratio doubles
+from one band to the next. Consequently the masses
+\[
+ m_{\ell,M}=\frac{\lambda^2}{2pM}\sum_{k<M}
+                 \int b(y)^2 W_{\ell,k}(y)\,dy
+\]
+have sum bounded below eventually by a constant \(m_0>0\)
+independent of the list. With the list fixed, every mask is
+Lipschitz with constant \(O_A(1+m^8+L_k/(M+1))=o(L_k)\),
+uniformly in \(k\).
+
+\subsection{Probes and their costs}
+
+At \(x=a y\) put \(B=Da(y)\),
+\(P(q)=q/|q|^2\), and define
+\[
+ U_{i,\ell,a}(x)=J_a(y)^{-1}
+ \sum_Q W_{\ell,k_Q}(y)Z_{i,Q}(y)
+             P(B^{-T}\theta_Q)^{\otimes d}.
+\]
+Pairings below include spatial integration and the ordinary
+tensor inner product. Fix a nonprincipal ultralimit in \(M\).
+Write \(\mu_\ell=\lim m_{\ell,M}\). For \(\mu_\ell>0\), set
+\[
+             b_{i,\ell,a}(g)=
+             \frac{\lim\langle c(g),U_{i,\ell,a}\rangle}{\mu_\ell}.
+\]
+The coefficient is set to zero for zero mass. Omitting \(i\)
+when fixed, the identity needed for the cocycle is
+\[
+     b_{\ell,a}(g)=b_{\ell,e}(ga)-b_{\ell,e}(a).             \tag{F1}
+\]
+Indeed \(c(ga)-c(a)=a^*c(g)\) up to terms uniformly Lipschitz
+on the common support. Those terms have zero limiting pairing.
+After substitution the principal term tested at \(e\) differs
+from the formula at \(a\) by the skew-gradient calculation of
+\cite[Section~6]{F}. To see the cancellation, after freezing
+\(B\) the two vectors \(B\theta\) and \(P(B^{-T}\theta)\)
+both pair to one with the local phase gradient \(B^{-T}\theta\).
+In the difference of tensor powers expand one differing slot at
+a time. In that slot write the difference \(w\) as \(S q\),
+\(q=B^{-T}\theta\), with the skew matrix
+\(S=(wq^T-qw^T)/|q|^2\). Integrate a derivative of the sine
+primitive against the exact derivative tensor. The contribution
+from differentiating that tensor is zero by symmetry. Equivalently
+smooth the potential before this integration, then pass to the
+limit. Derivatives on the coefficients, cutoffs and masks cost
+\(O_A(1+m^8)+o(L_{k_Q})\), canceled by the primitive factor
+\(\rho_Q^{-1}\). One can smooth Lipschitz coefficients preserving
+their Lipschitz bounds. This proves (F1) and justifies using
+masks built after the actors are known.
+
+The relevant random choices can be fixed beforehand. The
+observables are the pairwise integrated Gram entries, their
+analogues with the unmasked probe at the identity, and first-
+and second-moment majorants using only one mask at the given
+actor. The latter replace the oscillating scalar by its absolute
+bound or its square as appropriate. The selection works as in
+\cite[Section~5]{F}. At fixed list length and fixed bounds a
+single changed draw costs \(O_A(m^{-8n})\) in each integral,
+since every affected preimage has volume \(O_A(m^{-8n})\).
+Recording values to \(O(m^{-12})\) and first derivatives to
+\(O(m^{-6})\) on a mesh of width \(m^{-6}\) gives nets of log
+cardinality \(O_A(m^{6n}\log m)\), by the second derivative
+bound. The resulting errors are \(o(1)\), even after the
+frequency factor \(O(m^{11})\). One may fix the Jacobian mesh
+before drawing, using only an integer bound on the actors and
+inverses. In particular, the varying masks come from finite lists
+of controlled actors. The bounded-differences exponent for error
+\(1/m\) is of order \(m^{8n-2}\). A union bound followed by
+diagonal selection over the integer bounds gives the required
+uniform estimates. Quadrature errors can be made uniformly
+small on each fixed window of data by compactness. Pairing a
+uniformly Lipschitz field with the probes gives zero in the
+limit also by direct integration of the phase once.
+
+We give details of three consequences, since uniformity in the
+number of tested actors enters only at the last step.
+
+\paragraph{Separated representatives.}
+For fixed color, probes at different actors \(a\in R_\ell\),
+\(a'\in R_{\ell'}\), have limiting inner product zero. Indeed
+in the expectation only the same cell and color can contribute.
+Phase averaging leaves a factor
+\(\cos(L_k u\,\theta\cdot(y-y'))/(2p)\), with \(y=a^{-1}x\)
+and \(y'=(a')^{-1}x\). When \(L_k|y-y'|\le1\), changing
+both mask arguments to \(y\) costs \(o(1)\). Nonzero masks at
+that point would have identical near/far patterns. The two
+actors would be near by the uniform Lipschitz bound on \(a'\),
+contrary to the representative choice. When \(L_k|y-y'|\ge1\),
+the radial integral in absolute value is bounded by
+\(\min(1,2/(L_k|\theta\cdot(y-y')|))\).
+Discard a spherical strip of arbitrarily small width around the
+equator of \(y-y'\). Off the strip the sum over the indicated
+bands is bounded by a geometric series with a constant depending
+only on that width. Divide by \(M\), and then let the width tend
+to zero. The masks have no dependence on the radial or angular
+samples within one band. The same argument applies when the
+first probe is unmasked at the identity and the second actor is
+far from the identity in its own mask.
+
+\paragraph{Tied actors.}
+Within a mask the probes at two near actors have difference
+converging to zero in \(L^2\). If either weight is nonzero,
+\(L_k|y-y'|\le C_A(M+1)\) by the inverse Lipschitz bounds.
+At fixed \(x\) the average of \(\min(1,L_k|y-y'|)\) on
+these bands, divided by the total band count, is
+\(O_A(M^{-1/2})\). Indeed, below \(\sqrt M\) bound the
+unscaled sum by \(2\sqrt M\). For larger arguments divide
+the sum of the arguments by \(\sqrt M\), obtaining the same
+order. This handles the differences of the phases, masks and
+cutoffs. For different cells compare each cutoff to its zero at
+the opposite point. At most two cells matter. The matrix
+amplitudes are uniformly Lipschitz in the inverse derivatives
+on the bounded set of invertible matrices under consideration.
+Their \(L^1\) difference is negligible where
+\(|y-y'|\le C_A(M+1)m^{-10}\). One way to see this is to
+write \(h\) for a scalar component of \(a^{-1}-(a')^{-1}\)
+and integrate by parts with \(u\arctan(h/u)\). On \(|h|\le u\)
+the derivative of this truncation in its scalar argument is at
+least \(1/2\). Thus \(\int_{|h|\le u}|\nabla h|^2=O_A(u)\)
+by the common second derivative and support bounds. Take
+\(u=C_A(M+1)m^{-10}\). The estimates on the mean square
+transfer to the selected draws by Gram convergence.
+
+It follows from these comparisons that \(b_{\ell,a}(g)\) is
+constant on a near class, for every \(g\). Testing the leading
+term of \(c(f_j)\) against the identity probe and then against
+any other probe gives, for positive mass,
+\[
+  b_{i,\ell,a}(f_j)=1_{\{i=j\}}1_{\{a\text{ near } e\}}.       \tag{F2}
+\]
+The value at the identity uses the average of the squared cosine
+and the unit length of \(\theta\). Fixed or uniformly convergent
+continuous fields have zero limiting pairing by uniform
+approximation on compact sets.
+
+\paragraph{Uniform energy.}
+Set \(s=|B^{-T}\theta|^{-1}\) and \(t=t_{\ell a}\).
+Averaging \(s^n\) over spherical probability gives \(J_a\)
+by polar volume. The elementary inequalities
+\[
+         t^{p-2}s^{2d}\le J_a+s^n,\qquad
+         t^{p-1}s^d\le t^p+s^n
+\]
+hold where the mask is positive. For \(s^d\le t\) use
+\(t^p\le J_a\). Otherwise, when \(s\le1\) bound by
+\(s^{pd}\le s^n\), and when \(s\ge1\) use \(2d\le n\).
+Thus the second moment, after multiplying by \(t^{p-2}\)
+and dividing by \(J_a\), is at most two. The first moment
+of \(s^d\) is at most \(5t\) when \(t<1\), by
+\(J_a\le4t^p\). Using \(b\ge1/2\) on the mask and changing
+variables to \(y\) gives
+\[
+        |b_{i,\ell,a}(g)|\le C_g t\quad(t<1),\qquad
+        |b_{i,\ell,e}(g)|\le C_g
+\]
+with constants independent of \(A\) and \(\ell\).
+
+For any real coefficients \(z_{\ell a}\), keeping one color,
+\[
+ \lim\left\|\sum_\ell\sum_{a\in R_\ell}
+     z_{\ell a}U_{i,\ell,a}\right\|_2^2
+   \le 2\sum_\ell\mu_\ell\sum_{a\in R_\ell}
+          t_{\ell a}^{2-p}z_{\ell a}^2 .
+\]
+For different \(a\) this uses the separated estimate. For the
+same \(a\) use \((\sum W_\ell z_\ell)^2\le\sum W_\ell z_\ell^2\)
+at the active cell, then the second moment. This argument
+accounts for overlap of the Jacobian partitions.
+Taking \(z_{\ell a}=t_{\ell a}^{p-2}b_{i,\ell,a}(g)\) and
+pairing with \(c(g)\) gives by Cauchy--Schwarz
+\[
+       \sum_\ell\mu_\ell\sum_{a\in R_\ell}
+          t_{\ell a}^{p-2}|b_{i,\ell,a}(g)|^2
+                     \le 2\sup_M\|c(g)\|_2^2 .
+\]
+Fix now any finite set \(H\) of sequences. Sum over \(g\in H\)
+and over colors, then choose a positive-mass mask using
+\(\sum\mu_\ell\ge m_0\). On the chosen mask each weighted
+square sum is bounded uniformly in \(A\). At \(t=1\) this
+bounds the size of each entry. At \(t<1\) use the first-moment
+bound. In both cases we obtain
+\[
+            \sum_{a\in R_\ell}|b_{i,\ell,a}(g)|^p\le C_H
+                         \qquad(g\in H).                          \tag{F3}
+\]
+
+\subsection{Testing a finite bar relation}
+
+Take a second ultralimit, this time refining the directed set
+of finite lists containing the identity, of the values
+\(b_{i,\ell,e}(g)\) just chosen. Denote it by \(\alpha_i(g)\).
+Identify \(a,a'\) exactly when
+\(\alpha_i(ga)-\alpha_i(a)=\alpha_i(ga')-\alpha_i(a')\)
+for every \(g,i\). This relation is left invariant by
+subtraction. On its quotient \(\mathcal O\), put
+\[
+     W_i(g)([a])=\alpha_i(ga)-\alpha_i(a).
+\]
+Then \(W_i(gh)(q)=W_i(g)(hq)+W_i(h)(q)\).
+For a finite collection of different classes, finitely many
+increments witness all its inequalities. By (F1), representatives
+of this collection eventually lie in distinct near classes
+along the ultrafilter. Hence (F3) gives \(W_i(g)\in
+\ell^p(\mathcal O)\) for \(g\in H\), and so for the subgroup
+they generate. By (F2), \(W_i(f_j)=1_{\{i=j\}}\delta_{[e]}\).
+A class different from \([e]\) is eventually separated from
+the identity by one of its increments. The same formulas hold
+if the actual tuple has logarithmic derivative tensors differing
+from those of the witnesses by uniformly convergent fields.
+
+For any proposed finite bar filling include all its letters and
+the commuting tuple in \(H\). Use
+\[
+     \omega(g_1,\ldots,g_p)=
+       \sum_{q\in\mathcal O}\prod_{i=1}^p
+           W_i(g_i)(g_{i+1}\cdots g_p q).
+\]
+The sum converges absolutely by H\"older. This is the cup product
+of the one-cocycles paired by invariant summation. Directly, each
+middle face in the bar coboundary splits into two terms by the
+displayed cocycle law. Adjacent terms cancel, including the two
+ends after reindexing the last sum. On the alternating cycle
+from the commuting tuple only the identity permutation contributes.
+Indeed the other colors have zero coordinate \(i\) and, by
+commutation, they leave the \(i\)-th coordinate of the correct
+witness unchanged. The value is one. Any column with a uniformly
+convergent \(c\)-field gives zero.
+
+The category argument of \cite[Section~8]{F} applies to this
+finite-relation test. It only uses the cocycle after the list of
+letters and their bounded sequences has been fixed, and the
+estimates survive passage to every subsequence. The result is
+a family of continuum many independent ordinary integral
+bar cycles. The staircase over the \(p\) paths lifts them to
+compactly supported transports of both regularities in the
+parameter. Reading successive vertex ratios on any proposed
+filling gives the prohibited bar relation. Clearing denominators
+gives independence also over \(\Q\). The cardinal upper bound
+follows by sampling continuous representatives on countable
+dense sets. Thus for \(2d\le n\) both transport models have
+homology of integral and rational rank continuum in every
+degree \(p\ge\lceil n/d\rceil\).
+
+\section{What the formal proof verifies}
+
+The source archive \texttt{Sharp-range-Lean.zip} contains
+two main entry points. The lower bound is in
+\texttt{Range/Theorem.lean}. The upper bound and the first
+nonzero homotopy group are in \texttt{Peak/Main.lean}.
+
+\paragraph{Vanishing.}
+In the formal construction the grid uses a spare lattice
+site and a series of small digit displacements to construct the
+smooth changes of coordinates. The proof of decay and matching
+of the jets is explicit. The normalized chains are represented
+by integer sums of tuples with vanishing unwanted faces.
+The mixed terms are removed by contractions over
+the finite partitions. A recursion with the signed facet
+operators replaces the two diagram comparisons of
+Sections~\ref{s:mixed} and~\ref{s:tracks}. The main files for
+these steps are \texttt{AGrid}, \texttt{QPlace},
+\texttt{CPrepare}, \texttt{RResult} and \texttt{SResult} under
+\texttt{Range}. The assembled projection step is used in the
+induction of \texttt{MInduction}.
+
+\paragraph{Nonvanishing.}
+The finite tests above are assembled by
+\texttt{Peak/WGenerator.lean}. The diagram of limits, the
+cochain and its evaluation appear in \texttt{Peak/ADetect.lean}.
+The statement in \texttt{Peak/MPlain.lean} uses just the
+regularity conditions and ordinary finite integral sums.
+See \texttt{Peak/MTheorem.lean} for its proof and
+\texttt{Peak/GTransportResult.lean} for the two homology
+calculations.
+
+\paragraph{The first nonzero homotopy group.}
+At the least possible \(p\) the lower bound permits the direct
+comparison of transport cycles with singular cycles in the
+framed space. As in \cite[Section~11]{F}, the comparison
+recovers arbitrary finite relations among the resulting cycles.
+Lifting to homotopy by the first Hurewicz surjection gives an
+embedded free abelian subgroup of rank continuum. A separate
+cardinality argument for the germ model gives the matching
+upper bound. The conclusion is at every basepoint. The formal
+project also proves existence of continuum many pairwise freely
+nonhomotopic round spheres at that degree which do not extend
+over a ball. It uses no unproved comparison isomorphism and
+does not assert that the entire homotopy group is free.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{F}
+\emph{Haefliger--Thurston connectivity at finite differentiability}.
+Companion research manuscript, December 2026. See Theorem~1
+for the formal family and Theorem~3 for the higher-degree
+nonvanishing argument.
+\bibitem{Mather}
+J. N. Mather,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.2/ICM1974.2.ocr.pdf\#page=43}{\emph{Foliations and local homology of groups of diffeomorphisms}},
+Proceedings of the International Congress of Mathematicians,
+Vancouver 1974, vol.~II, 1975, pp.~35--37.
+See Theorem~2 and the Main Theorem.
+
+\bibitem{Mei}
+G. Meigniez,
+\href{https://arxiv.org/pdf/1808.02377\#page=8}{\emph{Quasi-complementary
+foliations and the Mather--Thurston theorem}},
+arXiv:1808.02377. See Theorem~1.8 and Note~1.10.
+
+\bibitem{N}
+S. Nariman,
+\href{https://arxiv.org/html/2401.04047v2\#S2}{\emph{Foliations and
+diffeomorphism groups}}, arXiv:2401.04047v2.
+See Conjecture~2.1, Theorem~3.1 and equation~(2).
+
+\bibitem{W}
+H. Whitney,
+\href{https://www.math.ucdavis.edu/~saito/data/high-dimensions/whitney1.pdf\#page=4}{\emph{Analytic extensions of differentiable functions defined
+in closed sets}}, Transactions of the American Mathematical
+Society \textbf{36} (1934), 63--89. See Theorem~I.
+\end{thebibliography}
+\end{document}

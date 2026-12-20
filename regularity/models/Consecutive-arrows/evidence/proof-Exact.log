@@ -1,0 +1,3 @@
+'StandardGerms.exact_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardGerms.exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardGerms.round' depends on axioms: [propext, Classical.choice, Quot.sound]

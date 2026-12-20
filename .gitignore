@@ -10,3 +10,11 @@ __pycache__/
 proof/build/
 proof/local-audit/
 proof/independent-run/
+
+# Local regularity rebuilds and exported proof comparisons.
+/regularity/lean/build/
+/regularity/lean/independent-run/
+/regularity/models/Consecutive-arrows/bare-run/
+/regularity/models/Consecutive-arrows/bare-compare/
+/regularity/models/Orthogonal/replay-*/
+/regularity/build/

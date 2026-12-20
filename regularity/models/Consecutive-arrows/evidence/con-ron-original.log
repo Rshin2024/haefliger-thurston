@@ -1,0 +1,10 @@
+con-ron: accepted 26151 declarations, 9 axioms justified by the solution Solution.ndjson (125943 declarations accepted) (--verified)
+con-ron: axiom StandardGerms.unique justified by the solution
+con-ron: axiom StandardGerms.inhabited justified by the solution
+con-ron: axiom StandardGerms.criterion justified by the solution
+con-ron: axiom StandardGerms.plane justified by the solution
+con-ron: axiom StandardGerms.counterexample justified by the solution
+con-ron: axiom StandardGerms.refutation justified by the solution
+con-ron: axiom StandardGerms.exact_first justified by the solution
+con-ron: axiom StandardGerms.exact_rank justified by the solution
+con-ron: axiom StandardGerms.round justified by the solution

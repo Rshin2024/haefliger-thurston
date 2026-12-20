@@ -1,0 +1,31 @@
+Verified 109 distributed files.
+Verified 11 nested files in Counterexample-C2-certificate.zip
+Verified 611 nested files in Counterexample-C2-Lean.zip
+Verified 751 nested files in Critical-order-Lean.zip
+Verified 1109 nested files in Finite-regularity-Lean.zip
+Verified 1231 nested files in Sharp-range-Lean.zip
+Verified 5536 nested files in Regularity-Theorem-Lean.zip
+Verified 5566 nested files in RegularityTheorem-Lean-4.37.1.zip
+Verified the two proof inventories and all 38 targets and five negative controls in each.
+Verified 305 source pages in the saved volume comparison, 85 links and all embedded files.
+Integrity checks passed. This compares files and recorded evidence.
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Unpacking Solution.ndjson
+Unpacking Challenge.ndjson
+Unpacking WrongDegree.ndjson
+PASS all three exact export digests
+Checking con-leche
+PASS con-leche 
+Checking con-leche-WrongDegree
+PASS con-leche-WrongDegree  (rejected incorrect statement)
+Checking con-ron
+PASS con-ron 
+Checking con-ron-WrongDegree
+PASS con-ron-WrongDegree  (rejected incorrect statement)
+Checking nanoda
+PASS nanoda 
+Checking leanchecker
+PASS leanchecker 
+Checking leanchecker-paranoid
+PASS leanchecker-paranoid 
+PASS for five statements and the negative control.
