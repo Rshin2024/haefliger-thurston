@@ -15,4 +15,4 @@ These are the separately checked projects and export packets developed for parti
 
 From the unpacked directory, use `shasum -a 256 -c SHA256SUMS` for file integrity. Each project includes its own statement, scope and reproduction instructions. The standalone plane project and the two main certificates are separate release downloads.
 
-This is AI-assisted research that has not been externally peer reviewed.
+These projects are AI-assisted research drafts.
