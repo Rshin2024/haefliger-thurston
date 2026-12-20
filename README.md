@@ -11,10 +11,10 @@
 Let $\Gamma_n^r$ be the étale groupoid of germs of local $C^r$ diffeomorphisms of $\mathbb R^n$. Its framed classifying space is the homotopy fiber of the normal derivative map
 
 $$
-F_n^r = \operatorname{hofib}\!\left(B\Gamma_n^r \xrightarrow{BD} B\mathrm{GL}_n(\mathbb R)\right).
+F_n^r = \operatorname{hofib}\left(B\Gamma_n^r \xrightarrow{BD} B\mathrm{GL}_n(\mathbb R)\right).
 $$
 
-For positive codimension $n$ and $r \in \{1,2,3,\ldots\} \cup \{\infty\}$, the result in this project is
+For positive codimension $n$ and $r \in \lbrace 1,2,3,\ldots\rbrace \cup \lbrace \infty\rbrace$, the result in this project is
 
 $$
 F_n^r \text{ is } 2n\text{-connected}
@@ -41,7 +41,7 @@ The [regularity-dependent formulation](https://doi.org/10.1112/S0010437X24007498
 Take $n=r=2$. The space $F_2^2$ is three-connected, and at every basepoint $x$,
 
 $$
-\dim_{\mathbb Q}\!\left(\pi_4(F_2^2,x)\otimes_{\mathbb Z}\mathbb Q\right)=2^{\aleph_0}.
+\dim_{\mathbb Q}\left(\pi_4(F_2^2,x)\otimes_{\mathbb Z}\mathbb Q\right)=2^{\aleph_0}.
 $$
 
 In particular, $\pi_4(F_2^2,x)\ne 0$. Since $4=2n$, this single case disproves the universal assertion. The [standalone Lean statement](regularity/models/Consecutive-arrows/Bare/Answer.lean#L43-L61) expresses the failure directly as a map on the unit sphere in $\mathbb R^5$ that has no extension to its closed unit ball. The existence proof is nonconstructive.
@@ -55,7 +55,7 @@ The proof starts with small commuting diffeomorphisms $f,g$ with disjoint moved 
 For $n\ge 1$ and **finite integers** $r\ge 2$, put
 
 $$
-k(n,r)=n+\max\left\{2,\left\lceil\frac{n}{r-1}\right\rceil\right\}.
+k(n,r)=n+\max\left\lbrace 2,\left\lceil\frac{n}{r-1}\right\rceil\right\rbrace.
 $$
 
 Every homotopy group below $k=k(n,r)$ vanishes. At degree $k$ the homotopy group has cardinality, integral rank and rational rank $2^{\aleph_0}$. It contains a free abelian subgroup of this rank. The first positive integral singular homology group occurs in the same degree and has the same rank.
@@ -80,7 +80,7 @@ The [306-page volume](manuscript/regularity/Haefliger-Thurston.pdf) has a linked
 | --- | --- |
 | Germ topology, the derivative and the framing path | [Standalone question with only Mathlib imports](regularity/models/Consecutive-arrows/Bare/Question.lean) |
 | Comparison of ordinary strings with the main model | [Face rules](regularity/models/Consecutive-arrows/Bare/Faces.lean) and [homeomorphism of fibers](regularity/models/Consecutive-arrows/Bare/Derivative.lean) |
-| The orthogonal normal classifier | [The $BO(n)$ comparison](regularity/models/Orthogonal/README.md) |
+| The orthogonal normal classifier $BO(n)$ | [Comparison of the two fibers](regularity/models/Orthogonal/README.md) |
 | The lower bound and the critical case $r=n+1$ | [Strict vanishing](manuscript/regularity/Sharp-range.pdf) and [critical order](manuscript/regularity/Critical-order.pdf) |
 | Higher-dimensional cycles and the $C^1$ case | [Finite differentiability](manuscript/regularity/Finite-regularity.pdf) |
 | The smooth theorem | [Full AMS manuscript](manuscript/Smooth-HT.pdf), [short geometric proof](manuscript/Direct-geometric-proof.pdf) and [reading map](proof/Reading-map.md) |
